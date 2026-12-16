@@ -1,0 +1,7 @@
+MY_DATA/SECRETS.json
+MY_DATA/USER_MEMORY.md
+MY_DATA/RUN_LOG.json
+MY_DATA/USER_PROFILE.json
+ENGINE/*.bak
+node_modules/
+.env
