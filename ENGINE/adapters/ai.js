@@ -1,5 +1,5 @@
 ﻿const https = require('https');
-const MODELS = { lite: 'gemini-2.5-flash', preview: 'gemini-2.5-pro' };
+const MODELS = { lite: 'gemini-3.5-flash-lite', preview: 'gemini-4-hydrogen' };
 const API_HOST = 'generativelanguage.' + 'googleapis.com';
 
 function callGemini(key, prompt, sys, mKey, cb, useSearch = true) {
