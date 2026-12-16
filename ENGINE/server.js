@@ -1,5 +1,5 @@
-const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
-const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github');
+﻿const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
+const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router');
 const PORT = 3456;
 const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
 
@@ -48,9 +48,51 @@ http.createServer((req, res) => {
   if (req.method === 'GET' && u.pathname === '/api/clipboard') return exec('powershell -NoProfile -Command "Get-Clipboard"', (_, out) => jRes(200, {text:(out||'').trim()}));
   if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []));
   if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
-  if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
+  if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
+    if (req.method === 'POST' && u.pathname === '/api/providers/toggle') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const { id } = JSON.parse(b);
+      const list = store.readJson('PROVIDERS.json', []).map(p => {
+        if (p.id === id) p.status = (p.status && p.status.includes('מושבת')) ? '🟢 מחובר' : '⏸️ מושבת';
+        return p;
+      });
+      store.writeJson('PROVIDERS.json', list); jRes(200, list);
+    }); return;
+  }
+  if (req.method === 'POST' && u.pathname === '/api/providers/move') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const { id, dir } = JSON.parse(b), list = store.readJson('PROVIDERS.json', []);
+      const idx = list.findIndex(p => p.id === id);
+      const target = idx + (dir === 'up' ? -1 : 1);
+      if (idx >= 0 && target >= 0 && target < list.length) {
+        [list[idx], list[target]] = [list[target], list[idx]];
+        store.writeJson('PROVIDERS.json', list);
+      }
+      jRes(200, list);
+    }); return;
+  }
+  if (req.method === 'POST' && u.pathname === '/api/providers/disconnect') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const { id } = JSON.parse(b), list = store.readJson('PROVIDERS.json', []);
+      const item = list.find(p => p.id === id);
+      if (item) {
+        const sec = store.readJson('SECRETS.json', {});
+        const adp = (item.adapter || '').toLowerCase();
+        const nm = (item.name || '').toLowerCase();
+        if (adp.includes('gemini') || nm.includes('gemini')) delete sec.GEMINI_API_KEY;
+        if (adp.includes('openai') || nm.includes('openai') || nm.includes('chatgpt')) delete sec.OPENAI_API_KEY;
+        if (adp.includes('anthropic') || nm.includes('claude')) delete sec.ANTHROPIC_API_KEY;
+        if (adp.includes('groq') || nm.includes('groq')) delete sec.GROQ_API_KEY;
+        if (adp.includes('openrouter') || nm.includes('openrouter')) delete sec.OPENROUTER_API_KEY;
+        if (nm.includes('github')) delete sec.GITHUB_TOKEN;
+        store.writeJson('SECRETS.json', sec);
+      }
+      const updated = list.filter(p => p.id !== id);
+      store.writeJson('PROVIDERS.json', updated); jRes(200, updated);
+    }); return;
+  }
   if (req.method === 'GET' && u.pathname === '/api/providers') return jRes(200, store.readJson('PROVIDERS.json', []));
-  if (req.method === 'GET' && u.pathname === '/api/key') return jRes(200, {hasKey:!!getKey()});
+  if (req.method === 'GET' && u.pathname === '/api/key') { const s = store.readJson('SECRETS.json', {}); const hasAny = !!(getKey() || s.OPENAI_API_KEY || s.ANTHROPIC_API_KEY || s.GROQ_API_KEY || s.OPENROUTER_API_KEY); return jRes(200, {hasKey: hasAny}); }
   if (req.method === 'POST' && u.pathname === '/api/tasks/toggle') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id } = JSON.parse(b), ord = ['ממתין', 'בביצוע', 'הושלם'];
@@ -69,10 +111,10 @@ http.createServer((req, res) => {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
         const p = JSON.parse(b), task = p.task || p.prompt || '', t0 = Date.now();
-        const mKey = (task.length > 300 || /תכנן|נתח|קוד|טיול|המלצ|מסלול|מזג אוויר|חדשות|היום|עכשיו|שער|weather|news|today|plan|analyze|trip/i.test(task)) ? 'preview' : 'lite';
-        ai.callGemini(getKey(), task, getSysCtx(), mKey, (r, err) => {
+        const providers = store.readJson('PROVIDERS.json', []);
+        router.routeTask({ key: getKey(), task, sysCtx: getSysCtx(), providers }, (r, err) => {
           const ms = Date.now() - t0;
-          if (err) { const { runEntry } = saveResponse(task, ai.MODELS[mKey], 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:ai.MODELS[mKey], error:err}); }
+          if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
           else { const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
         });
       } catch (e) { jRes(400, {success:false, error:e.message}); }
@@ -80,4 +122,5 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
 
