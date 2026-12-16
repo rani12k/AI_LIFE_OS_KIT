@@ -5,3 +5,5 @@ MY_DATA/USER_PROFILE.json
 ENGINE/*.bak
 node_modules/
 .env
+MY_DATA/BROWSER_PROFILE/
+node_modules/
