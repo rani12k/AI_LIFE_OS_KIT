@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Life OS</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --blue: #3b82f6; --green: #10b981; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 1rem; max-width: 1120px; width: 96%; margin: 0 auto; line-height: 1.5; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.2rem; margin-bottom: 1rem; }
+        .step-pills { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        .pill { flex: 1; height: 6px; background: var(--border); border-radius: 3px; }
+        .pill.active { background: var(--blue); }
+        .pill.done { background: var(--green); }
+        .wizard-step { display: none; }
+        .wizard-step.active { display: block; }
+        .btn { width: 100%; padding: 0.8rem; border: none; border-radius: 0.5rem; font-weight: bold; cursor: pointer; font-size: 1rem; display: block; text-align: center; }
+        .btn-blue, .btn-primary { background: var(--blue); color: white; }
+        .btn-green, .btn-success { background: var(--green); color: white; }
+        .btn-outline, .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); margin-top: 1rem; }
+        .btn-secondary { margin-top: 0; }
+        .wizard-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .input-group { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .input-group input { margin-bottom: 0; }
+        ul { padding-right: 1.2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        input, textarea { width: 100%; padding: 0.8rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg); color: white; font-size: 1rem; margin-bottom: 1rem; outline: none; }
+        textarea { height: 100px; resize: none; }
+        .log-container { max-height: 200px; overflow-y: auto; }
+        .log-item { padding: 0.5rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
+        .hidden { display: none; }
+        .status-badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 1rem; font-size: 0.75rem; background: var(--border); margin-bottom: 1rem; }
+        @media (max-width: 768px) {
+            .tasks-table thead { display: none; }
+            .tasks-table, .tasks-table tbody, .tasks-table tr, .tasks-table td { display: block; width: 100%; box-sizing: border-box; }
+            .tasks-table tr { margin-bottom: 12px; border: 1px solid #334155 !important; border-radius: 10px; padding: 10px; background: rgba(30,41,59,0.5); }
+            .tasks-table td { padding: 4px 0 !important; display: flex; justify-content: space-between; align-items: center; border: none; }
+            .tasks-table td::before { content: attr(data-label); color: #94a3b8; font-size: 0.8rem; font-weight: bold; }
+        }
+    </style>
+</head>
+<body>
+    <header style="text-align: center; margin-bottom: 1rem;">
+        <h1>AI Life OS</h1>
+        <div id="connStatus" class="status-badge">טוען...</div>
+    </header>
+    <div id="wizard" class="card">
+        <div class="step-pills"><div id="p1" class="pill active"></div><div id="p2" class="pill"></div><div id="p3" class="pill"></div></div>
+        
+        <!-- שלב 1: יצירת מפתח -->
+        <div id="s1" class="wizard-step active">
+            <h2>שלב 1: יצירת מפתח חיבור (API Key)</h2>
+            <p>פתח את דף המפתחות הרשמי של Google AI Studio בחלון חדש.<br>המטרה: יצירה והעתקה של מפתח API חינמי לחיבור המערכת ל-Gemini.</p><br>
+            <button onclick="openAndNext()" class="btn btn-primary">🌐 פתח את Google AI Studio</button>
+        </div>
+
+                        <!-- שלב 2: העתקת המפתח -->
+        <div id="s2" class="wizard-step">
+            <h2>שלב 2: העתקת המפתח</h2>
+            <p style="margin-bottom: 14px; font-weight: bold;">איזה מצב מופיע כעת במסך של Google AI Studio? (בחר אפשרות אחת):</p>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+                <button onclick="goStep(3)" class="btn btn-secondary" style="text-align: right; padding: 14px 16px; border: 1px solid #475569; line-height: 1.5;">
+                    <span style="color: #60a5fa; font-weight: bold;">אפשרות 1 – קיים מפתח ברשימה:</span><br>
+                    לחץ על אייקון ההעתקה (ליד <i>Default Gemini Project</i>) ואז לחץ כאן להמשך ←
+                </button>
+                <button onclick="document.getElementById('new-key-tip').style.display='block'" class="btn btn-secondary" style="text-align: right; padding: 14px 16px; border: 1px solid #475569; line-height: 1.5;">
+                    <span style="color: #60a5fa; font-weight: bold;">אפשרות 2 – הרשימה ריקה:</span><br>
+                    לחץ כאן לקבלת הנחיה ליצירת מפתח חדש
+                </button>
+            </div>
+            <div id="new-key-tip" style="display: none; background: rgba(59,130,246,0.12); border: 1px solid #3b82f6; border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 0.9rem;">
+                לחץ למעלה מימין ב-Google AI Studio על <b>Create API key</b>, צור מפתח חדש, העתק אותו ואז לחץ:
+                <button onclick="goStep(3)" class="btn btn-primary" style="margin-top: 10px; width: 100%;">העתקתי את המפתח החדש, המשך ←</button>
+            </div>
+            <div class="wizard-actions">
+                <button onclick="goStep(1)" class="btn btn-secondary">חזור</button>
+            </div>
+        </div>
+
+        <!-- שלב 3: הדבקה והפעלה -->
+        <div id="s3" class="wizard-step">
+            <h2>שלב 3: הפעלה</h2>
+            <p>הדבק כאן את המפתח והפעל:</p>
+            <div class="input-group">
+                <button onclick="pasteApiKey()" class="btn btn-secondary" style="width:auto; padding:0 1rem;">📋 הדבק</button>
+                <input type="password" id="apiKeyInput" placeholder="AIza..." onfocus="tryAutoPaste()" style="flex: 1; direction: ltr; margin:0;">
+            </div>
+            <p id="paste-hint" style="color: #f59e0b; font-size: 0.85rem; margin-top: 6px; display: none;">
+                הדפדפן חסם גישה אוטומטית ללוח. לחץ <b>Ctrl+V</b> (או הדבק בלחיצה ימנית) בתוך השדה.
+            </p>
+            <div class="wizard-actions" style="margin-top: 16px;">
+                <button onclick="goStep(2)" class="btn btn-secondary">חזור</button>
+                <button onclick="saveKey()" class="btn btn-success">✔ הפעל מערכת</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main" class="hidden">
+        <div class="card">
+            <h3>✨ עוזר AI אישי (שאל, תכנן, או נהל משימות)</h3>
+            <textarea id="taskInput" placeholder="שאל כל דבר (למשל: מה ההמלצות לטיול הבא בארה״ב?) או בקש לבצע משימה..."></textarea>
+            <button class="btn btn-green" onclick="runTask()">✨ שלח ל-AI</button>
+            <button onclick="navigator.clipboard.writeText(document.getElementById('taskStatus').innerText)" class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.8rem; margin-top:8px;">📋 העתק תשובה / קוד</button><div id="taskStatus" style="margin-top: 1rem; padding: 12px; background: rgba(15, 23, 42, 0.65); border-radius: 8px; border-right: 3px solid #10b981; font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; unicode-bidi: plaintext; word-break: break-word; color: #f8fafc; max-height: 360px; overflow-y: auto; text-align: right;"></div>
+        </div>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleBoard()">
+                <h3 style="margin:0;">🛠️ לוח ניהול מערכת ומשימות</h3>
+                <button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button>
+            </div>
+            <div id="boardPanel" style="display:none; margin-top:14px; text-align:right;">
+                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                    <button id="btnAdmin" onclick="showBoardTab('admin')" class="btn btn-primary" style="padding:6px 12px; font-size:0.85rem;">מפת דרכים (Admin)</button>
+                    <button id="btnLife" onclick="showBoardTab('life')" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;">משימות חיים (01-04)</button>
+                </div>
+                                <div id="filterBar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                    <input type="text" id="fSearch" oninput="applyFilters()" placeholder="🔍 חיפוש חופשי..." style="flex:1; min-width:150px; padding:6px 10px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem; margin:0;">
+                    <select id="fDomain" onchange="applyFilters()" style="padding:6px 10px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem;"><option value="">כל התחומים</option></select>
+                    <select id="fPriority" onchange="applyFilters()" style="padding:6px 10px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem;">
+                        <option value="">כל הקדימויות</option><option value="גבוהה">🔴 גבוהה</option><option value="בינונית">🟡 בינונית</option><option value="נמוכה">🟢 נמוכה</option>
+                    </select>
+                    <select id="fStatus" onchange="applyFilters()" style="padding:6px 10px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem;">
+                        <option value="">כל הסטטוסים</option><option value="ממתין">⏳ ממתין</option><option value="בביצוע">🔄 בביצוע</option><option value="הושלם">✅ הושלם</option>
+                    </select>
+                </div>
+                <pre id="boardContent" style="background:rgba(15,23,42,0.7); padding:12px; border-radius:8px; white-space:pre-wrap; unicode-bidi:plaintext; font-family:inherit; font-size:0.9rem; line-height:1.6; max-height:380px; overflow-y:auto; color:#e2e8f0;"></pre>
+            </div>
+        </div>
+                <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h3 style="margin:0;">📊 יומן הרצות ותחקור עלויות</h3>
+                <div id="runStats" style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.85rem; background:rgba(15,23,42,0.8); padding:6px 12px; border-radius:8px; border:1px solid #334155;"></div>
+            </div>
+            <div style="overflow-x:auto; max-height:360px; overflow-y:auto;">
+                <table class="tasks-table" style="width:100%; border-collapse:collapse; text-align:right; direction:rtl; font-size:0.88rem;">
+                    <thead>
+                        <tr style="border-bottom:2px solid #475569; color:#94a3b8;">
+                            <th style="padding:8px;">מזהה</th>
+                            <th style="padding:8px;">זמן הרצה</th>
+                            <th style="padding:8px;">משימה</th>
+                            <th style="padding:8px;">כלי / מודל</th>
+                            <th style="padding:8px;">ביצועים (טוקנים / זמן)</th>
+                            <th style="padding:8px;">עלות</th>
+                            <th style="padding:8px;">תוצאה</th>
+                        </tr>
+                    </thead>
+                    <tbody id="runsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0;">🔌 טבלת כלים, אחסון ומודלים מחוברים</h3>
+            <div style="overflow-x:auto;">
+                <table class="tasks-table" style="width:100%; border-collapse:collapse; text-align:right; direction:rtl; font-size:0.88rem;">
+                    <thead>
+                        <tr style="border-bottom:2px solid #475569; color:#94a3b8;">
+                            <th style="padding:8px;">מזהה</th>
+                            <th style="padding:8px;">שם הכלי / ספק</th>
+                            <th style="padding:8px;">סיווג (סוג)</th>
+                            <th style="padding:8px;">תפקיד במערכת</th>
+                            <th style="padding:8px;">עלות</th>
+                            <th style="padding:8px;">סטטוס</th>
+                        </tr>
+                    </thead>
+                    <tbody id="providersBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <button class="btn btn-outline" onclick="showWizard()">⚙️ הגדרות חיבור</button> <button class="btn btn-outline" style="margin-right:8px; border-color:#10b981; color:#10b981;" onclick="showWizard(true)">➕ חבר כלי חדש (WF)</button>
+    </div>
+
+    <script>
+const WIZ_TOOLS = {
+  github: { name: 'GitHub + Cloud CI/CD', mode: 'key', keyName: 'GITHUB_TOKEN', url: 'https://github.com' + '/settings/tokens/new?scopes=repo,workflow&description=AI_LIFE_OS', cat: '🚀 ענן ו-CI/CD', role: 'גיבוי קוד, שיתוף לחברים וסביבות DEV/PROD', ph: 'ghp_...', s2: '1. במסך <b>Confirm access</b> שנפתח, אשר גישה (דרך אפליקציית GitHub בנייד או קוד במייל).<br>2. בעמוד הבא ההרשאות כבר מסומנות — גלול למטה ולחץ על הכפתור הירוק <b>Generate token</b>.<br>3. העתק את ה-Token שנוצר (מתחיל ב-ghp_) והמשך לשלב הבא.' },
+  gemini: { name: 'Google AI (Gemini API)', mode: 'key', keyName: 'GEMINI_API_KEY', url: 'https://google.com', cat: '🧠 מודל AI (מהיר)', role: 'מנוע ראשי (0 ש"ח)', ph: 'AIza...', s2: '1. לחץ על <b>Create API key</b>.<br>2. העתק את המפתח והמשך.' },
+  gpt_web: { name: 'ChatGPT Web (חינמי ללא טוקן)', mode: 'web', keyName: '', url: 'https://chatgpt.com', cat: '🌐 כלי AI חיצוני', role: 'שיחות ועבודה חינמית בדפדפן', ph: '', s2: '1. התחבר לחשבון החינמי בחלון שנפתח.<br>2. אין צורך בטוקן — לחץ המשך.' },
+  openai: { name: 'ChatGPT (OpenAI API)', mode: 'key', keyName: 'OPENAI_API_KEY', url: 'https://openai.com', cat: '🧠 מודל AI (עומק)', role: 'גיבוי וסיעור מוחות', ph: 'sk-...', s2: '1. לחץ על <b>+ Create new secret key</b>.<br>2. העתק מיד והמשך.' },
+  cli: { name: 'Google Gemini CLI', mode: 'web', keyName: '', url: 'https://github.com' + '/settings/tokens/new?scopes=repo,workflow&description=AI_LIFE_OS', cat: '⌨️ ממשק שורת פקודה', role: 'אוטומציה מקומית בטרמינל', ph: '', s2: '1. הרץ <code>gemini</code> בטרמינל והתחבר.<br>2. לחץ המשך לרישום הכלי.' }
+};
+function getSelTool() { return WIZ_TOOLS[document.getElementById('wizProvider')?.value || 'gemini']; }
+function updateWizUI() {
+  const t = getSelTool(), s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3');
+  s1.querySelector('h2').innerText = 'שלב 1: חיבור ' + t.name;
+  s1.querySelector('p').innerHTML = 'פתח את <b>' + t.name + '</b>.<br>' + (t.mode === 'key' ? 'יצירה והעתקה של מפתח API.' : 'אימות גישה לחשבון החינמי (ללא טוקן).');
+  s1.querySelector('button').innerText = '🌐 פתח את ' + t.name;
+  s2.innerHTML = `<h2>שלב 2: הנחיות עבור ${t.name}</h2><div style="background:rgba(59,130,246,0.12);border:1px solid #3b82f6;border-radius:8px;padding:12px;margin:12px 0;">${t.s2}</div><div class="wizard-actions"><button onclick="goStep(1)" class="btn btn-secondary">חזור</button><button onclick="goStep(3)" class="btn btn-primary">ביצעתי, המשך ←</button></div>`;
+  s3.querySelector('p').innerText = t.mode === 'key' ? 'הדבק כאן את המפתח והפעל:' : 'אין צורך במפתח — לחץ להפעלת החיבור:';
+  s3.querySelector('.input-group').style.display = t.mode === 'key' ? 'flex' : 'none'; document.getElementById('apiKeyInput').placeholder = t.ph || '';
+}function goStep(n) { document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active')); document.getElementById('s' + n).classList.add('active'); for(let i=1; i<=3; i++) { const p = document.getElementById('p' + i); if(p) p.className = 'pill' + (i < n ? ' done' : (i === n ? ' active' : '')); } }
+function openAndNext() { window.open(getSelTool().url, 'ApiKeyWin', 'width=900,height=750,left=30,top=40'); goStep(2); }
+async function pasteApiKey() { const inp = document.getElementById('apiKeyInput'); try { const t = await navigator.clipboard.readText(); if (t) { inp.value = t.trim(); return; } } catch {} try { const r = await fetch('/api/clipboard'); const d = await r.json(); if (d.text) { inp.value = d.text.trim(); return; } } catch {} inp.focus(); document.getElementById('paste-hint').style.display = 'block'; }
+function tryAutoPaste() { pasteApiKey(); }
+function showWizard(isAdd) { document.getElementById('wizard').classList.remove('hidden'); document.getElementById('main').classList.add('hidden'); if (!document.getElementById('wizProvider')) { document.getElementById('s1').insertAdjacentHTML('afterbegin', '<div style="margin-bottom:12px;"><label style="color:#93c5fd;">בחר כלי/ספק:</label><select id="wizProvider" onchange="updateWizUI()" style="width:100%;padding:10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;"><option value="gemini">Google AI (Gemini API)</option><option value="gpt_web">ChatGPT Web (חינמי ללא טוקן)</option><option value="openai">ChatGPT (OpenAI API)</option><option value="cli">Google Gemini CLI</option><option value="github">GitHub + Cloud CI/CD</option></select></div>'); } if (isAdd) document.getElementById('wizProvider').value = 'gpt_web'; updateWizUI(); goStep(1); }
+async function saveKey() { const t = getSelTool(), key = t.mode === 'key' ? document.getElementById('apiKeyInput').value.trim() : ''; if (t.mode === 'key' && !key) return; const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey: key, keyName: t.keyName, providerName: t.name, category: t.cat, role: t.role }) }); const d = await res.json(); if (res.ok) { if (d.repoUrl) alert('חובר בהצלחה! הריפוזיטורי הוקם בכתובת:\n' + d.repoUrl); document.getElementById('apiKeyInput').value = ''; loadProviders(); checkKey(); } else { alert('שגיאת חיבור: ' + (d.error || 'בדוק את הטוקן')); } }
+let boardData = { tasks: [], currentTab: 'admin' };
+async function toggleBoard() { const p = document.getElementById('boardPanel'); if (p.style.display === 'none') { p.style.display = 'block'; const res = await fetch('/api/tasks'); boardData.tasks = await res.json(); const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))]; document.getElementById('fDomain').innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => `<option value="${d}">${d}</option>`).join(''); showBoardTab(boardData.currentTab); } else { p.style.display = 'none'; } }
+function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
+async function cycleStatus(id) { const res = await fetch('/api/tasks/toggle', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) }); boardData.tasks = await res.json(); applyFilters(); }
+function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = (boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st)); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
+async function loadRuns() { try { const res = await fetch('/api/runs'); const runs = await res.json(), body = document.getElementById('runsBody'); if (body) body.innerHTML = runs.map(r => `<tr style="border-bottom:1px solid #334155;"><td style="padding:8px;font-family:monospace;color:#93c5fd;">${r.runId}</td><td style="padding:8px;font-size:0.8rem;color:#94a3b8;">${r.timestamp}</td><td style="padding:8px;">${r.task}</td><td style="padding:8px;color:#c4b5fd;">${r.tool}</td><td style="padding:8px;font-size:0.8rem;">${r.tokens} tok | ${r.durationMs}ms</td><td style="padding:8px;color:#10b981;">0.00 ₪</td><td style="padding:8px;max-width:300px;white-space:pre-wrap;">${r.result}</td></tr>`).join(''); } catch {} }
+async function runTask() { const prompt = document.getElementById('taskInput').value.trim(); if (!prompt) return; const st = document.getElementById('taskStatus'); st.innerText = '⏳ מעבד בקשה...'; try { const res = await fetch('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }) }); const d = await res.json(); st.innerText = `[🤖 ${d.tool || 'AI'} | 💰 0.00 ₪]\n\n` + (d.result || d.error || 'אין תשובה'); loadRuns(); } catch (e) { st.innerText = '❌ שגיאה: ' + e.message; } }
+async function loadProviders() { try { const res = await fetch('/api/providers'); const list = await res.json(); document.getElementById('providersBody').innerHTML = list.map(t => `<tr style="border-bottom:1px solid #334155;"><td style="padding:8px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:8px;font-weight:bold;">${t.name}</td><td style="padding:8px;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 8px;border-radius:6px;font-size:0.8rem;">${t.category}</span></td><td style="padding:8px;color:#cbd5e1;">${t.role}</td><td style="padding:8px;color:#10b981;font-weight:bold;">${t.cost}</td><td style="padding:8px;color:#10b981;">${t.status}</td></tr>`).join(''); } catch {} }
+async function checkKey() { try { const res = await fetch('/api/key'); const d = await res.json(); if (d.hasKey) { document.getElementById('wizard').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('connStatus').innerText = "🟢 מחובר"; } else { showWizard(false); document.getElementById('connStatus').innerText = "🔴 לא מחובר"; } } catch { document.getElementById('connStatus').innerText = "⚠️ שגיאה"; } }
+loadRuns(); loadProviders(); checkKey();
+</script></body></html>
