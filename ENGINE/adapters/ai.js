@@ -1,52 +1,26 @@
 ﻿const https = require('https');
-const MODELS = {
-  lite: 'gemini-3.5-flash-lite',
-  preview: 'gemini-3-flash-preview'
-};
+const MODELS = { lite: 'gemini-2.5-flash', preview: 'gemini-2.5-pro' };
 const API_HOST = 'generativelanguage.' + 'googleapis.com';
 
-function callGemini(key, prompt, sys, mKey, cb, useSearch = true, tried = []) {
+function callGemini(key, prompt, sys, mKey, cb, useSearch = true) {
   if (!key) return cb(null, 'Missing API Key');
   const model = MODELS[mKey] || MODELS.lite;
-  const currentTried = [...tried, mKey];
-
-  const payload = {
-    contents: [{ parts: [{ text: prompt }] }],
-    systemInstruction: sys ? { parts: [{ text: sys }] } : undefined,
-    generationConfig: { maxOutputTokens: 8192, temperature: 0.7 }
-  };
+  const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: sys ? { parts: [{ text: sys }] } : undefined, generationConfig: { maxOutputTokens: 8192, temperature: 0.4 } };
   if (useSearch) payload.tools = [{ googleSearch: {} }];
-
   const body = JSON.stringify(payload);
-  const req = https.request({
-    hostname: API_HOST,
-    path: `/v1beta/models/${model}:generateContent?key=${key}`,
-    method: 'POST',
-    timeout: 12000,
-    headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
-  }, res => {
+  const req = https.request({ hostname: API_HOST, path: `/v1beta/models/${model}:generateContent?key=${key}`, method: 'POST', timeout: 15000, headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => {
     let d = ''; res.on('data', c => d += c);
     res.on('end', () => {
       try {
         const j = JSON.parse(d);
-        if (j.error && useSearch) return callGemini(key, prompt, sys, mKey, cb, false, tried);
-        if (res.statusCode === 429 || res.statusCode === 503 || res.statusCode === 404) {
-          const nextModel = ['lite', 'preview'].find(m => !currentTried.includes(m));
-          if (nextModel) return callGemini(key, prompt, sys, nextModel, cb, false, currentTried);
-          return cb(null, j.error?.message || `HTTP ${res.statusCode}`);
-        }
-        if (j.candidates?.[0]?.content?.parts?.[0]?.text) {
-          cb({ text: j.candidates[0].content.parts[0].text, model, tokens: j.usageMetadata?.totalTokenCount || 0 }, null);
-        } else {
-          cb(null, j.error?.message || 'API Error');
-        }
+        if (j.candidates?.[0]?.content?.parts) { const text = j.candidates[0].content.parts.map(p => p.text || '').join('').trim(); if (text) return cb({ text, model, tokens: j.usageMetadata?.totalTokenCount || 0 }, null); }
+        if (j.error && useSearch) return callGemini(key, prompt, sys, mKey, cb, false);
+        cb(null, j.error?.message || `HTTP ${res.statusCode}`);
       } catch (e) { cb(null, e.message); }
     });
   });
   req.on('timeout', () => { req.destroy(); cb(null, 'Timeout'); });
   req.on('error', e => cb(null, e.message));
-  req.write(body);
-  req.end();
+  req.write(body); req.end();
 }
-
 module.exports = { MODELS, callGemini };
