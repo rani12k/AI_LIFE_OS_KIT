@@ -1,12 +1,12 @@
 ﻿const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
-const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router');
+const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent');
 const PORT = 3456;
 const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 function getSysCtx(task = '') {
   if (!/קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
-    return "אתה עוזר AI חכם, מהיר ומדויק. השתמש בחיפוש הרשת כדי לתת מידע עדכני ומדויק (מזג אוויר, חדשות, מחירים, עובדות). ענה בעברית ישירה וברורה בלי הקדמות מיותרות.";
+    return "ענה בעברית ישירה, מלאה ומדויקת על סמך חיפוש הרשת. אל תשאל שאלות הבהרה ואל תכתוב הקדמות.";
   }
   return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md');
 }
@@ -79,7 +79,8 @@ http.createServer((req, res) => {
     }); return;
   }
   if (req.method === 'GET' && u.pathname === '/api/providers') return jRes(200, store.readJson('PROVIDERS.json', []));
-  if (req.method === 'GET' && u.pathname === '/api/key') { const s = store.readJson('SECRETS.json', {}); const hasAny = !!(getKey() || s.OPENAI_API_KEY || s.ANTHROPIC_API_KEY || s.GROQ_API_KEY || s.OPENROUTER_API_KEY); return jRes(200, {hasKey: hasAny}); }
+  if (req.method === 'POST' && u.pathname === '/api/web-login') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const { url } = JSON.parse(b); webAgent.openLoginSession(url).then(() => jRes(200, {success:true})).catch(e => jRes(500, {success:false, error:e.message})); }); return; }
+  if (req.method === 'GET' && u.pathname === '/api/key') { const s = store.readJson('SECRETS.json', {}); const hasAny = !!(getKey() || s.OPENAI_API_KEY || s.ANTHROPIC_API_KEY || s.GROQ_API_KEY || s.OPENROUTER_API_KEY || store.readJson('PROVIDERS.json', []).some(p => p.adapter === 'web-agent' && p.status?.includes('מחובר'))); return jRes(200, {hasKey: hasAny}); }
   if (req.method === 'POST' && u.pathname === '/api/tasks/toggle') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id } = JSON.parse(b), ord = ['ממתין', 'בביצוע', 'הושלם'];
@@ -109,6 +110,8 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
+
 
 
 
