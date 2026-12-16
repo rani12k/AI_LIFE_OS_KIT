@@ -3,13 +3,12 @@ const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh =
 const PORT = 3456;
 const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
 
-function getSysCtx() {
-  let ctx = "You are Rani's personal AI Life OS Orchestrator (0 ILS budget). CRITICAL: Always provide a comprehensive, detailed, well-structured response in Hebrew. Never reply with just a greeting.\n";
-  ctx += 'If user shares a new fact/preference, append at end: <MEM>Fact in Hebrew</MEM>\n';
-  ctx += 'If user asks to add a task, append at end: <UPDATE>{"type":"admin|life","domain":"מערכת|עבודה (01)|בריאות (02)|בית (03)|חיים (04)","title":"...","priority":"גבוהה|בינונית|נמוכה"}</UPDATE>\n';
-  ctx += 'If user asks to register a new tool/provider, append at end: <PROVIDER>{"name":"...","category":"...","role":"...","status":"🟢 מחובר","adapter":"web-bridge"}</PROVIDER>\n\n';
-  ctx += "--- USER_PROFILE ---\n" + store.readText('USER_PROFILE.json') + "\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md') + "\n";
-  return ctx;
+const ROOT_DIR = path.resolve(__dirname, '..');
+function getSysCtx(task = '') {
+  if (!/קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
+    return "אתה עוזר AI חכם, מהיר ומדויק. השתמש בחיפוש הרשת כדי לתת מידע עדכני ומדויק (מזג אוויר, חדשות, מחירים, עובדות). ענה בעברית ישירה וברורה בלי הקדמות מיותרות.";
+  }
+  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md');
 }
 
 function saveResponse(taskText, toolUsed, tokens, ms, raw) {
@@ -17,23 +16,10 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
   const mMem = clean.match(/<MEM>([\s\S]*?)<\/MEM>/);
   if (mMem) { clean = clean.replace(/<MEM>[\s\S]*?<\/MEM>/, '').trim(); store.appendText('USER_MEMORY.md', `\n- [${new Date().toISOString().split('T')[0]}] ${mMem[1].trim()}`); }
   const mUpd = clean.match(/<UPDATE>([\s\S]*?)<\/UPDATE>/);
-  if (mUpd) {
-    clean = clean.replace(/<UPDATE>[\s\S]*?<\/UPDATE>/, '').trim();
-    try {
-      const u = JSON.parse(mUpd[1]), list = store.readJson('TASKS_DB.json', []), pfx = u.type === 'admin' ? 'SYS' : 'LIFE';
-      const maxNum = list.filter(t => t.id.startsWith(pfx)).reduce((m, t) => Math.max(m, parseInt(t.id.split('-')[1]) || 0), 0);
-      list.push({ id: `${pfx}-${String(maxNum + 1).padStart(3, '0')}`, type: u.type || 'life', domain: u.domain || 'חיים (04)', title: u.title || taskText, priority: u.priority || 'בינונית', date: new Date().toISOString().split('T')[0], status: 'ממתין', tool: toolUsed });
-      store.writeJson('TASKS_DB.json', list);
-    } catch {}
-  }
-  const mPrv = clean.match(/<PROVIDER>([\s\S]*?)<\/PROVIDER>/);
-  if (mPrv) {
-    clean = clean.replace(/<PROVIDER>[\s\S]*?<\/PROVIDER>/, '').trim();
-    try {
-      const p = JSON.parse(mPrv[1]), list = store.readJson('PROVIDERS.json', []);
-      list.push({ id: `TOOL-${String(list.length + 1).padStart(2, '0')}`, name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' });
-      store.writeJson('PROVIDERS.json', list);
-    } catch {}
+  if (mUpd) { clean = clean.replace(/<UPDATE>[\s\S]*?<\/UPDATE>/, '').trim(); try { const u = JSON.parse(mUpd[1]), list = store.readJson('TASKS_DB.json', []), pfx = u.type === 'admin' ? 'SYS' : 'LIFE'; const maxNum = list.filter(t => t.id.startsWith(pfx)).reduce((m, t) => Math.max(m, parseInt(t.id.split('-')[1]) || 0), 0); list.push({ id: `${pfx}-${String(maxNum + 1).padStart(3, '0')}`, type: u.type || 'life', domain: u.domain || 'חיים (04)', title: u.title || taskText, priority: u.priority || 'בינונית', date: new Date().toISOString().split('T')[0], status: 'ממתין', tool: toolUsed }); store.writeJson('TASKS_DB.json', list); } catch {} }
+  for (const m of [...clean.matchAll(/<WRITE_FILE\s+path="([^"]+)">([\s\S]*?)<\/WRITE_FILE>/g)]) {
+    const rel = m[1].replace(/^[/\\]+/, ''), full = path.resolve(ROOT_DIR, rel);
+    if (full.startsWith(ROOT_DIR) && !rel.includes('SECRETS')) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, m[2].trim(), 'utf8'); clean = clean.replace(m[0], `\n✅ **נשמר קובץ:** \`${rel}\`\n`); }
   }
   const runs = store.readJson('RUN_LOG.json', []);
   const runEntry = { runId: `RUN-${String(runs.length + 1).padStart(3, '0')}`, timestamp: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jerusalem' }), task: taskText, tool: toolUsed, durationMs: ms, tokens, cost: 0, result: clean };
@@ -113,7 +99,7 @@ http.createServer((req, res) => {
       try {
         const p = JSON.parse(b), task = p.task || p.prompt || '', t0 = Date.now();
         const providers = store.readJson('PROVIDERS.json', []);
-        router.routeTask({ key: getKey(), task, sysCtx: getSysCtx(), providers }, (r, err) => {
+        router.routeTask({ key: getKey(), task, sysCtx: getSysCtx(task), providers }, (r, err) => {
           const ms = Date.now() - t0;
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
           else { const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
@@ -123,6 +109,7 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
 
 
 
