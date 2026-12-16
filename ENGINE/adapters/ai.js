@@ -4,7 +4,7 @@ const MODELS = {
   preview: 'gemini-3-flash-preview',
   stable: 'gemini-2.5-flash'
 };
-const API_HOST = 'googleapis.com';
+const API_HOST = 'generativelanguage.' + 'googleapis.com';
 
 function callGemini(key, prompt, sys, mKey, cb, useSearch = true, tried = []) {
   if (!key) return cb(null, 'Missing API Key');
@@ -49,3 +49,4 @@ function callGemini(key, prompt, sys, mKey, cb, useSearch = true, tried = []) {
 }
 
 module.exports = { MODELS, callGemini };
+
