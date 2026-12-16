@@ -1,8 +1,7 @@
 ﻿const https = require('https');
 const MODELS = {
   lite: 'gemini-3.5-flash-lite',
-  preview: 'gemini-3-flash-preview',
-  stable: 'gemini-2.5-flash'
+  preview: 'gemini-3-flash-preview'
 };
 const API_HOST = 'generativelanguage.' + 'googleapis.com';
 
@@ -23,18 +22,19 @@ function callGemini(key, prompt, sys, mKey, cb, useSearch = true, tried = []) {
     hostname: API_HOST,
     path: `/v1beta/models/${model}:generateContent?key=${key}`,
     method: 'POST',
+    timeout: 12000,
     headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
   }, res => {
     let d = ''; res.on('data', c => d += c);
     res.on('end', () => {
       try {
         const j = JSON.parse(d);
-        if (res.statusCode === 429 || res.statusCode === 503 || (j.error && /quota|demand|overloaded|exhausted/i.test(j.error.message || ''))) {
-          const nextModel = ['lite', 'stable', 'preview'].find(m => !currentTried.includes(m));
-          if (nextModel) return callGemini(key, prompt, sys, nextModel, cb, useSearch, currentTried);
-          return cb(null, `QUOTA_OR_DEMAND: ${j.error?.message || res.statusCode}`);
-        }
         if (j.error && useSearch) return callGemini(key, prompt, sys, mKey, cb, false, tried);
+        if (res.statusCode === 429 || res.statusCode === 503 || res.statusCode === 404) {
+          const nextModel = ['lite', 'preview'].find(m => !currentTried.includes(m));
+          if (nextModel) return callGemini(key, prompt, sys, nextModel, cb, false, currentTried);
+          return cb(null, j.error?.message || `HTTP ${res.statusCode}`);
+        }
         if (j.candidates?.[0]?.content?.parts?.[0]?.text) {
           cb({ text: j.candidates[0].content.parts[0].text, model, tokens: j.usageMetadata?.totalTokenCount || 0 }, null);
         } else {
@@ -43,10 +43,10 @@ function callGemini(key, prompt, sys, mKey, cb, useSearch = true, tried = []) {
       } catch (e) { cb(null, e.message); }
     });
   });
+  req.on('timeout', () => { req.destroy(); cb(null, 'Timeout'); });
   req.on('error', e => cb(null, e.message));
   req.write(body);
   req.end();
 }
 
 module.exports = { MODELS, callGemini };
-
