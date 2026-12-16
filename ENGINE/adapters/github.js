@@ -1,0 +1,36 @@
+const https = require('https'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+
+function ghReq(token, method, apiPath, body) {
+  return new Promise((resolve, reject) => {
+    const data = body ? JSON.stringify(body) : '';
+    const req = https.request({
+      hostname: 'api.' + 'github.com', path: apiPath, method,
+      headers: { 'User-Agent': 'AI-LIFE-OS-KIT', 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) }
+    }, res => {
+      let d = ''; res.on('data', c => d += c);
+      res.on('end', () => { try { resolve({ status: res.statusCode, data: d ? JSON.parse(d) : {} }); } catch { resolve({ status: res.statusCode, data: {} }); } });
+    });
+    req.on('error', reject); if (data) req.write(data); req.end();
+  });
+}
+
+async function syncRepoAndCICD(token) {
+  const u = await ghReq(token, 'GET', '/user');
+  if (u.status !== 200) throw new Error('Invalid GitHub Token');
+  const owner = u.data.login, repo = 'AI_LIFE_OS_KIT';
+  await ghReq(token, 'POST', '/user/repos', { name: repo, private: true, description: 'AI Life OS Orchestrator (0 ILS)' });
+  const files = ['INSTALL_KIT.ps1', '.gitignore', 'ENGINE/server.js', 'ENGINE/DASHBOARD.html', 'ENGINE/adapters/storage.js', 'ENGINE/adapters/ai.js', 'ENGINE/adapters/github.js', 'MY_DATA/SECRETS.example.json', 'MY_DATA/USER_PROFILE.example.json', 'MY_DATA/USER_MEMORY.example.md', 'MY_DATA/PROVIDERS.json'];
+  for (const f of files) {
+    const fp = path.join(ROOT, f);
+    if (!fs.existsSync(fp)) continue;
+    const content = fs.readFileSync(fp).toString('base64');
+    const ex = await ghReq(token, 'GET', `/repos/${owner}/${repo}/contents/${f}`);
+    await ghReq(token, 'PUT', `/repos/${owner}/${repo}/contents/${f}`, { message: `Sync ${f} via AI Life OS WF`, content, sha: ex.data?.sha });
+  }
+  const cicd = Buffer.from("name: AI Life OS CI/CD\non:\n  push:\n    branches: [ main, dev ]\njobs:\n  verify:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n      - run: node -c ENGINE/server.js && node -c ENGINE/adapters/ai.js\n").toString('base64');
+  const exWf = await ghReq(token, 'GET', `/repos/${owner}/${repo}/contents/.github/workflows/cicd.yml`);
+  await ghReq(token, 'PUT', `/repos/${owner}/${repo}/contents/.github/workflows/cicd.yml`, { message: 'Setup DEV/PROD CI/CD', content: cicd, sha: exWf.data?.sha });
+  return `https://github.com{owner}/${repo}`;
+}
+module.exports = { syncRepoAndCICD };
