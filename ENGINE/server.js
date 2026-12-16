@@ -44,6 +44,7 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 http.createServer((req, res) => {
   const u = new URL(req.url, `http://${req.headers.host}`);
   const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
+  if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
   if (req.method === 'GET' && u.pathname === '/') return fs.readFile(path.join(__dirname, 'DASHBOARD.html'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'text/html; charset=utf-8'}); res.end(e?'Not found':d); });
   if (req.method === 'GET' && u.pathname === '/api/clipboard') return exec('powershell -NoProfile -Command "Get-Clipboard"', (_, out) => jRes(200, {text:(out||'').trim()}));
   if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []));
@@ -122,5 +123,6 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
 
 
