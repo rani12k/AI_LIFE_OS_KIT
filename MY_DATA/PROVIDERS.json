@@ -1,42 +1,42 @@
 ﻿[
     {
         "id":  "TOOL-01",
-        "name":  "Groq API (מהירות שיא / חינם)",
-        "category":  "🧠 מודל AI (מהיר)",
-        "role":  "מענה מיידי ברקע (0 ₪)",
-        "cost":  "0.00 ₪",
-        "status":  "🟢 מחובר",
-        "adapter":  "groq-api",
-        "priority":  1
-    },
-    {
-        "id":  "TOOL-02",
-        "name":  "GitHub + Cloud CI/CD",
-        "category":  "🚀 ענן ו-CI/CD",
-        "role":  "גיבוי קוד, שיתוף לחברים וסביבות DEV/PROD",
-        "cost":  "0.00 ₪",
-        "status":  "🟢 מחובר",
-        "adapter":  "api-adapter",
-        "priority":  2
-    },
-    {
-        "id":  "TOOL-03",
         "name":  "Google AI (Gemini 3.5 Flash-Lite)",
         "category":  "🧠 מודל AI (מהיר)",
         "role":  "משימות שוטפות, סיכומים וניהול טבלאות",
         "cost":  "0.00 ₪",
         "status":  "🟢 מחובר",
         "adapter":  "gemini-api",
-        "priority":  3
+        "priority":  1
     },
     {
-        "id":  "TOOL-04",
+        "id":  "TOOL-02",
         "name":  "Google AI (Gemini 3 Flash-Preview)",
         "category":  "🧠 מודל AI (עומק)",
         "role":  "ניתוח מורכב, תכנון אסטרטגי וכתיבת קוד",
         "cost":  "0.00 ₪",
         "status":  "🟢 מחובר",
         "adapter":  "gemini-api",
+        "priority":  2
+    },
+    {
+        "id":  "TOOL-03",
+        "name":  "Groq API (מהירות שיא / חינם)",
+        "category":  "🧠 מודל AI (מהיר)",
+        "role":  "מענה מיידי ברקע (0 ₪)",
+        "cost":  "0.00 ₪",
+        "status":  "🟢 מחובר",
+        "adapter":  "groq-api",
+        "priority":  3
+    },
+    {
+        "id":  "TOOL-04",
+        "name":  "GitHub + Cloud CI/CD",
+        "category":  "🚀 ענן ו-CI/CD",
+        "role":  "גיבוי קוד, שיתוף לחברים וסביבות DEV/PROD",
+        "cost":  "0.00 ₪",
+        "status":  "🟢 מחובר",
+        "adapter":  "api-adapter",
         "priority":  4
     },
     {
