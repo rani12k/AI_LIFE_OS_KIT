@@ -62,11 +62,11 @@ http.createServer((req, res) => {
   }
   if (req.method === 'POST' && u.pathname === '/api/providers/move') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
-      const { id, dir } = JSON.parse(b), list = store.readJson('PROVIDERS.json', []);
-      const idx = list.findIndex(p => p.id === id);
-      const target = idx + (dir === 'up' ? -1 : 1);
-      if (idx >= 0 && target >= 0 && target < list.length) {
-        [list[idx], list[target]] = [list[target], list[idx]];
+      const { index, dir } = JSON.parse(b), list = store.readJson('PROVIDERS.json', []);
+      const target = index + (dir === 'up' ? -1 : 1);
+      if (index >= 0 && target >= 0 && target < list.length) {
+        [list[index], list[target]] = [list[target], list[index]];
+        list.forEach((item, i) => item.priority = i + 1);
         store.writeJson('PROVIDERS.json', list);
       }
       jRes(200, list);
@@ -123,6 +123,7 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
 
 
 
