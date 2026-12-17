@@ -8,3 +8,5 @@
   3. ניהול סביבות הנדסי (DEV / TEST / PREPROD / PROD), תהליכי CI/CD אוטומטיים וערוצי גרסאות למשתמשים.
 
 - [2026-12-17 14:42:55] Auto-Pilot bridge verified and active.
+
+- [2026-12-17 15:03:01] Sprint completed: Smart Router (Groq/Gemini/Web) & GitHub Auto-Sync verified.

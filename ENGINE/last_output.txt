@@ -1,0 +1,130 @@
+﻿1: const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+2: function splitFollowUps(text) {
+3:   const lines = (text || '').split('\n\n');
+4:   const main = [], suggestions = [];
+5:   lines.forEach(l => {
+6:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+7:       suggestions.push(l.trim());
+8:     } else {
+9:       main.push(l);
+10:     }
+11:   });
+12:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+13: }
+14: function setFollowUpPref() {
+15:   const val = document.getElementById('followUpMode')?.value || 'hide';
+16:   localStorage.setItem('lifeos_followup_mode', val);
+17:   refreshChatModes();
+18: }
+19: function revealLastSuggestions(btn) {
+20:   const box = btn.parentElement.querySelector('.sug-box');
+21:   if (box) { box.style.display = 'block'; btn.remove(); }
+22: }
+23: function splitFollowUps(text) {
+24:   const lines = (text || '').split('\n\n');
+25:   const main = [], suggestions = [];
+26:   lines.forEach(l => {
+27:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+28:       suggestions.push(l.trim());
+29:     } else {
+30:       main.push(l);
+31:     }
+32:   });
+33:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+34: }
+35: function setFollowUpPref() {
+36:   const val = document.getElementById('followUpMode')?.value || 'hide';
+37:   localStorage.setItem('lifeos_followup_mode', val);
+38:   refreshChatModes();
+39: }
+40: function revealLastSuggestions(btn) {
+41:   const box = btn.parentElement.querySelector('.sug-box');
+42:   if (box) { box.style.display = 'block'; btn.remove(); }
+43: }
+44: function extractDirectSummary(text, userQ = '') {
+45:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+46:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+47:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+48:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+49:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+50:   const alertSent = sents.slice(count).find(s => /אזהר|התרא|סכנ|חירום|חשש/.test(s));
+51:   return alertSent ? (core + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+52: }
+53: const MODE_LABELS = { normal: '📄 רגיל', short: '🎯 תמצית', detail: '📚 פירוט', tldr_full: '⚡ תמצית + פירוט' };
+54: function syncModeUI() {
+55:   const sel = document.getElementById('respMode');
+56:   const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
+57:   if (!sel) return;
+58:   const def = localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+59:   [...sel.options].forEach(opt => {
+60:     const base = MODE_LABELS[opt.value] || opt.text;
+61:     opt.text = opt.value === def ? (base + ' (ברירת מחדל)') : base;
+62:   });
+63:   if (btn) {
+64:     const curName = (MODE_LABELS[sel.value] || '').replace(/^[^\s]+\s/, '');
+65:     if (sel.value === def) {
+66:       btn.innerText = '✅ ברירת המחדל הפעילה';
+67:       btn.style.borderColor = '#10b981'; btn.style.color = '#34d399';
+68:     } else {
+69:       btn.innerText = '📌 קבע "' + curName + '" כברירת מחדל';
+70:       btn.style.borderColor = '#3b82f6'; btn.style.color = '#93c5fd';
+71:     }
+72:   }
+73: }
+74: function applyResponseMode(text, userQ = '') {
+75:   const mode = document.getElementById('respMode')?.value || localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+76:   if (mode === 'normal') return text;
+77:   const sum = extractDirectSummary(text, userQ);
+78:   const sumSec = '🎯 ' + sum;
+79:   const detSec = '📚 ' + text;
+80:   if (mode === 'short') return sumSec;
+81:   if (mode === 'detail') return detSec;
+82:   return sumSec + '\n\n' + detSec;
+83: }
+84: function setDefaultRespMode() {
+85:   const val = document.getElementById('respMode')?.value || 'tldr_full';
+86:   localStorage.setItem('lifeos_resp_mode', val); apiPost('/api/prefs/mode', { mode: val });
+87:   const savedF = localStorage.getItem('lifeos_followup_mode'); if (savedF && document.getElementById('followUpMode')) document.getElementById('followUpMode').value = savedF; syncModeUI();
+88: }
+89: function renderBubbleContent(el, isLast) {
+90:   const raw = decodeURIComponent(el.dataset.raw || '');
+91:   const q = decodeURIComponent(el.dataset.q || '');
+92:   const body = el.querySelector('.bubble-body');
+93:   if (!raw || !body) return;
+94:   const fMode = document.getElementById('followUpMode')?.value || localStorage.getItem('lifeos_followup_mode') || 'hide';
+95:   const { mainText, sugText } = splitFollowUps(raw);
+96:   const baseRendered = renderRichMarkdown(applyResponseMode(fMode === 'show' ? raw : mainText, q));
+97:   if (fMode === 'hide' && isLast && sugText) {
+98:     body.innerHTML = baseRendered + `<div style="margin-top:10px;"><button onclick="revealLastSuggestions(this)" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px dashed #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💡 הצעות להמשך השיחה</button><div class="sug-box" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #334155;color:#cbd5e1;font-size:0.9rem;">${renderRichMarkdown(sugText)}</div></div>`;
+99:   } else {
+100:     body.innerHTML = baseRendered;
+101:   }
+102: }
+103: function refreshChatModes() {
+104:   syncModeUI();
+105:   const bubbles = [...document.querySelectorAll('.ai-bubble-raw')];
+106:   bubbles.forEach((el, idx) => renderBubbleContent(el, idx === bubbles.length - 1));
+107: }
+108: let boardData = { tasks: [], currentTab: 'admin' }, dragIdx = -1;
+109: async function toggleBoard() { const p = document.getElementById('boardPanel'); if (p.style.display === 'none') { p.style.display = 'block'; boardData.tasks = await (await fetch('/api/tasks')).json(); const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))]; document.getElementById('fDomain').innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => `<option value="${d}">${d}</option>`).join(''); showBoardTab(boardData.currentTab); } else p.style.display = 'none'; }
+110: function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
+111: async function cycleStatus(id) { boardData.tasks = await (await apiPost('/api/tasks/toggle', { id })).json(); applyFilters(); }
+112: function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = (boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st)); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
+113: 
+114: function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
+115: async function loadRuns() {
+116:   try {
+117:     const runs = await (await fetch('/api/runs')).json(), body = document.getElementById('runsTableBody') || document.getElementById('runsBody');
+118:     if (body) body.innerHTML = runs.map(r => `<tr style="border-bottom:1px solid #334155;vertical-align:top;"><td style="padding:8px 6px;font-family:monospace;color:#93c5fd;white-space:nowrap;">${r.runId}</td><td style="padding:8px 6px;font-size:0.82rem;color:#94a3b8;white-space:nowrap;">${r.timestamp}</td><td style="padding:8px 6px;font-weight:bold;max-width:200px;white-space:normal;">${r.task}</td><td style="padding:8px 6px;color:#c4b5fd;white-space:nowrap;">${r.tool}</td><td style="padding:8px 6px;font-size:0.82rem;white-space:nowrap;">${r.tokens} tok | ${(r.durationMs/1000).toFixed(2)}s</td><td style="padding:8px 6px;color:#10b981;white-space:nowrap;">0.00 ₪</td><td style="padding:8px 6px;max-width:480px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;">${formatErgonomicText(r.result)}</td></tr>`).join('');
+119:   } catch {}
+120: }
+121: 
+122: let chatHistory = [];
+123: function clearChat(btn) {
+124:   chatHistory = [];
+125:   const box = document.getElementById('chatThread');
+126:   if (box) box.innerHTML = '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.95rem;">השיחה נוקתה. התחל נושא חדש למטה.</div>';
+127:   if (btn) { const o = btn.innerText; btn.innerText = '✅ נוקה!'; setTimeout(() => btn.innerText = o, 1200); }
+128: }
+129: function appendChatBubble(role, text, meta = '') {
+130:   const box = document.getElementById('chatThread');

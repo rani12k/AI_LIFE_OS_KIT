@@ -112,6 +112,7 @@ function callGeminiCliHeadless(task, sysCtx, providerName) {
 }
 
 // מנתב דינמי אוניברסלי: מריץ רק כלים שהמשתמש חיבר דרך האשף, לפי סדר הופעתם
+function applyLifeOsPromptStyle(prompt) { return prompt; }
 async function routeTask({ key, task, sysCtx, providers }, cb) {
   const secrets = store.readJson('SECRETS.json', {});
   const activeProviders = (providers || []).filter(p => p.status && p.status.includes('מחובר'));

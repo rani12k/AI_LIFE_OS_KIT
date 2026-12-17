@@ -1,61 +1,33 @@
-function renderRichMarkdown(text) {
-  if (!text) return '';
-  const hideFu = document.getElementById('followUpMode')?.value === 'hide';
-  let s = String(text);
+function toggleDevMode(btn) {
+  const active = btn.dataset.active === '1' ? '0' : '1';
+  btn.dataset.active = active;
+  btn.innerText = active === '1' ? '🛠️ מצב פיתוח: פעיל' : '🛠️ מצב פיתוח: כבוי';
+  btn.style.background = active === '1' ? '#065f46' : '#1e293b';
+  btn.style.borderColor = active === '1' ? '#10b981' : '#475569';
+  btn.style.color = active === '1' ? '#ecfdf5' : '#94a3b8';
+}
+function isFuHiddenValue(val) {
+  if (val === null || val === undefined) return true;
+  const v = String(val).trim().toLowerCase();
+  return v === 'hide' || v === 'off' || v === 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+}
 
-  if (hideFu) {
-    s = s.replace(/<FollowUp>[\s\S]*?<\</FollowUp>/gi, '');
-    s = s.replace(/(?:\n|^)(?:###?\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך|Next steps|Follow-up)[\s\S]*$/i, '');
-    s = s.replace(/(?:\n|^)(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש)[^\n]*\?\s*(?=\n###|\n🔗|$)/gi, '');
+function ensureFollowUps(rawText, userPrompt) {
+  if (!rawText) return rawText;
+  const hasExplicit = /<FollowUp>|###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)|(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש)/i.test(rawText);
+  if (hasExplicit) return rawText;
+  const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+  const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+  const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+  const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+  const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+  if (rawText.includes('### 🔗')) {
+    return rawText.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
   }
-
-  const links = [];
-  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
-    const idx = links.length;
-    links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:500;">' + label + ' 🔗</a>');
-    return '@@LINK_' + idx + '@@';
-  });
-
-  let h = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-  h = h.replace(/((?:^\|.+\|\s*\n)+)/gm, (tableBlock) => {
-    const rows = tableBlock.trim().split('\n').filter(r => !/^\|[\s\-:\|]+\|$/.test(r.trim()));
-    if (rows.length === 0) return tableBlock;
-    let tbl = '<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:0.9rem;background:#0f172a;border-radius:8px;overflow:hidden;">';
-    rows.forEach((row, rIdx) => {
-      const cells = row.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
-      const tag = rIdx === 0 ? 'th' : 'td';
-      const bg = rIdx === 0 ? 'background:#1e293b;color:#93c5fd;font-weight:600;' : 'border-top:1px solid #334155;color:#e2e8f0;';
-      tbl += '<tr>' + cells.map(c => '<' + tag + ' style="padding:8px 10px;text-align:right;' + bg + '">' + c + '</' + tag + '>').join('') + '</tr>';
-    });
-    return tbl + '</table>';
-  });
-
-  h = h.replace(/^### (.*$)/gm, '<h3 style="color:#93c5fd;margin:12px 0 6px;font-size:1.05rem;">$1</h3>');
-  h = h.replace(/^## (.*$)/gm, '<h2 style="color:#60a5fa;margin:14px 0 8px;font-size:1.15rem;">$1</h2>');
-  h = h.replace(/\*\*(.*?)\*\*/g, '<strong style="color:#f8fafc;">$1</strong>');
-  h = h.replace(/^\s*[\*\-•]\s+(.*)$/gm, '<li style="margin-right:18px;margin-bottom:4px;">$1</li>');
-  h = h.replace(/\n/g, '<br>');
-
-  links.forEach((aTag, idx) => { h = h.replace('@@LINK_' + idx + '@@', aTag); });
-  return h;
+  return rawText.trimEnd() + block;
 }
 
-﻿function renderRichMarkdown(text) {
-    if (!text) return '';
-    if (typeof marked !== 'undefined') {
-        return marked.parse(text);
-    }
-    return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\*\*(.*?)\*\*/g, '<strong></strong>')
-        .replace(/\*(.*?)\*/g, '<em></em>')
-        .replace(/`([^`]+)`/g, '<code></code>')
-        .replace(/\n/g, '<br>');
-}
-const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 function splitFollowUps(text) {
   const lines = (text || '').split('\n\n');
   const main = [], suggestions = [];
@@ -177,6 +149,16 @@ async function loadRuns() {
 }
 
 let chatHistory = [];
+function runFollowUpSuggestion(q) {
+  const inp = document.getElementById('taskInput');
+  if (inp) {
+    inp.value = q;
+    runTask();
+  } else {
+    console.warn('taskInput not found for follow up');
+  }
+}
+window.runFollowUpSuggestion = runFollowUpSuggestion;
 function clearChat(btn) {
   chatHistory = [];
   const box = document.getElementById('chatThread');
@@ -209,13 +191,16 @@ async function runTask() {
   try {
     const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt })).json();
     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
-    const rawClean = formatErgonomicText(d.result || d.error || 'אין תשובה'), cleanOut = applyResponseMode(rawClean, prompt);
+    const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const modeText = (typeof applyResponseMode === 'function') ? applyResponseMode(baseText, prompt) : baseText; const rawClean = ensureFollowUps(modeText, prompt); const cleanOut = rawClean;
     document.getElementById('taskStatus').innerText = cleanOut;
     if (aiBubble) {
       aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);
-      const fuBadge = (document.getElementById('followUpMode')?.value === 'hide') ? ' | 🚫 ללא הצעות המשך' : ' | 💬 כולל הצעות המשך';
-      aiBubble.querySelector('div').innerText = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪' + fuBadge;
-      aiBubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(cleanOut);
+      const rawSelectVal = document.getElementById('followUpMode')?.value; const defaultFuMode = isFuHiddenValue(rawSelectVal) ? 'hide' : 'show';
+      aiBubble.dataset.fuMode = defaultFuMode;
+      const fuLabel = (defaultFuMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+      const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
+      aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
+      aiBubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(rawClean, defaultFuMode);
     }
     chatHistory.push({ role: 'ai', text: rawClean });
     document.getElementById('chatThread').scrollTop = document.getElementById('chatThread').scrollHeight;
@@ -265,39 +250,140 @@ async function loadProviders() {
   } catch {}
 }
 
-async function checkKey() { try { const d = await (await fetch('/api/key')).json(); if (d.hasKey) { document.getElementById('wizard').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); setTimeout(() => document.getElementById('taskInput')?.focus(), 50); document.getElementById('connStatus').innerText = "🟢 מחובר"; } else { showWizard(false); document.getElementById('connStatus').innerText = "🔴 לא מחובר"; } } catch { document.getElementById('connStatus').innerText = "⚠️ שגיאה"; } }
+async function checkKey() { try { const d = await (await fetch('/api/key')).json(); if (d.hasKey) { document.getElementById('wizard').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); setTimeout(() => document.getElementById('taskInput')?.focus(), 50); document.getElementById('connStatus').innerText = "🟢 מחובר"; } else { showWizard(false); document.getElementById('connStatus').innerText = "🔴 לא מחובר"; } } catch { document.getElementById('connStatus').innerText = "⚠️ שגיאה - לחץ על 'הגדרות חיבור'"; showWizard(false); } }
 loadRuns(); document.getElementById('taskInput')?.focus(); loadProviders(); checkKey();
 
 
+function renderRichMarkdown(text) {
+  if (!text) return '';
+  const domVal = (typeof document !== 'undefined' && document.getElementById('followUpMode')) ? document.getElementById('followUpMode').value : 'hide';
+  const rawMode = String(domVal).trim().toLowerCase();
+  const hideFu = (!rawMode || rawMode === 'hide' || rawMode === 'off' || rawMode === 'no' || rawMode === 'without' || rawMode === 'none' || rawMode.indexOf('\u05dc\u05dc\u05d0') !== -1 || rawMode.indexOf('\u05d4\u05e1\u05ea\u05e8') !== -1);
+  let s = String(text).replace(/\r\n/g, '\n');
+  if (hideFu) {
+    s = s.replace(new RegExp('<FollowUp>[\\s\\S]*?<' + '</FollowUp>', 'gi'), '');
+    s = s.split('\n').filter(l => !/^\s*(?:###?\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea|\u05e9\u05d0\u05dc\u05d5\u05ea|\u05d0\u05e4\u05e9\u05e8\u05d5\u05d9\u05d5\u05ea|\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4|\u05d0\u05e9\u05de\u05d7|\u05e2\u05d3\u05db\u05df|\u05db\u05ea\u05d5\u05d1)/.test(l)).join('\n');
+  }
+  const links = [];
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+    const idx = links.length;
+    links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">' + label + '<' + '/a>');
+    return '@@LINK_' + idx + '@@';
+  });
+  let h = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  h = h.replace(/((?:^[ \t]*\|.+\|[ \t]*\n?)+)/gm, (tb) => {
+    const rows = tb.trim().split('\n').map(l => l.trim()).filter(r => r && !/^\|[\s\-:\|]+\|$/.test(r));
+    if (rows.length < 2) return tb;
+    return '<table style="width:100%;border-collapse:collapse;margin:10px 0;">' + rows.map((row, ri) => '<tr>' + row.replace(/^\||\|$/g, '').split('|').map(c => '<' + (ri === 0 ? 'th' : 'td') + ' style="padding:8px;text-align:right;">' + c.trim() + '<' + '/' + (ri === 0 ? 'th' : 'td') + '>').join('') + '<' + '/tr>').join('') + '<' + '/table>';
+  });
+  h = h.replace(/^### (.*$)/gm, '<h3>$1<' + '/h3>').replace(/^## (.*$)/gm, '<h2>$1<' + '/h2>').replace(/\*\*(.*?)\*\*/g, '<strong>$1<' + '/strong>').replace(/^\s*[\*\-\u2022]\s+(.*)$/gm, '<li>$1<' + '/li>').replace(/\n/g, '<' + 'br>');
+  links.forEach((a, i) => { h = h.replace('@@LINK_' + i + '@@', a); });
+  return h;
+}
+window.renderRichMarkdown = renderRichMarkdown;
+
+
+function toggleBubbleFollowUp(btn) {
+  const bubble = btn.closest('.ai-bubble-raw');
+  if (!bubble || !bubble.dataset.raw) return;
+  const nextMode = (bubble.dataset.fuMode === 'hide') ? 'show' : 'hide';
+  bubble.dataset.fuMode = nextMode;
+  btn.innerText = (nextMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+  const rawText = decodeURIComponent(bubble.dataset.raw);
+  const qText = bubble.dataset.q ? decodeURIComponent(bubble.dataset.q) : '';
+  bubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(rawText, nextMode);
+}
+
+
+
+function syncAllBubblesFollowUp() {
+  const rawVal = document.getElementById('followUpMode')?.value;
+  const mode = isFuHiddenValue(rawVal) ? 'hide' : 'show';
+  document.querySelectorAll('.ai-bubble-raw').forEach(bubble => {
+    if (!bubble.dataset.raw) return;
+    bubble.dataset.fuMode = mode;
+    const btn = bubble.querySelector('button[onclick*="toggleBubbleFollowUp"]');
+    if (btn) btn.innerText = (mode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+    const rawText = decodeURIComponent(bubble.dataset.raw);
+    const body = bubble.querySelector('.bubble-body');
+    if (body) body.innerHTML = renderRichMarkdown(rawText, mode);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('followUpMode');
+  if (sel) sel.addEventListener('change', syncAllBubblesFollowUp);
+});
 
 
 
 
+/* DEV_PANEL_SIDE_SECTION */
+document.addEventListener('DOMContentLoaded', () => {
+  const chatThread = document.getElementById('chatThread');
+  if (!chatThread || document.getElementById('devAgentSidePanel')) return;
+  const chatCard = chatThread.closest('.card') || chatThread.parentElement;
+  if (!chatCard || !chatCard.parentElement) return;
 
+  // יצירת מעטפת Grid דו-עמודתית: מימין פאנל פיתוח ייעודי, משמאל השיחה הראשית
+  const gridWrap = document.createElement('div');
+  gridWrap.id = 'workspaceSplitGrid';
+  gridWrap.style.cssText = 'display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start;width:100%;margin-bottom:1rem;';
 
+  const devPanel = document.createElement('div');
+  devPanel.id = 'devAgentSidePanel';
+  devPanel.className = 'card';
+  devPanel.style.cssText = 'background:#0f172a;border:1px solid #3b82f6;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;';
+  devPanel.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b;padding-bottom:10px;">
+      <span style="font-weight:700;color:#60a5fa;font-size:1rem;">🛠️ סוכן פיתוח (Dev Agent)</span>
+      <span style="font-size:0.75rem;background:#1e3a8a;color:#93c5fd;padding:2px 8px;border-radius:999px;">אוטונומי + גיבוי</span>
+    </div>
+    <div style="font-size:0.82rem;color:#94a3b8;line-height:1.4;">
+      קורא ישירות את קבצי המערכת בדיסק, מבצע גיבוי אוטומטי ל-<b>BACKUP</b>, מיישם שינויים ומעדכן את מפת הדרכים.
+    </div>
+    <textarea id="devTaskInput" rows="4" placeholder="תאר משימת פיתוח או תיקון בקוד המערכת..." style="width:100%;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:10px;padding:10px;font-size:0.9rem;resize:vertical;"></textarea>
+    <button type="button" id="runDevAgentBtn" onclick="executeSideDevTask()" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;font-size:0.9rem;">⚡ בצע משימת פיתוח</button>
+    <div id="devAgentStatus" style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px;font-size:0.83rem;color:#cbd5e1;min-height:90px;max-height:280px;overflow-y:auto;white-space:pre-wrap;">מוכן למשימת פיתוח...</div>
+  `;
 
+  chatCard.parentElement.insertBefore(gridWrap, chatCard);
+  gridWrap.appendChild(devPanel); // עמודה 1 (מימין ב-RTL): סוכן פיתוח
+  gridWrap.appendChild(chatCard); // עמודה 2 (משמאל ב-RTL): שיחה ראשית
+});
 
+async function executeSideDevTask() {
+  const inp = document.getElementById('devTaskInput');
+  if (!inp) return;
+  const statusBox = document.getElementById('devAgentStatus');
+  const btn = document.getElementById('runDevAgentBtn');
+  const prompt = (inp?.value || '').trim();
+  if (!prompt) return;
+  if (statusBox) statusBox.innerHTML = '';
 
+  btn.disabled = true;
+  btn.innerText = '⏳ מנתח קבצים ומבצע...';
+  statusBox.innerHTML = '🔍 קורא את קבצי המערכת המלאים מהדיסק ומבצע גיבוי...';
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  try {
+    const res = await apiPost('/api/dev-task', { prompt });
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (parseErr) {
+      throw new Error('תשובה לא תקינה מהשרת (JSON שגוי): ' + text.substring(0, 150));
+    }
+    if (data.ok) {
+      statusBox.innerHTML = renderRichMarkdown(data.result || 'הפעולה הוצלחה בהצלחה.', 'hide');
+      inp.value = '';
+      if (typeof loadProviders === 'function') loadProviders();
+    } else {
+      statusBox.innerHTML = '<span style="color:#f87171;">❌ ' + (data.error || 'שגיאה לא ידועה במערכת') + '</span>';
+    }
+  } catch (e) {
+    statusBox.innerHTML = '<span style="color:#f87171;">❌ שגיאה: ' + e.message + '</span>';
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '⚡ בצע משימת פיתוח';
+  }
+}

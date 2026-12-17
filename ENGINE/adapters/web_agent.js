@@ -76,7 +76,7 @@ async function askConsumerWeb(target, prompt) {
         const cleanOut = out.join('\n\n').replace(/\[תחילת ההדגשה\]|\[סוף ההדגשה\]/g, '');
         return cleanOut + (links.length ? '\n\n### 🔗 מקורות מידע\n' + links.slice(0, 6).join('\n') : '');
       });
-      if (res && res === lastText && res.length > 40) { stable++; if (stable >= 4) break; } else { lastText = res; stable = 0; }
+      const textOnlyLen = res.split("### 🔗 מקורות מידע")[0].trim().length; if (res && res === lastText && textOnlyLen > 18) { stable++; if (stable >= 3) break; } else { lastText = res; stable = 0; }
     }
     if (!lastText) throw new Error('Google AI Mode לא החזיר תשובה — ודא התחברות לחשבון Google באשף');
     return lastText;
@@ -86,6 +86,7 @@ async function askConsumerWeb(target, prompt) {
 }
 
 module.exports = { openLoginSession, askConsumerWeb };
+
 
 
 
