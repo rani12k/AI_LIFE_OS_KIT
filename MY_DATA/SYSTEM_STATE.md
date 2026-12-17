@@ -6,3 +6,5 @@
   1. פיצול מודולרי ב-ENGINE: שכבת הפשטה ל-Storage (Local / Google Drive / OneDrive / Dropbox) ושכבת הפשטה ל-AI & Agents (Gemini / OpenAI / Claude / Ollama מקומי).
   2. מעבר לענן מודרני ב-0 ש"ח (GitHub + Cloudflare Workers / Vercel) לזמינות 24/7 מהנייד ללא תלות במחשב דלוק.
   3. ניהול סביבות הנדסי (DEV / TEST / PREPROD / PROD), תהליכי CI/CD אוטומטיים וערוצי גרסאות למשתמשים.
+
+- [2026-12-17 14:42:55] Auto-Pilot bridge verified and active.

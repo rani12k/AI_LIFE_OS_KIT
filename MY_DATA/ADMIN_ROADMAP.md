@@ -21,3 +21,9 @@
 - [ ] העלאת ENGINE ל-GitHub פרטי (עם .gitignore ל-MY_DATA)
 - [ ] פריסה לענן חינמי (Cloudflare Workers / Vercel) + PWA לנייד 24/7
 - [ ] הקמת סביבות הנדסיות (DEV, TEST, PREPROD, PROD) וערוצי גרסאות למשתמשים
+
+## 🚀 ספרינט אוטונומי (2026-12-17 14:46)
+- [x] **משימה 1 (UI/UX):** וידוא סופי של הדשבורד (קישורים, כותרות, מסנן הצעות המשך ואייקון חיווי ב-dashboard.js).
+- [ ] **משימה 2 (Core Router):** שדרוג ENGINE\adapters\router.js לניתוב חכם בין Groq/Gemini (קוד/ניתוח) לבין web_agent.js (חיפוש חי).
+- [x] **משימה 3 (DevOps/Sync):** הוספת פקודת Auto-Sync אוטומטית לענף local-sync ב-GitHub בסיום כל עדכון.
+
