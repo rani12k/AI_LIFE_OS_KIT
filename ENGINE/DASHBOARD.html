@@ -101,7 +101,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
     <h3 style="margin:0;">💬 שיחת AI חיה (שיחה מתגלגלת עם זיכרון הקשר)</h3>
     <div style="display:flex;gap:8px;">
-      <select id="respMode" onchange="refreshChatModes()" title="בחר פורמט תשובה" style="padding:5px 10px;border-radius:6px;background:#0f172a;color:#93c5fd;border:1px solid #3b82f6;font-size:0.85rem;"><option value="normal">📄 רגיל (מלא)</option><option value="tldr_full" selected>⚡ תמצית + פירוט</option><option value="short">🎯 קצר מאוד (תמצית בלבד)</option></select><button onclick="copyResult(this)" class="btn btn-secondary" style="padding:5px 12px;font-size:0.85rem;">📋 העתק תשובה אחרונה</button>
+      <select id="respMode" onchange="refreshChatModes()" title="בחר פורמט תשובה" style="padding:5px 10px;border-radius:6px;background:#0f172a;color:#93c5fd;border:1px solid #3b82f6;font-size:0.85rem;"><option value="normal">📄 רגיל</option><option value="short">🎯 תמצית</option><option value="detail">📚 פירוט</option><option value="tldr_full">⚡ תמצית + פירוט</option></select><button onclick="setDefaultRespMode(this)" title="שמור מצב זה כברירת מחדל" class="btn btn-secondary" style="padding:5px 10px;font-size:0.82rem;border-color:#64748b;color:#cbd5e1;">📌 ברירת מחדל</button><button onclick="copyResult(this)" class="btn btn-secondary" style="padding:5px 12px;font-size:0.85rem;">📋 העתק תשובה אחרונה</button>
       <button onclick="clearChat(this)" class="btn btn-secondary" style="padding:5px 12px;font-size:0.85rem;border-color:#ef4444;color:#fca5a5;">🗑️ שיחה חדשה</button>
     </div>
   </div>
@@ -201,6 +201,7 @@
     </div>
 
     <script src="/dashboard.js"></script></body></html>
+
 
 
 
