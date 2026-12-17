@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // יצירת מעטפת Grid דו-עמודתית: מימין פאנל פיתוח ייעודי, משמאל השיחה הראשית
   const gridWrap = document.createElement('div');
   gridWrap.id = 'workspaceSplitGrid';
-  gridWrap.style.cssText = 'display:grid;grid-template-columns:460px 1fr;gap:24px;align-items:stretch;width:100%;margin-bottom:1.5rem;';
+  gridWrap.style.cssText = 'display:grid;grid-template-columns:38% 62%;gap:20px;align-items:stretch;width:100%;max-width:100%;margin-bottom:1.5rem;';
 
   const devPanel = document.createElement('div');
   devPanel.id = 'devAgentSidePanel';
