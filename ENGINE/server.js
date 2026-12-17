@@ -38,16 +38,18 @@ http.createServer((req, res) => {
         const { prompt } = JSON.parse(body || '{}');
         const { runAutonomousDevTask } = require('./dev_agent');
         const { routeTask } = require('./adapters/router');
-        const out = await runAutonomousDevTask(prompt, async (fullP) => {
-          const aiMod = require('./adapters/ai');
-          const storageMod = require('./adapters/storage');
-          const providers = (storageMod.loadProviders ? storageMod.loadProviders() : []) || [];
-          const apiTool = providers.find(t => t && !String(t.status || '').includes('מושבת') && !String(t.name || '').toLowerCase().includes('web'));
-          if (typeof aiMod.askAI === 'function') return await aiMod.askAI(fullP, apiTool);
-          if (typeof aiMod.callApiProvider === 'function') return await aiMod.callApiProvider(apiTool || { name: 'gemini' }, fullP);
-          if (typeof aiMod.generate === 'function') return await aiMod.generate(fullP);
-          throw new Error('לא נמצאה פונקציית API פעילה ב-ai.js: ' + Object.keys(aiMod).join(','));
-        });
+        const out = await runAutonomousDevTask(prompt, (fullP) => new Promise((resolve, reject) => {
+      const aiMod = require('./adapters/ai');
+      const storageMod = require('./adapters/storage');
+      const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
+      const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+      if (!key) return reject(new Error('חסר GEMINI_API_KEY ב-SECRETS.json'));
+      const mKey = aiMod.MODELS?.pro ? 'pro' : (aiMod.MODELS?.flash ? 'flash' : 'lite');
+      aiMod.callGemini(key, fullP, null, mKey, (resObj, err) => {
+        if (err) return reject(new Error(String(err)));
+        resolve(resObj?.text || '');
+      }, false);
+    }));
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ ok: true, result: '✅ **הפיתוח הושלם אוטונומית!**\n' + out.summary + '\nקבצים שעודכנו: ' + (out.appliedFiles.join(', ') || 'ללא שינוי'), tool: 'Dev Agent' }));
       } catch (err) {
