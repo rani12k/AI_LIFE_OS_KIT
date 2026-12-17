@@ -1,0 +1,14 @@
+﻿{
+    "settings":  {
+                     "workbench.editor.limit.enabled":  true,
+                     "files.autoSave":  "afterDelay",
+                     "editor.wordWrap":  "on",
+                     "cline.autoCondense":  true,
+                     "workbench.editor.limit.value":  3
+                 },
+    "folders":  [
+                    {
+                        "path":  "."
+                    }
+                ]
+}

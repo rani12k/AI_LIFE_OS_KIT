@@ -1,0 +1,2 @@
+﻿Always read MY_DATA/SYSTEM_STATE.md and MY_DATA/TASKS_DB.json before acting.
+Bug/Fix Workflow: Before fixing any issue, log it first as a task in MY_DATA/TASKS_DB.json (status: בביצוע), apply the fix, then update its status to הושלם and update SYSTEM_STATE.md.

@@ -1,0 +1,11 @@
+﻿[
+  {
+    "id": "TOOL-01",
+    "name": "Local Node.js Engine (:3456)",
+    "category": "⚙️ מנוע / שרת",
+    "role": "אורקסטרציה, ניתוב דינמי ושכבת תצוגה",
+    "cost": "0.00 ₪",
+    "status": "🟢 פעיל",
+    "adapter": "node-core"
+  }
+]

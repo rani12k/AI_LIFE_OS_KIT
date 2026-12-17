@@ -1,0 +1,9 @@
+Role,Current_Tool,Account_Type,Monthly_Cost_ILS,Billing_Model,Status,Notes
+Manager_Router,ChatGPT,Personal_Free,0,Free_Tier,Active,Short routing and briefs only to avoid token limits
+Deep_Worker_Research,Google_Gemini,Personal_Free,0,Free_Tier,Active,Long sessions and Google Drive integration
+Local_PC_Agent,Gemini_CLI,Personal_Free,0,Free_Tier,Active,Uses gemini-3.5-flash-lite via Google AI Studio Free Tier API Key for local Windows file and folder automation (Creator Track)
+Knowledge_Archive,NotebookLM,Personal_Free,0,Free_Tier,Active,Long-term document and chat history archive
+Work_Environment,Microsoft_Copilot,Corporate,0,Org_License,Active,Strictly isolated for corporate tasks only (Creator Track)
+Heavy_Code_API,OpenAI_or_Claude_API,Pay_As_You_Go,0,Prepaid_Tokens,Standby,Enable with approval only during app development
+Visual_Focal_Hub,VS_Code_with_Cline,Personal_Free,0,Free_Tier,Active,Unified visual interface (End-User & Creator Tracks) with Cline extension as the sole visual AI assistant
+

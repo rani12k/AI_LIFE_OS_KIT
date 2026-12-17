@@ -1,0 +1,259 @@
+﻿function renderRichMarkdown(text) {
+    if (!text) return '';
+    if (typeof marked !== 'undefined') {
+        return marked.parse(text);
+    }
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, '<strong></strong>')
+        .replace(/\*(.*?)\*/g, '<em></em>')
+        .replace(/`([^`]+)`/g, '<code></code>')
+        .replace(/\n/g, '<br>');
+}
+const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+function splitFollowUps(text) {
+  const lines = (text || '').split('\n\n');
+  const main = [], suggestions = [];
+  lines.forEach(l => {
+    if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+      suggestions.push(l.trim());
+    } else {
+      main.push(l);
+    }
+  });
+  return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+}
+function setFollowUpPref() {
+  const val = document.getElementById('followUpMode')?.value || 'hide';
+  localStorage.setItem('lifeos_followup_mode', val);
+  refreshChatModes();
+}
+function revealLastSuggestions(btn) {
+  const box = btn.parentElement.querySelector('.sug-box');
+  if (box) { box.style.display = 'block'; btn.remove(); }
+}
+function splitFollowUps(text) {
+  const lines = (text || '').split('\n\n');
+  const main = [], suggestions = [];
+  lines.forEach(l => {
+    if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+      suggestions.push(l.trim());
+    } else {
+      main.push(l);
+    }
+  });
+  return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+}
+function setFollowUpPref() {
+  const val = document.getElementById('followUpMode')?.value || 'hide';
+  localStorage.setItem('lifeos_followup_mode', val);
+  refreshChatModes();
+}
+function revealLastSuggestions(btn) {
+  const box = btn.parentElement.querySelector('.sug-box');
+  if (box) { box.style.display = 'block'; btn.remove(); }
+}
+function extractDirectSummary(text, userQ = '') {
+  const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+  const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+  const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+  const count = isMultiQ && sents.length > 1 ? 2 : 1;
+  const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+  const alertSent = sents.slice(count).find(s => /אזהר|התרא|סכנ|חירום|חשש/.test(s));
+  return alertSent ? (core + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+}
+const MODE_LABELS = { normal: '📄 רגיל', short: '🎯 תמצית', detail: '📚 פירוט', tldr_full: '⚡ תמצית + פירוט' };
+function syncModeUI() {
+  const sel = document.getElementById('respMode');
+  const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
+  if (!sel) return;
+  const def = localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+  [...sel.options].forEach(opt => {
+    const base = MODE_LABELS[opt.value] || opt.text;
+    opt.text = opt.value === def ? (base + ' (ברירת מחדל)') : base;
+  });
+  if (btn) {
+    const curName = (MODE_LABELS[sel.value] || '').replace(/^[^\s]+\s/, '');
+    if (sel.value === def) {
+      btn.innerText = '✅ ברירת המחדל הפעילה';
+      btn.style.borderColor = '#10b981'; btn.style.color = '#34d399';
+    } else {
+      btn.innerText = '📌 קבע "' + curName + '" כברירת מחדל';
+      btn.style.borderColor = '#3b82f6'; btn.style.color = '#93c5fd';
+    }
+  }
+}
+function applyResponseMode(text, userQ = '') {
+  const mode = document.getElementById('respMode')?.value || localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+  if (mode === 'normal') return text;
+  const sum = extractDirectSummary(text, userQ);
+  const sumSec = '🎯 ' + sum;
+  const detSec = '📚 ' + text;
+  if (mode === 'short') return sumSec;
+  if (mode === 'detail') return detSec;
+  return sumSec + '\n\n' + detSec;
+}
+function setDefaultRespMode() {
+  const val = document.getElementById('respMode')?.value || 'tldr_full';
+  localStorage.setItem('lifeos_resp_mode', val); apiPost('/api/prefs/mode', { mode: val });
+  const savedF = localStorage.getItem('lifeos_followup_mode'); if (savedF && document.getElementById('followUpMode')) document.getElementById('followUpMode').value = savedF; syncModeUI();
+}
+function renderBubbleContent(el, isLast) {
+  const raw = decodeURIComponent(el.dataset.raw || '');
+  const q = decodeURIComponent(el.dataset.q || '');
+  const body = el.querySelector('.bubble-body');
+  if (!raw || !body) return;
+  const fMode = document.getElementById('followUpMode')?.value || localStorage.getItem('lifeos_followup_mode') || 'hide';
+  const { mainText, sugText } = splitFollowUps(raw);
+  const baseRendered = renderRichMarkdown(applyResponseMode(fMode === 'show' ? raw : mainText, q));
+  if (fMode === 'hide' && isLast && sugText) {
+    body.innerHTML = baseRendered + `<div style="margin-top:10px;"><button onclick="revealLastSuggestions(this)" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px dashed #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💡 הצעות להמשך השיחה</button><div class="sug-box" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #334155;color:#cbd5e1;font-size:0.9rem;">${renderRichMarkdown(sugText)}</div></div>`;
+  } else {
+    body.innerHTML = baseRendered;
+  }
+}
+function refreshChatModes() {
+  syncModeUI();
+  const bubbles = [...document.querySelectorAll('.ai-bubble-raw')];
+  bubbles.forEach((el, idx) => renderBubbleContent(el, idx === bubbles.length - 1));
+}
+let boardData = { tasks: [], currentTab: 'admin' }, dragIdx = -1;
+async function toggleBoard() { const p = document.getElementById('boardPanel'); if (p.style.display === 'none') { p.style.display = 'block'; boardData.tasks = await (await fetch('/api/tasks')).json(); const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))]; document.getElementById('fDomain').innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => `<option value="${d}">${d}</option>`).join(''); showBoardTab(boardData.currentTab); } else p.style.display = 'none'; }
+function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
+async function cycleStatus(id) { boardData.tasks = await (await apiPost('/api/tasks/toggle', { id })).json(); applyFilters(); }
+function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = (boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st)); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
+
+function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
+async function loadRuns() {
+  try {
+    const runs = await (await fetch('/api/runs')).json(), body = document.getElementById('runsTableBody') || document.getElementById('runsBody');
+    if (body) body.innerHTML = runs.map(r => `<tr style="border-bottom:1px solid #334155;vertical-align:top;"><td style="padding:8px 6px;font-family:monospace;color:#93c5fd;white-space:nowrap;">${r.runId}</td><td style="padding:8px 6px;font-size:0.82rem;color:#94a3b8;white-space:nowrap;">${r.timestamp}</td><td style="padding:8px 6px;font-weight:bold;max-width:200px;white-space:normal;">${r.task}</td><td style="padding:8px 6px;color:#c4b5fd;white-space:nowrap;">${r.tool}</td><td style="padding:8px 6px;font-size:0.82rem;white-space:nowrap;">${r.tokens} tok | ${(r.durationMs/1000).toFixed(2)}s</td><td style="padding:8px 6px;color:#10b981;white-space:nowrap;">0.00 ₪</td><td style="padding:8px 6px;max-width:480px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;">${formatErgonomicText(r.result)}</td></tr>`).join('');
+  } catch {}
+}
+
+let chatHistory = [];
+function clearChat(btn) {
+  chatHistory = [];
+  const box = document.getElementById('chatThread');
+  if (box) box.innerHTML = '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.95rem;">השיחה נוקתה. התחל נושא חדש למטה.</div>';
+  if (btn) { const o = btn.innerText; btn.innerText = '✅ נוקה!'; setTimeout(() => btn.innerText = o, 1200); }
+}
+function appendChatBubble(role, text, meta = '') {
+  const box = document.getElementById('chatThread');
+  if (!box) return null;
+  if (chatHistory.length === 0 && role === 'user') box.innerHTML = '';
+  const isUser = role === 'user';
+  const wrap = document.createElement('div');
+  if (!isUser) { wrap.classList.add('ai-bubble-raw'); wrap.dataset.raw = encodeURIComponent(text); } wrap.style.cssText = `max-width:88%;align-self:flex-start;margin-right:${isUser ? '0' : '18px'};background:${isUser ? '#1e3a8a' : '#1e293b'};border:1px solid ${isUser ? '#3b82f6' : '#334155'};border-radius:14px;padding:16px 20px;line-height:1.7;word-break:break-word;color:#f8fafc;box-shadow:0 4px 12px rgba(0,0,0,0.2);`;
+  wrap.innerHTML = (meta ? `<div style="font-size:0.78rem;color:#93c5fd;margin-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:4px;">${meta}</div>` : '') + `<div class="bubble-body"></div>`;
+  if (role === 'ai' && typeof renderRichMarkdown === 'function') wrap.querySelector('.bubble-body').innerHTML = renderRichMarkdown(text); else wrap.querySelector('.bubble-body').innerText = text;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  return wrap;
+}
+async function runTask() {
+  const inp = document.getElementById('taskInput'), prompt = inp.value.trim();
+  if (!prompt) return;
+  inp.value = ''; inp.focus();
+  appendChatBubble('user', prompt, '👤 אתה');
+  const isFollowUp = chatHistory.length > 0 && prompt.split(/\s+/).length <= 7 && /^(ו?מה|ו?מתי|ו?איפה|ו?למה|כמה|תסביר|הרחב|עוד|אותו|לגבי|ו?איך)/.test(prompt);
+  const prevUser = [...chatHistory].reverse().find(m => m.role === 'user');
+  const fullPrompt = (isFollowUp && prevUser) ? ('בהמשך לשאלה: ' + prevUser.text + ' — ' + prompt) : prompt;
+  chatHistory.push({ role: 'user', text: prompt });
+  const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
+  try {
+    const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt })).json();
+    const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
+    const rawClean = formatErgonomicText(d.result || d.error || 'אין תשובה'), cleanOut = applyResponseMode(rawClean, prompt);
+    document.getElementById('taskStatus').innerText = cleanOut;
+    if (aiBubble) {
+      aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);
+      aiBubble.querySelector('div').innerText = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪';
+      aiBubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(cleanOut);
+    }
+    chatHistory.push({ role: 'ai', text: rawClean });
+    document.getElementById('chatThread').scrollTop = document.getElementById('chatThread').scrollHeight;
+    loadRuns(); document.getElementById('taskInput')?.focus();
+  } catch (e) { if (aiBubble) aiBubble.querySelector('.bubble-body').innerText = '❌ שגיאה: ' + e.message; }
+}
+function getToolUrl(t) { const n = (t.name || '').toLowerCase(); if (n.includes('gemini') && !n.includes('cli') && !n.includes('studio')) return 'https://' + 'gemini.' + 'google.com'; if (n.includes('studio')) return 'https://' + 'aistudio.' + 'google.com'; if (n.includes('chatgpt') || n.includes('openai')) return 'https://' + 'chatgpt.com'; if (n.includes('claude')) return 'https://' + 'claude.ai'; if (n.includes('groq')) return 'https://' + 'console.' + 'groq.com'; if (n.includes('openrouter')) return 'https://' + 'openrouter.ai'; if (n.includes('github')) return 'https://' + 'github.com'; if (n.includes('drive')) return 'https://' + 'drive.' + 'google.com'; if (n.includes('node')) return 'http://localhost:3456/'; return ''; }
+async function moveProvider(index, dir) { await apiPost('/api/providers/move', { index, dir }); loadProviders(); }
+async function toggleProvider(id) { await apiPost('/api/providers/toggle', { id }); loadProviders(); }
+async function disconnectProvider(id, name) { if (!confirm('לנתק ולהסיר את ' + name + '?')) return; await apiPost('/api/providers/disconnect', { id }); loadProviders(); checkKey(); }
+async function testProvider(id, btn) { const badge = document.getElementById('badge-' + id); if (btn) { btn.innerText = '⏳'; btn.disabled = true; } if (badge) { badge.innerText = '⏳'; badge.style.color = '#93c5fd'; } try { const d = await (await apiPost('/api/providers/test', { id })).json(); if (badge) { badge.innerText = d.ok ? `✅ ${(d.ms/1000).toFixed(1)}s` : '❌ נכשל'; badge.style.color = d.ok ? '#10b981' : '#f87171'; badge.title = d.ok ? (d.msg || 'חיבור תקין') : (d.error || 'שגיאת חיבור'); } } catch { if (badge) { badge.innerText = '❌'; badge.style.color = '#f87171'; } } if (btn) { btn.innerText = '🔍'; btn.disabled = false; } }
+async function testAllProviders(btn) { if (btn) { btn.innerText = '⏳ בודק...'; btn.disabled = true; } await Promise.all([...document.querySelectorAll('.btn-test-single')].map(b => testProvider(b.dataset.id, b))); if (btn) { btn.innerText = '🔍 בדוק הכל במקביל'; btn.disabled = false; } }
+
+function renderProviderRow(t, priIdx, totalLen, allowReorder) {
+  const isOff = t.status && t.status.includes('מושבת'), url = getToolUrl(t);
+  const nameHtml = url ? `<a href="${url}" target="_blank" style="color:#60a5fa;text-decoration:none;border-bottom:1px dashed #60a5fa;">${t.name} ↗</a>` : t.name;
+  const dragAttrs = allowReorder ? `draggable="true" ondragstart="dragIdx=${priIdx};this.style.opacity='0.4'" ondragend="this.style.opacity='1'" ondragover="event.preventDefault()" ondrop="if(dragIdx>=0&&dragIdx!==${priIdx}){apiPost('/api/providers/reorder',{from:dragIdx,to:${priIdx}}).then(loadProviders);}"` : '';
+  const moveBtns = allowReorder ? `<button onclick="moveProvider(${priIdx},'up')" ${priIdx===0?'disabled':''} title="העלה עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:2px;">⬆️</button><button onclick="moveProvider(${priIdx},'down')" ${priIdx===totalLen-1?'disabled':''} title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>` : '';
+  return `<tr ${dragAttrs} style="border-bottom:1px solid #334155;cursor:${allowReorder?'grab':'default'};opacity:${isOff ? '0.55' : '1'};">` +
+    `<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">${allowReorder?'⋮⋮ ':''}#${priIdx+1} <span style="color:#64748b;font-size:0.75rem;">(${t.id})</span></td>` +
+    `<td style="font-weight:bold;">${nameHtml}</td>` +
+    `<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">${t.category}</span></td>` +
+    `<td style="color:#cbd5e1;white-space:normal;min-width:180px;">${t.role}</td>` +
+    `<td style="color:#10b981;font-weight:bold;white-space:nowrap;">${t.cost}</td>` +
+    `<td style="white-space:nowrap;"><span style="color:${isOff ? '#f59e0b' : '#10b981'};">${t.status}</span> <span id="badge-${t.id}" style="font-size:0.78rem;color:#94a3b8;">—</span></td>` +
+    `<td style="white-space:nowrap;">${moveBtns}` +
+    `<button class="btn-test-single" data-id="${t.id}" onclick="testProvider('${t.id}',this)" title="בדוק חיבור" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">🔍</button>` +
+    `<button onclick="toggleProvider('${t.id}')" title="${isOff ? 'הפעל כלי' : 'השבת כלי'}" style="background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">${isOff ? '▶️' : '⏸️'}</button>` +
+    `<button onclick="disconnectProvider('${t.id}','${t.name.replace(/'/g,"")}')" title="נתק והסר כלי" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid #ef4444;border-radius:4px;padding:3px 7px;cursor:pointer;">🗑️</button></td></tr>`;
+}
+
+async function loadProviders() {
+  try {
+    const raw = await (await fetch('/api/providers')).json();
+    const byPriority = [...raw].sort((a, b) => (a.status?.includes('מושבת') ? 1 : 0) - (b.status?.includes('מושבת') ? 1 : 0) || (a.priority || 99) - (b.priority || 99));
+    const priMap = new Map(byPriority.map((item, idx) => [item.id, idx]));
+    const mode = document.getElementById('provViewMode')?.value || 'group', stFilter = document.getElementById('provFilterStatus')?.value || 'all', q = (document.getElementById('provSearch')?.value || '').toLowerCase();
+    const filtered = byPriority.filter(t => { const isOff = t.status && t.status.includes('מושבת'); if (stFilter === 'active' && isOff) return false; if (stFilter === 'disabled' && !isOff) return false; if (q && !t.name.toLowerCase().includes(q) && !(t.role || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false; return true; });
+    const tbody = document.getElementById('providersBody');
+    if (mode === 'group') {
+      const groups = {}; filtered.forEach(t => { const cat = t.category || 'אחר'; (groups[cat] = groups[cat] || []).push(t); });
+      tbody.innerHTML = Object.entries(groups).map(([cat, items]) => `<tr style="background:rgba(30,41,59,0.9);"><td colspan="7" style="padding:7px 10px;font-weight:bold;color:#93c5fd;font-size:0.86rem;">${cat} (${items.length})</td></tr>` + items.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, false)).join('')).join('');
+    } else {
+      const list = mode === 'name' ? [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'he')) : filtered;
+      tbody.innerHTML = list.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, mode === 'priority')).join('');
+    }
+  } catch {}
+}
+
+async function checkKey() { try { const d = await (await fetch('/api/key')).json(); if (d.hasKey) { document.getElementById('wizard').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); setTimeout(() => document.getElementById('taskInput')?.focus(), 50); document.getElementById('connStatus').innerText = "🟢 מחובר"; } else { showWizard(false); document.getElementById('connStatus').innerText = "🔴 לא מחובר"; } } catch { document.getElementById('connStatus').innerText = "⚠️ שגיאה"; } }
+loadRuns(); document.getElementById('taskInput')?.focus(); loadProviders(); checkKey();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
