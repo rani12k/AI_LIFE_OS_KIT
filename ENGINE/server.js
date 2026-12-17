@@ -50,7 +50,7 @@ http.createServer((req, res) => {
         resolve(resObj?.text || '');
       }, false);
     }));
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ ok: true, result: '✅ **הפיתוח הושלם אוטונומית!**\n' + out.summary + '\nקבצים שעודכנו: ' + (out.appliedFiles.join(', ') || 'ללא שינוי'), tool: 'Dev Agent' }));
       } catch (err) {
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
