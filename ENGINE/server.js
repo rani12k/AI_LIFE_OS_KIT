@@ -36,7 +36,22 @@ http.createServer((req, res) => {
   if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []));
   if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
   if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
-    if (req.method === 'POST' && u.pathname === '/api/providers/toggle') {
+      if (req.method === 'POST' && u.pathname === '/api/providers/test') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const { id } = JSON.parse(b), p = store.readJson('PROVIDERS.json', []).find(x => x.id === id);
+      if (!p) return jRes(404, { ok: false, error: 'Not found' });
+      const t0 = Date.now();
+      if (['node-core', 'local-drive', 'local-ide', 'api-adapter'].includes(p.adapter)) {
+        return jRes(200, { ok: true, ms: Date.now() - t0, msg: 'שירות מערכת פעיל' });
+      }
+      router.routeTask({ key: getKey(), task: 'בדיקת חיבור: ענה במילה אחת בלבד "תקין"', sysCtx: '', providers: [p] }, (r, err) => {
+        const ms = Date.now() - t0;
+        if (err) jRes(200, { ok: false, ms, error: err });
+        else jRes(200, { ok: true, ms, msg: (r.text || '').slice(0, 40) });
+      });
+    }); return;
+  }
+  if (req.method === 'POST' && u.pathname === '/api/providers/toggle') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id } = JSON.parse(b);
       const list = store.readJson('PROVIDERS.json', []).map(p => {
@@ -110,6 +125,7 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
 
 
 
