@@ -44,7 +44,7 @@ http.createServer((req, res) => {
       const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
       const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
       if (!key) return reject(new Error('חסר GEMINI_API_KEY ב-SECRETS.json'));
-      const mKey = aiMod.MODELS?.pro ? 'flash' : (aiMod.MODELS?.flash ? 'flash' : 'lite');
+      const mKey = aiMod.MODELS?.pro ? 'flash' : ('lite');
       aiMod.callGemini(key, fullP, null, mKey, (resObj, err) => {
         if (err) return reject(new Error(String(err)));
         resolve(resObj?.text || '');

@@ -254,62 +254,30 @@ async function checkKey() { try { const d = await (await fetch('/api/key')).json
 loadRuns(); document.getElementById('taskInput')?.focus(); loadProviders(); checkKey();
 
 
-function renderRichMarkdown(text, overrideFuMode = null) {
+function renderRichMarkdown(text) {
   if (!text) return '';
-  const rawMode = overrideFuMode !== null ? overrideFuMode : document.getElementById('followUpMode')?.value; const hideFu = isFuHiddenValue(rawMode);
+  const domVal = (typeof document !== 'undefined' && document.getElementById('followUpMode')) ? document.getElementById('followUpMode').value : 'hide';
+  const rawMode = String(domVal).trim().toLowerCase();
+  const hideFu = (!rawMode || rawMode === 'hide' || rawMode === 'off' || rawMode === 'no' || rawMode === 'without' || rawMode === 'none' || rawMode.indexOf('\u05dc\u05dc\u05d0') !== -1 || rawMode.indexOf('\u05d4\u05e1\u05ea\u05e8') !== -1);
   let s = String(text).replace(/\r\n/g, '\n');
   if (hideFu) {
-    s = s.replace(new RegExp('<FollowUp>[\\s\\S]*?<\\/' + 'FollowUp>', 'gi'), '');
-    const cutIdx = s.search(/(?:\n|^)\s*(?:###?\s*)?(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך|Next steps|Follow-up)/i);
-    if (cutIdx !== -1) {
-      const srcIdx = s.indexOf('### 🔗', cutIdx);
-      s = (srcIdx !== -1) ? (s.slice(0, cutIdx).trimEnd() + '\n\n' + s.slice(srcIdx)) : s.slice(0, cutIdx).trimEnd();
-    }
+    s = s.replace(new RegExp('<FollowUp>[\\s\\S]*?<' + '</FollowUp>', 'gi'), '');
+    s = s.split('\n').filter(l => !/^\s*(?:###?\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea|\u05e9\u05d0\u05dc\u05d5\u05ea|\u05d0\u05e4\u05e9\u05e8\u05d5\u05d9\u05d5\u05ea|\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4|\u05d0\u05e9\u05de\u05d7|\u05e2\u05d3\u05db\u05df|\u05db\u05ea\u05d5\u05d1)/.test(l)).join('\n');
   }
-
-  if (hideFu) {
-    s = s.replace(new RegExp('<FollowUp>[\\s\\S]*?<\\/' + 'FollowUp>', 'gi'), '');
-    s = s.replace(/(?:\n|^)(?:###?\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך|Next steps|Follow-up)[\s\S]*$/i, '');
-    s = s.replace(/(?:\n|^)(?:(?:[\*\-•]\s+[^\n]+\n)+\s*)?(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש|עדכן אותי|כתוב לי|ספר לי)[^\n]*(?:\n[^\n#🔗]+)*?(?=\n###|\n🔗|$)/gi, '');
-  }
-
-
-
   const links = [];
-  s = s.replace(/\[([^\]]+)\]\(followup:\/\/([^\s)]+)\)/g, (_, label, encodedQ) => {
-    const idx = links.length;
-    links.push('<a href="#" onclick="event.preventDefault();runFollowUpSuggestion(decodeURIComponent(\'' + encodedQ + '\'));" style="color:#60a5fa;text-decoration:underline;font-weight:600;cursor:pointer;">' + label + '</a>');
-    return '@@LINK_' + idx + '@@';
-  });
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
     const idx = links.length;
-    links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:500;">' + label + ' 🔗</a>');
+    links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">' + label + '<' + '/a>');
     return '@@LINK_' + idx + '@@';
   });
-
   let h = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-  h = h.replace(/((?:^[ \t]*\|.+\|[ \t]*\n?)+)/gm, (tableBlock) => {
-    const rawLines = tableBlock.trim().split('\n').map(l => l.trim()).filter(Boolean);
-    const rows = rawLines.filter(r => !/^\|[\s\-:\|]+\|$/.test(r));
-    if (rows.length < 2) return tableBlock;
-    let tbl = '<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:0.9rem;background:#0f172a;border:1px solid #334155;border-radius:8px;overflow:hidden;">';
-    rows.forEach((row, rIdx) => {
-      const cells = row.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
-      const tag = rIdx === 0 ? 'th' : 'td';
-      const bg = rIdx === 0 ? 'background:#1e293b;color:#93c5fd;font-weight:600;' : 'border-top:1px solid #334155;color:#e2e8f0;';
-      tbl += '<tr>' + cells.map(c => '<' + tag + ' style="padding:8px 10px;text-align:right;' + bg + '">' + c + '</' + tag + '>').join('') + '</tr>';
-    });
-    return tbl + '</table>';
+  h = h.replace(/((?:^[ \t]*\|.+\|[ \t]*\n?)+)/gm, (tb) => {
+    const rows = tb.trim().split('\n').map(l => l.trim()).filter(r => r && !/^\|[\s\-:\|]+\|$/.test(r));
+    if (rows.length < 2) return tb;
+    return '<table style="width:100%;border-collapse:collapse;margin:10px 0;">' + rows.map((row, ri) => '<tr>' + row.replace(/^\||\|$/g, '').split('|').map(c => '<' + (ri === 0 ? 'th' : 'td') + ' style="padding:8px;text-align:right;">' + c.trim() + '<' + '/' + (ri === 0 ? 'th' : 'td') + '>').join('') + '<' + '/tr>').join('') + '<' + '/table>';
   });
-
-  h = h.replace(/^### (.*$)/gm, '<h3 style="color:#93c5fd;margin:12px 0 6px;font-size:1.05rem;">$1</h3>');
-  h = h.replace(/^## (.*$)/gm, '<h2 style="color:#60a5fa;margin:14px 0 8px;font-size:1.15rem;">$1</h2>');
-  h = h.replace(/\*\*(.*?)\*\*/g, '<strong style="color:#f8fafc;">$1</strong>');
-  h = h.replace(/^\s*[\*\-•]\s+(.*)$/gm, '<li style="margin-right:18px;margin-bottom:4px;">$1</li>');
-  h = h.replace(/\n/g, '<br>');
-
-  links.forEach((aTag, idx) => { h = h.replace('@@LINK_' + idx + '@@', aTag); });
+  h = h.replace(/^### (.*$)/gm, '<h3>$1<' + '/h3>').replace(/^## (.*$)/gm, '<h2>$1<' + '/h2>').replace(/\*\*(.*?)\*\*/g, '<strong>$1<' + '/strong>').replace(/^\s*[\*\-\u2022]\s+(.*)$/gm, '<li>$1<' + '/li>').replace(/\n/g, '<' + 'br>');
+  links.forEach((a, i) => { h = h.replace('@@LINK_' + i + '@@', a); });
   return h;
 }
 window.renderRichMarkdown = renderRichMarkdown;
