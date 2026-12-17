@@ -6,7 +6,7 @@ const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json'
 const ROOT_DIR = path.resolve(__dirname, '..');
 function getSysCtx(task = '') {
   if (!/קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
-    return "ענה בעברית ישירה, מלאה ומדויקת על סמך חיפוש הרשת. אל תשאל שאלות הבהרה ואל תכתוב הקדמות.";
+    return "ענה בפסקה טבעית, ברורה וקריאה בעברית מלאה (תרגם מידות ומונחים לעברית, ללא מילים באנגלית וללא פלט גולמי). אל תשאל שאלות הבהרה ואל תכתוב הקדמות.";
   }
   return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md');
 }
@@ -136,6 +136,7 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
 
 
 
