@@ -105,13 +105,13 @@
       <button onclick="clearChat(this)" class="btn btn-secondary" style="padding:5px 12px;font-size:0.85rem;border-color:#ef4444;color:#fca5a5;">🗑️ שיחה חדשה</button>
     </div>
   </div>
-  <div id="chatThread" style="height:calc(100vh - 265px);min-height:420px;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px;">
+  <div id="chatThread" style="height:calc(100vh - 335px);min-height:280px;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px;">
     <div style="color:#64748b;text-align:center;margin:auto;font-size:0.95rem;">התחל שיחה למטה — כל ההודעות נשמרות ברצף ותוכל לשאול שאלות המשך בחופשיות.</div>
   </div>
   <div id="taskStatus" style="display:none;"></div>
   <div style="display:flex;gap:10px;align-items:flex-end;">
-    <textarea id="taskInput" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runTask();}" placeholder="כתוב הודעה ל-AI... (Enter לשליחה, Shift+Enter לשורה חדשה)" style="flex:1;width:100%;min-height:54px;padding:12px;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #475569;resize:vertical;font-size:1rem;line-height:1.5;"></textarea>
-    <button onclick="runTask()" class="btn btn-success" style="width:auto !important;min-width:120px;padding:14px 24px;font-size:1rem;white-space:nowrap;">✨ שלח</button>
+    <textarea id="taskInput" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runTask();}" placeholder="כתוב הודעה ל-AI... (Enter לשליחה, Shift+Enter לשורה חדשה)" style="flex:1;min-width:0;min-height:52px;max-height:120px;padding:10px 14px;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #475569;resize:vertical;font-size:1rem;line-height:1.5;"></textarea>
+    <button onclick="runTask()" class="btn btn-success" style="width:auto !important;flex-shrink:0;padding:14px 24px;font-size:1rem;white-space:nowrap;">✨ שלח</button>
   </div>
 </div>
 
@@ -201,6 +201,7 @@
     </div>
 
     <script src="/dashboard.js"></script></body></html>
+
 
 
 
