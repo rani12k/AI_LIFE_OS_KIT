@@ -1,4 +1,4 @@
-﻿const fs = require("fs");
+const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
 
@@ -14,7 +14,7 @@ function backupFile(filePath) {
 }
 
 function getSystemContext() {
-  const files = ["DASHBOARD.html", "dashboard.js"];
+  const files = ["DASHBOARD.html", "dashboard.js", "server.js", "dev_agent.js"];
   let ctx = "";
   for (const f of files) {
     const full = path.join(ENGINE, f);
@@ -83,7 +83,7 @@ ${taskPrompt}
   if (applied.length > 0) {
     updateRoadmap(taskPrompt.slice(0, 90), "x");
   }
-  return { summary: plan.summary || "המשימה הושלמה", appliedFiles: applied };
+  let syncMsg = ""; if (applied.length > 0) { try { execSync("git add -A && git commit -m \"DevAgent: auto-sync\" && git push origin HEAD:local-sync", { cwd: ROOT, stdio: "ignore" }); syncMsg = " | 🚀 סונכרן ל-GitHub"; } catch {} } return { summary: (plan.summary || "המשימה הושלמה") + syncMsg, appliedFiles: applied };
 }
 
 module.exports = { backupFile, getSystemContext, updateRoadmap, runAutonomousDevTask };
