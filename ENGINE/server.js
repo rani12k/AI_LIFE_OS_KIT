@@ -1,4 +1,4 @@
-﻿const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
+const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
 const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent');
 const PORT = 3456;
 const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
@@ -28,6 +28,37 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 }
 
 http.createServer((req, res) => {
+
+  const cleanUrl = (req.url || '').split('?')[0];
+  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
+    let body = '';
+    req.on('data', c => body += c);
+    req.on('end', async () => {
+      try {
+        const { prompt } = JSON.parse(body || '{}');
+        const { runAutonomousDevTask } = require('./dev_agent');
+        const { routeTask } = require('./adapters/router');
+        const out = await runAutonomousDevTask(prompt, async (fullP) => {
+          const aiMod = require('./adapters/ai');
+          const storageMod = require('./adapters/storage');
+          const providers = (storageMod.loadProviders ? storageMod.loadProviders() : []) || [];
+          const apiTool = providers.find(t => t && !String(t.status || '').includes('מושבת') && !String(t.name || '').toLowerCase().includes('web'));
+          if (typeof aiMod.askAI === 'function') return await aiMod.askAI(fullP, apiTool);
+          if (typeof aiMod.callApiProvider === 'function') return await aiMod.callApiProvider(apiTool || { name: 'gemini' }, fullP);
+          if (typeof aiMod.generate === 'function') return await aiMod.generate(fullP);
+          throw new Error('לא נמצאה פונקציית API פעילה ב-ai.js: ' + Object.keys(aiMod).join(','));
+        });
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, result: '✅ **הפיתוח הושלם אוטונומית!**\n' + out.summary + '\nקבצים שעודכנו: ' + (out.appliedFiles.join(', ') || 'ללא שינוי'), tool: 'Dev Agent' }));
+      } catch (err) {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: '❌ שגיאת Dev Agent: ' + err.message, tool: 'Dev Agent' }));
+      }
+    });
+    return;
+  }
+
+
   const u = new URL(req.url, `http://${req.headers.host}`);
   const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
   if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
