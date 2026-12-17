@@ -1,5 +1,5 @@
 const https = require('https');
-const MODELS = { lite: 'gemini-2.5-flash', preview: 'gemini-2.5-flash-lite' };
+const MODELS = { lite: 'gemini-3.5-flash-lite', preview: 'gemini-4-hydrogen' };
 const API_HOST = 'generativelanguage.' + 'googleapis.com';
 
 function callGemini(key, prompt, sys, mKey, cb, useSearch = true) {
@@ -14,7 +14,7 @@ function callGemini(key, prompt, sys, mKey, cb, useSearch = true) {
       try {
         const j = JSON.parse(d);
         if (j.candidates?.[0]?.content?.parts) { const text = j.candidates[0].content.parts.map(p => p.text || '').join('').trim(); if (text) return cb({ text, model, tokens: j.usageMetadata?.totalTokenCount || 0 }, null); }
-        if (j.error && useSearch) return callGemini(key, prompt, sys, mKey, cb, false);
+        if (j.error && useSearch) return callGemini(key, prompt, sys, mKey, cb, false); if (j.error && String(j.error.message).includes('demand') && mKey !== 'preview') return setTimeout(() => callGemini(key, prompt, sys, 'preview', cb, false), 1500);
         cb(null, j.error?.message || `HTTP ${res.statusCode}`);
       } catch (e) { cb(null, e.message); }
     });
