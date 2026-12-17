@@ -106,6 +106,16 @@ http.createServer((req, res) => {
   }
   if (req.method === 'GET' && u.pathname === '/api/providers') return jRes(200, store.readJson('PROVIDERS.json', []));
   if (req.method === 'POST' && u.pathname === '/api/web-login') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const { url, pos } = JSON.parse(b); webAgent.openLoginSession(url, pos).then(() => jRes(200, {success:true})).catch(e => jRes(500, {success:false, error:e.message})); }); return; }
+    if (req.method === 'POST' && u.pathname === '/api/prefs/mode') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const { mode } = JSON.parse(b), prof = store.readJson('USER_PROFILE.json', {});
+      prof.defaultRespMode = mode; store.writeJson('USER_PROFILE.json', prof);
+      jRes(200, { ok: true, mode });
+    }); return;
+  }
+  if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
+    return jRes(200, { mode: store.readJson('USER_PROFILE.json', {}).defaultRespMode || 'tldr_full' });
+  }
   if (req.method === 'GET' && u.pathname === '/api/key') { const s = store.readJson('SECRETS.json', {}); const hasAny = !!(getKey() || s.OPENAI_API_KEY || s.ANTHROPIC_API_KEY || s.GROQ_API_KEY || s.OPENROUTER_API_KEY || store.readJson('PROVIDERS.json', []).some(p => p.adapter === 'web-agent' && p.status?.includes('מחובר'))); return jRes(200, {hasKey: hasAny}); }
   if (req.method === 'POST' && u.pathname === '/api/tasks/toggle') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
@@ -136,6 +146,7 @@ http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('Not Found');
 }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+
 
 
 
