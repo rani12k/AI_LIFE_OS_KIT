@@ -109,9 +109,9 @@
     <div style="color:#64748b;text-align:center;margin:auto;font-size:0.95rem;">התחל שיחה למטה — כל ההודעות נשמרות ברצף ותוכל לשאול שאלות המשך בחופשיות.</div>
   </div>
   <div id="taskStatus" style="display:none;"></div>
-  <div style="display:flex;gap:10px;align-items:flex-end;">
+  <div style="display:flex;flex-wrap:nowrap;gap:10px;align-items:stretch;">
     <textarea id="taskInput" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runTask();}" placeholder="כתוב הודעה ל-AI... (Enter לשליחה, Shift+Enter לשורה חדשה)" style="flex:1;min-width:0;min-height:52px;max-height:120px;padding:10px 14px;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #475569;resize:vertical;font-size:1rem;line-height:1.5;"></textarea>
-    <button onclick="runTask()" class="btn btn-success" style="width:auto !important;flex-shrink:0;padding:14px 24px;font-size:1rem;white-space:nowrap;">✨ שלח</button>
+    <button onclick="runTask()" class="btn btn-success" style="width:auto !important;flex-shrink:0;padding:0 24px;font-size:1rem;white-space:nowrap;margin:0;">✨ שלח</button>
   </div>
 </div>
 
@@ -201,6 +201,8 @@
     </div>
 
     <script src="/dashboard.js"></script></body></html>
+
+
 
 
 
