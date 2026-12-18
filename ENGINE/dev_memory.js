@@ -1,0 +1,88 @@
+const fs = require("fs");
+const path = require("path");
+
+const MEM_PATH = path.join("G:\\האחסון שלי\\AI_LIFE_OS_KIT", "DEV_MEMORY.json");
+const STOP_WORDS = new Set(["מה", "זה", "של", "על", "עם", "את", "אני", "רוצה", "תעשה", "בבקשה", "איך", "למה", "הוא", "היא", "קובץ", "תמונה", "מסך", "צילום"]);
+
+function loadTopics() {
+  try {
+    if (!fs.existsSync(MEM_PATH)) return [];
+    const data = JSON.parse(fs.readFileSync(MEM_PATH, "utf8"));
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+
+function saveTopics(list) {
+  fs.writeFileSync(MEM_PATH, JSON.stringify(list.slice(0, 15), null, 2), "utf8");
+}
+
+function extractKeywords(text) {
+  return [...new Set(
+    String(text || "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s_-]/gu, " ")
+      .split(/\s+/)
+      .filter(w => w.length > 2 && !STOP_WORDS.has(w))
+  )];
+}
+
+function getRelevantContexts(prompt, currentHistory = []) {
+  const topics = loadTopics();
+  if (!topics.length) return "";
+  const qWords = extractKeywords(prompt + " " + currentHistory.map(h => h.text).join(" "));
+  if (!qWords.length) return "";
+
+  const scored = topics.map(t => {
+    const tWords = new Set([...(t.keywords || []), ...extractKeywords(t.topic + " " + t.summary)]);
+    const overlap = qWords.filter(w => tWords.has(w)).length;
+    return { t, score: overlap };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+
+  if (!scored.length) return "";
+  return "\n--- הקשרים קודמים רלוונטיים מהמערכת (זיכרון נושאי מזוקק) ---\n" +
+    scored.map(x => `• נושא [${x.t.topic}] (עודכן ${x.t.updatedAt}): ${x.t.summary}`).join("\n") + "\n";
+}
+
+function upsertTopicMemory(prompt, summary, appliedFiles = []) {
+  const cleanP = String(prompt || "").trim();
+  const cleanS = String(summary || "").trim();
+  // סינון זבל: התעלמות מהודעות בדיקה קצרות או שאלות סרק ללא תוכן מהותי
+  if (cleanP.length < 6 && !appliedFiles.length) return;
+  if (/^(בדיקה|טסט|היי|שלום|מה המצב|מה זה הקובץ הזה)\??$/i.test(cleanP) && !appliedFiles.length) return;
+
+  const topics = loadTopics();
+  const newWords = extractKeywords(cleanP + " " + cleanS + " " + appliedFiles.join(" "));
+  if (!newWords.length) return;
+
+  // בדיקת התאמה לנושא קיים לצורך איחוד ומניעת כפילויות
+  let bestIdx = -1, bestOverlap = 0;
+  topics.forEach((t, idx) => {
+    const existing = new Set(t.keywords || []);
+    const overlap = newWords.filter(w => existing.has(w)).length;
+    if (overlap >= 2 && overlap > bestOverlap) {
+      bestOverlap = overlap;
+      bestIdx = idx;
+    }
+  });
+
+  const now = new Date().toLocaleDateString("he-IL");
+  const compactSummary = cleanS.replace(/\s+/g, " ").slice(0, 260) + (appliedFiles.length ? ` [קבצים: ${appliedFiles.join(", ")}]` : "");
+
+  if (bestIdx !== -1) {
+    const old = topics[bestIdx];
+    const mergedKeywords = [...new Set([...(old.keywords || []), ...newWords])].slice(0, 20);
+    // איחוד התמצית הישנה והחדשה ללא כפילות טקסט
+    const combined = old.summary.includes(compactSummary.slice(0, 40))
+      ? compactSummary
+      : `${old.summary.slice(0, 140)} | עדכון: ${compactSummary}`;
+    topics.splice(bestIdx, 1);
+    topics.unshift({ topic: old.topic, keywords: mergedKeywords, summary: combined.slice(0, 340), updatedAt: now });
+  } else {
+    const title = cleanP.slice(0, 42);
+    topics.unshift({ topic: title, keywords: newWords.slice(0, 20), summary: compactSummary, updatedAt: now });
+  }
+
+  saveTopics(topics);
+}
+
+module.exports = { getRelevantContexts, upsertTopicMemory, loadTopics };

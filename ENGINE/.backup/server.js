@@ -31,6 +31,7 @@ http.createServer((req, res) => {
 
   const cleanUrl = (req.url || '').split('?')[0];
   if (req.method === 'POST' && cleanUrl === '/api/restart') { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); setTimeout(() => { require('child_process').spawn('powershell.exe', ['-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File', 'G:\\האחסון שלי\\AI_LIFE_OS_KIT\\START_LIFE_OS.ps1'], {detached:true, stdio:'ignore'}).unref(); process.exit(0); }, 300); return; }
+  if (req.method === 'GET' && cleanUrl === '/api/autopilot-log') { const lp = path.join(__dirname, 'autopilot.log'); const txt = fs.existsSync(lp) ? fs.readFileSync(lp, 'utf8').split(/\r?\n/).slice(-12).join('\n') : 'הטייס האוטומטי פעיל וממתין לפקודות.'; res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({log: txt})); return; }
   if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
     let rawBody = '';
     req.on('data', chunk => { rawBody += chunk; });
