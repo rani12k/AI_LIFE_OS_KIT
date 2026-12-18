@@ -1,0 +1,136 @@
+60:   if (req.method === 'POST' && cleanUrl === '/api/exec-warning/clear') { const wp = path.join(__dirname, '_TMP', 'last_warning.txt'); if (fs.existsSync(wp)) fs.unlinkSync(wp); res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
+61:     if (req.method === 'GET' && cleanUrl === '/api/archive-search') { const q = (new URL(req.url, 'http://localhost')).searchParams.get('q') || ''; res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(searchArchive(q))); return; }
+62:   if (req.method === 'POST' && cleanUrl === '/api/remote-tunnel') { startRemoteTunnel(); res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
+63:   if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
+64:     let rawBody = '';
+65:     req.on('data', chunk => { rawBody += chunk; });
+66:     req.on('end', async () => {
+67:       try {
+68:         const d = JSON.parse(rawBody || '{}');
+69:         const { runAutonomousDevTask } = require('./dev_agent');
+70:         const out = await runAutonomousDevTask(d.prompt || '', (fullP, partsExtra) => new Promise((resolve, reject) => {
+71:           const aiMod = require('./adapters/ai');
+72:           const storageMod = require('./adapters/storage');
+73:           const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
+74:           const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+75:           if (!key) return reject(new Error('Missing GEMINI_API_KEY'));
+76:           aiMod.callGemini(key, fullP, null, 'preview', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []);
+77:         }), d.attachments || [], d.history || []);
+78:         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+79:         res.end(JSON.stringify({ success: true, ...out }));
+80:       } catch (err) {
+81:         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+82:         res.end(JSON.stringify({ success: false, error: err.message }));
+83:       }
+84:     });
+85:     return;
+86:   }
+87: 
+88: 
+89:   const u = new URL(req.url, `http://${req.headers.host}`);
+90:   const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
+91:   if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
+92:   if (req.method === 'GET' && u.pathname === '/') return fs.readFile(path.join(__dirname, 'DASHBOARD.html'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'text/html; charset=utf-8'}); res.end(e?'Not found':d); });
+93:   if (req.method === 'GET' && u.pathname === '/api/clipboard') return exec('powershell -NoProfile -Command "Get-Clipboard"', (_, out) => jRes(200, {text:(out||'').trim()}));
+94:   if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []));
+95:   if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
+96:   if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
+97:       if (req.method === 'POST' && u.pathname === '/api/providers/test') {
+98:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+99:       const { id } = JSON.parse(b), p = store.readJson('PROVIDERS.json', []).find(x => x.id === id);
+100:       if (!p) return jRes(404, { ok: false, error: 'Not found' });
+101:       const t0 = Date.now();
+102:       if (['node-core', 'local-drive', 'local-ide', 'api-adapter'].includes(p.adapter)) {
+103:         return jRes(200, { ok: true, ms: Date.now() - t0, msg: 'שירות מערכת פעיל' });
+104:       }
+105:       router.routeTask({ key: getKey(), task: 'בדיקת חיבור: ענה במילה אחת בלבד "תקין"', sysCtx: '', providers: [p] }, (r, err) => {
+106:         const ms = Date.now() - t0;
+107:         if (err) jRes(200, { ok: false, ms, error: err });
+108:         else jRes(200, { ok: true, ms, msg: (r.text || '').slice(0, 40) });
+109:       });
+110:     }); return;
+111:   }
+112:   if (req.method === 'POST' && u.pathname === '/api/providers/toggle') {
+113:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+114:       const { id } = JSON.parse(b);
+115:       const list = store.readJson('PROVIDERS.json', []).map(p => {
+116:         if (p.id === id) p.status = (p.status && p.status.includes('מושבת')) ? '🟢 מחובר' : '⏸️ מושבת';
+117:         return p;
+118:       });
+119:       store.writeJson('PROVIDERS.json', list); jRes(200, list);
+120:     }); return;
+121:   }
+122:     if (req.method === 'POST' && u.pathname === '/api/providers/reorder') {
+123:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+124:       const { from, to } = JSON.parse(b), list = store.readJson('PROVIDERS.json', []);
+125:       if (from >= 0 && to >= 0 && from < list.length && to < list.length) {
+126:         const [moved] = list.splice(from, 1); list.splice(to, 0, moved);
+127:         list.forEach((item, i) => item.priority = i + 1);
+128:         store.writeJson('PROVIDERS.json', list);
+129:       }
+130:       jRes(200, list);
+131:     }); return;
+132:   }
+133:   if (req.method === 'POST' && u.pathname === '/api/providers/move') {
+134:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+135:       const { index, dir } = JSON.parse(b), list = store.readJson('PROVIDERS.json', []);
+136:       const target = index + (dir === 'up' ? -1 : 1);
+137:       if (index >= 0 && target >= 0 && target < list.length) {
+138:         [list[index], list[target]] = [list[target], list[index]];
+139:         list.forEach((item, i) => item.priority = i + 1);
+140:         store.writeJson('PROVIDERS.json', list);
+141:       }
+142:       jRes(200, list);
+143:     }); return;
+144:   }
+145:   if (req.method === 'POST' && u.pathname === '/api/providers/disconnect') {
+146:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+147:       const { id } = JSON.parse(b), list = store.readJson('PROVIDERS.json', []);
+148:       const item = list.find(p => p.id === id);
+149:       if (item) {
+150:         const sec = store.readJson('SECRETS.json', {});
+151:         const adp = (item.adapter || '').toLowerCase();
+152:         const nm = (item.name || '').toLowerCase();
+153:         if (adp.includes('gemini') || nm.includes('gemini')) delete sec.GEMINI_API_KEY;
+154:         if (adp.includes('openai') || nm.includes('openai') || nm.includes('chatgpt')) delete sec.OPENAI_API_KEY;
+155:         if (adp.includes('anthropic') || nm.includes('claude')) delete sec.ANTHROPIC_API_KEY;
+156:         if (adp.includes('groq') || nm.includes('groq')) delete sec.GROQ_API_KEY;
+157:         if (adp.includes('openrouter') || nm.includes('openrouter')) delete sec.OPENROUTER_API_KEY;
+158:         if (nm.includes('github')) delete sec.GITHUB_TOKEN;
+159:         store.writeJson('SECRETS.json', sec);
+160:       }
+161:       const updated = list.filter(p => p.id !== id);
+162:       store.writeJson('PROVIDERS.json', updated); jRes(200, updated);
+163:     }); return;
+164:   }
+165:   if (req.method === 'GET' && u.pathname === '/api/providers') return jRes(200, store.readJson('PROVIDERS.json', []));
+166:   if (req.method === 'POST' && u.pathname === '/api/web-login') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const { url, pos } = JSON.parse(b); webAgent.openLoginSession(url, pos).then(() => jRes(200, {success:true})).catch(e => jRes(500, {success:false, error:e.message})); }); return; }
+167:     if (req.method === 'POST' && u.pathname === '/api/prefs/mode') {
+168:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+169:       const { mode } = JSON.parse(b), prof = store.readJson('USER_PROFILE.json', {});
+170:       prof.defaultRespMode = mode; store.writeJson('USER_PROFILE.json', prof);
+171:       jRes(200, { ok: true, mode });
+172:     }); return;
+173:   }
+174:   if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
+175:     return jRes(200, { mode: store.readJson('USER_PROFILE.json', {}).defaultRespMode || 'tldr_full' });
+176:   }
+177:   if (req.method === 'GET' && u.pathname === '/api/key') { const s = store.readJson('SECRETS.json', {}); const hasAny = !!(getKey() || s.OPENAI_API_KEY || s.ANTHROPIC_API_KEY || s.GROQ_API_KEY || s.OPENROUTER_API_KEY || store.readJson('PROVIDERS.json', []).some(p => p.adapter === 'web-agent' && p.status?.includes('מחובר'))); return jRes(200, {hasKey: hasAny}); }
+178:   if (req.method === 'POST' && u.pathname === '/api/tasks/toggle') {
+179:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+180:       const { id } = JSON.parse(b), ord = ['ממתין', 'בביצוע', 'הושלם'];
+181:       const list = store.readJson('TASKS_DB.json', []).map(t => { if (t.id === id) { t.status = ord[(ord.indexOf(t.status) + 1) % ord.length]; const td = new Date().toISOString().split('T')[0]; if (!t.createdAt) t.createdAt = t.date || td; t.completedAt = t.status === 'הושלם' ? td : ''; } return t; });
+182:       store.writeJson('TASKS_DB.json', list); jRes(200, list);
+183:     }); return;
+184:   }
+185:   if (req.method === 'POST' && (u.pathname === '/api/key' || u.pathname === '/api/validate-key')) {
+186:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+187:       const { apiKey = '' } = JSON.parse(b);
+188:       if (u.pathname === '/api/key') { const { keyName = 'GEMINI_API_KEY', providerName, category, role, adapter } = JSON.parse(b); const sec = store.readJson('SECRETS.json', {}); if (apiKey) sec[keyName] = apiKey; store.writeJson('SECRETS.json', sec); if (providerName) { const list = store.readJson('PROVIDERS.json', []); const ex = list.find(x => x.name === providerName); if (ex) { ex.status = '🟢 מחובר'; } else { list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: providerName, category: category || '🧠 מודל AI', role: role || 'חיבור API מאומת', cost: '0.00 ₪', status: '🟢 מחובר', adapter: adapter || 'api-adapter' }); } store.writeJson('PROVIDERS.json', list); } if (keyName === 'GITHUB_TOKEN' && apiKey) { gh.syncRepoAndCICD(apiKey).then(url => jRes(200, {success:true, repoUrl:url})).catch(e => jRes(400, {success:false, error:e.message})); return; } return jRes(200, {success:true}); }
+189:       ai.callGemini(apiKey, "hi", null, "lite", (_, e) => jRes(e?400:200, e?{success:false,error:e}:{success:true}));
+190:     }); return;
+191:   }
+192:   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
+193:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+194:       try {
+195:         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
