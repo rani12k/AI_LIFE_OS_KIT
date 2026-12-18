@@ -1,0 +1,136 @@
+﻿const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
+const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent');
+const PORT = 3456;
+const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
+
+const ROOT_DIR = path.resolve(__dirname, '..');
+function getSysCtx(task = '') {
+  if (!/׳§׳•׳“|׳§׳•׳‘׳¥|׳¦׳•׳¨|׳‘׳ ׳”|׳¢׳“׳›׳|׳׳¢׳¨׳›׳×|׳׳©׳™׳׳”|׳–׳™׳›׳¨׳•׳|׳×׳–׳›׳•׳¨|׳₪׳¨׳•׳™׳§׳˜|׳¡׳§׳¨׳™׳₪׳˜|code|file|create|build|update|task|system|script/i.test(task)) {
+    return "׳¢׳ ׳” ׳‘׳₪׳¡׳§׳” ׳˜׳‘׳¢׳™׳×, ׳‘׳¨׳•׳¨׳” ׳•׳§׳¨׳™׳׳” ׳‘׳¢׳‘׳¨׳™׳× ׳׳׳׳” (׳×׳¨׳’׳ ׳׳™׳“׳•׳× ׳•׳׳•׳ ׳—׳™׳ ׳׳¢׳‘׳¨׳™׳×, ׳׳׳ ׳׳™׳׳™׳ ׳‘׳׳ ׳’׳׳™׳× ׳•׳׳׳ ׳₪׳׳˜ ׳’׳•׳׳׳™). ׳׳ ׳×׳©׳׳ ׳©׳׳׳•׳× ׳”׳‘׳”׳¨׳” ׳•׳׳ ׳×׳›׳×׳•׳‘ ׳”׳§׳“׳׳•׳×.";
+  }
+  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"׳׳¢׳¨׳›׳×|׳—׳™׳™׳ (04)\",\"title\":\"...\",\"priority\":\"׳‘׳™׳ ׳•׳ ׳™׳×\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md');
+}
+
+function saveResponse(taskText, toolUsed, tokens, ms, raw) {
+  let clean = raw;
+  const mMem = clean.match(/<MEM>([\s\S]*?)<\/MEM>/);
+  if (mMem) { clean = clean.replace(/<MEM>[\s\S]*?<\/MEM>/, '').trim(); store.appendText('USER_MEMORY.md', `\n- [${new Date().toISOString().split('T')[0]}] ${mMem[1].trim()}`); }
+  const mUpd = clean.match(/<UPDATE>([\s\S]*?)<\/UPDATE>/);
+  if (mUpd) { clean = clean.replace(/<UPDATE>[\s\S]*?<\/UPDATE>/, '').trim(); try { const u = JSON.parse(mUpd[1]), list = store.readJson('TASKS_DB.json', []), pfx = u.type === 'admin' ? 'SYS' : 'LIFE'; const maxNum = list.filter(t => t.id.startsWith(pfx)).reduce((m, t) => Math.max(m, parseInt(t.id.split('-')[1]) || 0), 0); list.push({ id: `${pfx}-${String(maxNum + 1).padStart(3, '0')}`, type: u.type || 'life', domain: u.domain || '׳—׳™׳™׳ (04)', title: u.title || taskText, priority: u.priority || '׳‘׳™׳ ׳•׳ ׳™׳×', date: new Date().toISOString().split('T')[0], status: '׳׳׳×׳™׳', tool: toolUsed }); store.writeJson('TASKS_DB.json', list); } catch {} }
+  for (const m of [...clean.matchAll(/<WRITE_FILE\s+path="([^"]+)">([\s\S]*?)<\/WRITE_FILE>/g)]) {
+    const rel = m[1].replace(/^[/\\]+/, ''), full = path.resolve(ROOT_DIR, rel);
+    if (full.startsWith(ROOT_DIR) && !rel.includes('SECRETS')) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, m[2].trim(), 'utf8'); clean = clean.replace(m[0], `\nג… **׳ ׳©׳׳¨ ׳§׳•׳‘׳¥:** \`${rel}\`\n`); }
+  }
+  const runs = store.readJson('RUN_LOG.json', []);
+  const runEntry = { runId: `RUN-${String(runs.length + 1).padStart(3, '0')}`, timestamp: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jerusalem' }), task: taskText, tool: toolUsed, durationMs: ms, tokens, cost: 0, result: clean };
+  runs.unshift(runEntry); store.writeJson('RUN_LOG.json', runs);
+  return { clean, runEntry };
+}
+
+http.createServer((req, res) => {
+
+  const cleanUrl = (req.url || '').split('?')[0];
+  if (req.method === 'POST' && u.pathname === '/api/dev-task') {
+    let rawBody = '';
+    req.on('data', chunk => { rawBody += chunk; });
+    req.on('end', async () => {
+      try {
+        const d = JSON.parse(rawBody || '{}');
+        const { runAutonomousDevTask } = require('./dev_agent');
+        const out = await runAutonomousDevTask(d.prompt || '', (fullP, partsExtra) => new Promise((resolve, reject) => {
+          const aiMod = require('./adapters/ai');
+          const storageMod = require('./adapters/storage');
+          const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
+          const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+          if (!key) return reject(new Error('Missing GEMINI_API_KEY'));
+          aiMod.callGemini(key, fullP, null, 'lite', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []);
+        }), d.attachments || [], d.history || []);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: true, ...out }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+
+  const u = new URL(req.url, `http://${req.headers.host}`);
+  const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
+  if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
+  if (req.method === 'GET' && u.pathname === '/') return fs.readFile(path.join(__dirname, 'DASHBOARD.html'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'text/html; charset=utf-8'}); res.end(e?'Not found':d); });
+  if (req.method === 'GET' && u.pathname === '/api/clipboard') return exec('powershell -NoProfile -Command "Get-Clipboard"', (_, out) => jRes(200, {text:(out||'').trim()}));
+  if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []));
+  if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
+  if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || 'נ ׳›׳׳™ ׳—׳™׳¦׳•׳ ׳™', role: p.role || '', cost: '0.00 ג‚×', status: p.status || 'נ¢ ׳׳—׳•׳‘׳¨', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
+      if (req.method === 'POST' && u.pathname === '/api/providers/test') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const { id } = JSON.parse(b), p = store.readJson('PROVIDERS.json', []).find(x => x.id === id);
+      if (!p) return jRes(404, { ok: false, error: 'Not found' });
+      const t0 = Date.now();
+      if (['node-core', 'local-drive', 'local-ide', 'api-adapter'].includes(p.adapter)) {
+        return jRes(200, { ok: true, ms: Date.now() - t0, msg: '׳©׳™׳¨׳•׳× ׳׳¢׳¨׳›׳× ׳₪׳¢׳™׳' });
+      }
+      router.routeTask({ key: getKey(), task: '׳‘׳“׳™׳§׳× ׳—׳™׳‘׳•׳¨: ׳¢׳ ׳” ׳‘׳׳™׳׳” ׳׳—׳× ׳‘׳׳‘׳“ "׳×׳§׳™׳"', sysCtx: '', providers: [p] }, (r, err) => {
+=== DASHBOARD_TAIL ===
+  const mode = isFuHiddenValue(rawVal) ? 'hide' : 'show';
+  document.querySelectorAll('.ai-bubble-raw').forEach(bubble => {
+    if (!bubble.dataset.raw) return;
+    bubble.dataset.fuMode = mode;
+    const btn = bubble.querySelector('button[onclick*="toggleBubbleFollowUp"]');
+    if (btn) btn.innerText = (mode === 'hide') ? 'נ’¬ ׳›׳׳•׳ ׳”׳¦׳¢׳× ׳”׳׳©׳' : 'נ« ׳”׳¡׳×׳¨ ׳”׳¦׳¢׳× ׳”׳׳©׳';
+    const rawText = decodeURIComponent(bubble.dataset.raw);
+    const body = bubble.querySelector('.bubble-body');
+    if (body) body.innerHTML = renderRichMarkdown(rawText, mode);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('followUpMode');
+  if (sel) sel.addEventListener('change', syncAllBubblesFollowUp);
+});
+
+
+
+
+/* DEV_PANEL_SIDE_SECTION */
+
+
+async function executeSideDevTask() {
+  const inp = document.getElementById('devTaskInput');
+  if (!inp) return;
+  const statusBox = document.getElementById('devAgentStatus');
+  const btn = document.getElementById('runDevAgentBtn');
+  const prompt = (inp?.value || '').trim();
+  if (!prompt) return;
+  if (statusBox) statusBox.innerHTML = '';
+
+  btn.disabled = true;
+  btn.innerText = 'ג³ ׳׳ ׳×׳— ׳§׳‘׳¦׳™׳ ׳•׳׳‘׳¦׳¢...';
+  statusBox.innerHTML = 'נ” ׳§׳•׳¨׳ ׳׳× ׳§׳‘׳¦׳™ ׳”׳׳¢׳¨׳›׳× ׳”׳׳׳׳™׳ ׳׳”׳“׳™׳¡׳§ ׳•׳׳‘׳¦׳¢ ׳’׳™׳‘׳•׳™...';
+
+  try {
+    const res = await apiPost('/api/dev-task', { prompt });
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (parseErr) {
+      throw new Error('׳×׳©׳•׳‘׳” ׳׳ ׳×׳§׳™׳ ׳” ׳׳”׳©׳¨׳× (JSON ׳©׳’׳•׳™): ' + text.substring(0, 150));
+    }
+    if (data.ok) {
+      statusBox.innerHTML = renderRichMarkdown(data.result || '׳”׳₪׳¢׳•׳׳” ׳”׳•׳¦׳׳—׳” ׳‘׳”׳¦׳׳—׳”.', 'hide');
+      inp.value = '';
+      if (typeof loadProviders === 'function') loadProviders();
+    } else {
+      statusBox.innerHTML = '<span style="color:#f87171;">ג ' + (data.error || '׳©׳’׳™׳׳” ׳׳ ׳™׳“׳•׳¢׳” ׳‘׳׳¢׳¨׳›׳×') + '</span>';
+    }
+  } catch (e) {
+    statusBox.innerHTML = '<span style="color:#f87171;">ג ׳©׳’׳™׳׳”: ' + e.message + '</span>';
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'ג¡ ׳‘׳¦׳¢ ׳׳©׳™׳׳× ׳₪׳™׳×׳•׳—';
+  }
+}
+
+let devAttachments=[],devChatHistory=[];function renderDevAttachments(){const b=document.getElementById('devAttachmentsPreview');if(!b)return;if(!devAttachments.length){b.style.display='none';b.innerHTML='';return;}b.style.display='flex';b.innerHTML='';devAttachments.forEach((a,i)=>{const c=document.createElement('div');c.style.cssText='display:flex;align-items:center;gap:6px;background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:4px 8px;font-size:0.8rem;color:#e2e8f0;';if(a.dataUrl){const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='width:24px;height:24px;object-fit:cover;border-radius:4px;';c.appendChild(m);}const s=document.createElement('span');s.textContent=(a.dataUrl?'':'נ“„ ')+a.name;c.appendChild(s);const d=document.createElement('button');d.textContent='ג•';d.style.cssText='background:none;border:none;color:#f87171;cursor:pointer;';d.onclick=()=>{devAttachments.splice(i,1);renderDevAttachments();};c.appendChild(d);b.appendChild(c);});}function handleDevFiles(fl){for(const f of Array.from(fl||[])){const r=new FileReader();if(f.type.startsWith('image/')){r.onload=e=>{devAttachments.push({name:f.name,dataUrl:e.target.result});renderDevAttachments();};r.readAsDataURL(f);}else{r.onload=e=>{devAttachments.push({name:f.name,textContent:e.target.result});renderDevAttachments();};r.readAsText(f);}}}function handleDevPaste(e){const items=(e.clipboardData||e.originalEvent?.clipboardData)?.items||[];for(const it of items){if(it.type&&it.type.startsWith('image/')){e.preventDefault();const f=it.getAsFile();if(!f)continue;const r=new FileReader();r.onload=ev=>{devAttachments.push({name:'shot-'+Date.now()+'.png',dataUrl:ev.target.result});renderDevAttachments();};r.readAsDataURL(f);}}}function appendDevBubble(role,text,atts=[]){const feed=document.getElementById('devChatThread');if(!feed)return;if(feed.children.length===1&&feed.firstElementChild.style.textAlign==='center')feed.innerHTML='';const u=role==='user',d=document.createElement('div');d.style.cssText='align-self:'+(u?'flex-start':'flex-end')+';max-width:88%;padding:8px 12px;border-radius:10px;font-size:0.9rem;white-space:pre-wrap;'+(u?'background:#1e3a8a;color:#eff6ff;':'background:#1e293b;color:#f8fafc;border:1px solid #334155;');d.textContent=text;(atts||[]).filter(a=>a.dataUrl).forEach(a=>{const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='max-width:160px;max-height:110px;border-radius:6px;margin-top:6px;display:block;';d.appendChild(m);});feed.appendChild(d);feed.scrollTop=feed.scrollHeight;}function clearDevChat(){devChatHistory=[];devAttachments=[];renderDevAttachments();const f=document.getElementById('devChatThread');if(f)f.innerHTML='';}async function sendDevChat(){const inp=document.getElementById('devPromptInput'),btn=document.getElementById('btnDevSend'),prompt=(inp?.value||'').trim();if(!prompt&&!devAttachments.length)return;const atts=[...devAttachments];inp.value='';devAttachments=[];renderDevAttachments();appendDevBubble('user',prompt||'׳§׳•׳‘׳¥ ׳׳¦׳•׳¨׳£',atts);devChatHistory.push({role:'user',text:prompt});if(btn){btn.disabled=true;btn.innerText='ג³';}try{const res=await fetch('/api/dev-task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,attachments:atts,history:devChatHistory})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||'׳©׳’׳™׳׳”');const rep='ג… '+data.summary+(data.appliedFiles?.length?'\n׳¢׳•׳“׳›׳ ׳•: '+data.appliedFiles.join(', '):'');appendDevBubble('assistant',rep);devChatHistory.push({role:'assistant',text:rep});}catch(err){appendDevBubble('assistant','ג '+err.message);}finally{if(btn){btn.disabled=false;btn.innerText='ג¡ ׳‘׳¦׳¢';}}}window.handleDevFiles=handleDevFiles;window.handleDevPaste=handleDevPaste;window.clearDevChat=clearDevChat;window.sendDevChat=sendDevChat;

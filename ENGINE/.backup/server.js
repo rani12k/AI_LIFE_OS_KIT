@@ -30,20 +30,26 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 http.createServer((req, res) => {
 
   const cleanUrl = (req.url || '').split('?')[0];
-  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
-    let body = '';
-    req.on('data', c => body += c);
+  if (req.method === 'POST' && u.pathname === '/api/dev-task') {
+    let rawBody = '';
+    req.on('data', chunk => { rawBody += chunk; });
     req.on('end', async () => {
       try {
-        const __d = JSON.parse((typeof b !== "undefined" ? b : (typeof body !== "undefined" ? body : (typeof data !== "undefined" ? data : "{}"))) || "{}"); const prompt = __d.prompt || ''; const attachments = __d.attachments || []; const history = __d.history || [];
+        const d = JSON.parse(rawBody || '{}');
         const { runAutonomousDevTask } = require('./dev_agent');
-        const { routeTask } = require('./adapters/router');
-        const out = await runAutonomousDevTask(prompt, (fullP, partsExtra) => new Promise((resolve, reject) => { const aiMod = require('./adapters/ai'); const storageMod = require('./adapters/storage'); const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {}; const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY; if (!key) return reject(new Error('Missing GEMINI_API_KEY')); aiMod.callGemini(key, fullP, null, 'lite', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []); }), attachments, history);
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: true, result: '✅ **הפיתוח הושלם אוטונומית!**\n' + out.summary + '\nקבצים שעודכנו: ' + (out.appliedFiles.join(', ') || 'ללא שינוי'), tool: 'Dev Agent' }));
-      } catch (err) {
+        const out = await runAutonomousDevTask(d.prompt || '', (fullP, partsExtra) => new Promise((resolve, reject) => {
+          const aiMod = require('./adapters/ai');
+          const storageMod = require('./adapters/storage');
+          const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
+          const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+          if (!key) return reject(new Error('Missing GEMINI_API_KEY'));
+          aiMod.callGemini(key, fullP, null, 'lite', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []);
+        }), d.attachments || [], d.history || []);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: false, error: '❌ שגיאת Dev Agent: ' + err.message, tool: 'Dev Agent' }));
+        res.end(JSON.stringify({ success: true, ...out }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: false, error: err.message }));
       }
     });
     return;

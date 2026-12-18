@@ -8,7 +8,7 @@ function callGemini(key, prompt, sys, mKey, cb, useSearch = true) {
   const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: sys ? { parts: [{ text: sys }] } : undefined, generationConfig: { maxOutputTokens: 8192, temperature: 0.4 } };
   if (useSearch) payload.tools = [{ googleSearch: {} }];
   const body = JSON.stringify(payload);
-  const req = https.request({ hostname: API_HOST, path: `/v1beta/models/${model}:generateContent?key=${key}`, method: 'POST', timeout: 15000, headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => {
+  const req = https.request({ hostname: API_HOST, path: `/v1beta/models/${model}:generateContent?key=${key}`, method: 'POST', timeout: 90000, headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => {
     let d = ''; res.on('data', c => d += c);
     res.on('end', () => {
       try {

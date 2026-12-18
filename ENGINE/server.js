@@ -30,7 +30,7 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 http.createServer((req, res) => {
 
   const cleanUrl = (req.url || '').split('?')[0];
-  if (req.method === 'POST' && u.pathname === '/api/dev-task') {
+  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
     let rawBody = '';
     req.on('data', chunk => { rawBody += chunk; });
     req.on('end', async () => {
