@@ -618,10 +618,10 @@
     "title": "ארכיון שיחות מלא (ARCHIVE/) וחיפוש בדשבורד",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "status": "ממתין",
+    "status": "הושלם",
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-18",
-    "completedAt": ""
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-054",
@@ -630,10 +630,10 @@
     "title": "תשתית גישה מרחוק מאובטחת (Tunnel)",
     "priority": "בינונית",
     "date": "2026-12-18",
-    "status": "ממתין",
+    "status": "הושלם",
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-18",
-    "completedAt": ""
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-055",
