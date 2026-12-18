@@ -901,7 +901,7 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
         b.title = 'העתק את מתודולוגיית הפיתוח להדבקה בשיחת צ׳אט חדשה';
         b.style.cssText = 'background:#1e293b;color:#fde047;border:1px solid #ca8a04;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
         b.onclick = function() {
-          var promptSeed = "הנחיות עבודה מחייבות לפרויקט AI_LIFE_OS_KIT (G:\\האחסון שלי\\AI_LIFE_OS_KIT):\n1. אפס ניחושים (Fact-First Debug): לפני כל שינוי קוד, ייצא את הקוד הרלוונטי ל-ENGINE\\_TMP\\ והקפץ את התיקייה עם explorer.exe /select.\n2. שמירה על עברית: כתוב סקריפט Node.js לקובץ UTF-8 זמני ב-_TMP והרץ אותו (ללא צינור | node).\n3. ניהול משימות: רשום כל משימה ב-MY_DATA\\TASKS_DB.json (createdAt, completedAt, status).\n4. ספק פקודת # AI_OS_EXEC אחת קומפקטית ללא פיצול.";
+          var promptSeed = "הנחיות עבודה מחייבות לפרויקט AI_LIFE_OS_KIT (G:\\האחסון שלי\\AI_LIFE_OS_KIT):\n1. אפס ניחושים (Fact-First Debug): לפני כל שינוי קוד, ייצא את הקוד הרלוונטי ל-ENGINE\\_TMP\\ והקפץ את התיקייה עם explorer.exe /select.\n2. שמירה על עברית: כתוב סקריפט Node.js לקובץ UTF-8 זמני ב-_TMP והרץ אותו (ללא צינור | node).\n3. ניהול משימות: רשום כל משימה ב-MY_DATA\\TASKS_DB.json (createdAt, completedAt, status).\n4. בלוק קוד אחד שלם בלבד: ספק פקודת # AI_OS_EXEC אחת קומפקטית בתוך בלוק ```powershell בודד — חל איסור מוחלט לפצל בלוק קוד לשני חלקים (אל תכניס רצף של שלושה תווי גרש הפוך בתוך הקוד).";
           navigator.clipboard.writeText(promptSeed);
           b.textContent = '✅ הועתק ללוח!';
           setTimeout(function(){ b.textContent = '📜 העתק חוקי פיתוח'; }, 2000);

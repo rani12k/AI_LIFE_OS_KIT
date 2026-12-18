@@ -1296,5 +1296,12 @@
     "status": "completed",
     "createdAt": "2026-12-18T22:25:14.323Z",
     "completedAt": "2026-12-18T22:27:27.361Z"
+  },
+  {
+    "id": "TASK_1797632928065",
+    "title": "בדיקת מקור הכפילות וההצעות הגנריות בשרת ובקליינט",
+    "status": "in_progress",
+    "createdAt": "2026-12-18T22:28:48.065Z",
+    "completedAt": null
   }
 ]

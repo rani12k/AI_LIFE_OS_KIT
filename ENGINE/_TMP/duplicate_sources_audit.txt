@@ -1,0 +1,11 @@
+dashboard.js:18: if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+dashboard.js:25: return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+dashboard.js:29: const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+dashboard.js:32: const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+dashboard.js:40: const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+dashboard.js:224: const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
+dashboard.js:829: var box = bubble.querySelector('.controlled-sug-box');
+dashboard.js:837: var s1 = q ? 'הרחב עוד בנושא: ' + q : 'הרחב עוד על הנושא';
+dashboard.js:841: div.className = 'controlled-sug-box';
+dashboard.js:843: div.innerHTML = '<div style="font-size:0.8rem;color:#93c5fd;font-weight:bold;margin-bottom:4px;">💡 הצעות המשך (לחץ להמשך שיחה)</div>' +
+dashboard.js:858: var box = bubble ? bubble.querySelector('.controlled-sug-box') : null;
