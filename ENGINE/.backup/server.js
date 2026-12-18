@@ -70,7 +70,7 @@ http.createServer((req, res) => {
           const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
           const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
           if (!key) return reject(new Error('Missing GEMINI_API_KEY'));
-          aiMod.callGemini(key, fullP, null, 'lite', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []);
+          aiMod.callGemini(key, fullP, null, 'preview', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []);
         }), d.attachments || [], d.history || []);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ success: true, ...out }));
