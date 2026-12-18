@@ -66,7 +66,7 @@ function upsertTopicMemory(prompt, summary, appliedFiles = [], ns = "dev") {
   });
 
   const now = new Date().toLocaleDateString("he-IL");
-  const compactSummary = cleanS.replace(/\s+/g, " ").slice(0, 260) + (appliedFiles.length ? ` [קבצים: ${appliedFiles.join(", ")}]` : "");
+  const compactSummary = cleanS.replace(/\s+/g, " ").slice(0, 420) + (appliedFiles.length ? ` [קבצים: ${appliedFiles.join(", ")}]` : "");
 
   if (bestIdx !== -1) {
     const old = topics[bestIdx];
@@ -76,10 +76,10 @@ function upsertTopicMemory(prompt, summary, appliedFiles = [], ns = "dev") {
       ? compactSummary
       : `${old.summary.slice(0, 140)} | עדכון: ${compactSummary}`;
     topics.splice(bestIdx, 1);
-    topics.unshift({ topic: old.topic, keywords: mergedKeywords, summary: combined.slice(0, 340), updatedAt: now });
+    topics.unshift({ topic: old.topic, keywords: mergedKeywords, summary: combined.slice(0, 550), updatedAt: now, status: "פעיל" });
   } else {
     const title = cleanP.slice(0, 42);
-    topics.unshift({ topic: title, keywords: newWords.slice(0, 20), summary: compactSummary, updatedAt: now });
+    topics.unshift({ topic: title, keywords: newWords.slice(0, 20), summary: compactSummary, updatedAt: now, status: "פעיל" });
   }
 
   saveTopics(topics, ns);
