@@ -4,437 +4,101 @@
                       {
                           "value":  [
                                         {
-                                            "id":  "SYS-001",
+                                            "value":  "                                             ",
+                                            "Count":  46
+                                        },
+                                        {
+                                            "id":  "SYS-048",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הקמת שרת מקומי Node.js (פורט 3456) והפרדת MY_DATA",
+                                            "title":  "הקמת משגר חיצוני (START_LIFE_OS.ps1) + קיצור דרך שקט בשולחן העבודה",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-002",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "בניית אשף חיבור API Key ומנגנון זיכרון מבוסס קבצים",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-003",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "שדרוג לוח ניהול לטבלה אינטראקטיבית עם סטטוסים ו-ID",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-004",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "פיצול מודולרי: מתאמי Storage (Drive/Local) ו-AI (Gemini/OpenAI/Ollama)",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-17",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-005",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "העלאה ל-GitHub, פריסה לענן 24/7 וסביבות CI/CD (DEV/PROD)",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-20",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "LIFE-001",
-                                            "type":  "life",
-                                            "domain":  "עבודה (01)",
-                                            "title":  "לבדוק חיבור GitHub עבור AI Life OS",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "ממתין"
-                                        },
-                                        {
-                                            "id":  "SYS-006",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת FLOW תיעוד תקלות לפני תיקון + סנכרון משימת בדיקת הדם ל-TASKS_DB",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "LIFE-002",
-                                            "type":  "life",
-                                            "domain":  "בריאות (02)",
-                                            "title":  "לקבוע בדיקת דם שנתית",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "ממתין"
-                                        },
-                                        {
-                                            "id":  "SYS-007",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הרחבת רוחב הדף למסך מלא, הוספת מסננים לטבלה והתאמה רספונסיבית למובייל",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-008",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון שגיאת תחביר JS בבלוק המסננים ב-DASHBOARD.html ואתחול השרת",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-009",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הוספת שורת מסננים פעילה, כרטיסיית כלים מחוברים ועמודת כלי/מודל מבצע בטבלה וביומן",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "PowerShell + Gemini"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-010",
+                                            "id":  "SYS-049",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הקמת יומן הרצות טבלאי קבוע (RUN_LOG.json) עם עלות, זמנים, סטטיסטיקות ועדכון Google Drive + Google AI",
+                                            "title":  "בניית פאנל שיחה מתגלגל לסוכן הפיתוח + העלאת קבצים וצילומי מסך",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-011",
+                                            "id":  "SYS-050",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "תיקון תצוגת טבלת יומן הרצות והפיכת כלים מחוברים לטבלה מסווגת (AI / אחסון / CLI / מנוע)",
+                                            "title":  "הטמעת מנוע זיכרון נושאי מזוקק (DEV_MEMORY + CHAT_MEMORY) ונעילת נושא",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "Node.js + PowerShell"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-012",
+                                            "id":  "SYS-051",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הרחבת פלט ל-8192 טוקנים, מדידת טוקנים מדויקת (usageMetadata) וכפתור העתקת קוד בדשבורד",
+                                            "title":  "הקמת מאגר ידע מקומי ואינדוקס מסמכים (DOCS/ Local RAG)",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-014",
+                                            "id":  "SYS-052",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הסרת הפניה ישנה לאלמנט logList בתוך runTask ב-DASHBOARD.html",
+                                            "title":  "שדרוג מתאם AI לגיבוי רב-ספקים אוטומטי (Multi-Provider Failover)",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "PowerShell"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-015",
+                                            "id":  "SYS-053",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הפיכת המערכת לעוזר AI אישי כללי עם זיכרון עובדות/העדפות (USER_MEMORY.md) וניתוב חכם",
+                                            "title":  "הקמת ארכיון שיחות מלא (ARCHIVE/) ומנוע חיפוש מהיר בדשבורד",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-016",
+                                            "id":  "SYS-054",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "תיקון שגיאת Parse error: clean is not defined + חיבור Google Search Grounding לשאלות זמן אמת",
+                                            "title":  "הוספת תשתית גישה מרחוק מאובטחת (Cloudflare/Tailscale Tunnel)",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini Search"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-017",
+                                            "id":  "SYS-055",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "תיעוד הרצות שנכשלו ביומן + הצגת המודל בתוצאה + Fallback אוטומטי ללא googleSearch בשגיאת מכסה",
+                                            "title":  "תיקון סנכרון אוטומטי של משימות מערכת (SYS-XXX) ל-MY_DATA/TASKS_DB.json",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini"
+                                            "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-018",
+                                            "id":  "SYS-056",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הפעלת Google Search Grounding חכם על מודל ראשי לשאלות זמן אמת ומניעת הזיות",
+                                            "title":  "הגדרת תיקיית זמניים ייעודית ENGINE/_TMP ומניעת קבצי זבל במערכת",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
+                                            "date":  "2026-12-18",
                                             "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini Search"
-                                        },
-                                        {
-                                            "id":  "SYS-019",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון תחביר ואימות אתחול תקין של server.js לאחר הוספת Google Search Grounding",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Node.js"
-                                        },
-                                        {
-                                            "id":  "SYS-020",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "חיבור שליפת נתוני זמן-אמת (Open-Meteo + חיפוש רשת) ישירות ב-server.js עבור המודל המהיר",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Node.js + Open-Meteo + Gemini"
-                                        },
-                                        {
-                                            "id":  "SYS-021",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון תחביר server.js וחיבור שליפת מזג אוויר חיה (wttr.in)",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Node.js + wttr.in"
-                                        },
-                                        {
-                                            "id":  "SYS-023",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "שדרוג ברירת המחדל לעוזר AI מלא (gemini-2.5-flash + Google Search חי) לכל נושא",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini 2.5"
-                                        },
-                                        {
-                                            "id":  "SYS-024",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "החלפת מודל ראשי ל-gemini-2.5-flash עם Google Search חי וניקוי הגבלות System Prompt",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Node.js + Gemini 2.5"
-                                        },
-                                        {
-                                            "id":  "SYS-026",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "שכתוב ותיקון System Prompt ב-server.js ותמיכה ב-api/board",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-027",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת WF לחיבור כלים חדשים (/api/providers) ועדכון Fallback במתאם AI",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-028",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון קריאת UTF-8 BOM ב-storage.js, שחזור רשימת הכלים והחלפת prompt בממשק מובנה",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-029",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "חיבור הוספת כלים לאשף התלת-שלבי (#wizard) כולל ניהול טוקנים רב-ספקי ב-SECRETS.json",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-030",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "עדכון קישורים ישירים לדפי מפתחות API באשף החיבור (https://openai.com וכו\u0027)",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-031",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "התאמה דינמית של טקסטים, כפתורים וכתובות URL ישירות באשף החיבור לפי הכלי הנבחר",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-032",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון כתובות URL ישירות לדפי יצירת API Keys (https://openai.com ו-console.anthropic.com) והתאמת שלב 2 באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-033",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הגדרת נתיבים ישירים לדפי מפתחות (platform.openai.com/api-keys וכו\u0027) ופתיחת חלון צד באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-034",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "התאמת מסכי שלב 2 ושלב 3 באשף החיבור לפי סוג הכלי (API Key מול Web/CLI חינמי)",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-035",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון בלוק JS באשף החיבור",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-036",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון HOST ב-ai.js, הפעלת Google Search Grounding חי וניקוי TOOL-09 הכפולה",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-037",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "ניתוב שאלות זמן-אמת (מזג אוויר/חדשות) למודל preview עם חיפוש חי והסרת TOOL-09",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-038",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת חיבור GitHub באשף המערכת + יצירת ערכת התקנה ותבניות נקיות לשיתוף לחבר",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-039",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת התקנה אוטומטית של Git ו-Node.js בתוך INSTALL_KIT.ps1 וב-FLOW של האשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-040",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "החלפת תלות ב-git.exe בחיבור ישיר ל-GitHub API מתוך Node.js למניעת חסימות Windows",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-041",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון כתובת יצירת Token ב-GitHub, עדכון Placeholder בשלב 3 באשף וניקוי TOOL-09",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-042",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "דיוק הנחיות שלב 2 באשף החיבור עבור GitHub (מסך Confirm access -\u003e Generate token)",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-043",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון https://github.com ב-github.js והוספת חיווי טעינה/שגיאה בכפתור ההפעלה באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-044",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הוספת חיווי טעינה לכפתור הפעלה באשף ואימות ריצת השרת",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-045",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הסרת TOOL-09 הכפולה לפי שם והרחבת ניתוב חיפוש חי (Google Search) לשאלות מזג אוויר",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם"
-                                        },
-                                        {
-                                            "id":  "SYS-046",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "בניית מנתב דינמי אוניברסלי רב-ספקים ברקע (router.js) ושדרוג אשף הספקים",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Node.js Engine"
-                                        },
-                                        {
-                                            "id":  "SYS-047",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הוספת שליטת עדיפויות (⬆️⬇️), הפעלה/השבתה וניתוק ספקים בטבלת הכלים + סנכרון GitHub",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Node.js Engine"
+                                            "tool":  "Auto-Pilot"
                                         }
                                     ],
-                          "Count":  46
+                          "Count":  10
                       },
                       {
                           "id":  "SYS-048",
@@ -473,7 +137,7 @@
                           "title":  "הקמת מאגר ידע מקומי ואינדוקס מסמכים (DOCS/ Local RAG)",
                           "priority":  "גבוהה",
                           "date":  "2026-12-18",
-                          "status":  "הושלם",
+                          "status":  "בתהליך",
                           "tool":  "Auto-Pilot"
                       },
                       {
@@ -483,7 +147,7 @@
                           "title":  "שדרוג מתאם AI לגיבוי רב-ספקים אוטומטי (Multi-Provider Failover)",
                           "priority":  "גבוהה",
                           "date":  "2026-12-18",
-                          "status":  "הושלם",
+                          "status":  "בתהליך",
                           "tool":  "Auto-Pilot"
                       },
                       {
@@ -493,7 +157,7 @@
                           "title":  "הקמת ארכיון שיחות מלא (ARCHIVE/) ומנוע חיפוש מהיר בדשבורד",
                           "priority":  "גבוהה",
                           "date":  "2026-12-18",
-                          "status":  "הושלם",
+                          "status":  "בתהליך",
                           "tool":  "Auto-Pilot"
                       },
                       {
@@ -501,9 +165,9 @@
                           "type":  "admin",
                           "domain":  "מערכת",
                           "title":  "הוספת תשתית גישה מרחוק מאובטחת (Cloudflare/Tailscale Tunnel)",
-                          "priority":  "גבוהה",
+                          "priority":  "בינונית",
                           "date":  "2026-12-18",
-                          "status":  "הושלם",
+                          "status":  "ממתין",
                           "tool":  "Auto-Pilot"
                       },
                       {
@@ -523,120 +187,246 @@
                           "title":  "הגדרת תיקיית זמניים ייעודית ENGINE/_TMP ומניעת קבצי זבל במערכת",
                           "priority":  "גבוהה",
                           "date":  "2026-12-18",
+                          "status":  "בתהליך",
+                          "tool":  "Auto-Pilot"
+                      },
+                      {
+                          "id":  "SYS-057",
+                          "type":  "admin",
+                          "domain":  "מערכת",
+                          "title":  "אכיפת מגבלת אורך ופורמט אחיד בבלוקי פקודה למניעת פיצול תצוגה",
+                          "priority":  "גבוהה",
+                          "date":  "2026-12-18",
                           "status":  "הושלם",
+                          "tool":  "Auto-Pilot"
+                      },
+                      {
+                          "id":  "SYS-058",
+                          "type":  "admin",
+                          "domain":  "מערכת",
+                          "title":  "הקמת תהליך DEBUG מסודר ומובנה לאבחון תקלות לפני ביצוע תיקונים",
+                          "priority":  "גבוהה",
+                          "date":  "2026-12-18",
+                          "status":  "ממתין",
                           "tool":  "Auto-Pilot"
                       }
                   ],
-        "Count":  10
+        "Count":  12
     },
     {
-        "id":  "SYS-048",
-        "type":  "admin",
+        "id":  "SYS-001",
         "domain":  "מערכת",
-        "title":  "הקמת משגר חיצוני (START_LIFE_OS.ps1) + קיצור דרך שקט בשולחן העבודה",
+        "date":  "2026-12-16",
+        "type":  "admin",
         "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "הושלם",
-        "tool":  "Auto-Pilot"
+        "title":  "הקמת שרת מקומי Node.js (פורט 3456) והפרדת MY_DATA",
+        "status":  "הושלם"
     },
     {
-        "id":  "SYS-049",
-        "type":  "admin",
+        "id":  "SYS-002",
         "domain":  "מערכת",
-        "title":  "בניית פאנל שיחה מתגלגל לסוכן הפיתוח + העלאת קבצים וצילומי מסך",
+        "date":  "2026-12-16",
+        "type":  "admin",
         "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "הושלם",
-        "tool":  "Auto-Pilot"
+        "title":  "בניית אשף חיבור API Key ומנגנון זיכרון מבוסס קבצים",
+        "status":  "הושלם"
     },
     {
-        "id":  "SYS-050",
-        "type":  "admin",
+        "id":  "SYS-003",
         "domain":  "מערכת",
-        "title":  "הטמעת מנוע זיכרון נושאי מזוקק (DEV_MEMORY + CHAT_MEMORY) ונעילת נושא",
+        "date":  "2026-12-16",
+        "type":  "admin",
         "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "הושלם",
-        "tool":  "Auto-Pilot"
+        "title":  "שדרוג לוח ניהול לטבלה אינטראקטיבית עם סטטוסים ו-ID",
+        "status":  "הושלם"
     },
     {
-        "id":  "SYS-051",
-        "type":  "admin",
+        "id":  "SYS-004",
         "domain":  "מערכת",
-        "title":  "הקמת מאגר ידע מקומי ואינדוקס מסמכים (DOCS/ Local RAG)",
-        "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "בתהליך",
-        "tool":  "Auto-Pilot"
-    },
-    {
-        "id":  "SYS-052",
+        "date":  "2026-12-17",
         "type":  "admin",
-        "domain":  "מערכת",
-        "title":  "שדרוג מתאם AI לגיבוי רב-ספקים אוטומטי (Multi-Provider Failover)",
-        "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "בתהליך",
-        "tool":  "Auto-Pilot"
-    },
-    {
-        "id":  "SYS-053",
-        "type":  "admin",
-        "domain":  "מערכת",
-        "title":  "הקמת ארכיון שיחות מלא (ARCHIVE/) ומנוע חיפוש מהיר בדשבורד",
-        "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "בתהליך",
-        "tool":  "Auto-Pilot"
-    },
-    {
-        "id":  "SYS-054",
-        "type":  "admin",
-        "domain":  "מערכת",
-        "title":  "הוספת תשתית גישה מרחוק מאובטחת (Cloudflare/Tailscale Tunnel)",
         "priority":  "בינונית",
-        "date":  "2026-12-18",
-        "status":  "ממתין",
-        "tool":  "Auto-Pilot"
+        "title":  "פיצול מודולרי: מתאמי Storage (Drive/Local) ו-AI (Gemini/OpenAI/Ollama)",
+        "status":  "הושלם"
     },
     {
-        "id":  "SYS-055",
-        "type":  "admin",
+        "id":  "SYS-005",
         "domain":  "מערכת",
-        "title":  "תיקון סנכרון אוטומטי של משימות מערכת (SYS-XXX) ל-MY_DATA/TASKS_DB.json",
-        "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "הושלם",
-        "tool":  "Auto-Pilot"
+        "date":  "2026-12-20",
+        "type":  "admin",
+        "priority":  "בינונית",
+        "title":  "העלאה ל-GitHub, פריסה לענן 24/7 וסביבות CI/CD (DEV/PROD)",
+        "status":  "הושלם"
     },
     {
-        "id":  "SYS-056",
-        "type":  "admin",
+        "id":  "SYS-006",
         "domain":  "מערכת",
-        "title":  "הגדרת תיקיית זמניים ייעודית ENGINE/_TMP ומניעת קבצי זבל במערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
         "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "בתהליך",
-        "tool":  "Auto-Pilot"
+        "title":  "הטמעת FLOW תיעוד תקלות לפני תיקון + סנכרון משימת בדיקת הדם ל-TASKS_DB",
+        "status":  "הושלם"
     },
     {
-        "id":  "SYS-057",
-        "type":  "admin",
+        "id":  "SYS-007",
         "domain":  "מערכת",
-        "title":  "אכיפת מגבלת אורך ופורמט אחיד בבלוקי פקודה למניעת פיצול תצוגה",
+        "date":  "2026-12-16",
+        "type":  "admin",
         "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "הושלם",
-        "tool":  "Auto-Pilot"
+        "title":  "הרחבת רוחב הדף למסך מלא, הוספת מסננים לטבלה והתאמה רספונסיבית למובייל",
+        "status":  "הושלם"
     },
     {
-        "id":  "SYS-058",
-        "type":  "admin",
+        "id":  "SYS-008",
         "domain":  "מערכת",
-        "title":  "הקמת תהליך DEBUG מסודר ומובנה לאבחון תקלות לפני ביצוע תיקונים",
+        "date":  "2026-12-16",
+        "type":  "admin",
         "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "ממתין",
-        "tool":  "Auto-Pilot"
+        "title":  "תיקון שגיאת תחביר JS בבלוק המסננים ב-DASHBOARD.html ואתחול השרת",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-009",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "הוספת שורת מסננים פעילה, כרטיסיית כלים מחוברים ועמודת כלי/מודל מבצע בטבלה וביומן",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-010",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "הקמת יומן הרצות טבלאי קבוע (RUN_LOG.json) עם עלות, זמנים, סטטיסטיקות ועדכון Google Drive + Google AI",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-011",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "תיקון תצוגת טבלת יומן הרצות והפיכת כלים מחוברים לטבלה מסווגת (AI / אחסון / CLI / מנוע)",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-012",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "הרחבת פלט ל-8192 טוקנים, מדידת טוקנים מדויקת (usageMetadata) וכפתור העתקת קוד בדשבורד",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-014",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "הסרת הפניה ישנה לאלמנט logList בתוך runTask ב-DASHBOARD.html",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-015",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "הפיכת המערכת לעוזר AI אישי כללי עם זיכרון עובדות/העדפות (USER_MEMORY.md) וניתוב חכם",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-016",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "תיקון שגיאת Parse error: clean is not defined + חיבור Google Search Grounding לשאלות זמן אמת",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-017",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "תיעוד הרצות שנכשלו ביומן + הצגת המודל בתוצאה + Fallback אוטומטי ללא googleSearch בשגיאת מכסה",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-018",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "הפעלת Google Search Grounding חכם על מודל ראשי לשאלות זמן אמת ומניעת הזיות",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-019",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "תיקון תחביר ואימות אתחול תקין של server.js לאחר הוספת Google Search Grounding",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-020",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "חיבור שליפת נתוני זמן-אמת (Open-Meteo + חיפוש רשת) ישירות ב-server.js עבור המודל המהיר",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-021",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "תיקון תחביר server.js וחיבור שליפת מזג אוויר חיה (wttr.in)",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-023",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "שדרוג ברירת המחדל לעוזר AI מלא (gemini-2.5-flash + Google Search חי) לכל נושא",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "SYS-024",
+        "domain":  "מערכת",
+        "date":  "2026-12-16",
+        "type":  "admin",
+        "priority":  "גבוהה",
+        "title":  "החלפת מודל ראשי ל-gemini-2.5-flash עם Google Search חי וניקוי הגבלות System Prompt",
+        "status":  "הושלם"
+    },
+    {
+        "id":  "LIFE-001",
+        "domain":  "עבודה (01)",
+        "date":  "2026-12-16",
+        "type":  "life",
+        "priority":  "גבוהה",
+        "title":  "לבדוק חיבור GitHub עבור AI Life OS",
+        "status":  "ממתין"
+    },
+    {
+        "id":  "LIFE-002",
+        "domain":  "בריאות (02)",
+        "date":  "2026-12-16",
+        "type":  "life",
+        "priority":  "גבוהה",
+        "title":  "לקבוע בדיקת דם שנתית",
+        "status":  "ממתין"
     }
 ]
