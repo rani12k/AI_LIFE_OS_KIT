@@ -1,0 +1,18 @@
+--- MATCH AT 667 ---
+v = String(val).trim().toLowerCase();
+  return v === 'hide' || v === 'off' || v === 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+}
+
+function ensureFollowUps(rawText, userPrompt) {
+  if (!rawText) return rawText;
+  const hasExplicit = /<FollowUp>|###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)|(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש)/i.test(rawText);
+  if (hasExplicit) return rawText;
+  const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim
+
+--- MATCH AT 15472 ---
+matErgonomicText(d.result || d.error || 'אין תשובה'); const modeText = (typeof applyResponseMode === 'function') ? applyResponseMode(baseText, prompt) : baseText; const rawClean = ensureFollowUps(modeText, prompt); const cleanOut = rawClean;
+    document.getElementById('taskStatus').innerText = cleanOut;
+    if (aiBubble) {
+      aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);
+      const rawSelectVal = document.getElementById('followUpMode')
+
