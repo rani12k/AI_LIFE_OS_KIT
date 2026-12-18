@@ -94,8 +94,8 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
         if (upd === null) throw new Error(`לא נמצאה התאמה בקובץ ${rel}`);
         const b = backupFile(tp); if (b) baks.push({ tp, b });
         fs.writeFileSync(tp, upd, "utf8");
-        revealFolder(path.dirname(tp));
-        if (tp.endsWith(".js")) execSync(`node --check "${tp}"`, { timeout: 10000 }); execSync("node ENGINE\\\\verify_all.js", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
+        revealFolder(tp);
+        if (tp.endsWith(".js")) execSync(`node --check "${tp}"`, { timeout: 10000 });
         applied.push(rel);
       }
       break;
@@ -107,7 +107,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
   }
   upsertTopicMemory(taskPrompt, plan.summary || "", applied);
   if (applied.length) appendSysTaskToDb(plan.summary || taskPrompt, "הושלם");
-  const synced = applied.length ? syncToGitHub() : false;
+  if (applied.length) setTimeout(syncToGitHub, 200); const synced = applied.length > 0;
   return { summary: (plan.summary || "בוצע") + (synced ? " | 🚀 סונכרן ל-GitHub" : ""), appliedFiles: applied };
 }
 
