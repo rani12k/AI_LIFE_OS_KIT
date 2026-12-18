@@ -1,0 +1,35 @@
+881:     var origEx = window.extractDirectSummary;
+882:     if (typeof origEx === 'function') {
+883:       window.extractDirectSummary = function(text, userQ) {
+884:         var clean = String(text || '').trim();
+885:         if (/(?:^|\n)\s*(?:1[\.\)]|[\*\-•])\s+/.test(clean)) {
+886:           return clean.split(/\n+/).map(function(l) { return l.length > 180 ? l.slice(0, 175) + '...' : l; }).join('\n');
+887:         }
+888:         return origEx.apply(this, arguments);
+889:       };
+890:     }
+891:   })();
+892: 
+893:   /* btnCopyRulesTop */
+894:   (function() {
+895:     function mountRulesBtn() {
+896:       var st = document.getElementById('connStatus');
+897:       if (st && st.parentNode && !document.getElementById('btnCopyRulesTop')) {
+898:         var b = document.createElement('button');
+899:         b.id = 'btnCopyRulesTop';
+900:         b.textContent = '📜 העתק חוקי פיתוח';
+901:         b.title = 'העתק את מתודולוגיית הפיתוח להדבקה בשיחת צ׳אט חדשה';
+902:         b.style.cssText = 'background:#1e293b;color:#fde047;border:1px solid #ca8a04;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
+903:         b.onclick = function() {
+904:           var promptSeed = "הנחיות עבודה מחייבות לפרויקט AI_LIFE_OS_KIT (G:\\האחסון שלי\\AI_LIFE_OS_KIT):\n1. אפס ניחושים (Fact-First Debug): לפני כל שינוי קוד, ייצא את הקוד הרלוונטי ל-ENGINE\\_TMP\\ והקפץ את התיקייה עם explorer.exe /select.\n2. שמירה על עברית: כתוב סקריפט Node.js לקובץ UTF-8 זמני ב-_TMP והרץ אותו (ללא צינור | node).\n3. ניהול משימות: רשום כל משימה ב-MY_DATA\\TASKS_DB.json (createdAt, completedAt, status).\n4. ספק פקודת # AI_OS_EXEC אחת קומפקטית ללא פיצול.";
+905:           navigator.clipboard.writeText(promptSeed);
+906:           b.textContent = '✅ הועתק ללוח!';
+907:           setTimeout(function(){ b.textContent = '📜 העתק חוקי פיתוח'; }, 2000);
+908:         };
+909:         st.parentNode.appendChild(b);
+910:       }
+911:     }
+912:     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountRulesBtn);
+913:     else mountRulesBtn();
+914:   })();
+915: 
