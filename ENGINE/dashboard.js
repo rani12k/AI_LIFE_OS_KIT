@@ -131,7 +131,7 @@ function renderBubbleContent(el, isLast) {
     sugHtml = `<div style="margin-top:12px;padding:10px 12px;background:#0f172a;border:1px dashed #3b82f6;border-radius:10px;"><div style="font-size:0.8rem;color:#60a5fa;font-weight:bold;margin-bottom:4px;">💡 הצעות להמשך שיחה (לחץ להפעלה):</div>${btns}</div>`;
   }
   if (fMode === 'hide' && isLast && sugText) {
-    body.innerHTML = baseRendered + sugHtml; return; body.innerHTML = baseRendered + `<div style="margin-top:10px;"><button onclick="revealLastSuggestions(this)" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px dashed #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💡 הצעות להמשך השיחה</button><div class="sug-box" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #334155;color:#cbd5e1;font-size:0.9rem;">${renderRichMarkdown(sugText)}</div></div>`;
+    body.innerHTML = baseRendered + `<div style="margin-top:10px;"><button onclick="revealLastSuggestions(this)" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px dashed #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💡 הצעות להמשך השיחה</button><div class="sug-box" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #334155;color:#cbd5e1;font-size:0.9rem;">${renderRichMarkdown(sugText)}</div></div>`;
   } else {
     body.innerHTML = baseRendered;
   }
@@ -703,6 +703,40 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
     });
   };
   window.handleChatPaste = function(e) {
+    var cd = e.clipboardData || (e.originalEvent && e.originalEvent.clipboardData);
+    if (!cd) return;
+    var items = cd.items || [];
+    var handled = false;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image/') === 0) {
+        e.preventDefault(); handled = true;
+        var f = items[i].getAsFile(); if (!f) continue;
+        var r = new FileReader();
+        r.onload = function(ev) { chatAttachments.push({ name: 'shot-' + Date.now() + '.png', dataUrl: ev.target.result }); window.renderChatAttachments(); };
+        r.readAsDataURL(f);
+      }
+    }
+    if (!handled && cd.files && cd.files.length) {
+      for (var j = 0; j < cd.files.length; j++) {
+        var file = cd.files[j];
+        if (file.type && file.type.indexOf('image/') === 0) {
+          e.preventDefault();
+          var r2 = new FileReader();
+          r2.onload = function(ev) { chatAttachments.push({ name: file.name || ('shot-' + Date.now() + '.png'), dataUrl: ev.target.result }); window.renderChatAttachments(); };
+          r2.readAsDataURL(file);
+        }
+      }
+    }
+  };
+  (function() {
+    function bindPaste() {
+      var ti = document.getElementById('taskInput');
+      if (ti && !ti.dataset.pasteBound) { ti.dataset.pasteBound = '1'; ti.addEventListener('paste', window.handleChatPaste); }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindPaste);
+    else bindPaste();
+  })();
+  window._unusedOldPaste = function(e) {
     var items = (e.clipboardData || (e.originalEvent && e.clipboardData)) ? (e.clipboardData || e.originalEvent.clipboardData).items : [];
     for (var i = 0; i < items.length; i++) {
       if (items[i].type && items[i].type.startsWith('image/')) {
