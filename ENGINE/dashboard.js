@@ -490,3 +490,51 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
       }
     }, 500);
   })();
+  /* enforceDefaultsAndButtonsV2 */
+  (function() {
+    var userChangedResp = false, userChangedF = false;
+    function applySavedDefaults() {
+      var rSel = document.getElementById('respMode');
+      var fSel = document.getElementById('followUpMode');
+      var defR = localStorage.getItem('lifeos_resp_mode') || 'short';
+      var defF = localStorage.getItem('lifeos_followup_mode') || 'show';
+      if (rSel && !userChangedResp && rSel.value !== defR) {
+        rSel.value = defR;
+        if (typeof syncModeUI === 'function') syncModeUI();
+      }
+      if (fSel && !userChangedF && fSel.value !== defF) {
+        fSel.value = defF;
+      }
+    }
+    document.addEventListener('change', function(e) {
+      if (e.target && e.target.id === 'respMode') userChangedResp = true;
+      if (e.target && e.target.id === 'followUpMode') {
+        userChangedF = true;
+        localStorage.setItem('lifeos_followup_mode', e.target.value);
+      }
+    });
+    setTimeout(applySavedDefaults, 100);
+    setTimeout(applySavedDefaults, 600);
+    setTimeout(applySavedDefaults, 1500);
+
+    setInterval(function() {
+      var links = document.querySelectorAll("#chatThread a[href^='followup://']");
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var txt = a.textContent.replace(/^👉\s*/, '').trim();
+        var btn = document.createElement('button');
+        btn.textContent = '💬 ' + txt;
+        btn.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin:5px 0;cursor:pointer;font-size:0.86rem;';
+        (function(qTxt) {
+          btn.onclick = function(e) {
+            e.preventDefault();
+            var inp = document.getElementById('taskInput');
+            if (inp) { inp.value = qTxt; if (typeof runTask === 'function') runTask(); }
+          };
+        })(txt);
+        var li = a.closest('li');
+        if (li) { li.style.listStyle = 'none'; li.innerHTML = ''; li.appendChild(btn); }
+        else { a.replaceWith(btn); }
+      }
+    }, 350);
+  })();
