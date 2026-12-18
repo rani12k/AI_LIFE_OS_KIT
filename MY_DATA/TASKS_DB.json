@@ -1282,5 +1282,12 @@
     "completedAt": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot"
+  },
+  {
+    "id": "TASK_1797632565966",
+    "title": "תיקון הצעות המשך כפולות וגנריות",
+    "status": "in_progress",
+    "createdAt": "2026-12-18T22:22:45.966Z",
+    "completedAt": null
   }
 ]

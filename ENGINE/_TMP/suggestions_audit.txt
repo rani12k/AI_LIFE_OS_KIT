@@ -1,0 +1,1143 @@
+=== ENGINE\DASHBOARD.html ===
+88:             </div>
+89:             <p id="paste-hint" style="color: #f59e0b; font-size: 0.85rem; margin-top: 6px; display: none;">
+90:                 הדפדפן חסם גישה אוטומטית ללוח. לחץ <b>Ctrl+V</b> (או הדבק בלחיצה ימנית) בתוך השדה.
+91:             </p>
+92:             <div class="wizard-actions" style="margin-top: 16px;">
+93:                 <button onclick="goStep(2)" class="btn btn-secondary">חזור</button>
+94:                 <button onclick="saveKey()" class="btn btn-success">✔ הפעל מערכת</button>
+95:             </div>
+96:         </div>
+97:     </div>
+98: 
+99:     <div id="main" class="hidden">
+100: <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;height:calc(100vh - 115px);min-height:460px;max-height:780px;margin-bottom:14px;"><div class="card" style="margin:0;display:flex;flex-direction:column;height:100%;overflow:hidden;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:1rem;">💬 שיחת AI חיה</h3><div style="display:flex;gap:5px;align-items:center;"><select id="respMode" onchange="refreshChatModes()" style="padding:3px 7px;border-radius:6px;background:#0f172a;color:#93c5fd;border:1px solid #3b82f6;font-size:0.78rem;"><option value="normal">📄 רגיל</option><option value="short">🎯 תמצית</option><option value="detail">📚 פירוט</option><option value="tldr_full">⚡ משולב</option></select><button onclick="setDefaultRespMode(this)" class="btn btn-secondary" style="padding:3px 7px;font-size:0.76rem;width:auto;margin:0;">📌</button><select id="followUpMode" onchange="setFollowUpPref()" style="padding:3px 7px;border-radius:6px;background:#0f172a;color:#cbd5e1;border:1px solid #475569;font-size:0.78rem;"><option value="hide" selected>🚫 ללא הצעות</option><option value="show">💬 עם הצעות</option></select><button onclick="copyResult(this)" class="btn btn-secondary" style="padding:3px 8px;font-size:0.76rem;width:auto;margin:0;">📋</button><button onclick="clearChat(this)" class="btn btn-secondary" style="padding:3px 8px;font-size:0.76rem;width:auto;margin:0;border-color:#ef4444;color:#fca5a5;">🗑️</button></div></div><div id="chatThread" style="flex:1;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;"><div style="color:#64748b;text-align:center;margin:auto;font-size:0.9rem;">התחל שיחה למטה — כל ההודעות נשמרות ברצף.</div></div><div id="taskStatus" style="display:none;"></div><div id="chatAttachmentsPreview" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div><div style="display:flex;gap:8px;align-items:stretch;"><input type="file" id="chatFileInput" multiple style="display:none;" onchange="handleChatFiles(this.files)"><button type="button" onclick="document.getElementById('chatFileInput').click()" title="צרף קובץ או תמונה" class="btn btn-secondary" style="width:auto;padding:0 12px;font-size:1rem;margin:0;">📎</button><textarea id="taskInput" onpaste="handleChatPaste(event)" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runTask();}" placeholder="כתוב הודעה ל-AI..." style="flex:1;height:46px;min-height:46px;padding:8px 10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;margin:0;font-size:0.92rem;"></textarea><button onclick="runTask()" class="btn btn-success" style="width:auto;padding:0 18px;font-size:0.92rem;margin:0;">✨ שלח</button></div></div><div class="card" style="margin:0;display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #3b82f6;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;"><h3 style="margin:0;font-size:1rem;color:#93c5fd;">🛠️ סוכן פיתוח ועיצוב (Dev Agent)</h3><div style="display:flex;gap:6px;align-items:center;"><span style="font-size:0.72rem;background:#1e3a8a;color:#93c5fd;padding:2px 8px;border-radius:99px;">אוטונומי + GitHub</span><button onclick="clearDevChat()" class="btn btn-secondary" style="width:auto;padding:3px 8px;font-size:0.76rem;margin:0;border-color:#ef4444;color:#fca5a5;">🗑️</button></div></div><div id="devChatThread" style="flex:1;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;"><div style="color:#64748b;text-align:center;margin:auto;font-size:0.88rem;">תאר שינוי עיצוב/קוד, צרף קובץ (📎) או הדבק צילום מסך (Ctrl+V).</div></div><div id="devAttachmentsPreview" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div><div style="display:flex;gap:6px;align-items:stretch;"><input type="file" id="devFileInput" multiple accept="image/*,.js,.html,.css,.json,.md,.txt" onchange="handleDevFiles(this.files);this.value='';" style="display:none;"><button onclick="document.getElementById('devFileInput').click()" title="צרף קובץ או צילום מסך" class="btn btn-secondary" style="width:auto;padding:0 11px;font-size:1.05rem;margin:0;border-color:#3b82f6;color:#93c5fd;">📎</button><textarea id="devPromptInput" rows="2" onpaste="handleDevPaste(event)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendDevChat();}" placeholder="הוראת פיתוח/עיצוב או צילום מסך (Ctrl+V)..." style="flex:1;height:46px;min-height:46px;padding:8px 10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #3b82f6;margin:0;font-size:0.9rem;"></textarea><button id="btnDevSend" onclick="sendDevChat()" class="btn btn-primary" style="width:auto;padding:0 16px;font-size:0.9rem;margin:0;">⚡ בצע</button></div></div></div>
+101: <div class="card">
+102:             <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleCardSection('provPanel',this)">
+103:                 <h3 style="margin:0;">🔌 טבלת כלים, אחסון ומודלים מחוברים</h3>
+104:                 <button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button>
+105:             </div>
+106:             <div id="provPanel" style="display:none; margin-top:14px;">
+107:             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+108:   <h3 style="margin:0;display:none;">🔌 טבלת כלים, אחסון ומודלים מחוברים</h3>
+109:   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+110:     <select id="provViewMode" onchange="loadProviders()" style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;">
+111:       <option value="group" selected>📂 קבץ לפי סוג (ברירת מחדל)</option>
+112:       <option value="priority">⚡ סדר הפעלה מועדף (Priority)</option>
+113:       <option value="name">🔤 מיין לפי שם</option>
+114:     </select>
+115:     <select id="provFilterStatus" onchange="loadProviders()" style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;">
+116:       <option value="all">כל הסטטוסים</option>
+117:       <option value="active">🟢 מחוברים בלבד</option>
+118:       <option value="disabled">⏸️ מושבתים בלבד</option>
+119:     </select>
+120:     <input id="provSearch" oninput="loadProviders()" placeholder="🔍 סנן כלי..." style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;width:150px;">
+121:     <button id="btnTestAll" onclick="testAllProviders(this)" class="btn btn-secondary" style="padding:6px 12px;font-size:0.85rem;border-color:#10b981;color:#34d399;width:auto;white-space:nowrap;">🔍 בדוק הכל במקביל</button>
+122:   </div>
+123: </div>
+124:             <div style="overflow-x:auto;">
+
+=== ENGINE\dashboard.js ===
+6:   btn.style.borderColor = active === '1' ? '#10b981' : '#475569';
+7:   btn.style.color = active === '1' ? '#ecfdf5' : '#94a3b8';
+8: }
+9: function isFuHiddenValue(val) {
+10:   if (val === null || val === undefined) return true;
+11:   const v = String(val).trim().toLowerCase();
+12:   return v === 'hide' || v === 'off' || v === 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+13: }
+14: 
+15: function ensureFollowUps(rawText, userPrompt) {
+16:   if (!rawText) return rawText;
+17:   let txt = String(rawText).trim();
+18:   if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+19:   const tailMatch = txt.match(/\n\n((?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|איזה כיוון|תרצה לבדוק|אפשר גם)[\s\S]+)$/);
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+---
+13: }
+14: 
+15: function ensureFollowUps(rawText, userPrompt) {
+16:   if (!rawText) return rawText;
+17:   let txt = String(rawText).trim();
+18:   if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+19:   const tailMatch = txt.match(/\n\n((?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|איזה כיוון|תרצה לבדוק|אפשר גם)[\s\S]+)$/);
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+---
+17:   let txt = String(rawText).trim();
+18:   if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+19:   const tailMatch = txt.match(/\n\n((?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|איזה כיוון|תרצה לבדוק|אפשר גם)[\s\S]+)$/);
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+---
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+---
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+---
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+---
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+---
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+---
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+81:   localStorage.setItem('lifeos_followup_mode', val);
+82:   refreshChatModes();
+83: }
+84: function revealLastSuggestions(btn) {
+85:   const box = btn.parentElement.querySelector('.sug-box');
+86:   if (box) { box.style.display = 'block'; btn.remove(); }
+87: }
+88: function extractDirectSummary(text, userQ = '') {
+89:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+90:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+91:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+92:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+93:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+---
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+81:   localStorage.setItem('lifeos_followup_mode', val);
+82:   refreshChatModes();
+83: }
+84: function revealLastSuggestions(btn) {
+85:   const box = btn.parentElement.querySelector('.sug-box');
+86:   if (box) { box.style.display = 'block'; btn.remove(); }
+87: }
+88: function extractDirectSummary(text, userQ = '') {
+89:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+90:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+91:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+92:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+93:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+94:   const alertSent = sents.slice(count).find(s => /אזהר|התרא|סכנ|חירום|חשש/.test(s));
+95:   return alertSent ? (core + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+96: }
+---
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+81:   localStorage.setItem('lifeos_followup_mode', val);
+82:   refreshChatModes();
+83: }
+84: function revealLastSuggestions(btn) {
+85:   const box = btn.parentElement.querySelector('.sug-box');
+86:   if (box) { box.style.display = 'block'; btn.remove(); }
+87: }
+88: function extractDirectSummary(text, userQ = '') {
+89:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+90:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+91:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+92:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+93:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+94:   const alertSent = sents.slice(count).find(s => /אזהר|התרא|סכנ|חירום|חשש/.test(s));
+95:   return alertSent ? (core + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+96: }
+97: const MODE_LABELS = { normal: '📄 רגיל', short: '🎯 תמצית', detail: '📚 פירוט', tldr_full: '⚡ תמצית + פירוט' };
+98: function syncModeUI() {
+99:   const sel = document.getElementById('respMode');
+100:   const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
+101:   if (!sel) return;
+---
+212:   chatHistory.push({ role: 'user', text: prompt });
+213:   const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
+214:   try {
+215:     const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt })).json();
+216:     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
+217:     const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const modeText = (typeof applyResponseMode === 'function') ? applyResponseMode(baseText, prompt) : baseText; const rawClean = ensureFollowUps(modeText, prompt); const cleanOut = rawClean;
+218:     document.getElementById('taskStatus').innerText = cleanOut;
+219:     if (aiBubble) {
+220:       aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);
+221:       const rawSelectVal = document.getElementById('followUpMode')?.value; const defaultFuMode = isFuHiddenValue(rawSelectVal) ? 'hide' : 'show';
+222:       aiBubble.dataset.fuMode = defaultFuMode;
+223:       const fuLabel = (defaultFuMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+224:       const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
+225:       aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
+226:       aiBubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(rawClean, defaultFuMode);
+227:     }
+228:     chatHistory.push({ role: 'ai', text: rawClean });
+229:     document.getElementById('chatThread').scrollTop = document.getElementById('chatThread').scrollHeight;
+230:     loadRuns(); document.getElementById('taskInput')?.focus();
+231:   } catch (e) { if (aiBubble) aiBubble.querySelector('.bubble-body').innerText = '❌ שגיאה: ' + e.message; }
+232: }
+233: function getToolUrl(t) { const n = (t.name || '').toLowerCase(); if (n.includes('gemini') && !n.includes('cli') && !n.includes('studio')) return 'https://' + 'gemini.' + 'google.com'; if (n.includes('studio')) return 'https://' + 'aistudio.' + 'google.com'; if (n.includes('chatgpt') || n.includes('openai')) return 'https://' + 'chatgpt.com'; if (n.includes('claude')) return 'https://' + 'claude.ai'; if (n.includes('groq')) return 'https://' + 'console.' + 'groq.com'; if (n.includes('openrouter')) return 'https://' + 'openrouter.ai'; if (n.includes('github')) return 'https://' + 'github.com'; if (n.includes('drive')) return 'https://' + 'drive.' + 'google.com'; if (n.includes('node')) return 'http://localhost:3456/'; return ''; }
+234: async function moveProvider(index, dir) { await apiPost('/api/providers/move', { index, dir }); loadProviders(); }
+235: async function toggleProvider(id) { await apiPost('/api/providers/toggle', { id }); loadProviders(); }
+236: async function disconnectProvider(id, name) { if (!confirm('לנתק ולהסיר את ' + name + '?')) return; await apiPost('/api/providers/disconnect', { id }); loadProviders(); checkKey(); }
+237: async function testProvider(id, btn) { const badge = document.getElementById('badge-' + id); if (btn) { btn.innerText = '⏳'; btn.disabled = true; } if (badge) { badge.innerText = '⏳'; badge.style.color = '#93c5fd'; } try { const d = await (await apiPost('/api/providers/test', { id })).json(); if (badge) { badge.innerText = d.ok ? `✅ ${(d.ms/1000).toFixed(1)}s` : '❌ נכשל'; badge.style.color = d.ok ? '#10b981' : '#f87171'; badge.title = d.ok ? (d.msg || 'חיבור תקין') : (d.error || 'שגיאת חיבור'); } } catch { if (badge) { badge.innerText = '❌'; badge.style.color = '#f87171'; } } if (btn) { btn.innerText = '🔍'; btn.disabled = false; } }
+238: async function testAllProviders(btn) { if (btn) { btn.innerText = '⏳ בודק...'; btn.disabled = true; } await Promise.all([...document.querySelectorAll('.btn-test-single')].map(b => testProvider(b.dataset.id, b))); if (btn) { btn.innerText = '🔍 בדוק הכל במקביל'; btn.disabled = false; } }
+239: 
+240: function renderProviderRow(t, priIdx, totalLen, allowReorder) {
+241:   const isOff = t.status && t.status.includes('מושבת'), url = getToolUrl(t);
+242:   const nameHtml = url ? `<a href="${url}" target="_blank" style="color:#60a5fa;text-decoration:none;border-bottom:1px dashed #60a5fa;">${t.name} ↗</a>` : t.name;
+243:   const dragAttrs = allowReorder ? `draggable="true" ondragstart="dragIdx=${priIdx};this.style.opacity='0.4'" ondragend="this.style.opacity='1'" ondragover="event.preventDefault()" ondrop="if(dragIdx>=0&&dragIdx!==${priIdx}){apiPost('/api/providers/reorder',{from:dragIdx,to:${priIdx}}).then(loadProviders);}"` : '';
+244:   const moveBtns = allowReorder ? `<button onclick="moveProvider(${priIdx},'up')" ${priIdx===0?'disabled':''} title="העלה עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:2px;">⬆️</button><button onclick="moveProvider(${priIdx},'down')" ${priIdx===totalLen-1?'disabled':''} title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>` : '';
+245:   return `<tr ${dragAttrs} style="border-bottom:1px solid #334155;cursor:${allowReorder?'grab':'default'};opacity:${isOff ? '0.55' : '1'};">` +
+246:     `<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">${allowReorder?'⋮⋮ ':''}#${priIdx+1} <span style="color:#64748b;font-size:0.75rem;">(${t.id})</span></td>` +
+247:     `<td style="font-weight:bold;">${nameHtml}</td>` +
+248:     `<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">${t.category}</span></td>` +
+---
+825:   (function() {
+826:     window.toggleBubbleSuggestions = function(btn) {
+827:       var bubble = btn.closest('[data-raw]') || btn.parentElement;
+828:       if (!bubble) return;
+829:       var box = bubble.querySelector('.controlled-sug-box');
+830:       if (box) {
+831:         var isHidden = box.style.display === 'none';
+832:         box.style.display = isHidden ? 'block' : 'none';
+833:         btn.textContent = isHidden ? '🙈 הסתר הצעות' : '💬 כלול הצעת המשך';
+834:         return;
+835:       }
+836:       var q = decodeURIComponent(bubble.dataset.q || '').replace(/[?؟!.,]+$/g, '').trim();
+837:       var s1 = q ? 'הרחב עוד בנושא: ' + q : 'הרחב עוד על הנושא';
+838:       var s2 = q ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + q : 'הצג נקודות מפתח נוספות';
+839:       var s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+840:       var div = document.createElement('div');
+841:       div.className = 'controlled-sug-box';
+842:       div.style.cssText = 'margin-top:10px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;';
+843:       div.innerHTML = '<div style="font-size:0.8rem;color:#93c5fd;font-weight:bold;margin-bottom:4px;">💡 הצעות המשך (לחץ להמשך שיחה)</div>' +
+844:         [s1, s2, s3].map(function(s) {
+845:           return '<button onclick="var i=document.getElementById(\'taskInput\');if(i){i.value=this.dataset.q;if(typeof runTask===\'function\')runTask();}" data-q="' + s.replace(/"/g, '&quot;') + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;">💬 ' + s + '</button>';
+846:         }).join('');
+847:       bubble.appendChild(div);
+848:       btn.textContent = '🙈 הסתר הצעות';
+849:     };
+850: 
+851:     function syncAllBubblesFollowUpMode() {
+852:       var mode = (document.getElementById('followUpMode') && document.getElementById('followUpMode').value) || localStorage.getItem('lifeos_followup_mode') || 'hide';
+853:       var btns = document.querySelectorAll('#chatThread button');
+854:       for (var i = 0; i < btns.length; i++) {
+855:         if ((btns[i].textContent || '').indexOf('הצעת המשך') !== -1 || (btns[i].textContent || '').indexOf('הסתר הצעות') !== -1) {
+856:           btns[i].onclick = function(e) { e.preventDefault(); window.toggleBubbleSuggestions(this); };
+857:           var bubble = btns[i].closest('[data-raw]') || btns[i].parentElement;
+858:           var box = bubble ? bubble.querySelector('.controlled-sug-box') : null;
+859:           if (mode === 'show') {
+860:             if (!box) window.toggleBubbleSuggestions(btns[i]);
+861:             else box.style.display = 'block';
+---
+831:         var isHidden = box.style.display === 'none';
+832:         box.style.display = isHidden ? 'block' : 'none';
+833:         btn.textContent = isHidden ? '🙈 הסתר הצעות' : '💬 כלול הצעת המשך';
+834:         return;
+835:       }
+836:       var q = decodeURIComponent(bubble.dataset.q || '').replace(/[?؟!.,]+$/g, '').trim();
+837:       var s1 = q ? 'הרחב עוד בנושא: ' + q : 'הרחב עוד על הנושא';
+838:       var s2 = q ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + q : 'הצג נקודות מפתח נוספות';
+839:       var s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+840:       var div = document.createElement('div');
+841:       div.className = 'controlled-sug-box';
+842:       div.style.cssText = 'margin-top:10px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;';
+843:       div.innerHTML = '<div style="font-size:0.8rem;color:#93c5fd;font-weight:bold;margin-bottom:4px;">💡 הצעות המשך (לחץ להמשך שיחה)</div>' +
+844:         [s1, s2, s3].map(function(s) {
+845:           return '<button onclick="var i=document.getElementById(\'taskInput\');if(i){i.value=this.dataset.q;if(typeof runTask===\'function\')runTask();}" data-q="' + s.replace(/"/g, '&quot;') + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;">💬 ' + s + '</button>';
+846:         }).join('');
+847:       bubble.appendChild(div);
+848:       btn.textContent = '🙈 הסתר הצעות';
+849:     };
+850: 
+851:     function syncAllBubblesFollowUpMode() {
+852:       var mode = (document.getElementById('followUpMode') && document.getElementById('followUpMode').value) || localStorage.getItem('lifeos_followup_mode') || 'hide';
+853:       var btns = document.querySelectorAll('#chatThread button');
+854:       for (var i = 0; i < btns.length; i++) {
+855:         if ((btns[i].textContent || '').indexOf('הצעת המשך') !== -1 || (btns[i].textContent || '').indexOf('הסתר הצעות') !== -1) {
+856:           btns[i].onclick = function(e) { e.preventDefault(); window.toggleBubbleSuggestions(this); };
+857:           var bubble = btns[i].closest('[data-raw]') || btns[i].parentElement;
+858:           var box = bubble ? bubble.querySelector('.controlled-sug-box') : null;
+859:           if (mode === 'show') {
+860:             if (!box) window.toggleBubbleSuggestions(btns[i]);
+861:             else box.style.display = 'block';
+862:             btns[i].style.display = 'none';
+863:           } else {
+864:             if (box) box.style.display = 'none';
+865:             btns[i].style.display = 'inline-block';
+866:             btns[i].textContent = '💬 כלול הצעת המשך';
+867:           }
+
+=== ENGINE\.backup\dashboard.js ===
+6:   btn.style.borderColor = active === '1' ? '#10b981' : '#475569';
+7:   btn.style.color = active === '1' ? '#ecfdf5' : '#94a3b8';
+8: }
+9: function isFuHiddenValue(val) {
+10:   if (val === null || val === undefined) return true;
+11:   const v = String(val).trim().toLowerCase();
+12:   return v === 'hide' || v === 'off' || v === 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+13: }
+14: 
+15: function ensureFollowUps(rawText, userPrompt) {
+16:   if (!rawText) return rawText;
+17:   let txt = String(rawText).trim();
+18:   if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+19:   const tailMatch = txt.match(/\n\n((?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|איזה כיוון|תרצה לבדוק|אפשר גם)[\s\S]+)$/);
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+---
+13: }
+14: 
+15: function ensureFollowUps(rawText, userPrompt) {
+16:   if (!rawText) return rawText;
+17:   let txt = String(rawText).trim();
+18:   if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+19:   const tailMatch = txt.match(/\n\n((?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|איזה כיוון|תרצה לבדוק|אפשר גם)[\s\S]+)$/);
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+---
+17:   let txt = String(rawText).trim();
+18:   if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+19:   const tailMatch = txt.match(/\n\n((?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|איזה כיוון|תרצה לבדוק|אפשר גם)[\s\S]+)$/);
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+---
+20:   if (tailMatch) {
+21:     const mainBody = txt.slice(0, tailMatch.index).trim();
+22:     const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+23:     if (tailLines.length) {
+24:       const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+25:       return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+26:     }
+27:   }
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+---
+28:   const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+29:   const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+30:   const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+31:   const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+32:   const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+33:   if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+34:   return txt + block;
+35: }
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+---
+36: 
+37: ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+38: function splitFollowUps(text) {
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+---
+39:   const rawStr = String(text || '');
+40:   const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+41:   if (idxBlock >= 0) {
+42:     return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+43:   }
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+---
+44:   return _legacySplitFollowUps(rawStr);
+45: }
+46: function _legacySplitFollowUps(text) {
+47:   const lines = (text || '').split('\n\n');
+48:   const main = [], suggestions = [];
+49:   lines.forEach(l => {
+50:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+51:       suggestions.push(l.trim());
+52:     } else {
+53:       main.push(l);
+54:     }
+55:   });
+56:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+---
+57: }
+58: function setFollowUpPref() {
+59:   const val = document.getElementById('followUpMode')?.value || 'hide';
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+81:   localStorage.setItem('lifeos_followup_mode', val);
+82:   refreshChatModes();
+83: }
+84: function revealLastSuggestions(btn) {
+85:   const box = btn.parentElement.querySelector('.sug-box');
+86:   if (box) { box.style.display = 'block'; btn.remove(); }
+87: }
+88: function extractDirectSummary(text, userQ = '') {
+89:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+90:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+91:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+92:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+93:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+---
+60:   localStorage.setItem('lifeos_followup_mode', val);
+61:   refreshChatModes();
+62: }
+63: function revealLastSuggestions(btn) {
+64:   const box = btn.parentElement.querySelector('.sug-box');
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+81:   localStorage.setItem('lifeos_followup_mode', val);
+82:   refreshChatModes();
+83: }
+84: function revealLastSuggestions(btn) {
+85:   const box = btn.parentElement.querySelector('.sug-box');
+86:   if (box) { box.style.display = 'block'; btn.remove(); }
+87: }
+88: function extractDirectSummary(text, userQ = '') {
+89:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+90:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+91:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+92:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+93:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+94:   const alertSent = sents.slice(count).find(s => /אזהר|התרא|סכנ|חירום|חשש/.test(s));
+95:   return alertSent ? (core + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+96: }
+---
+65:   if (box) { box.style.display = 'block'; btn.remove(); }
+66: }
+67: function splitFollowUps(text) {
+68:   const lines = (text || '').split('\n\n');
+69:   const main = [], suggestions = [];
+70:   lines.forEach(l => {
+71:     if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+72:       suggestions.push(l.trim());
+73:     } else {
+74:       main.push(l);
+75:     }
+76:   });
+77:   return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+78: }
+79: function setFollowUpPref() {
+80:   const val = document.getElementById('followUpMode')?.value || 'hide';
+81:   localStorage.setItem('lifeos_followup_mode', val);
+82:   refreshChatModes();
+83: }
+84: function revealLastSuggestions(btn) {
+85:   const box = btn.parentElement.querySelector('.sug-box');
+86:   if (box) { box.style.display = 'block'; btn.remove(); }
+87: }
+88: function extractDirectSummary(text, userQ = '') {
+89:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+90:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+91:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+92:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+93:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+94:   const alertSent = sents.slice(count).find(s => /אזהר|התרא|סכנ|חירום|חשש/.test(s));
+95:   return alertSent ? (core + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+96: }
+97: const MODE_LABELS = { normal: '📄 רגיל', short: '🎯 תמצית', detail: '📚 פירוט', tldr_full: '⚡ תמצית + פירוט' };
+98: function syncModeUI() {
+99:   const sel = document.getElementById('respMode');
+100:   const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
+101:   if (!sel) return;
+---
+212:   chatHistory.push({ role: 'user', text: prompt });
+213:   const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
+214:   try {
+215:     const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt })).json();
+216:     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
+217:     const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const modeText = (typeof applyResponseMode === 'function') ? applyResponseMode(baseText, prompt) : baseText; const rawClean = ensureFollowUps(modeText, prompt); const cleanOut = rawClean;
+218:     document.getElementById('taskStatus').innerText = cleanOut;
+219:     if (aiBubble) {
+220:       aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);
+221:       const rawSelectVal = document.getElementById('followUpMode')?.value; const defaultFuMode = isFuHiddenValue(rawSelectVal) ? 'hide' : 'show';
+222:       aiBubble.dataset.fuMode = defaultFuMode;
+223:       const fuLabel = (defaultFuMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+224:       const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
+225:       aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
+226:       aiBubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(rawClean, defaultFuMode);
+227:     }
+228:     chatHistory.push({ role: 'ai', text: rawClean });
+229:     document.getElementById('chatThread').scrollTop = document.getElementById('chatThread').scrollHeight;
+230:     loadRuns(); document.getElementById('taskInput')?.focus();
+231:   } catch (e) { if (aiBubble) aiBubble.querySelector('.bubble-body').innerText = '❌ שגיאה: ' + e.message; }
+232: }
+233: function getToolUrl(t) { const n = (t.name || '').toLowerCase(); if (n.includes('gemini') && !n.includes('cli') && !n.includes('studio')) return 'https://' + 'gemini.' + 'google.com'; if (n.includes('studio')) return 'https://' + 'aistudio.' + 'google.com'; if (n.includes('chatgpt') || n.includes('openai')) return 'https://' + 'chatgpt.com'; if (n.includes('claude')) return 'https://' + 'claude.ai'; if (n.includes('groq')) return 'https://' + 'console.' + 'groq.com'; if (n.includes('openrouter')) return 'https://' + 'openrouter.ai'; if (n.includes('github')) return 'https://' + 'github.com'; if (n.includes('drive')) return 'https://' + 'drive.' + 'google.com'; if (n.includes('node')) return 'http://localhost:3456/'; return ''; }
+234: async function moveProvider(index, dir) { await apiPost('/api/providers/move', { index, dir }); loadProviders(); }
+235: async function toggleProvider(id) { await apiPost('/api/providers/toggle', { id }); loadProviders(); }
+236: async function disconnectProvider(id, name) { if (!confirm('לנתק ולהסיר את ' + name + '?')) return; await apiPost('/api/providers/disconnect', { id }); loadProviders(); checkKey(); }
+237: async function testProvider(id, btn) { const badge = document.getElementById('badge-' + id); if (btn) { btn.innerText = '⏳'; btn.disabled = true; } if (badge) { badge.innerText = '⏳'; badge.style.color = '#93c5fd'; } try { const d = await (await apiPost('/api/providers/test', { id })).json(); if (badge) { badge.innerText = d.ok ? `✅ ${(d.ms/1000).toFixed(1)}s` : '❌ נכשל'; badge.style.color = d.ok ? '#10b981' : '#f87171'; badge.title = d.ok ? (d.msg || 'חיבור תקין') : (d.error || 'שגיאת חיבור'); } } catch { if (badge) { badge.innerText = '❌'; badge.style.color = '#f87171'; } } if (btn) { btn.innerText = '🔍'; btn.disabled = false; } }
+238: async function testAllProviders(btn) { if (btn) { btn.innerText = '⏳ בודק...'; btn.disabled = true; } await Promise.all([...document.querySelectorAll('.btn-test-single')].map(b => testProvider(b.dataset.id, b))); if (btn) { btn.innerText = '🔍 בדוק הכל במקביל'; btn.disabled = false; } }
+239: 
+240: function renderProviderRow(t, priIdx, totalLen, allowReorder) {
+241:   const isOff = t.status && t.status.includes('מושבת'), url = getToolUrl(t);
+242:   const nameHtml = url ? `<a href="${url}" target="_blank" style="color:#60a5fa;text-decoration:none;border-bottom:1px dashed #60a5fa;">${t.name} ↗</a>` : t.name;
+243:   const dragAttrs = allowReorder ? `draggable="true" ondragstart="dragIdx=${priIdx};this.style.opacity='0.4'" ondragend="this.style.opacity='1'" ondragover="event.preventDefault()" ondrop="if(dragIdx>=0&&dragIdx!==${priIdx}){apiPost('/api/providers/reorder',{from:dragIdx,to:${priIdx}}).then(loadProviders);}"` : '';
+244:   const moveBtns = allowReorder ? `<button onclick="moveProvider(${priIdx},'up')" ${priIdx===0?'disabled':''} title="העלה עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:2px;">⬆️</button><button onclick="moveProvider(${priIdx},'down')" ${priIdx===totalLen-1?'disabled':''} title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>` : '';
+245:   return `<tr ${dragAttrs} style="border-bottom:1px solid #334155;cursor:${allowReorder?'grab':'default'};opacity:${isOff ? '0.55' : '1'};">` +
+246:     `<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">${allowReorder?'⋮⋮ ':''}#${priIdx+1} <span style="color:#64748b;font-size:0.75rem;">(${t.id})</span></td>` +
+247:     `<td style="font-weight:bold;">${nameHtml}</td>` +
+248:     `<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">${t.category}</span></td>` +
+---
+825:   (function() {
+826:     window.toggleBubbleSuggestions = function(btn) {
+827:       var bubble = btn.closest('[data-raw]') || btn.parentElement;
+828:       if (!bubble) return;
+829:       var box = bubble.querySelector('.controlled-sug-box');
+830:       if (box) {
+831:         var isHidden = box.style.display === 'none';
+832:         box.style.display = isHidden ? 'block' : 'none';
+833:         btn.textContent = isHidden ? '🙈 הסתר הצעות' : '💬 כלול הצעת המשך';
+834:         return;
+835:       }
+836:       var q = decodeURIComponent(bubble.dataset.q || '').replace(/[?؟!.,]+$/g, '').trim();
+837:       var s1 = q ? 'הרחב עוד בנושא: ' + q : 'הרחב עוד על הנושא';
+838:       var s2 = q ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + q : 'הצג נקודות מפתח נוספות';
+839:       var s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+840:       var div = document.createElement('div');
+841:       div.className = 'controlled-sug-box';
+842:       div.style.cssText = 'margin-top:10px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;';
+843:       div.innerHTML = '<div style="font-size:0.8rem;color:#93c5fd;font-weight:bold;margin-bottom:4px;">💡 הצעות המשך (לחץ להמשך שיחה)</div>' +
+844:         [s1, s2, s3].map(function(s) {
+845:           return '<button onclick="var i=document.getElementById(\'taskInput\');if(i){i.value=this.dataset.q;if(typeof runTask===\'function\')runTask();}" data-q="' + s.replace(/"/g, '&quot;') + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;">💬 ' + s + '</button>';
+846:         }).join('');
+847:       bubble.appendChild(div);
+848:       btn.textContent = '🙈 הסתר הצעות';
+849:     };
+850: 
+851:     function syncAllBubblesFollowUpMode() {
+852:       var mode = (document.getElementById('followUpMode') && document.getElementById('followUpMode').value) || localStorage.getItem('lifeos_followup_mode') || 'hide';
+853:       var btns = document.querySelectorAll('#chatThread button');
+854:       for (var i = 0; i < btns.length; i++) {
+855:         if ((btns[i].textContent || '').indexOf('הצעת המשך') !== -1 || (btns[i].textContent || '').indexOf('הסתר הצעות') !== -1) {
+856:           btns[i].onclick = function(e) { e.preventDefault(); window.toggleBubbleSuggestions(this); };
+857:           var bubble = btns[i].closest('[data-raw]') || btns[i].parentElement;
+858:           var box = bubble ? bubble.querySelector('.controlled-sug-box') : null;
+859:           if (mode === 'show') {
+860:             if (!box) window.toggleBubbleSuggestions(btns[i]);
+861:             else box.style.display = 'block';
+---
+831:         var isHidden = box.style.display === 'none';
+832:         box.style.display = isHidden ? 'block' : 'none';
+833:         btn.textContent = isHidden ? '🙈 הסתר הצעות' : '💬 כלול הצעת המשך';
+834:         return;
+835:       }
+836:       var q = decodeURIComponent(bubble.dataset.q || '').replace(/[?؟!.,]+$/g, '').trim();
+837:       var s1 = q ? 'הרחב עוד בנושא: ' + q : 'הרחב עוד על הנושא';
+838:       var s2 = q ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + q : 'הצג נקודות מפתח נוספות';
+839:       var s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+840:       var div = document.createElement('div');
+841:       div.className = 'controlled-sug-box';
+842:       div.style.cssText = 'margin-top:10px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;';
+843:       div.innerHTML = '<div style="font-size:0.8rem;color:#93c5fd;font-weight:bold;margin-bottom:4px;">💡 הצעות המשך (לחץ להמשך שיחה)</div>' +
+844:         [s1, s2, s3].map(function(s) {
+845:           return '<button onclick="var i=document.getElementById(\'taskInput\');if(i){i.value=this.dataset.q;if(typeof runTask===\'function\')runTask();}" data-q="' + s.replace(/"/g, '&quot;') + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;">💬 ' + s + '</button>';
+846:         }).join('');
+847:       bubble.appendChild(div);
+848:       btn.textContent = '🙈 הסתר הצעות';
+849:     };
+850: 
+851:     function syncAllBubblesFollowUpMode() {
+852:       var mode = (document.getElementById('followUpMode') && document.getElementById('followUpMode').value) || localStorage.getItem('lifeos_followup_mode') || 'hide';
+853:       var btns = document.querySelectorAll('#chatThread button');
+854:       for (var i = 0; i < btns.length; i++) {
+855:         if ((btns[i].textContent || '').indexOf('הצעת המשך') !== -1 || (btns[i].textContent || '').indexOf('הסתר הצעות') !== -1) {
+856:           btns[i].onclick = function(e) { e.preventDefault(); window.toggleBubbleSuggestions(this); };
+857:           var bubble = btns[i].closest('[data-raw]') || btns[i].parentElement;
+858:           var box = bubble ? bubble.querySelector('.controlled-sug-box') : null;
+859:           if (mode === 'show') {
+860:             if (!box) window.toggleBubbleSuggestions(btns[i]);
+861:             else box.style.display = 'block';
+862:             btns[i].style.display = 'none';
+863:           } else {
+864:             if (box) box.style.display = 'none';
+865:             btns[i].style.display = 'inline-block';
+866:             btns[i].textContent = '💬 כלול הצעת המשך';
+867:           }
+
+=== ENGINE\.backup\DASHBOARD.html ===
+88:             </div>
+89:             <p id="paste-hint" style="color: #f59e0b; font-size: 0.85rem; margin-top: 6px; display: none;">
+90:                 הדפדפן חסם גישה אוטומטית ללוח. לחץ <b>Ctrl+V</b> (או הדבק בלחיצה ימנית) בתוך השדה.
+91:             </p>
+92:             <div class="wizard-actions" style="margin-top: 16px;">
+93:                 <button onclick="goStep(2)" class="btn btn-secondary">חזור</button>
+94:                 <button onclick="saveKey()" class="btn btn-success">✔ הפעל מערכת</button>
+95:             </div>
+96:         </div>
+97:     </div>
+98: 
+99:     <div id="main" class="hidden">
+100: <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;height:calc(100vh - 115px);min-height:460px;max-height:780px;margin-bottom:14px;"><div class="card" style="margin:0;display:flex;flex-direction:column;height:100%;overflow:hidden;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:1rem;">💬 שיחת AI חיה</h3><div style="display:flex;gap:5px;align-items:center;"><select id="respMode" onchange="refreshChatModes()" style="padding:3px 7px;border-radius:6px;background:#0f172a;color:#93c5fd;border:1px solid #3b82f6;font-size:0.78rem;"><option value="normal">📄 רגיל</option><option value="short">🎯 תמצית</option><option value="detail">📚 פירוט</option><option value="tldr_full">⚡ משולב</option></select><button onclick="setDefaultRespMode(this)" class="btn btn-secondary" style="padding:3px 7px;font-size:0.76rem;width:auto;margin:0;">📌</button><select id="followUpMode" onchange="setFollowUpPref()" style="padding:3px 7px;border-radius:6px;background:#0f172a;color:#cbd5e1;border:1px solid #475569;font-size:0.78rem;"><option value="hide" selected>🚫 ללא הצעות</option><option value="show">💬 עם הצעות</option></select><button onclick="copyResult(this)" class="btn btn-secondary" style="padding:3px 8px;font-size:0.76rem;width:auto;margin:0;">📋</button><button onclick="clearChat(this)" class="btn btn-secondary" style="padding:3px 8px;font-size:0.76rem;width:auto;margin:0;border-color:#ef4444;color:#fca5a5;">🗑️</button></div></div><div id="chatThread" style="flex:1;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;"><div style="color:#64748b;text-align:center;margin:auto;font-size:0.9rem;">התחל שיחה למטה — כל ההודעות נשמרות ברצף.</div></div><div id="taskStatus" style="display:none;"></div><div id="chatAttachmentsPreview" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div><div style="display:flex;gap:8px;align-items:stretch;"><input type="file" id="chatFileInput" multiple style="display:none;" onchange="handleChatFiles(this.files)"><button type="button" onclick="document.getElementById('chatFileInput').click()" title="צרף קובץ או תמונה" class="btn btn-secondary" style="width:auto;padding:0 12px;font-size:1rem;margin:0;">📎</button><textarea id="taskInput" onpaste="handleChatPaste(event)" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runTask();}" placeholder="כתוב הודעה ל-AI..." style="flex:1;height:46px;min-height:46px;padding:8px 10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;margin:0;font-size:0.92rem;"></textarea><button onclick="runTask()" class="btn btn-success" style="width:auto;padding:0 18px;font-size:0.92rem;margin:0;">✨ שלח</button></div></div><div class="card" style="margin:0;display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #3b82f6;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;"><h3 style="margin:0;font-size:1rem;color:#93c5fd;">🛠️ סוכן פיתוח ועיצוב (Dev Agent)</h3><div style="display:flex;gap:6px;align-items:center;"><span style="font-size:0.72rem;background:#1e3a8a;color:#93c5fd;padding:2px 8px;border-radius:99px;">אוטונומי + GitHub</span><button onclick="clearDevChat()" class="btn btn-secondary" style="width:auto;padding:3px 8px;font-size:0.76rem;margin:0;border-color:#ef4444;color:#fca5a5;">🗑️</button></div></div><div id="devChatThread" style="flex:1;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;"><div style="color:#64748b;text-align:center;margin:auto;font-size:0.88rem;">תאר שינוי עיצוב/קוד, צרף קובץ (📎) או הדבק צילום מסך (Ctrl+V).</div></div><div id="devAttachmentsPreview" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div><div style="display:flex;gap:6px;align-items:stretch;"><input type="file" id="devFileInput" multiple accept="image/*,.js,.html,.css,.json,.md,.txt" onchange="handleDevFiles(this.files);this.value='';" style="display:none;"><button onclick="document.getElementById('devFileInput').click()" title="צרף קובץ או צילום מסך" class="btn btn-secondary" style="width:auto;padding:0 11px;font-size:1.05rem;margin:0;border-color:#3b82f6;color:#93c5fd;">📎</button><textarea id="devPromptInput" rows="2" onpaste="handleDevPaste(event)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendDevChat();}" placeholder="הוראת פיתוח/עיצוב או צילום מסך (Ctrl+V)..." style="flex:1;height:46px;min-height:46px;padding:8px 10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #3b82f6;margin:0;font-size:0.9rem;"></textarea><button id="btnDevSend" onclick="sendDevChat()" class="btn btn-primary" style="width:auto;padding:0 16px;font-size:0.9rem;margin:0;">⚡ בצע</button></div></div></div>
+101: <div class="card">
+102:             <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleCardSection('provPanel',this)">
+103:                 <h3 style="margin:0;">🔌 טבלת כלים, אחסון ומודלים מחוברים</h3>
+104:                 <button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button>
+105:             </div>
+106:             <div id="provPanel" style="display:none; margin-top:14px;">
+107:             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+108:   <h3 style="margin:0;display:none;">🔌 טבלת כלים, אחסון ומודלים מחוברים</h3>
+109:   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+110:     <select id="provViewMode" onchange="loadProviders()" style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;">
+111:       <option value="group" selected>📂 קבץ לפי סוג (ברירת מחדל)</option>
+112:       <option value="priority">⚡ סדר הפעלה מועדף (Priority)</option>
+113:       <option value="name">🔤 מיין לפי שם</option>
+114:     </select>
+115:     <select id="provFilterStatus" onchange="loadProviders()" style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;">
+116:       <option value="all">כל הסטטוסים</option>
+117:       <option value="active">🟢 מחוברים בלבד</option>
+118:       <option value="disabled">⏸️ מושבתים בלבד</option>
+119:     </select>
+120:     <input id="provSearch" oninput="loadProviders()" placeholder="🔍 סנן כלי..." style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;width:150px;">
+121:     <button id="btnTestAll" onclick="testAllProviders(this)" class="btn btn-secondary" style="padding:6px 12px;font-size:0.85rem;border-color:#10b981;color:#34d399;width:auto;white-space:nowrap;">🔍 בדוק הכל במקביל</button>
+122:   </div>
+123: </div>
+124:             <div style="overflow-x:auto;">
