@@ -538,3 +538,30 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
       }
     }, 350);
   })();
+  /* rawFollowUpTextParser */
+  (function() {
+    setInterval(function() {
+      var lis = document.querySelectorAll('#chatThread li');
+      for (var i = 0; i < lis.length; i++) {
+        var li = lis[i];
+        var raw = li.textContent || '';
+        var m = raw.match(/\[([^\]]+)\]\(followup:\/\/[^)]+\)/);
+        if (m) {
+          var txt = m[1].replace(/^[👉💬•\-\s]+/, '').trim();
+          var btn = document.createElement('button');
+          btn.textContent = '💬 ' + txt;
+          btn.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin:5px 0;cursor:pointer;font-size:0.86rem;';
+          (function(qTxt) {
+            btn.onclick = function(e) {
+              e.preventDefault();
+              var inp = document.getElementById('taskInput');
+              if (inp) { inp.value = qTxt; if (typeof runTask === 'function') runTask(); }
+            };
+          })(txt);
+          li.style.listStyle = 'none';
+          li.innerHTML = '';
+          li.appendChild(btn);
+        }
+      }
+    }, 350);
+  })();
