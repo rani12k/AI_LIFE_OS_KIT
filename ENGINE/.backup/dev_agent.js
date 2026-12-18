@@ -1,3 +1,4 @@
+const { revealFolder } = require("./modules/folder_focus");
 const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const ROOT = "G:\\האחסון שלי\\AI_LIFE_OS_KIT", ENGINE = path.join(ROOT, "ENGINE"), BACKUP = path.join(ENGINE, "BACKUP");
@@ -33,7 +34,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
       const upd = smartReplace(fs.readFileSync(tp, "utf8"), e.find, e.replace || "");
       if (upd === null) throw new Error(`לא נמצאה התאמה בקובץ ${rel}`);
       const b = backupFile(tp); if (b) baks.push({ tp, b });
-      fs.writeFileSync(tp, upd, "utf8");
+      fs.writeFileSync(tp, upd, "utf8"); revealFolder(path.dirname(tp));
       if (tp.endsWith(".js")) execSync(`node --check "${tp}"`);
       applied.push(rel);
     }

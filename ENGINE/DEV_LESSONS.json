@@ -1,0 +1,6 @@
+{
+    "id":  "LESSON-001",
+    "date":  "2026-12-18",
+    "type":  "Gatekeeper / Syntax",
+    "rule":  "כל עריכת קובץ JS חייבת לעבור בדיקת node verify_all.js; ב-PowerShell אסור להשתמש ב-Here-String בתוך node -e ללא הקפדה על תווי Escape, ויש לשמור תמיד על חתימת renderRichMarkdown(text)."
+}
