@@ -1,0 +1,90 @@
+=== LAST_RAW_RESULT ===
+תחזית מזג האוויר להיום, שבת (19 בדצמבר), מצביעה על מזג אוויר יבש וללא משקעים בשני האזורים. בחרמון צפוי יום מעונן חלקית וקר מאוד, עם טמפרטורות שינועו בין מעלה אחת מתחת לאפס בשעות הלילה והבוקר ל-8 מעלות צלזיוס בשיא היום, לצד רוחות מזרחיות קלות במהירות של כ-5 קמ"ש ולחות ממוצעת של 54%. באזור מגוריך שבמועצה האזורית גדרות צפוי יום נעים, בהיר עד מעונן חלקית, ללא גשם, עם טמפרטורות שינועו בין 6 ל-8 מעלות בלילה ועד 18 מעלות צלזיוס בשעות הצהריים, בלוויית רוח קלה.
+
+• לבדוק את תחזית מזג האוויר המפורטת לימים הקרובים לקראת השבוע החדש
+
+• לקבל המלצות ללבוש וציוד מתאים לטיול בחרמון בתנאי הקור הצפויים
+
+• לבדוק את שעות הפעילות והנחיות המבקרים המעודכנות באתר החרמון
+
+### 🔗 מקורות מידע
+• [גדרה - עכשיו +13° מזג אוויר בגדרה. תחזית מזג אוויר לשבוע ל-10 ימים](https://mavir.co.il/israel/gedera)
+• [תחזית מזג אוויר לפי שעות עבור גדרה, מחוז המרכז | SpaceRef](https://www.spaceref.com/%D7%9E%D7%96%D7%92-%D7%90%D7%95%D7%95%D7%99%D7%A8/%D7%99%D7%A9%D7%A8%D7%90%D7%9C/%D7%92%D7%93%D7%A8%D7%94-2/)
+• [מזג אוויר גדרה היום: תחזית לפי שעה ול-10 ימים - Israel.com](https://www.israel.com/he/weather/gedera)
+
+=== DASHBOARD_221_295 ===
+221:   h = h.replace(/^### (.*$)/gm, '<h3>$1<' + '/h3>').replace(/^## (.*$)/gm, '<h2>$1<' + '/h2>').replace(/\*\*(.*?)\*\*/g, '<strong>$1<' + '/strong>').replace(/^\s*[\*\-\u2022]\s+(.*)$/gm, '<li>$1<' + '/li>').replace(/\n/g, '<' + 'br>');
+222:   links.forEach((a, i) => { h = h.replace('@@LINK_' + i + '@@', a); });
+223:   return h;
+224: }
+225: window.renderRichMarkdown = renderRichMarkdown;
+226: 
+227: 
+228: function toggleBubbleFollowUp(btn) {
+229:   const bubble = btn.closest('.ai-bubble-raw');
+230:   if (!bubble || !bubble.dataset.raw) return;
+231:   const nextMode = (bubble.dataset.fuMode === 'hide') ? 'show' : 'hide';
+232:   bubble.dataset.fuMode = nextMode;
+233:   btn.innerText = (nextMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+234:   const rawText = decodeURIComponent(bubble.dataset.raw);
+235:   const qText = bubble.dataset.q ? decodeURIComponent(bubble.dataset.q) : '';
+236:   renderBubbleContent(bubble);
+237: }
+238: 
+239: 
+240: 
+241: function syncAllBubblesFollowUp() {
+242:   const rawVal = document.getElementById('followUpMode')?.value;
+243:   const mode = isFuHiddenValue(rawVal) ? 'hide' : 'show';
+244:   document.querySelectorAll('.ai-bubble-raw').forEach(bubble => {
+245:     if (!bubble.dataset.raw) return;
+246:     bubble.dataset.fuMode = mode;
+247:     const btn = bubble.querySelector('button[onclick*="toggleBubbleFollowUp"]');
+248:     if (btn) btn.innerText = (mode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+249:     const rawText = decodeURIComponent(bubble.dataset.raw);
+250:     const body = bubble.querySelector('.bubble-body');
+251:     if (body) body.innerHTML = renderRichMarkdown(rawText, mode);
+252:   });
+253: }
+254: document.addEventListener('DOMContentLoaded', () => {
+255:   const sel = document.getElementById('followUpMode');
+256:   if (sel) sel.addEventListener('change', syncAllBubblesFollowUp);
+257: });
+258: 
+259: 
+260: 
+261: 
+262: /* DEV_PANEL_SIDE_SECTION */
+263: 
+264: 
+265: async function executeSideDevTask() {
+266:   const inp = document.getElementById('devTaskInput');
+267:   if (!inp) return;
+268:   const statusBox = document.getElementById('devAgentStatus');
+269:   const btn = document.getElementById('runDevAgentBtn');
+270:   const prompt = (inp?.value || '').trim();
+271:   if (!prompt) return;
+272:   if (statusBox) statusBox.innerHTML = '';
+273: 
+274:   btn.disabled = true;
+275:   btn.innerText = '⏳ מנתח קבצים ומבצע...';
+276:   statusBox.innerHTML = '🔍 קורא את קבצי המערכת המלאים מהדיסק ומבצע גיבוי...';
+277: 
+278:   try {
+279:     const res = await apiPost('/api/dev-task', { prompt });
+280:     const text = await res.text();
+281:     let data;
+282:     try {
+283:       data = JSON.parse(text);
+284:     } catch (parseErr) {
+285:       throw new Error('תשובה לא תקינה מהשרת (JSON שגוי): ' + text.substring(0, 150));
+286:     }
+287:     if (data.ok) {
+288:       statusBox.innerHTML = renderRichMarkdown(data.result || 'הפעולה הוצלחה בהצלחה.', 'hide');
+289:       inp.value = '';
+290:       if (typeof loadProviders === 'function') loadProviders();
+291:     } else {
+292:       statusBox.innerHTML = '<span style="color:#f87171;">❌ ' + (data.error || 'שגיאה לא ידועה במערכת') + '</span>';
+293:     }
+294:   } catch (e) {
+295:     statusBox.innerHTML = '<span style="color:#f87171;">❌ שגיאה: ' + e.message + '</span>';

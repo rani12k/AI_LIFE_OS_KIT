@@ -1331,5 +1331,12 @@
     "status": "completed",
     "createdAt": "2026-12-18T22:39:16.067Z",
     "completedAt": "2026-12-18T22:39:35.198Z"
+  },
+  {
+    "id": "TASK_1797633774164",
+    "title": "תיקון חילוץ הצעות לפני מקורות מידע וסנכרון כפתור הבועה",
+    "status": "in_progress",
+    "createdAt": "2026-12-18T22:42:54.164Z",
+    "completedAt": null
   }
 ]
