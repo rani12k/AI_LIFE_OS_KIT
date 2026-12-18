@@ -565,3 +565,30 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
       }
     }, 350);
   })();
+  /* syncCompactFollowUpButtons */
+  (function() {
+    window.runFollowUpBtn = function(btn) {
+      var q = btn.getAttribute('data-q') || '';
+      var inp = document.getElementById('taskInput');
+      if (inp && q) { inp.value = q; if (typeof runTask === 'function') runTask(); }
+    };
+    var origRender = window.renderBubbleContent;
+    if (typeof origRender === 'function') {
+      window.renderBubbleContent = function(el, isLast) {
+        origRender.apply(this, arguments);
+        var body = el && el.querySelector ? el.querySelector('.bubble-body') : null;
+        if (!body) return;
+        body.innerHTML = body.innerHTML.replace(/<li[^>]*>\s*\[([^\]]+)\]\(followup:\/\/[^)]+\)\s*<\/li>/g, function(_, rawTxt) {
+          var txt = rawTxt.replace(/^[👉💬•\-\s]+/, '').trim();
+          var safe = txt.replace(/"/g, '&quot;');
+          return '<li style="list-style:none;margin:0;padding:0;"><button onclick="runFollowUpBtn(this)" data-q="' + safe + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;line-height:1.3;">💬 ' + txt + '</button></li>';
+        });
+        var uls = body.querySelectorAll('ul');
+        for (var i = 0; i < uls.length; i++) {
+          if (uls[i].querySelector('button[data-q]')) {
+            uls[i].style.cssText = 'margin:4px 0 0 0;padding:0;list-style:none;';
+          }
+        }
+      };
+    }
+  })();

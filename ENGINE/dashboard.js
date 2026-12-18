@@ -537,11 +537,16 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
         else { a.replaceWith(btn); }
       }
     }, 350);
-  })();
-  /* rawFollowUpTextParser */
+  })();
+  /* instantCompactFollowUps */
   (function() {
-    setInterval(function() {
-      var lis = document.querySelectorAll('#chatThread li');
+    var st = document.createElement('style');
+    st.textContent = '#chatThread ul.sug-list { margin: 4px 0 0 0 !important; padding: 0 !important; list-style: none !important; } #chatThread ul.sug-list br { display: none !important; } #chatThread ul.sug-list li { margin: 2px 0 !important; padding: 0 !important; line-height: 1.2 !important; }';
+    document.head.appendChild(st);
+
+    function upgradeFollowUps(root) {
+      if (!root || !root.querySelectorAll) return;
+      var lis = root.querySelectorAll('li');
       for (var i = 0; i < lis.length; i++) {
         var li = lis[i];
         var raw = li.textContent || '';
@@ -550,7 +555,7 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
           var txt = m[1].replace(/^[👉💬•\-\s]+/, '').trim();
           var btn = document.createElement('button');
           btn.textContent = '💬 ' + txt;
-          btn.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin:5px 0;cursor:pointer;font-size:0.86rem;';
+          btn.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:0;cursor:pointer;font-size:0.84rem;line-height:1.25;';
           (function(qTxt) {
             btn.onclick = function(e) {
               e.preventDefault();
@@ -558,37 +563,21 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
               if (inp) { inp.value = qTxt; if (typeof runTask === 'function') runTask(); }
             };
           })(txt);
-          li.style.listStyle = 'none';
           li.innerHTML = '';
           li.appendChild(btn);
+          if (li.parentElement && li.parentElement.tagName === 'UL') li.parentElement.classList.add('sug-list');
         }
       }
-    }, 350);
-  })();
-  /* syncCompactFollowUpButtons */
-  (function() {
-    window.runFollowUpBtn = function(btn) {
-      var q = btn.getAttribute('data-q') || '';
-      var inp = document.getElementById('taskInput');
-      if (inp && q) { inp.value = q; if (typeof runTask === 'function') runTask(); }
-    };
-    var origRender = window.renderBubbleContent;
-    if (typeof origRender === 'function') {
-      window.renderBubbleContent = function(el, isLast) {
-        origRender.apply(this, arguments);
-        var body = el && el.querySelector ? el.querySelector('.bubble-body') : null;
-        if (!body) return;
-        body.innerHTML = body.innerHTML.replace(/<li[^>]*>\s*\[([^\]]+)\]\(followup:\/\/[^)]+\)\s*<\/li>/g, function(_, rawTxt) {
-          var txt = rawTxt.replace(/^[👉💬•\-\s]+/, '').trim();
-          var safe = txt.replace(/"/g, '&quot;');
-          return '<li style="list-style:none;margin:0;padding:0;"><button onclick="runFollowUpBtn(this)" data-q="' + safe + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;line-height:1.3;">💬 ' + txt + '</button></li>';
-        });
-        var uls = body.querySelectorAll('ul');
-        for (var i = 0; i < uls.length; i++) {
-          if (uls[i].querySelector('button[data-q]')) {
-            uls[i].style.cssText = 'margin:4px 0 0 0;padding:0;list-style:none;';
-          }
-        }
-      };
     }
+
+    function attachObs() {
+      var thread = document.getElementById('chatThread');
+      if (!thread) return setTimeout(attachObs, 200);
+      upgradeFollowUps(thread);
+      new MutationObserver(function(muts) {
+        for (var i = 0; i < muts.length; i++) upgradeFollowUps(muts[i].target);
+      }).observe(thread, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachObs);
+    else attachObs();
   })();
