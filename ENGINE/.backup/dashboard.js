@@ -581,3 +581,34 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachObs);
     else attachObs();
   })();
+  /* compactSugObserver */
+  (function() {
+    var st = document.createElement('style');
+    st.textContent = '#chatThread ul.sug-list { margin: 4px 0 0 0 !important; padding: 0 !important; list-style: none !important; } #chatThread ul.sug-list br { display: none !important; } #chatThread ul.sug-list li { margin: 2px 0 !important; padding: 0 !important; }';
+    document.head.appendChild(st);
+    function fixList(root) {
+      if (!root || !root.querySelectorAll) return;
+      var btns = root.querySelectorAll('button[data-q], a[href^="followup://"]');
+      for (var i = 0; i < btns.length; i++) {
+        var ul = btns[i].closest('ul');
+        if (ul) ul.classList.add('sug-list');
+      }
+      var lis = root.querySelectorAll('li');
+      for (var j = 0; j < lis.length; j++) {
+        var m = (lis[j].textContent || '').match(/\[([^\]]+)\]\(followup:\/\/[^)]+\)/);
+        if (m) {
+          var txt = m[1].replace(/^[👉💬•\-\s]+/, '').trim();
+          var b = document.createElement('button');
+          b.textContent = '💬 ' + txt;
+          b.setAttribute('data-q', txt);
+          b.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:4px 10px;margin:0;cursor:pointer;font-size:0.84rem;line-height:1.25;';
+          b.onclick = function() { var inp = document.getElementById('taskInput'); if (inp) { inp.value = this.getAttribute('data-q'); if (typeof runTask === 'function') runTask(); } };
+          lis[j].innerHTML = '';
+          lis[j].appendChild(b);
+          if (lis[j].parentElement && lis[j].parentElement.tagName === 'UL') lis[j].parentElement.classList.add('sug-list');
+        }
+      }
+    }
+    var th = document.getElementById('chatThread');
+    if (th) { fixList(th); new MutationObserver(function(ms) { ms.forEach(function(m) { fixList(m.target); }); }).observe(th, { childList: true, subtree: true }); }
+  })();
