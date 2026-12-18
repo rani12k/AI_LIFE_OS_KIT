@@ -456,3 +456,37 @@ function restoreDevChatState() {
 document.addEventListener('DOMContentLoaded', restoreDevChatState);
 /* liveConnMonitor */
 setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)return;try{const r=await fetch('/api/autopilot-log',{cache:'no-store'});if(r.ok){st.textContent='🟢 מחובר';st.style.background='#064e3b';st.style.color='#6ee7b7';st.style.borderColor='#10b981';}else throw new Error();}catch{st.textContent='🔴 מנותק מהשרת';st.style.background='#7f1d1d';st.style.color='#fecaca';st.style.borderColor='#ef4444';}},4000);
+
+  /* clickableSuggestionBullets */
+  (function() {
+    function makeBtn(el, rawTxt) {
+      if (!el || el.dataset.sugBtn) return;
+      el.dataset.sugBtn = '1';
+      var txt = rawTxt.replace(/^[👉💬•\-\s]+/, '').trim();
+      if (txt.length < 4) return;
+      var btn = document.createElement('button');
+      btn.textContent = '💬 ' + txt;
+      btn.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin:5px 0;cursor:pointer;font-size:0.86rem;transition:0.15s;';
+      btn.onmouseover = function() { btn.style.background = '#1e3a8a'; };
+      btn.onmouseout = function() { btn.style.background = '#1e293b'; };
+      btn.onclick = function(e) {
+        e.preventDefault();
+        var inp = document.getElementById('taskInput');
+        if (inp) { inp.value = txt; if (typeof runTask === 'function') runTask(); }
+      };
+      el.style.listStyle = 'none';
+      el.innerHTML = '';
+      el.appendChild(btn);
+    }
+    setInterval(function() {
+      var uls = document.querySelectorAll('#chatThread .bubble-body ul');
+      for (var i = 0; i < uls.length; i++) {
+        var prev = uls[i].previousElementSibling;
+        var prevTxt = prev ? prev.textContent : '';
+        if (/אם תרצה|הצעות|המשך|אוכל לבדוק|אפשר גם/.test(prevTxt)) {
+          var lis = uls[i].querySelectorAll('li');
+          for (var j = 0; j < lis.length; j++) makeBtn(lis[j], lis[j].textContent);
+        }
+      }
+    }, 500);
+  })();
