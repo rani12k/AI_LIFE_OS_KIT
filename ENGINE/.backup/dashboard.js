@@ -15,12 +15,14 @@ function isFuHiddenValue(val) {
 function ensureFollowUps(t){if(!t)return t;let x=String(t).trim(),m=x.match(/\n\n((?:\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4 \u05e9|\u05d4\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05d0\u05e9\u05de\u05d7 \u05dc\u05e2\u05d6\u05d5\u05e8|\u05d0\u05d9\u05d6\u05d4 \u05db\u05d9\u05d5\u05d5\u05df)[\s\S]+)$/);if(!m)return x;let b=x.slice(0,m.index).trim(),ls=m[1].split(/\n+/).map(l=>l.replace(/^[\s*\-\u2022\d.)]+/,'').trim()).filter(l=>l.length>6&&!/^(?:\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4|\u05d4\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05d0\u05d9\u05d6\u05d4).*[?:]$/.test(l));return ls.length?b+'\n\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n'+ls.slice(0,4).map(s=>'* [\uD83D\uDC49 '+s+'](followup://'+encodeURIComponent(s)+')').join('\n'):x;}
 const apiPost=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 function splitFollowUps(t){
-  let s=String(t||'').replace(/\r\n/g,'\n').trim();
+  let s=String(t||'').replace(/\r\n/g,'\n').trim(),src='';
+  let si=s.search(/\n*###\s*(?:\uD83D\uDD17\s*)?\u05de\u05e7\u05d5\u05e8\u05d5\u05ea \u05de\u05d9\u05d3\u05e2/);
+  if(si>=0){src='\n\n'+s.slice(si).trim();s=s.slice(0,si).trim();}
   let i=s.search(/\n*###?\s*(?:\uD83D\uDCA1\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da|\u05e9\u05d0\u05dc\u05d5\u05ea \u05d4\u05de\u05e9\u05da)/);
-  if(i>=0)return {mainText:s.slice(0,i).trim(),sugText:s.slice(i).trim()};
+  if(i>=0)return {mainText:(s.slice(0,i).trim()+src).trim(),sugText:s.slice(i).trim()};
   let m=s.match(/\n+((?:[\u2022*\-]\s+[^\n]+\s*){2,5})$/);
-  if(m&&s.slice(0,m.index).trim().length>8)return {mainText:s.slice(0,m.index).trim(),sugText:m[1].trim()};
-  return {mainText:s,sugText:''};
+  if(m&&s.slice(0,m.index).trim().length>8)return {mainText:(s.slice(0,m.index).trim()+src).trim(),sugText:m[1].trim()};
+  return {mainText:(s+src).trim(),sugText:''};
 }
 function setFollowUpPref(){localStorage.setItem('lifeos_followup_mode',document.getElementById('followUpMode')?.value||'hide');refreshChatModes();}
 function revealLastSuggestions(b){let x=b.parentElement.querySelector('.sug-box');if(x){x.style.display='block';b.remove();}}
@@ -69,7 +71,7 @@ function setDefaultRespMode() {
   localStorage.setItem('lifeos_resp_mode', val); apiPost('/api/prefs/mode', { mode: val });
   const savedF = localStorage.getItem('lifeos_followup_mode'); if (savedF && document.getElementById('followUpMode')) document.getElementById('followUpMode').value = savedF; syncModeUI();
 }
-function renderBubbleContent(el){let raw=decodeURIComponent(el.dataset.raw||''),q=decodeURIComponent(el.dataset.q||''),body=el.querySelector('.bubble-body');if(!raw||!body)return;let fm=el.dataset.fuMode||document.getElementById('followUpMode')?.value||localStorage.getItem('lifeos_followup_mode')||'hide',{mainText,sugText}=splitFollowUps(raw);window.triggerFollowUp=x=>{let i=document.getElementById('taskInput');if(i){i.value=x;runTask();}};let base=renderRichMarkdown(applyResponseMode(mainText,q),'hide'),its=sugText.replace(/^\n*###?[^\n]+\n*/i,'').split(/\n+/).map(l=>{let m=l.match(/\[\uD83D\uDC49\s*([^\]]+)\]\(followup:\/\//);return m?m[1].trim():l.replace(/^[\s*\-\u2022\d.)]+/,'').trim();}).filter(l=>l.length>3),sh='';if(fm==='show'&&its.length){sh='<div style="margin-top:12px;padding:10px;background:#0f172a;border:1px solid #334155;border-radius:10px;"><div style="font-size:0.82rem;color:#60a5fa;font-weight:bold;margin-bottom:4px;">\uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da:</div>'+its.map(s=>'<button type="button" onclick="triggerFollowUp(this.dataset.q)" data-q="'+s.replace(/"/g,'&quot;')+'" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin-top:6px;cursor:pointer;font-size:0.86rem;">\uD83D\uDCAC '+s+'</button>').join('')+'</div>';}body.innerHTML=base+sh;}
+function renderBubbleContent(el){let raw=decodeURIComponent(el.dataset.raw||''),q=decodeURIComponent(el.dataset.q||''),body=el.querySelector('.bubble-body');if(!raw||!body)return;let fm=el.dataset.fuMode||document.getElementById('followUpMode')?.value||localStorage.getItem('lifeos_followup_mode')||'hide',{mainText,sugText}=splitFollowUps(raw);window.triggerFollowUp=x=>{let i=document.getElementById('taskInput');if(i){i.value=x;runTask();}};let base=renderRichMarkdown(applyResponseMode(mainText,q),'hide'),its=sugText.replace(/^\n*###?[^\n]+\n*/i,'').split(/\n+/).map(l=>{let m=l.match(/\[\uD83D\uDC49\s*([^\]]+)\]\(followup:\/\//);return m?m[1].trim():l.replace(/^[\s*\-\u2022\d.)]+/,'').trim();}).filter(l=>l.length>3),sh='';if(fm==='show'&&its.length){sh='<div style="margin-top:12px;padding:10px;background:#0f172a;border:1px solid #334155;border-radius:10px;"><div style="font-size:0.82rem;color:#60a5fa;font-weight:bold;margin-bottom:4px;">\uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da:</div>'+its.map(s=>'<button type="button" onclick="triggerFollowUp(this.dataset.q)" data-q="'+s.replace(/"/g,'&quot;')+'" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin-top:6px;cursor:pointer;font-size:0.86rem;">\uD83D\uDCAC '+s+'</button>').join('')+'</div>';}body.innerHTML=base+sh;let tb=el.querySelector('button[onclick*="toggleBubble"]');if(tb)tb.innerText=(fm==='hide')?'\uD83D\uDCAC \u05db\u05dc\u05d5\u05dc \u05d4\u05e6\u05e2\u05ea \u05d4\u05de\u05e9\u05da':'\uD83D\uDEAB \u05d4\u05e1\u05ea\u05e8 \u05d4\u05e6\u05e2\u05ea \u05d4\u05de\u05e9\u05da';}
 function refreshChatModes() {
   syncModeUI();
   const bubbles = [...document.querySelectorAll('.ai-bubble-raw')];
@@ -247,8 +249,7 @@ function syncAllBubblesFollowUp() {
     const btn = bubble.querySelector('button[onclick*="toggleBubbleFollowUp"]');
     if (btn) btn.innerText = (mode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
     const rawText = decodeURIComponent(bubble.dataset.raw);
-    const body = bubble.querySelector('.bubble-body');
-    if (body) body.innerHTML = renderRichMarkdown(rawText, mode);
+    renderBubbleContent(bubble);
   });
 }
 document.addEventListener('DOMContentLoaded', () => {

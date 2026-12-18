@@ -1338,5 +1338,12 @@
     "status": "completed",
     "createdAt": "2026-12-18T22:42:54.164Z",
     "completedAt": "2026-12-18T22:43:15.597Z"
+  },
+  {
+    "id": "TASK_1797634157588",
+    "title": "תיקון שגיאת Invalid or unexpected token בסוכן הפיתוח (Dev Agent)",
+    "status": "in_progress",
+    "createdAt": "2026-12-18T22:49:17.588Z",
+    "completedAt": null
   }
 ]
