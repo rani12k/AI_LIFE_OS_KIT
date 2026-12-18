@@ -84,7 +84,7 @@ function syncModeUI() {
   const sel = document.getElementById('respMode');
   const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
   if (!sel) return;
-  const def = localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+  const def = localStorage.getItem('lifeos_resp_mode') || 'tldr_full'; if (!sel.dataset.initDone) { sel.value = def; sel.dataset.initDone = '1'; }
   [...sel.options].forEach(opt => {
     const base = MODE_LABELS[opt.value] || opt.text;
     opt.text = opt.value === def ? (base + ' (ברירת מחדל)') : base;
@@ -122,9 +122,16 @@ function renderBubbleContent(el, isLast) {
   if (!raw || !body) return;
   const fMode = document.getElementById('followUpMode')?.value || localStorage.getItem('lifeos_followup_mode') || 'hide';
   const { mainText, sugText } = splitFollowUps(raw);
-  const baseRendered = renderRichMarkdown(applyResponseMode(fMode === 'show' ? raw : mainText, q));
+  window.triggerFollowUp = (txt) => { const inp = document.getElementById('taskInput'); if (inp) { inp.value = txt; runTask(); } };
+  const baseRendered = renderRichMarkdown(applyResponseMode(mainText, q));
+  let sugHtml = '';
+  if (fMode === 'show' && sugText) {
+    const lines = sugText.split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 3 && !/^הצעות|המשך|כדי ש/i.test(l));
+    const btns = (lines.length ? lines : [sugText.trim()]).map(s => `<button onclick="triggerFollowUp(this.dataset.q)" data-q="${s.replace(/"/g, '&quot;')}" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin-top:6px;cursor:pointer;font-size:0.86rem;">💬 ${s}</button>`).join('');
+    sugHtml = `<div style="margin-top:12px;padding:10px 12px;background:#0f172a;border:1px dashed #3b82f6;border-radius:10px;"><div style="font-size:0.8rem;color:#60a5fa;font-weight:bold;margin-bottom:4px;">💡 הצעות להמשך שיחה (לחץ להפעלה):</div>${btns}</div>`;
+  }
   if (fMode === 'hide' && isLast && sugText) {
-    body.innerHTML = baseRendered + `<div style="margin-top:10px;"><button onclick="revealLastSuggestions(this)" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px dashed #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💡 הצעות להמשך השיחה</button><div class="sug-box" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #334155;color:#cbd5e1;font-size:0.9rem;">${renderRichMarkdown(sugText)}</div></div>`;
+    body.innerHTML = baseRendered + sugHtml; return; body.innerHTML = baseRendered + `<div style="margin-top:10px;"><button onclick="revealLastSuggestions(this)" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px dashed #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💡 הצעות להמשך השיחה</button><div class="sug-box" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #334155;color:#cbd5e1;font-size:0.9rem;">${renderRichMarkdown(sugText)}</div></div>`;
   } else {
     body.innerHTML = baseRendered;
   }

@@ -793,5 +793,35 @@
         "date":  "2026-12-18",
         "status":  "בביצוע",
         "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-073",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "תיקון טעינת ברירת מחדל (sel.value = def) בתפריט מצב תשובה בטעינת הדף",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-074",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "הפיכת הצעות ההמשך לבלוק מובחן עם כפתורים לחיצים להפעלה מיידית",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-075",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "יצירת פונקציה כללית (revealFolder) להצגת תיקייה או הקפצתה לקדמת המסך ללא כפילות",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
     }
 ]
