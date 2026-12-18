@@ -4,60 +4,50 @@
                       {
                           "value":  [
                                         {
-                                            "value":  "                                    ",
-                                            "Count":  37
+                                            "value":  "  ",
+                                            "Count":  3
                                         },
                                         {
-                                            "id":  "SYS-084",
+                                            "id":  "SYS-086",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "שכתוב נקי ומאומת-תחביר של dev_agent.js ותיקון שגיאת Invalid or unexpected token",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-18",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-085",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "עיגון מתודולוגיית פיתוח: אבחון עובדתי (_TMP), הקפצת תיקייה ואיסור הזרקות עיוורות",
+                                            "title":  "הגנת Timeout תלת-שכבתית (server/dev_agent/dashboard) + מניעת חיתוך JSON של סוכן הפיתוח",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
                                             "status":  "הושלם",
                                             "tool":  "Auto-Pilot"
                                         }
                                     ],
-                          "Count":  3
+                          "Count":  2
                       },
                       {
-                          "id":  "SYS-086",
+                          "id":  "SYS-087",
                           "type":  "admin",
                           "domain":  "מערכת",
-                          "title":  "הגנת Timeout תלת-שכבתית (server/dev_agent/dashboard) + מניעת חיתוך JSON של סוכן הפיתוח",
+                          "title":  "ביטול Deadlock של execSync(verify_all.js) בתוך dev_agent.js וניקוי תבליטי כפתורי המשך",
+                          "priority":  "גבוהה",
+                          "date":  "2026-12-18",
+                          "status":  "הושלם",
+                          "tool":  "Auto-Pilot"
+                      },
+                      {
+                          "id":  "SYS-088",
+                          "type":  "admin",
+                          "domain":  "מערכת",
+                          "title":  "תיקון הקפצת תיקייה (explorer.exe /select) ועיגון מתודולוגיית הפיתוח ב-TASKS_DB וב-DEV_LESSONS",
                           "priority":  "גבוהה",
                           "date":  "2026-12-18",
                           "status":  "הושלם",
                           "tool":  "Auto-Pilot"
                       }
                   ],
-        "Count":  2
+        "Count":  3
     },
     {
-        "id":  "SYS-087",
+        "id":  "SYS-089",
         "type":  "admin",
         "domain":  "מערכת",
-        "title":  "ביטול Deadlock של execSync(verify_all.js) בתוך dev_agent.js וניקוי תבליטי כפתורי המשך",
-        "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "הושלם",
-        "tool":  "Auto-Pilot"
-    },
-    {
-        "id":  "SYS-088",
-        "type":  "admin",
-        "domain":  "מערכת",
-        "title":  "תיקון הקפצת תיקייה (explorer.exe /select) ועיגון מתודולוגיית הפיתוח ב-TASKS_DB וב-DEV_LESSONS",
+        "title":  "הסרת נקודות רשימה (•) ורווחי \u003cbr\u003e בהצעות המשך לפי מבנה ensureFollowUps",
         "priority":  "גבוהה",
         "date":  "2026-12-18",
         "status":  "הושלם",
