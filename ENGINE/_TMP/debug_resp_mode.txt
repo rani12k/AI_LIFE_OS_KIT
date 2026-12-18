@@ -1,0 +1,27 @@
+function applyResponseMode(text, userQ = '') {
+  const mode = document.getElementById('respMode')?.value || localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+  if (mode === 'normal') return text;
+  const sum = extractDirectSummary(text, userQ);
+  const sumSec = '🎯 ' + sum;
+  const detSec = '📚 ' + text;
+  if (mode === 'short') return sumSec;
+  if (mode === 'detail') return detSec;
+  return sumSec + '\n\n' + detSec;
+}
+function setDefaultRespMode() {
+  const val = document.getElementById('respMode')?.value || 'tldr_full';
+  localStorage.setItem('lifeos_resp_mode', val); apiPost('/api/prefs/mode', { mode: val });
+  const savedF = localStorage.getItem('lifeos_followup_mode'); if (savedF && document.getElementById('followUpMode')) document.getElementById('followUpMode').value = savedF; syncModeUI();
+}
+function renderBubbleContent(el, isLast) {
+  const raw = decodeURIComponent(el.dataset.raw || '');
+  const q = decodeURIComponent(el.dataset.q || '');
+  const body = el.querySelector('.bubble-body');
+  if (!raw || !body) return;
+  const fMode = document.getElementById('followUpMode')?.value || localStorage.getItem('lifeos_followup_mode') || 'hide';
+  const { mainText, sugText } = splitFollowUps(raw);
+  window.triggerFollowUp = (txt) => { const inp = document.getElementById('taskInput'); if (inp) { inp.value = txt; runTask(); } };
+  const baseRendered = renderRichMarkdown(applyResponseMode(mainText, q));
+  let sugHtml = '';
+  if (fMode === 'show' && sugText) {
+    const li

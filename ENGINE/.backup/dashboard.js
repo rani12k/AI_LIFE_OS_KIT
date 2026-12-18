@@ -14,17 +14,7 @@ function isFuHiddenValue(val) {
 
 function ensureFollowUps(rawText, userPrompt) {
   if (!rawText) return rawText;
-  const hasExplicit = /<FollowUp>|###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)|(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש)/i.test(rawText);
-  if (hasExplicit) return rawText;
-  const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
-  const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
-  const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
-  const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
-  const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
-  if (rawText.includes('### 🔗')) {
-    return rawText.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
-  }
-  return rawText.trimEnd() + block;
+  return String(rawText).replace(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)[\s\S]*$/i, '').trim();
 }
 
 ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -812,4 +802,60 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindPasteV3);
     else bindPasteV3();
+  })();
+
+  /* controlledFollowUpToggleV4 */
+  (function() {
+    window.toggleBubbleSuggestions = function(btn) {
+      var bubble = btn.closest('[data-raw]') || btn.parentElement;
+      if (!bubble) return;
+      var box = bubble.querySelector('.controlled-sug-box');
+      if (box) {
+        var isHidden = box.style.display === 'none';
+        box.style.display = isHidden ? 'block' : 'none';
+        btn.textContent = isHidden ? '🙈 הסתר הצעות' : '💬 כלול הצעת המשך';
+        return;
+      }
+      var q = decodeURIComponent(bubble.dataset.q || '').replace(/[?؟!.,]+$/g, '').trim();
+      var s1 = q ? 'הרחב עוד בנושא: ' + q : 'הרחב עוד על הנושא';
+      var s2 = q ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + q : 'הצג נקודות מפתח נוספות';
+      var s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+      var div = document.createElement('div');
+      div.className = 'controlled-sug-box';
+      div.style.cssText = 'margin-top:10px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;';
+      div.innerHTML = '<div style="font-size:0.8rem;color:#93c5fd;font-weight:bold;margin-bottom:4px;">💡 הצעות המשך (לחץ להמשך שיחה)</div>' +
+        [s1, s2, s3].map(function(s) {
+          return '<button onclick="var i=document.getElementById(\'taskInput\');if(i){i.value=this.dataset.q;if(typeof runTask===\'function\')runTask();}" data-q="' + s.replace(/"/g, '&quot;') + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;">💬 ' + s + '</button>';
+        }).join('');
+      bubble.appendChild(div);
+      btn.textContent = '🙈 הסתר הצעות';
+    };
+
+    function syncAllBubblesFollowUpMode() {
+      var mode = (document.getElementById('followUpMode') && document.getElementById('followUpMode').value) || localStorage.getItem('lifeos_followup_mode') || 'hide';
+      var btns = document.querySelectorAll('#chatThread button');
+      for (var i = 0; i < btns.length; i++) {
+        if ((btns[i].textContent || '').indexOf('הצעת המשך') !== -1 || (btns[i].textContent || '').indexOf('הסתר הצעות') !== -1) {
+          btns[i].onclick = function(e) { e.preventDefault(); window.toggleBubbleSuggestions(this); };
+          var bubble = btns[i].closest('[data-raw]') || btns[i].parentElement;
+          var box = bubble ? bubble.querySelector('.controlled-sug-box') : null;
+          if (mode === 'show') {
+            if (!box) window.toggleBubbleSuggestions(btns[i]);
+            else box.style.display = 'block';
+            btns[i].style.display = 'none';
+          } else {
+            if (box) box.style.display = 'none';
+            btns[i].style.display = 'inline-block';
+            btns[i].textContent = '💬 כלול הצעת המשך';
+          }
+        }
+      }
+    }
+
+    var origSetF = window.setFollowUpPref;
+    window.setFollowUpPref = function() {
+      if (typeof origSetF === 'function') origSetF();
+      setTimeout(syncAllBubblesFollowUpMode, 50);
+    };
+    setInterval(syncAllBubblesFollowUpMode, 600);
   })();
