@@ -175,7 +175,7 @@ http.createServer((req, res) => {
   if (req.method === 'POST' && u.pathname === '/api/tasks/toggle') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id } = JSON.parse(b), ord = ['ממתין', 'בביצוע', 'הושלם'];
-      const list = store.readJson('TASKS_DB.json', []).map(t => { if (t.id === id) t.status = ord[(ord.indexOf(t.status) + 1) % ord.length]; return t; });
+      const list = store.readJson('TASKS_DB.json', []).map(t => { if (t.id === id) { t.status = ord[(ord.indexOf(t.status) + 1) % ord.length]; const td = new Date().toISOString().split('T')[0]; if (!t.createdAt) t.createdAt = t.date || td; t.completedAt = t.status === 'הושלם' ? td : ''; } return t; });
       store.writeJson('TASKS_DB.json', list); jRes(200, list);
     }); return;
   }

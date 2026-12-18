@@ -68,7 +68,8 @@
     "date": "2026-12-16",
     "status": "ממתין",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16"
+    "createdAt": "2026-12-16",
+    "completedAt": ""
   },
   {
     "id": "SYS-006",
@@ -91,7 +92,8 @@
     "date": "2026-12-16",
     "status": "ממתין",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16"
+    "createdAt": "2026-12-16",
+    "completedAt": ""
   },
   {
     "id": "SYS-007",
@@ -618,7 +620,8 @@
     "date": "2026-12-18",
     "status": "ממתין",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18"
+    "createdAt": "2026-12-18",
+    "completedAt": ""
   },
   {
     "id": "SYS-054",
@@ -629,7 +632,8 @@
     "date": "2026-12-18",
     "status": "ממתין",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18"
+    "createdAt": "2026-12-18",
+    "completedAt": ""
   },
   {
     "id": "SYS-055",
@@ -1110,5 +1114,17 @@
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-18",
     "completedAt": "2026-12-18"
+  },
+  {
+    "id": "SYS-095",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוספת עמודות תאריך פתיחה ותאריך השלמה לטבלת המשימות ועדכון אוטומטי בשינוי סטטוס",
+    "priority": "גבוהה",
+    "date": "2026-12-18",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18",
+    "status": "הושלם",
+    "tool": "Auto-Pilot"
   }
 ]

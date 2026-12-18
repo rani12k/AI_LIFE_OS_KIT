@@ -49,12 +49,12 @@ function manageSysTask(idOrNull, title, statusVal) {
     if (!idOrNull) {
       const m = l.filter(x => String(x.id).startsWith("SYS-")).reduce((a, b) => Math.max(a, parseInt(String(b.id).split("-")[1]) || 0), 0);
       const nextId = "SYS-" + String(m + 1).padStart(3, "0");
-      l.push({ id: nextId, type: "admin", domain: "מערכת", title: String(title).slice(0, 110), priority: "גבוהה", date: new Date().toISOString().split("T")[0], status: statusVal, tool: "Dev Agent" });
+      l.push({ id: nextId, type: "admin", domain: "מערכת", title: String(title).slice(0, 110), priority: "גבוהה", date: new Date().toISOString().split("T")[0], createdAt: new Date().toISOString().split("T")[0], completedAt: statusVal === "הושלם" ? new Date().toISOString().split("T")[0] : "", status: statusVal, tool: "Dev Agent" });
       st.writeJson("TASKS_DB.json", l);
       return nextId;
     } else {
       const item = l.find(x => x.id === idOrNull);
-      if (item) { item.status = statusVal; if (title) item.title = String(title).slice(0, 110); }
+      if (item) { item.status = statusVal; if (statusVal === "הושלם") item.completedAt = new Date().toISOString().split("T")[0]; if (title) item.title = String(title).slice(0, 110); }
       st.writeJson("TASKS_DB.json", l);
       return idOrNull;
     }
