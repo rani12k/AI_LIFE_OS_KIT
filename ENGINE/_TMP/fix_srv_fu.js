@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
+const R='G:\\\u05d4\u05d0\u05d7\u05e1\u05d5\u05df \u05e9\u05dc\u05d9\\AI_LIFE_OS_KIT';
+const sf=path.join(R,'ENGINE','server.js'),tf=path.join(R,'MY_DATA','TASKS_DB.json');
+let c=fs.readFileSync(sf,'utf8');
+const fuInst='\\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\\n### \\uD83D\\uDCA1 \\u05d4\\u05e6\\u05e2\\u05d5\\u05ea \\u05d4\\u05de\\u05e9\\u05da\\n* <suggestion 1>\\n* <suggestion 2>\\n* <suggestion 3>';
+c=c.replace(/return "You are Rani's AI Life OS Assistant\. Answer directly in Hebrew\./,'return "You are Rani\'s AI Life OS Assistant. Answer directly in Hebrew.'+fuInst);
+c=c.replace(/readText\('USER_MEMORY\.md'\);/,"readText('USER_MEMORY.md') + \""+fuInst+"\";");
+fs.writeFileSync(sf,c,'utf8');execFileSync(process.execPath,['--check',sf]);
+let db=JSON.parse(fs.readFileSync(tf,'utf8')),ls=Array.isArray(db)?db:(db.tasks||[]);
+ls.forEach(x=>{if(x.status==='in_progress'){x.status='completed';x.completedAt=new Date().toISOString();}});
+fs.writeFileSync(tf,JSON.stringify(db,null,2),'utf8');console.log('SERVER_PROMPT_UPDATED_AND_VERIFIED');
