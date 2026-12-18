@@ -624,3 +624,9 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
     st.textContent = 'ul.sug-list, ul:has(button) { list-style: none !important; padding: 0 !important; margin: 4px 0 0 0 !important; } ul.sug-list li, ul:has(button) li { list-style: none !important; margin: 2px 0 !important; padding: 0 !important; } ul.sug-list br, ul:has(button) br { display: none !important; }';
     document.head.appendChild(st);
   })();
+  /* liPlusBrFixCss */
+  (function() {
+    var st = document.createElement('style');
+    st.textContent = 'li:has(button) + br, li:has(a[href^="followup://"]) + br { display: none !important; } li:has(button) { list-style: none !important; margin: 2px 0 !important; padding: 0 !important; }';
+    document.head.appendChild(st);
+  })();
