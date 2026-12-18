@@ -109,10 +109,13 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
   const taskId = isQuestionOnly ? null : manageSysTask(null, taskPrompt, "בביצוע");
 
   const topicMem = getRelevantContexts(taskPrompt, history);
-  const lessonsPath = path.join(ENGINE, "DEV_LESSONS.json");
+  const sysRules = fs.existsSync(path.join(ENGINE, "SYSTEM_RULES.md")) ? "
+=== חוקת פיתוח מחייבת ===
+" + fs.readFileSync(path.join(ENGINE, "SYSTEM_RULES.md"), "utf8") + "
+" : ""; const lessonsPath = path.join(ENGINE, "DEV_LESSONS.json");
   const lessonsTxt = fs.existsSync(lessonsPath) ? "\n--- חוקי מתודולוגיית הפיתוח (אכיפה קשיחה) ---\n" + JSON.parse(fs.readFileSync(lessonsPath, "utf8").replace(/^\uFEFF/, "")).map(x => "• " + x.rule).join("\n") + "\n" : "";
   const histText = (history || []).slice(-6).map(h => `${h.role === "user" ? "משתמש" : "סוכן"}: ${h.text}`).join("\n");
-  const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext(taskPrompt)}\n${textAttachments}\nהיסטוריית שיחה:\n${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות מחייבות:\n- חובה לאבחן עובדתית מתוך הקבצים הגלויים בלבד. אסור לנחש.\n- אם זו שאלה/ייעוץ ללא שינוי קוד: החזר edits ריק.\n- אם נדרש שינוי קוד: חובה למלא שדה evidence עם ציטוט מדויק של שורות הקוד הקיימות בקובץ לפני העריכה!\nהחזר JSON בלבד:\n{"evidence":"ציטוט שורות הקוד הקיימות מהקובץ","summary":"הסבר מבוסס עובדות בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
+  const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext(taskPrompt)}\n${textAttachments}\nהיסטוריית שיחה:\n${sysRules}${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות מחייבות:\n- חובה לאבחן עובדתית מתוך הקבצים הגלויים בלבד. אסור לנחש.\n- אם זו שאלה/ייעוץ ללא שינוי קוד: החזר edits ריק.\n- אם נדרש שינוי קוד: חובה למלא שדה evidence עם ציטוט מדויק של שורות הקוד הקיימות בקובץ לפני העריכה!\nהחזר JSON בלבד:\n{"evidence":"ציטוט שורות הקוד הקיימות מהקובץ","summary":"הסבר מבוסס עובדות בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
 
   let lastErr = "", plan = null, applied = [];
   for (let attempt = 1; attempt <= 2; attempt++) {

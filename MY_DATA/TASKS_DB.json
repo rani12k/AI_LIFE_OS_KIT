@@ -1270,5 +1270,17 @@
     "completedAt": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot"
+  },
+  {
+    "id": "SYS-108",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "יצירת חוקת פיתוח מרכזית (SYSTEM_RULES.md) וכפתור העתקה מהיר לשיחות חדשות בדשבורד",
+    "priority": "גבוהה",
+    "date": "2026-12-18",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18",
+    "status": "הושלם",
+    "tool": "Auto-Pilot"
   }
 ]
