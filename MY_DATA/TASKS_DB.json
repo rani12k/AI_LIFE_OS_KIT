@@ -1286,8 +1286,8 @@
   {
     "id": "TASK_1797632565966",
     "title": "תיקון הצעות המשך כפולות וגנריות",
-    "status": "in_progress",
+    "status": "completed",
     "createdAt": "2026-12-18T22:22:45.966Z",
-    "completedAt": null
+    "completedAt": "2026-12-18T22:23:35.822Z"
   }
 ]

@@ -1,0 +1,120 @@
+796:       if (typeof refreshChatModes === 'function') refreshChatModes();
+797:       document.querySelectorAll('#chatThread [data-raw]').forEach(function(el, idx, all) {
+798:         if (typeof renderBubbleContent === 'function') renderBubbleContent(el, idx === all.length - 1);
+799:       });
+800:     };
+801:     function bindPasteV3() {
+802:       var ti = document.getElementById('taskInput');
+803:       if (ti && !ti.dataset.pasteV3) {
+804:         ti.dataset.pasteV3 = '1';
+805:         ti.addEventListener('paste', function(e) {
+806:           var cd = e.clipboardData || (e.originalEvent && e.originalEvent.clipboardData);
+807:           if (!cd) return;
+808:           var list = (cd.files && cd.files.length) ? Array.from(cd.files) : Array.from(cd.items || []).map(function(it){ return it.type && it.type.indexOf('image/')===0 ? it.getAsFile() : null; }).filter(Boolean);
+809:           for (var i = 0; i < list.length; i++) {
+810:             if (list[i].type && list[i].type.indexOf('image/') === 0) {
+811:               e.preventDefault();
+812:               var fr = new FileReader();
+813:               fr.onload = function(ev) { chatAttachments.push({ name: 'shot-' + Date.now() + '.png', dataUrl: ev.target.result }); window.renderChatAttachments(); };
+814:               fr.readAsDataURL(list[i]);
+815:             }
+816:           }
+817:         });
+818:       }
+819:     }
+820:     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindPasteV3);
+821:     else bindPasteV3();
+822:   })();
+823: 
+824:   /* controlledFollowUpToggleV4 */
+825:   (function() {
+826:     window.toggleBubbleSuggestions = function(btn) {
+827:       var bubble = btn.closest('[data-raw]') || btn.parentElement;
+828:       if (!bubble) return;
+829:       var box = bubble.querySelector('.controlled-sug-box');
+830:       if (box) {
+831:         var isHidden = box.style.display === 'none';
+832:         box.style.display = isHidden ? 'block' : 'none';
+833:         btn.textContent = isHidden ? '🙈 הסתר הצעות' : '💬 כלול הצעת המשך';
+834:         return;
+835:       }
+836:       var q = decodeURIComponent(bubble.dataset.q || '').replace(/[?؟!.,]+$/g, '').trim();
+837:       var s1 = q ? 'הרחב עוד בנושא: ' + q : 'הרחב עוד על הנושא';
+838:       var s2 = q ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + q : 'הצג נקודות מפתח נוספות';
+839:       var s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+840:       var div = document.createElement('div');
+841:       div.className = 'controlled-sug-box';
+842:       div.style.cssText = 'margin-top:10px;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:10px;';
+843:       div.innerHTML = '<div style="font-size:0.8rem;color:#93c5fd;font-weight:bold;margin-bottom:4px;">💡 הצעות המשך (לחץ להמשך שיחה)</div>' +
+844:         [s1, s2, s3].map(function(s) {
+845:           return '<button onclick="var i=document.getElementById(\'taskInput\');if(i){i.value=this.dataset.q;if(typeof runTask===\'function\')runTask();}" data-q="' + s.replace(/"/g, '&quot;') + '" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:5px 10px;margin:3px 0;cursor:pointer;font-size:0.84rem;">💬 ' + s + '</button>';
+846:         }).join('');
+847:       bubble.appendChild(div);
+848:       btn.textContent = '🙈 הסתר הצעות';
+849:     };
+850: 
+851:     function syncAllBubblesFollowUpMode() {
+852:       var mode = (document.getElementById('followUpMode') && document.getElementById('followUpMode').value) || localStorage.getItem('lifeos_followup_mode') || 'hide';
+853:       var btns = document.querySelectorAll('#chatThread button');
+854:       for (var i = 0; i < btns.length; i++) {
+855:         if ((btns[i].textContent || '').indexOf('הצעת המשך') !== -1 || (btns[i].textContent || '').indexOf('הסתר הצעות') !== -1) {
+856:           btns[i].onclick = function(e) { e.preventDefault(); window.toggleBubbleSuggestions(this); };
+857:           var bubble = btns[i].closest('[data-raw]') || btns[i].parentElement;
+858:           var box = bubble ? bubble.querySelector('.controlled-sug-box') : null;
+859:           if (mode === 'show') {
+860:             if (!box) window.toggleBubbleSuggestions(btns[i]);
+861:             else box.style.display = 'block';
+862:             btns[i].style.display = 'none';
+863:           } else {
+864:             if (box) box.style.display = 'none';
+865:             btns[i].style.display = 'inline-block';
+866:             btns[i].textContent = '💬 כלול הצעת המשך';
+867:           }
+868:         }
+869:       }
+870:     }
+871: 
+872:     var origSetF = window.setFollowUpPref;
+873:     window.setFollowUpPref = function() {
+874:       if (typeof origSetF === 'function') origSetF();
+875:       setTimeout(syncAllBubblesFollowUpMode, 50);
+876:     };
+877:     setInterval(syncAllBubblesFollowUpMode, 600);
+878:   })();
+879:   /* cleanListSummaryOnly */
+880:   (function() {
+881:     var origEx = window.extractDirectSummary;
+882:     if (typeof origEx === 'function') {
+883:       window.extractDirectSummary = function(text, userQ) {
+884:         var clean = String(text || '').trim();
+885:         if (/(?:^|\n)\s*(?:1[\.\)]|[\*\-•])\s+/.test(clean)) {
+886:           return clean.split(/\n+/).map(function(l) { return l.length > 180 ? l.slice(0, 175) + '...' : l; }).join('\n');
+887:         }
+888:         return origEx.apply(this, arguments);
+889:       };
+890:     }
+891:   })();
+892: 
+893:   /* btnCopyRulesTop */
+894:   (function() {
+895:     function mountRulesBtn() {
+896:       var st = document.getElementById('connStatus');
+897:       if (st && st.parentNode && !document.getElementById('btnCopyRulesTop')) {
+898:         var b = document.createElement('button');
+899:         b.id = 'btnCopyRulesTop';
+900:         b.textContent = '📜 העתק חוקי פיתוח';
+901:         b.title = 'העתק את מתודולוגיית הפיתוח להדבקה בשיחת צ׳אט חדשה';
+902:         b.style.cssText = 'background:#1e293b;color:#fde047;border:1px solid #ca8a04;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
+903:         b.onclick = function() {
+904:           var promptSeed = "הנחיות עבודה מחייבות לפרויקט AI_LIFE_OS_KIT (G:\\האחסון שלי\\AI_LIFE_OS_KIT):\n1. אפס ניחושים (Fact-First Debug): לפני כל שינוי קוד, ייצא את הקוד הרלוונטי ל-ENGINE\\_TMP\\ והקפץ את התיקייה עם explorer.exe /select.\n2. שמירה על עברית: כתוב סקריפט Node.js לקובץ UTF-8 זמני ב-_TMP והרץ אותו (ללא צינור | node).\n3. ניהול משימות: רשום כל משימה ב-MY_DATA\\TASKS_DB.json (createdAt, completedAt, status).\n4. ספק פקודת # AI_OS_EXEC אחת קומפקטית ללא פיצול.";
+905:           navigator.clipboard.writeText(promptSeed);
+906:           b.textContent = '✅ הועתק ללוח!';
+907:           setTimeout(function(){ b.textContent = '📜 העתק חוקי פיתוח'; }, 2000);
+908:         };
+909:         st.parentNode.appendChild(b);
+910:       }
+911:     }
+912:     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountRulesBtn);
+913:     else mountRulesBtn();
+914:   })();
+915: 
