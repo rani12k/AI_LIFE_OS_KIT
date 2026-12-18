@@ -1293,8 +1293,8 @@
   {
     "id": "TASK_1797632714323",
     "title": "הוספת חוק איסור פיצול בלוק קוד למתודולוגיית הפיתוח",
-    "status": "in_progress",
+    "status": "completed",
     "createdAt": "2026-12-18T22:25:14.323Z",
-    "completedAt": null
+    "completedAt": "2026-12-18T22:27:27.361Z"
   }
 ]
