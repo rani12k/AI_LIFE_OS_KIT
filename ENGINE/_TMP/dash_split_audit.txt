@@ -1,0 +1,70 @@
+=== 15-30 ===
+15: function ensureFollowUps(t){if(!t)return t;let x=String(t).trim(),m=x.match(/\n\n((?:\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4 \u05e9|\u05d4\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05d0\u05e9\u05de\u05d7 \u05dc\u05e2\u05d6\u05d5\u05e8|\u05d0\u05d9\u05d6\u05d4 \u05db\u05d9\u05d5\u05d5\u05df)[\s\S]+)$/);if(!m)return x;let b=x.slice(0,m.index).trim(),ls=m[1].split(/\n+/).map(l=>l.replace(/^[\s*\-\u2022\d.)]+/,'').trim()).filter(l=>l.length>6&&!/^(?:\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4|\u05d4\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05d0\u05d9\u05d6\u05d4).*[?:]$/.test(l));return ls.length?b+'\n\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n'+ls.slice(0,4).map(s=>'* [\uD83D\uDC49 '+s+'](followup://'+encodeURIComponent(s)+')').join('\n'):x;}
+16: const apiPost=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+17: function splitFollowUps(t){
+18:   let s=String(t||'').trim();
+19:   let i=s.search(/\n*###?\s*(?:\uD83D\uDCA1\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da|\u05e9\u05d0\u05dc\u05d5\u05ea \u05d4\u05de\u05e9\u05da)/);
+20:   if(i>=0)return {mainText:s.slice(0,i).trim(),sugText:s.slice(i).trim()};
+21:   let m=s.match(/\n\n((?:[•*\-]\s+[^\n]+\n*){2,5})$/);
+22:   if(m&&s.slice(0,m.index).trim().length>10)return {mainText:s.slice(0,m.index).trim(),sugText:m[1].trim()};
+23:   return {mainText:s,sugText:''};
+24: }
+25: function setFollowUpPref(){localStorage.setItem('lifeos_followup_mode',document.getElementById('followUpMode')?.value||'hide');refreshChatModes();}
+26: function revealLastSuggestions(b){let x=b.parentElement.querySelector('.sug-box');if(x){x.style.display='block';b.remove();}}
+27: function extractDirectSummary(text, userQ = '') {
+28:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+29:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+30:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+
+=== 190-240 ===
+190:       tbody.innerHTML = list.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, mode === 'priority')).join('');
+191:     }
+192:   } catch {}
+193: }
+194: 
+195: async function checkKey() { try { const d = await (await fetch('/api/key')).json(); if (d.hasKey) { document.getElementById('wizard').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); setTimeout(() => document.getElementById('taskInput')?.focus(), 50); document.getElementById('connStatus').innerText = "🟢 מחובר"; } else { showWizard(false); document.getElementById('connStatus').innerText = "🔴 לא מחובר"; } } catch { document.getElementById('connStatus').innerText = "⚠️ שגיאה - לחץ על 'הגדרות חיבור'"; showWizard(false); } }
+196: loadRuns(); document.getElementById('taskInput')?.focus(); loadProviders(); checkKey();
+197: 
+198: 
+199: function renderRichMarkdown(text) {
+200:   if (!text) return '';
+201:   const domVal = (typeof document !== 'undefined' && document.getElementById('followUpMode')) ? document.getElementById('followUpMode').value : 'hide';
+202:   const rawMode = String(domVal).trim().toLowerCase();
+203:   const hideFu = (!rawMode || rawMode === 'hide' || rawMode === 'off' || rawMode === 'no' || rawMode === 'without' || rawMode === 'none' || rawMode.indexOf('\u05dc\u05dc\u05d0') !== -1 || rawMode.indexOf('\u05d4\u05e1\u05ea\u05e8') !== -1);
+204:   let s = String(text).replace(/\r\n/g, '\n');
+205:   if (hideFu) {
+206:     s = s.replace(new RegExp('<FollowUp>[\\s\\S]*?<' + '</FollowUp>', 'gi'), '');
+207:     s = s.split('\n').filter(l => !/^\s*(?:###?\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea|\u05e9\u05d0\u05dc\u05d5\u05ea|\u05d0\u05e4\u05e9\u05e8\u05d5\u05d9\u05d5\u05ea|\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4|\u05d0\u05e9\u05de\u05d7|\u05e2\u05d3\u05db\u05df|\u05db\u05ea\u05d5\u05d1)/.test(l)).join('\n');
+208:   }
+209:   const links = [];
+210:   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+211:     const idx = links.length;
+212:     links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">' + label + '<' + '/a>');
+213:     return '@@LINK_' + idx + '@@';
+214:   });
+215:   let h = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+216:   h = h.replace(/((?:^[ \t]*\|.+\|[ \t]*\n?)+)/gm, (tb) => {
+217:     const rows = tb.trim().split('\n').map(l => l.trim()).filter(r => r && !/^\|[\s\-:\|]+\|$/.test(r));
+218:     if (rows.length < 2) return tb;
+219:     return '<table style="width:100%;border-collapse:collapse;margin:10px 0;">' + rows.map((row, ri) => '<tr>' + row.replace(/^\||\|$/g, '').split('|').map(c => '<' + (ri === 0 ? 'th' : 'td') + ' style="padding:8px;text-align:right;">' + c.trim() + '<' + '/' + (ri === 0 ? 'th' : 'td') + '>').join('') + '<' + '/tr>').join('') + '<' + '/table>';
+220:   });
+221:   h = h.replace(/^### (.*$)/gm, '<h3>$1<' + '/h3>').replace(/^## (.*$)/gm, '<h2>$1<' + '/h2>').replace(/\*\*(.*?)\*\*/g, '<strong>$1<' + '/strong>').replace(/^\s*[\*\-\u2022]\s+(.*)$/gm, '<li>$1<' + '/li>').replace(/\n/g, '<' + 'br>');
+222:   links.forEach((a, i) => { h = h.replace('@@LINK_' + i + '@@', a); });
+223:   return h;
+224: }
+225: window.renderRichMarkdown = renderRichMarkdown;
+226: 
+227: 
+228: function toggleBubbleFollowUp(btn) {
+229:   const bubble = btn.closest('.ai-bubble-raw');
+230:   if (!bubble || !bubble.dataset.raw) return;
+231:   const nextMode = (bubble.dataset.fuMode === 'hide') ? 'show' : 'hide';
+232:   bubble.dataset.fuMode = nextMode;
+233:   btn.innerText = (nextMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+234:   const rawText = decodeURIComponent(bubble.dataset.raw);
+235:   const qText = bubble.dataset.q ? decodeURIComponent(bubble.dataset.q) : '';
+236:   bubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(rawText, nextMode);
+237: }
+238: 
+239: 
+240: 
