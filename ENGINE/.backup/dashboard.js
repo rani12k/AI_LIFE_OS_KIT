@@ -621,6 +621,6 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
   /* sugListNoBulletCss */
   (function() {
     var st = document.createElement('style');
-    st.textContent = 'ul.sug-list, ul:has(button[data-q]) { list-style: none !important; padding: 0 !important; margin: 4px 0 0 0 !important; } ul.sug-list li, ul:has(button[data-q]) li { list-style: none !important; margin: 2px 0 !important; padding: 0 !important; } ul.sug-list br, ul:has(button[data-q]) br { display: none !important; }';
+    st.textContent = 'ul.sug-list, ul:has(button) { list-style: none !important; padding: 0 !important; margin: 4px 0 0 0 !important; } ul.sug-list li, ul:has(button) li { list-style: none !important; margin: 2px 0 !important; padding: 0 !important; } ul.sug-list br, ul:has(button) br { display: none !important; }';
     document.head.appendChild(st);
   })();

@@ -1,0 +1,35 @@
+function renderRichMarkdown(text) {
+  if (!text) return '';
+  const domVal = (typeof document !== 'undefined' && document.getElementById('followUpMode')) ? document.getElementById('followUpMode').value : 'hide';
+  const rawMode = String(domVal).trim().toLowerCase();
+  const hideFu = (!rawMode || rawMode === 'hide' || rawMode === 'off' || rawMode === 'no' || rawMode === 'without' || rawMode === 'none' || rawMode.indexOf('\u05dc\u05dc\u05d0') !== -1 || rawMode.indexOf('\u05d4\u05e1\u05ea\u05e8') !== -1);
+  let s = String(text).replace(/\r\n/g, '\n');
+  if (hideFu) {
+    s = s.replace(new RegExp('<FollowUp>[\\s\\S]*?<' + '</FollowUp>', 'gi'), '');
+    s = s.split('\n').filter(l => !/^\s*(?:###?\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea|\u05e9\u05d0\u05dc\u05d5\u05ea|\u05d0\u05e4\u05e9\u05e8\u05d5\u05d9\u05d5\u05ea|\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4|\u05d0\u05e9\u05de\u05d7|\u05e2\u05d3\u05db\u05df|\u05db\u05ea\u05d5\u05d1)/.test(l)).join('\n');
+  }
+  const links = [];
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+    const idx = links.length;
+    links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">' + label + '<' + '/a>');
+    return '@@LINK_' + idx + '@@';
+  });
+  let h = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  h = h.replace(/((?:^[ \t]*\|.+\|[ \t]*\n?)+)/gm, (tb) => {
+    const rows = tb.trim().split('\n').map(l => l.trim()).filter(r => r && !/^\|[\s\-:\|]+\|$/.test(r));
+    if (rows.length < 2) return tb;
+    return '<table style="width:100%;border-collapse:collapse;margin:10px 0;">' + rows.map((row, ri) => '<tr>' + row.replace(/^\||\|$/g, '').split('|').map(c => '<' + (ri === 0 ? 'th' : 'td') + ' style="padding:8px;text-align:right;">' + c.trim() + '<' + '/' + (ri === 0 ? 'th' : 'td') + '>').join('') + '<' + '/tr>').join('') + '<' + '/table>';
+  });
+  h = h.replace(/^### (.*$)/gm, '<h3>$1<' + '/h3>').replace(/^## (.*$)/gm, '<h2>$1<' + '/h2>').replace(/\*\*(.*?)\*\*/g, '<strong>$1<' + '/strong>').replace(/^\s*[\*\-\u2022]\s+(.*)$/gm, '<li>$1<' + '/li>').replace(/\n/g, '<' + 'br>');
+  links.forEach((a, i) => { h = h.replace('@@LINK_' + i + '@@', a); });
+  return h;
+}
+window.renderRichMarkdown = renderRichMarkdown;
+
+
+function toggleBubbleFollowUp(btn) {
+  const bubble = btn.closest('.ai-bubble-raw');
+  if (!bubble || !bubble.dataset.raw) return;
+  const nextMode = (bubble.dataset.fuMode === 'hide') ? 'show' : 'hide';
+  bubble.dataset.fuMode = nextMode;
+  btn.innerText = (nextMode === 'hide') ? '💬 
