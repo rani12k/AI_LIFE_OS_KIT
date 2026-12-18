@@ -1,3 +1,4 @@
+const { saveChatArchive, searchArchive, startRemoteTunnel } = require('./modules/archive_and_tunnel');
 const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
 const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
 const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent');
@@ -57,6 +58,8 @@ http.createServer((req, res) => {
   }
   if (req.method === 'GET' && cleanUrl === '/api/exec-warning') { const wp = path.join(__dirname, '_TMP', 'last_warning.txt'); const w = fs.existsSync(wp) ? fs.readFileSync(wp, 'utf8') : ''; res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({warning: w})); return; }
   if (req.method === 'POST' && cleanUrl === '/api/exec-warning/clear') { const wp = path.join(__dirname, '_TMP', 'last_warning.txt'); if (fs.existsSync(wp)) fs.unlinkSync(wp); res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
+    if (req.method === 'GET' && cleanUrl === '/api/archive-search') { const q = (new URL(req.url, 'http://localhost')).searchParams.get('q') || ''; res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(searchArchive(q))); return; }
+  if (req.method === 'POST' && cleanUrl === '/api/remote-tunnel') { startRemoteTunnel(); res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
   if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
     let rawBody = '';
     req.on('data', chunk => { rawBody += chunk; });
@@ -194,7 +197,7 @@ http.createServer((req, res) => {
         router.routeTask({ key: getKey(), task, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
           const ms = Date.now() - t0;
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
-          else { upsertTopicMemory(task, r.text, [], 'chat'); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
+          else { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
         });
       } catch (e) { jRes(400, {success:false, error:e.message}); }
     }); return;

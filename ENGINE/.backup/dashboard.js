@@ -630,3 +630,45 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
     st.textContent = 'li:has(button) + br, li:has(a[href^="followup://"]) + br { display: none !important; } li:has(button) { list-style: none !important; margin: 2px 0 !important; padding: 0 !important; }';
     document.head.appendChild(st);
   })();
+  /* archiveAndTunnelUi */
+  (function() {
+    window.openArchiveModal = async function() {
+      var m = document.getElementById('archModal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'archModal';
+        m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';
+        document.body.appendChild(m);
+      }
+      m.innerHTML = '<div style="background:#1e293b;border:1px solid #38bdf8;border-radius:14px;width:92vw;max-width:960px;max-height:85vh;overflow-y:auto;padding:20px;direction:rtl;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="margin:0;color:#f8fafc;">🔍 ארכיון שיחות מלא (ARCHIVE)</h3><button onclick="document.getElementById(\'archModal\').style.display=\'none\'" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;">✕ סגור</button></div><input id="archInp" oninput="searchArchiveUi(this.value)" placeholder="הקלד מילת חיפוש מתוך שיחות עבר..." style="width:100%;padding:10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;margin-bottom:12px;"><div id="archList">טוען...</div></div>';
+      m.style.display = 'flex';
+      window.searchArchiveUi('');
+    };
+    window.searchArchiveUi = async function(q) {
+      var box = document.getElementById('archList');
+      if (!box) return;
+      var res = await (await fetch('/api/archive-search?q=' + encodeURIComponent(q))).json();
+      box.innerHTML = res.length ? res.map(function(x) {
+        return '<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-bottom:8px;"><div style="font-size:0.75rem;color:#38bdf8;">' + (x.date || '') + ' • ' + (x.model || '') + '</div><strong style="color:#f8fafc;">' + (x.task || '') + '</strong><div style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;white-space:pre-wrap;">' + String(x.result || '').slice(0, 400) + '</div></div>';
+      }).join('') : '<div style="color:#64748b;">אין עדיין שיחות שמורות בארכיון.</div>';
+    };
+    function mountTopBtns() {
+      var st = document.getElementById('connStatus');
+      if (st && st.parentNode && !document.getElementById('btnArchTop')) {
+        var b1 = document.createElement('button');
+        b1.id = 'btnArchTop';
+        b1.textContent = '🔍 ארכיון';
+        b1.style.cssText = 'background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
+        b1.onclick = window.openArchiveModal;
+        var b2 = document.createElement('button');
+        b2.id = 'btnTunnelTop';
+        b2.textContent = '🌐 גישה מרחוק';
+        b2.style.cssText = 'background:#1e293b;color:#34d399;border:1px solid #059669;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
+        b2.onclick = function() { fetch('/api/remote-tunnel', { method: 'POST' }); alert('מפעיל מנהרה מאובטחת (Cloudflare/Tailscale) בחלון נפרד...'); };
+        st.parentNode.appendChild(b1);
+        st.parentNode.appendChild(b2);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountTopBtns);
+    else mountTopBtns();
+  })();

@@ -14,20 +14,33 @@ function saveChatArchive(task, model, text) {
 }
 
 function searchArchive(q) {
+  const term = String(q || "").toLowerCase().trim();
+  const out = [];
   try {
-    if (!fs.existsSync(ARCH_DIR)) return [];
-    const term = String(q || "").toLowerCase().trim();
-    const files = fs.readdirSync(ARCH_DIR).filter(f => f.endsWith(".json")).sort().reverse();
-    const out = [];
-    for (const f of files) {
-      try {
-        const j = JSON.parse(fs.readFileSync(path.join(ARCH_DIR, f), "utf8"));
-        if (!term || JSON.stringify(j).toLowerCase().includes(term)) out.push(j);
-        if (out.length >= 25) break;
-      } catch {}
+    for (const [memFile, label] of [["CHAT_MEMORY.json", "זיכרון AI (ארכיון)"], ["DEV_MEMORY.json", "זיכרון פיתוח (ארכיון)"]]) {
+      const mp = path.join(ROOT, memFile);
+      if (fs.existsSync(mp)) {
+        const arr = JSON.parse(fs.readFileSync(mp, "utf8").replace(/^\uFEFF/, ""));
+        for (const item of arr) {
+          if (item && item.status === "ארכיון") {
+            const row = { date: item.updatedAt || "", task: item.topic || "", model: label, result: item.summary || "" };
+            if (!term || JSON.stringify(row).toLowerCase().includes(term)) out.push(row);
+          }
+        }
+      }
     }
-    return out;
-  } catch { return []; }
+    if (fs.existsSync(ARCH_DIR)) {
+      const files = fs.readdirSync(ARCH_DIR).filter(f => f.endsWith(".json")).sort().reverse();
+      for (const f of files) {
+        try {
+          const j = JSON.parse(fs.readFileSync(path.join(ARCH_DIR, f), "utf8"));
+          if (!term || JSON.stringify(j).toLowerCase().includes(term)) out.push(j);
+          if (out.length >= 30) break;
+        } catch {}
+      }
+    }
+  } catch {}
+  return out;
 }
 
 function startRemoteTunnel() {
