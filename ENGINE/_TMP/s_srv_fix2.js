@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),{execFileSync,exec}=require('child_process');
+const R='G:\\\u05d4\u05d0\u05d7\u05e1\u05d5\u05df \u05e9\u05dc\u05d9\\AI_LIFE_OS_KIT',sf=path.join(R,'ENGINE','server.js'),tf=path.join(R,'MY_DATA','TASKS_DB.json');
+let c=fs.readFileSync(sf,'utf8');
+const target='אל תשאל שאלות הבהרה ואל תכתוב הקדמות.';
+const add='\\n\\nסיים תמיד את תשובתך בבדיוק 3 הצעות המשך קצרות ורלוונטיות להקשר בעברית תחת הכותרת המדויקת:\\n### 💡 הצעות המשך\\n* <הצעה 1>\\n* <הצעה 2>\\n* <הצעה 3>';
+if(c.includes(target)&&!c.includes(target+add))c=c.replace(target,target+add);
+c=c.replace(/\\nAlways end your response with exactly 3 short[\s\S]*?<suggestion 3>(?=\\nSave memory:)/,'');
+fs.writeFileSync(sf,c,'utf8');execFileSync(process.execPath,['--check',sf]);
+const af=path.join(R,'ENGINE','_TMP','verify_srv_patch.txt');
+fs.writeFileSync(af,c.split(/\r?\n/).slice(8,16).map((l,i)=>(9+i)+': '+l).join('\n'),'utf8');
+let db=JSON.parse(fs.readFileSync(tf,'utf8')),ls=Array.isArray(db)?db:(db.tasks||[]);ls.forEach(x=>{if(x.status==='in_progress'){x.status='completed';x.completedAt=new Date().toISOString();}});fs.writeFileSync(tf,JSON.stringify(db,null,2),'utf8');
+fetch('http://127.0.0',{method:'POST'}).catch(()=>{});exec(`explorer.exe /select,"${af}"`);
