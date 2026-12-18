@@ -1300,8 +1300,8 @@
   {
     "id": "TASK_1797632928065",
     "title": "בדיקת מקור הכפילות וההצעות הגנריות בשרת ובקליינט",
-    "status": "in_progress",
+    "status": "completed",
     "createdAt": "2026-12-18T22:28:48.065Z",
-    "completedAt": null
+    "completedAt": "2026-12-18T22:29:59.528Z"
   }
 ]
