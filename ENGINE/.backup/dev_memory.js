@@ -26,11 +26,11 @@ function extractKeywords(text) {
   )];
 }
 
-function getRelevantContexts(prompt, currentHistory = [], ns = "dev") {
+function getRelevantContexts(prompt, currentHistory = [], ns = "dev", lockedTopic = "") {
   const topics = loadTopics(ns);
   if (!topics.length) return "";
   const qWords = extractKeywords(prompt + " " + currentHistory.map(h => h.text).join(" "));
-  if (!qWords.length) return "";
+  if (lockedTopic) { const exact = topics.filter(t => t.topic === lockedTopic); if (exact.length) return "\n--- הקשר נעול לפרויקט [" + lockedTopic + "] ---\n• " + exact[0].summary + "\n"; } if (!qWords.length) return "";
 
   const scored = topics.map(t => {
     const tWords = new Set([...(t.keywords || []), ...extractKeywords(t.topic + " " + t.summary)]);

@@ -33,6 +33,27 @@ http.createServer((req, res) => {
   const cleanUrl = (req.url || '').split('?')[0];
   if (req.method === 'POST' && cleanUrl === '/api/restart') { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); setTimeout(() => { require('child_process').spawn('powershell.exe', ['-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File', 'G:\\האחסון שלי\\AI_LIFE_OS_KIT\\START_LIFE_OS.ps1'], {detached:true, stdio:'ignore'}).unref(); process.exit(0); }, 300); return; }
   if (req.method === 'GET' && cleanUrl === '/api/autopilot-log') { const lp = path.join(__dirname, 'autopilot.log'); const txt = fs.existsSync(lp) ? fs.readFileSync(lp, 'utf8').split(/\r?\n/).slice(-12).join('\n') : 'הטייס האוטומטי פעיל וממתין לפקודות.'; res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({log: txt})); return; }
+  if (req.method === 'GET' && cleanUrl === '/api/memory-topics') {
+    const dm = require('./dev_memory');
+    res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+    res.end(JSON.stringify({ dev: dm.loadTopics('dev'), chat: dm.loadTopics('chat') }));
+    return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/memory-topics/delete') {
+    let rb = ''; req.on('data', c => rb += c);
+    req.on('end', () => {
+      try {
+        const { ns = 'dev', index = -1 } = JSON.parse(rb || '{}');
+        const fp = path.join(ROOT_DIR, ns === 'chat' ? 'CHAT_MEMORY.json' : 'DEV_MEMORY.json');
+        if (fs.existsSync(fp)) {
+          const arr = JSON.parse(fs.readFileSync(fp, 'utf8'));
+          if (index >= 0 && index < arr.length) { arr.splice(index, 1); fs.writeFileSync(fp, JSON.stringify(arr, null, 2), 'utf8'); }
+        }
+        res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true}));
+      } catch (e) { res.writeHead(500, {'Content-Type':'application/json'}); res.end(JSON.stringify({error:e.message})); }
+    });
+    return;
+  }
   if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
     let rawBody = '';
     req.on('data', chunk => { rawBody += chunk; });
