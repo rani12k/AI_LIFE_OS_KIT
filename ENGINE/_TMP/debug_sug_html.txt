@@ -1,0 +1,34 @@
+tring(val).trim().toLowerCase();
+  return v === 'hide' || v === 'off' || v === 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+}
+
+function ensureFollowUps(rawText, userPrompt) {
+  if (!rawText) return rawText;
+  const hasExplicit = /<FollowUp>|###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)|(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש)/i.test(rawText);
+  if (hasExplicit) return rawText;
+  const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+  const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+  const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+  const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+  const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+  if (rawText.includes('### 🔗')) {
+    return rawText.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+  }
+  return rawText.trimEnd() + block;
+}
+
+﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+function splitFollowUps(text) {
+  const lines = (text || '').split('\n\n');
+  const main = [], suggestions = [];
+  lines.forEach(l => {
+    if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+      suggestions.push(l.trim());
+    } else {
+      main.push(l);
+    }
+  });
+  return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+}
+function setFollowUpPref() {
+  const val = document.getEl

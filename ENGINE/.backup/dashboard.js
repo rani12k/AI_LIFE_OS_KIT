@@ -612,3 +612,9 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
     var th = document.getElementById('chatThread');
     if (th) { fixList(th); new MutationObserver(function(ms) { ms.forEach(function(m) { fixList(m.target); }); }).observe(th, { childList: true, subtree: true }); }
   })();
+  /* cleanFollowUpListCss */
+  (function() {
+    var st = document.createElement('style');
+    st.textContent = '#chatThread .bubble-body ul { list-style: none !important; padding-right: 0 !important; margin: 4px 0 !important; } #chatThread .bubble-body li { list-style: none !important; margin: 2px 0 !important; padding: 0 !important; } #chatThread .bubble-body li::marker { content: "" !important; display: none !important; }';
+    document.head.appendChild(st);
+  })();
