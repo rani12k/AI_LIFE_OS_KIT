@@ -1,6 +1,14 @@
-{
-    "id":  "LESSON-001",
-    "date":  "2026-12-18",
-    "type":  "Gatekeeper / Syntax",
-    "rule":  "כל עריכת קובץ JS חייבת לעבור בדיקת node verify_all.js; ב-PowerShell אסור להשתמש ב-Here-String בתוך node -e ללא הקפדה על תווי Escape, ויש לשמור תמיד על חתימת renderRichMarkdown(text)."
-}
+[
+    {
+        "id":  "LESSON-001",
+        "date":  "2026-12-18",
+        "type":  "Gatekeeper / Syntax",
+        "rule":  "כל עריכת קובץ JS חייבת לעבור בדיקת node verify_all.js; ב-PowerShell אסור להשתמש ב-Here-String בתוך node -e ללא הקפדה על תווי Escape, ויש לשמור תמיד על חתימת renderRichMarkdown(text)."
+    },
+    {
+        "id":  "LESSON-003",
+        "date":  "2026-12-18",
+        "type":  "Development Methodology",
+        "rule":  "מתודולוגיית פיתוח מחייבת: 1) אבחון עובדתי מתוך קוד גלוי לפני תיקון; 2) הקפצת תיקיית היעד (revealFolder) בשמירת קבצים; 3) רישום משימות מערכת ב-TASKS_DB.json לפני/אחרי ביצוע."
+    }
+]

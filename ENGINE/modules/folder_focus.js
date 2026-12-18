@@ -4,7 +4,8 @@ const path = require("path");
 function revealFolder(targetPath) {
   try {
     const dir = path.resolve(targetPath);
-    const ps = `$p='${dir.replace(/'/g, "''")}';$u=[Uri]::new($p).AbsoluteUri;$sh=New-Object -ComObject Shell.Application;$w=$sh.Windows()|Where-Object{$_.LocationURL -eq $u}|Select-Object -First 1;if($w){Add-Type -MemberDefinition '[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int n);' -Name W32 -Namespace Win -EA SilentlyContinue;[Win.W32]::ShowWindow([IntPtr]$w.HWND,9);[Win.W32]::SetForegroundWindow([IntPtr]$w.HWND)}else{Start-Process explorer.exe $p}`;
+    const folderName = path.basename(dir);
+    const ps = `$p='${dir.replace(/'/g, "''")}';$n='${folderName.replace(/'/g, "''")}';$ws=New-Object -ComObject WScript.Shell;if(-not $ws.AppActivate($n)){Start-Process explorer.exe $p;Start-Sleep -Milliseconds 300;[void]$ws.AppActivate($n)}`;
     spawn("powershell.exe", ["-NoProfile", "-WindowStyle", "Hidden", "-Command", ps], { detached: true, stdio: "ignore" }).unref();
   } catch {}
 }
