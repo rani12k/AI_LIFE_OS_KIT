@@ -1,3 +1,4 @@
+const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const ROOT = "G:\\האחסון שלי\\AI_LIFE_OS_KIT", ENGINE = path.join(ROOT, "ENGINE"), BACKUP = path.join(ENGINE, "BACKUP");
 function backupFile(p) { if (!fs.existsSync(p)) return null; if (!fs.existsSync(BACKUP)) fs.mkdirSync(BACKUP, { recursive: true }); const b = path.join(BACKUP, `${path.basename(p)}.${Date.now()}.bak`); fs.copyFileSync(p, b); return b; }
@@ -16,8 +17,8 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
       textAttachments += `\n--- קובץ מצורף: ${att.name} ---\n${att.textContent}\n`;
     }
   }
-  const histText = (history || []).slice(-6).map(h => `${h.role === 'user' ? 'משתמש' : 'סוכן'}: ${h.text}`).join("\n");
-  const fullP = `אתה סוכן הפיתוח, העיצוב והניתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext()}\n${textAttachments}\nהיסטוריית שיחה:\n${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות:\n- אם המשתמש שואל שאלה, מבקש הסבר על קובץ/צילום מסך, או מתייעץ ללא בקשה לשנות קוד: החזר JSON עם מערך edits ריק ותשובה מלאה בעברית בתוך summary.\n- אם המשתמש מבקש לבצע שינוי עיצוב או קוד: החזר JSON עם summary ומערך edits.\nהחזר JSON בלבד במבנה:\n{"summary":"התשובה או ההסבר בעברית","edits":[]}`;
+  const topicMem = getRelevantContexts(taskPrompt, history); const histText = (history || []).slice(-6).map(h => `${h.role === 'user' ? 'משתמש' : 'סוכן'}: ${h.text}`).join("\n");
+  const fullP = `אתה סוכן הפיתוח, העיצוב והניתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext()}\n${textAttachments}\nהיסטוריית שיחה:\n${topicMem}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות:\n- אם המשתמש שואל שאלה, מבקש הסבר על קובץ/צילום מסך, או מתייעץ ללא בקשה לשנות קוד: החזר JSON עם מערך edits ריק ותשובה מלאה בעברית בתוך summary.\n- אם המשתמש מבקש לבצע שינוי עיצוב או קוד: החזר JSON עם summary ומערך edits.\nהחזר JSON בלבד במבנה:\n{"summary":"התשובה או ההסבר בעברית","edits":[]}`;
   const rawAi = await callAiFn(fullP, partsExtra);
   const m = String(rawAi).match(/\{[\s\S]*\}/);
   if (!m) return { summary: String(rawAi).trim() || "לא התקבלה תשובה", appliedFiles: [] };
@@ -37,7 +38,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
       applied.push(rel);
     }
   } catch (err) { for (const b of baks) if (fs.existsSync(b.b)) fs.copyFileSync(b.b, b.tp); throw err; }
-  const synced = applied.length ? (updateRoadmap(taskPrompt.slice(0, 80)), syncToGitHub(plan.summary || taskPrompt)) : false;
+  upsertTopicMemory(taskPrompt, plan.summary || "", applied); const synced = applied.length ? (updateRoadmap(taskPrompt.slice(0, 80)), syncToGitHub(plan.summary || taskPrompt)) : false;
   return { summary: (plan.summary || "בוצע") + (synced ? " | 🚀 סונכרן ל-GitHub" : ""), appliedFiles: applied };
 }
 module.exports = { backupFile, getSystemContext, updateRoadmap, runAutonomousDevTask };
