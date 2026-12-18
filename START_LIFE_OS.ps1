@@ -8,7 +8,7 @@ if ($LASTEXITCODE -ne 0) { git checkout -- ENGINE/server.js }
 node --check "ENGINE\dashboard.js" 2>$null
 if ($LASTEXITCODE -ne 0) { git checkout -- ENGINE/dashboard.js }
 Start-Process node -ArgumentList "ENGINE\server.js" -WorkingDirectory $root -WindowStyle Hidden
-Start-Process powershell -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", "$root\ENGINE\autopilot.ps1" -WorkingDirectory $root
+Start-Process powershell -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-Command", "& '$root\ENGINE\autopilot.ps1' *>&1 | Tee-Object -FilePath '$root\ENGINE\autopilot.log'" -WorkingDirectory $root
 for ($i = 0; $i -lt 15; $i++) {
     try {
         $r = Invoke-WebRequest -Uri "http://localhost:3456" -UseBasicParsing -TimeoutSec 1
