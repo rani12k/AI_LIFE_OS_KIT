@@ -447,3 +447,5 @@ function restoreDevChatState() {
   } catch {}
 }
 document.addEventListener('DOMContentLoaded', restoreDevChatState);
+/* liveConnMonitor */
+setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)return;try{const r=await fetch('/api/autopilot-log',{cache:'no-store'});if(r.ok){st.textContent='🟢 מחובר';st.style.background='#064e3b';st.style.color='#6ee7b7';st.style.borderColor='#10b981';}else throw new Error();}catch{st.textContent='🔴 מנותק מהשרת';st.style.background='#7f1d1d';st.style.color='#fecaca';st.style.borderColor='#ef4444';}},4000);

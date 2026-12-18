@@ -703,5 +703,15 @@
         "date":  "2026-12-18",
         "status":  "הושלם",
         "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-068",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "הפיכת חיווי החיבור (connStatus) לבדיקת אמת בזמן אמת ותיקון קריסת dev_agent",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
     }
 ]
