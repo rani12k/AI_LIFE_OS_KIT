@@ -1314,8 +1314,8 @@
   {
     "id": "TASK_1797633160923",
     "title": "בדיקת שורות 1-35 ו-190-230 ב-server.js להזרקת פרומפט הצעות",
-    "status": "in_progress",
+    "status": "completed",
     "createdAt": "2026-12-18T22:32:40.923Z",
-    "completedAt": null
+    "completedAt": "2026-12-18T22:33:10.165Z"
   }
 ]
