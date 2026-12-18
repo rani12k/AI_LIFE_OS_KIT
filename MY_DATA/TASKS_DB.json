@@ -663,5 +663,25 @@
         "date":  "2026-12-18",
         "status":  "הושלם",
         "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-058",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "הקמת תהליך DEBUG מובנה ושיפור דיוק smartReplace בסוכן הפיתוח",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-065",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "שדרוג מרכז ניהול זיכרון נושאים לתצוגה טבלאית רחבה (95% מסך) עם גלילה",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
     }
 ]
