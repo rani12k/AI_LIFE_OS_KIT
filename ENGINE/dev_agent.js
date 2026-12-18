@@ -1,3 +1,4 @@
+function safeParseDevJson(raw){const m=String(raw).match(/\{[\s\S]*\}/);if(!m)return null;try{return JSON.parse(m[0]);}catch{try{const cleaned=m[0].replace(/[\u0000-\u0019]+/g," ");return JSON.parse(cleaned);}catch{return null;}}}
 const { revealFolder } = require("./modules/folder_focus");
 const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
@@ -24,7 +25,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
   const m = String(rawAi).match(/\{[\s\S]*\}/);
   if (!m) return { summary: String(rawAi).trim() || "לא התקבלה תשובה", appliedFiles: [] };
   let plan;
-  try { plan = JSON.parse(m[0]); } catch { return { summary: String(rawAi).trim(), appliedFiles: [] }; }
+  plan = safeParseDevJson(rawAi); if (!plan) return { summary: String(rawAi).replace(/```json|```/g,"").trim(), appliedFiles: [] };
   const applied = [], baks = [];
   try {
     for (const e of (plan.edits || [])) {

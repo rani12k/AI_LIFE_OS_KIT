@@ -903,5 +903,25 @@
         "date":  "2026-12-18",
         "status":  "הושלם",
         "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-082",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "ביטול קפיצת ממשק וצמצום רווחי \u003cbr\u003e בין כפתורי הצעות ההמשך",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-083",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "חיסון פענוח JSON ב-dev_agent.js מפני שגיאת Invalid or unexpected token",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
     }
 ]
