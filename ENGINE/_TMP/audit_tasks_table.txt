@@ -1,0 +1,37 @@
+{
+  "SYS-051 (DOCS/rag.js)": true,
+  "SYS-052 (Failover in ai.js)": true,
+  "SYS-053 (ARCHIVE + search)": false,
+  "SYS-054 (Remote tunnel)": false,
+  "SYS-075 (folder_focus.js)": true
+}
+
+=== HTML ===
+
+
+=== JS ===
+function toggleDevMode(btn) {
+  const active = btn.dataset.active === '1' ? '0' : '1';
+  btn.dataset.active = active;
+  btn.innerText = active === '1' ? '🛠️ מצב פיתוח: פעיל' : '🛠️ מצב פיתוח: כבוי';
+  btn.style.background = active === '1' ? '#065f46' : '#1e293b';
+  btn.style.borderColor = active === '1' ? '#10b981' : '#475569';
+  btn.style.color = active === '1' ? '#ecfdf5' : '#94a3b8';
+}
+function isFuHiddenValue(val) {
+  if (val === null || val === undefined) return true;
+  const v = String(val).trim().toLowerCase();
+  return v === 'hide' || v === 'off' || v === 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+}
+
+function ensureFollowUps(rawText, userPrompt) {
+  if (!rawText) return rawText;
+  const hasExplicit = /<FollowUp>|###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)|(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש)/i.test(rawText);
+  if (hasExplicit) return rawText;
+  const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+  const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+  const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+  const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+  const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+  if (rawText.includes('### 🔗')) {
+   
