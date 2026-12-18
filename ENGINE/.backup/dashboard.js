@@ -771,3 +771,37 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
       return origFetch.apply(this, arguments);
     };
   })();
+
+  /* smartFollowUpFilterV3 */
+  (function() {
+    window.setFollowUpPref = function() {
+      var sel = document.getElementById('followUpMode');
+      var val = sel ? sel.value : 'hide';
+      localStorage.setItem('lifeos_followup_mode', val);
+      if (typeof refreshChatModes === 'function') refreshChatModes();
+      document.querySelectorAll('#chatThread [data-raw]').forEach(function(el, idx, all) {
+        if (typeof renderBubbleContent === 'function') renderBubbleContent(el, idx === all.length - 1);
+      });
+    };
+    function bindPasteV3() {
+      var ti = document.getElementById('taskInput');
+      if (ti && !ti.dataset.pasteV3) {
+        ti.dataset.pasteV3 = '1';
+        ti.addEventListener('paste', function(e) {
+          var cd = e.clipboardData || (e.originalEvent && e.originalEvent.clipboardData);
+          if (!cd) return;
+          var list = (cd.files && cd.files.length) ? Array.from(cd.files) : Array.from(cd.items || []).map(function(it){ return it.type && it.type.indexOf('image/')===0 ? it.getAsFile() : null; }).filter(Boolean);
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].type && list[i].type.indexOf('image/') === 0) {
+              e.preventDefault();
+              var fr = new FileReader();
+              fr.onload = function(ev) { chatAttachments.push({ name: 'shot-' + Date.now() + '.png', dataUrl: ev.target.result }); window.renderChatAttachments(); };
+              fr.readAsDataURL(list[i]);
+            }
+          }
+        });
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindPasteV3);
+    else bindPasteV3();
+  })();

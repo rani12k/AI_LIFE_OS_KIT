@@ -27,10 +27,24 @@ function backupFile(p) {
   return b;
 }
 
-function getSystemContext() {
-  return ["DASHBOARD.html", "dashboard.js", "server.js", "dev_agent.js", "adapters/storage.js", "dev_memory.js"]
-    .map(f => fs.existsSync(path.join(ENGINE, f)) ? `\n=== FILE: ${f} ===\n` + fs.readFileSync(path.join(ENGINE, f), "utf8").slice(-6500) : "")
-    .join("");
+function getSystemContext(query = "") {
+  const keys = String(query).toLowerCase().split(/[^a-z0-9_א-ת]+/).filter(w => w.length > 2);
+  return ["DASHBOARD.html", "dashboard.js", "server.js", "dev_agent.js", "adapters/storage.js", "dev_memory.js"].map(f => {
+    const p = path.join(ENGINE, f);
+    if (!fs.existsSync(p)) return "";
+    const txt = fs.readFileSync(p, "utf8");
+    if (txt.length <= 5000) return `\n=== FILE: ${f} ===\n${txt}`;
+    const lines = txt.split(/\r?\n/);
+    const hits = new Set();
+    lines.forEach((l, idx) => {
+      const low = l.toLowerCase();
+      if (keys.some(k => low.includes(k))) {
+        for (let j = Math.max(0, idx - 12); j <= Math.min(lines.length - 1, idx + 18); j++) hits.add(j);
+      }
+    });
+    const sliceLines = hits.size ? [...hits].sort((a,b)=>a-b).slice(0, 140).map(i => lines[i]).join("\n") : lines.slice(-90).join("\n");
+    return `\n=== FILE (RELEVANT EXCERPT): ${f} ===\n${sliceLines}`;
+  }).join("");
 }
 
 function smartReplace(c, f, r) {
@@ -98,7 +112,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
   const lessonsPath = path.join(ENGINE, "DEV_LESSONS.json");
   const lessonsTxt = fs.existsSync(lessonsPath) ? "\n--- חוקי מתודולוגיית הפיתוח (אכיפה קשיחה) ---\n" + JSON.parse(fs.readFileSync(lessonsPath, "utf8").replace(/^\uFEFF/, "")).map(x => "• " + x.rule).join("\n") + "\n" : "";
   const histText = (history || []).slice(-6).map(h => `${h.role === "user" ? "משתמש" : "סוכן"}: ${h.text}`).join("\n");
-  const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext()}\n${textAttachments}\nהיסטוריית שיחה:\n${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות מחייבות:\n- חובה לאבחן עובדתית מתוך הקבצים הגלויים בלבד. אסור לנחש.\n- אם זו שאלה/ייעוץ ללא שינוי קוד: החזר edits ריק.\n- אם נדרש שינוי קוד: חובה למלא שדה evidence עם ציטוט מדויק של שורות הקוד הקיימות בקובץ לפני העריכה!\nהחזר JSON בלבד:\n{"evidence":"ציטוט שורות הקוד הקיימות מהקובץ","summary":"הסבר מבוסס עובדות בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
+  const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext(taskPrompt)}\n${textAttachments}\nהיסטוריית שיחה:\n${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות מחייבות:\n- חובה לאבחן עובדתית מתוך הקבצים הגלויים בלבד. אסור לנחש.\n- אם זו שאלה/ייעוץ ללא שינוי קוד: החזר edits ריק.\n- אם נדרש שינוי קוד: חובה למלא שדה evidence עם ציטוט מדויק של שורות הקוד הקיימות בקובץ לפני העריכה!\nהחזר JSON בלבד:\n{"evidence":"ציטוט שורות הקוד הקיימות מהקובץ","summary":"הסבר מבוסס עובדות בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
 
   let lastErr = "", plan = null, applied = [];
   for (let attempt = 1; attempt <= 2; attempt++) {

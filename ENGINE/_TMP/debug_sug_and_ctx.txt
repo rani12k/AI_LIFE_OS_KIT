@@ -1,0 +1,39 @@
+=== ENSURE_FOLLOWUPS ===
+=== 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+}
+
+function ensureFollowUps(rawText, userPrompt) {
+  if (!rawText) return rawText;
+  const hasExplicit = /<FollowUp>|###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)|(?:האם )?(?:תרצה|תרצי|תרצו|אשמח|רוצה ש)/i.test(rawText);
+  if (hasExplicit) return rawText;
+  const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+  const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+  const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+  const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+  const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+  if (rawText.includes('### 🔗')) {
+    return rawText.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+  }
+  return rawText.trimEnd() + block;
+}
+
+﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+function splitFollowUps(text) {
+  const lines = (text || '').split('\n\n');
+  const main = [], suggestions = [];
+  lines.forEach(l => {
+    if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWit
+
+=== GET_SYS_CTX ===
+function getSysCtx(task = '') {
+  if (!/קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
+    return "ענה בפסקה טבעית, ברורה וקריאה בעברית מלאה (תרגם מידות ומונחים לעברית, ללא מילים באנגלית וללא פלט גולמי). אל תשאל שאלות הבהרה ואל תכתוב הקדמות.";
+  }
+  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md');
+}
+
+function saveResponse(taskText, toolUsed, tokens, ms, raw) {
+  let clean = raw;
+  const mMem = clean.match(/<MEM>([\s\S]*?)<\/MEM>/);
+  if (mMem) { clean = clean.replace(/<MEM>[\s\S]*?<\/MEM>/, '').trim(); store.appendText('USER_MEMORY.md', `\n- [${new Date().toISOString().split('T')[0]}] ${mMem[1].trim()}`); }
+  const mUpd = clean.ma
