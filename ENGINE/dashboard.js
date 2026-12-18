@@ -14,7 +14,24 @@ function isFuHiddenValue(val) {
 
 function ensureFollowUps(rawText, userPrompt) {
   if (!rawText) return rawText;
-  return String(rawText).replace(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)[\s\S]*$/i, '').trim();
+  let txt = String(rawText).trim();
+  if (/###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/i.test(txt)) return txt;
+  const tailMatch = txt.match(/\n\n((?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|איזה כיוון|תרצה לבדוק|אפשר גם)[\s\S]+)$/);
+  if (tailMatch) {
+    const mainBody = txt.slice(0, tailMatch.index).trim();
+    const tailLines = tailMatch[1].split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 6 && !/^(?:אם תרצה|תרצה שא|האם תרצה|אשמח לעזור).*?:$/.test(l));
+    if (tailLines.length) {
+      const items = tailLines.slice(0, 3).map(s => '* [👉 ' + s + '](followup://' + encodeURIComponent(s) + ')').join('\n');
+      return mainBody + '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n' + items;
+    }
+  }
+  const cleanQ = (userPrompt || '').replace(/[?؟!.,]+$/g, '').trim();
+  const s1 = cleanQ ? 'הרחב עוד בנושא: ' + cleanQ : 'הרחב עוד על הנושא';
+  const s2 = cleanQ ? 'הצג נקודות מפתח ופרטים נוספים לגבי ' + cleanQ : 'הצג נקודות מפתח נוספות';
+  const s3 = 'סכם לי את עיקרי הדברים ב-3 נקודות קצרות';
+  const block = '\n\n### 💡 הצעות המשך (לחץ להמשך שיחה)\n* [👉 ' + s1 + '](followup://' + encodeURIComponent(s1) + ')\n* [👉 ' + s2 + '](followup://' + encodeURIComponent(s2) + ')\n* [👉 ' + s3 + '](followup://' + encodeURIComponent(s3) + ')';
+  if (txt.includes('### 🔗')) return txt.replace('### 🔗', block.trimStart() + '\n\n### 🔗');
+  return txt + block;
 }
 
 ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -859,67 +876,16 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
     };
     setInterval(syncAllBubblesFollowUpMode, 600);
   })();
-
-  /* safeSummaryAndSugControlV6 */
+  /* cleanListSummaryOnly */
   (function() {
-    var origExtract = window.extractDirectSummary;
-    if (typeof origExtract === 'function') {
+    var origEx = window.extractDirectSummary;
+    if (typeof origEx === 'function') {
       window.extractDirectSummary = function(text, userQ) {
         var clean = String(text || '').trim();
         if (/(?:^|\n)\s*(?:1[\.\)]|[\*\-•])\s+/.test(clean)) {
           return clean.split(/\n+/).map(function(l) { return l.length > 180 ? l.slice(0, 175) + '...' : l; }).join('\n');
         }
-        return origExtract.apply(this, arguments);
+        return origEx.apply(this, arguments);
       };
     }
-
-    function applyFollowUpVisibility() {
-      var mode = (document.getElementById('followUpMode') && document.getElementById('followUpMode').value) || localStorage.getItem('lifeos_followup_mode') || 'hide';
-      var bubbles = document.querySelectorAll('#chatThread [data-raw]');
-      for (var i = 0; i < bubbles.length; i++) {
-        var b = bubbles[i];
-        var forced = b.dataset.sugForced === '1';
-        var showNow = (mode === 'show') || forced;
-        var h3s = b.querySelectorAll('h3, h4, strong');
-        for (var j = 0; j < h3s.length; j++) {
-          if ((h3s[j].textContent || '').indexOf('הצעות המשך') !== -1) {
-            var hdr = h3s[j].closest('h3, h4') || h3s[j];
-            hdr.style.display = showNow ? '' : 'none';
-            var nxt = hdr.nextElementSibling;
-            while (nxt) {
-              if (nxt.tagName === 'LI' || nxt.tagName === 'UL' || nxt.tagName === 'BR' || nxt.querySelector('button')) {
-                nxt.style.display = showNow ? '' : 'none';
-              }
-              nxt = nxt.nextElementSibling;
-            }
-          }
-        }
-        var btns = b.querySelectorAll('button');
-        for (var k = 0; k < btns.length; k++) {
-          var t = btns[k].textContent || '';
-          if (t.indexOf('כלול הצעת המשך') !== -1 || t.indexOf('הסתר הצעות') !== -1) {
-            btns[k].style.display = (mode === 'show') ? 'none' : 'inline-block';
-            btns[k].textContent = forced ? '🙈 הסתר הצעות' : '💬 כלול הצעת המשך';
-            if (!btns[k].dataset.hooked) {
-              btns[k].dataset.hooked = '1';
-              (function(bub) {
-                btns[k].onclick = function(e) {
-                  e.preventDefault();
-                  bub.dataset.sugForced = (bub.dataset.sugForced === '1') ? '0' : '1';
-                  applyFollowUpVisibility();
-                };
-              })(b);
-            }
-          }
-        }
-      }
-    }
-
-    var origSetF = window.setFollowUpPref;
-    window.setFollowUpPref = function() {
-      if (typeof origSetF === 'function') origSetF();
-      document.querySelectorAll('#chatThread [data-raw]').forEach(function(el) { el.dataset.sugForced = '0'; });
-      setTimeout(applyFollowUpVisibility, 40);
-    };
-    setInterval(applyFollowUpVisibility, 400);
   })();
