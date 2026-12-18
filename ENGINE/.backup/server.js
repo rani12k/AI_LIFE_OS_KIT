@@ -35,7 +35,7 @@ http.createServer((req, res) => {
     req.on('data', c => body += c);
     req.on('end', async () => {
       try {
-        const __d = JSON.parse(b || '{}'); const prompt = __d.prompt || ''; const attachments = __d.attachments || []; const history = __d.history || [];
+        const __d = JSON.parse((typeof b !== "undefined" ? b : (typeof body !== "undefined" ? body : (typeof data !== "undefined" ? data : "{}"))) || "{}"); const prompt = __d.prompt || ''; const attachments = __d.attachments || []; const history = __d.history || [];
         const { runAutonomousDevTask } = require('./dev_agent');
         const { routeTask } = require('./adapters/router');
         const out = await runAutonomousDevTask(prompt, (fullP, partsExtra) => new Promise((resolve, reject) => { const aiMod = require('./adapters/ai'); const storageMod = require('./adapters/storage'); const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {}; const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY; if (!key) return reject(new Error('Missing GEMINI_API_KEY')); aiMod.callGemini(key, fullP, null, 'lite', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []); }), attachments, history);
