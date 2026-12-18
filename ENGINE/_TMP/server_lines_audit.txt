@@ -1,0 +1,68 @@
+=== 1-35 ===
+1: const { saveChatArchive, searchArchive, startRemoteTunnel } = require('./modules/archive_and_tunnel');
+2: const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
+3: const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
+4: const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent');
+5: const PORT = 3456;
+6: const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
+7: 
+8: const ROOT_DIR = path.resolve(__dirname, '..');
+9: function getSysCtx(task = '') {
+10:   if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
+11:     return "ענה בפסקה טבעית, ברורה וקריאה בעברית מלאה (תרגם מידות ומונחים לעברית, ללא מילים באנגלית וללא פלט גולמי). אל תשאל שאלות הבהרה ואל תכתוב הקדמות.";
+12:   }
+13:   return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md') + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>";
+14: }
+15: 
+16: function saveResponse(taskText, toolUsed, tokens, ms, raw) {
+17:   let clean = raw;
+18:   const mMem = clean.match(/<MEM>([\s\S]*?)<\/MEM>/);
+19:   if (mMem) { clean = clean.replace(/<MEM>[\s\S]*?<\/MEM>/, '').trim(); store.appendText('USER_MEMORY.md', `\n- [${new Date().toISOString().split('T')[0]}] ${mMem[1].trim()}`); }
+20:   const mUpd = clean.match(/<UPDATE>([\s\S]*?)<\/UPDATE>/);
+21:   if (mUpd) { clean = clean.replace(/<UPDATE>[\s\S]*?<\/UPDATE>/, '').trim(); try { const u = JSON.parse(mUpd[1]), list = store.readJson('TASKS_DB.json', []), pfx = u.type === 'admin' ? 'SYS' : 'LIFE'; const maxNum = list.filter(t => t.id.startsWith(pfx)).reduce((m, t) => Math.max(m, parseInt(t.id.split('-')[1]) || 0), 0); list.push({ id: `${pfx}-${String(maxNum + 1).padStart(3, '0')}`, type: u.type || 'life', domain: u.domain || 'חיים (04)', title: u.title || taskText, priority: u.priority || 'בינונית', date: new Date().toISOString().split('T')[0], status: 'ממתין', tool: toolUsed }); store.writeJson('TASKS_DB.json', list); } catch {} }
+22:   for (const m of [...clean.matchAll(/<WRITE_FILE\s+path="([^"]+)">([\s\S]*?)<\/WRITE_FILE>/g)]) {
+23:     const rel = m[1].replace(/^[/\\]+/, ''), full = path.resolve(ROOT_DIR, rel);
+24:     if (full.startsWith(ROOT_DIR) && !rel.includes('SECRETS')) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, m[2].trim(), 'utf8'); clean = clean.replace(m[0], `\n✅ **נשמר קובץ:** \`${rel}\`\n`); }
+25:   }
+26:   const runs = store.readJson('RUN_LOG.json', []);
+27:   const runEntry = { runId: `RUN-${String(runs.length + 1).padStart(3, '0')}`, timestamp: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jerusalem' }), task: taskText, tool: toolUsed, durationMs: ms, tokens, cost: 0, result: clean };
+28:   runs.unshift(runEntry); store.writeJson('RUN_LOG.json', runs);
+29:   return { clean, runEntry };
+30: }
+31: 
+32: http.createServer((req, res) => {
+33: 
+34:   const cleanUrl = (req.url || '').split('?')[0];
+35:   if (req.method === 'POST' && cleanUrl === '/api/restart') { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); setTimeout(() => { require('child_process').spawn('powershell.exe', ['-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File', 'G:\\האחסון שלי\\AI_LIFE_OS_KIT\\START_LIFE_OS.ps1'], {detached:true, stdio:'ignore'}).unref(); process.exit(0); }, 300); return; }
+
+=== 190-230 ===
+190:     }); return;
+191:   }
+192:   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
+193:     let b = ''; req.on('data', c => b += c); req.on('end', () => {
+194:       try {
+195:         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
+196:         const providers = store.readJson('PROVIDERS.json', []);
+197:         router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
+198:           const ms = Date.now() - t0;
+199:           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
+200:           else { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
+201:         });
+202:       } catch (e) { jRes(400, {success:false, error:e.message}); }
+203:     }); return;
+204:   }
+205:   res.writeHead(404); res.end('Not Found');
+206: }).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+207: 
+208: 
+209: 
+210: 
+211: 
+212: 
+213: 
+214: 
+215: 
+216: 
+217: 
+218: 
+219: 
