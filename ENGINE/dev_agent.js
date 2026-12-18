@@ -1,7 +1,3 @@
-function withTimeout(p, ms, msg) {
-  let t;
-  return Promise.race([Promise.resolve(p).finally(() => clearTimeout(t)), new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]);
-}
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const { revealFolder } = require("./modules/folder_focus");
 const { getRelevantContexts, upsertTopicMemory } = require("./dev_memory");
@@ -9,6 +5,11 @@ const { getRelevantContexts, upsertTopicMemory } = require("./dev_memory");
 const ROOT = "G:\\האחסון שלי\\AI_LIFE_OS_KIT";
 const ENGINE = path.join(ROOT, "ENGINE");
 const BACKUP = path.join(ENGINE, "BACKUP");
+
+function withTimeout(p, ms, msg) {
+  let t;
+  return Promise.race([Promise.resolve(p).finally(() => clearTimeout(t)), new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]);
+}
 
 function safeParseDevJson(raw) {
   const m = String(raw).match(/\{[\s\S]*\}/);
@@ -41,20 +42,38 @@ function smartReplace(c, f, r) {
   return rx.test(nc) ? nc.replace(rx, nr.trim()) : null;
 }
 
-function appendSysTaskToDb(t, statusVal = "הושלם") {
+function manageSysTask(idOrNull, title, statusVal) {
   try {
     const st = require("./adapters/storage");
     const l = st.readJson("TASKS_DB.json", []);
-    const m = l.filter(x => String(x.id).startsWith("SYS-")).reduce((a, b) => Math.max(a, parseInt(String(b.id).split("-")[1]) || 0), 0);
-    l.push({ id: "SYS-" + String(m + 1).padStart(3, "0"), type: "admin", domain: "מערכת", title: String(t).slice(0, 110), priority: "גבוהה", date: new Date().toISOString().split("T")[0], status: statusVal, tool: "Dev Agent" });
-    st.writeJson("TASKS_DB.json", l);
+    if (!idOrNull) {
+      const m = l.filter(x => String(x.id).startsWith("SYS-")).reduce((a, b) => Math.max(a, parseInt(String(b.id).split("-")[1]) || 0), 0);
+      const nextId = "SYS-" + String(m + 1).padStart(3, "0");
+      l.push({ id: nextId, type: "admin", domain: "מערכת", title: String(title).slice(0, 110), priority: "גבוהה", date: new Date().toISOString().split("T")[0], status: statusVal, tool: "Dev Agent" });
+      st.writeJson("TASKS_DB.json", l);
+      return nextId;
+    } else {
+      const item = l.find(x => x.id === idOrNull);
+      if (item) { item.status = statusVal; if (title) item.title = String(title).slice(0, 110); }
+      st.writeJson("TASKS_DB.json", l);
+      return idOrNull;
+    }
+  } catch { return idOrNull; }
+}
+
+function writeAuditLog(entry) {
+  try {
+    const ap = path.join(ENGINE, "DEV_AUDIT_LOG.json");
+    const arr = fs.existsSync(ap) ? JSON.parse(fs.readFileSync(ap, "utf8").replace(/^\uFEFF/, "")) : [];
+    arr.unshift({ timestamp: new Date().toLocaleString("he-IL"), ...entry });
+    fs.writeFileSync(ap, JSON.stringify(arr.slice(0, 100), null, 2), "utf8");
   } catch {}
 }
 
 function syncToGitHub() {
   try {
     execSync("git add -A", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
-    execSync('git commit -m "Dev Agent Auto-Sync"', { cwd: ROOT, stdio: "ignore", timeout: 15000 });
+    execSync('git commit -m "Dev Agent Verified Sync"', { cwd: ROOT, stdio: "ignore", timeout: 15000 });
     execSync("git push origin HEAD:local-sync", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
     return true;
   } catch { return false; }
@@ -71,26 +90,38 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
       textAttachments += `\n--- קובץ מצורף: ${att.name} ---\n${att.textContent}\n`;
     }
   }
+
+  const isQuestionOnly = /\?$/.test(taskPrompt.trim()) && !/תקן|שנה|הוסף|הסר|עדכן|בנה|צור|הקטן|הגדל/i.test(taskPrompt);
+  const taskId = isQuestionOnly ? null : manageSysTask(null, taskPrompt, "בביצוע");
+
   const topicMem = getRelevantContexts(taskPrompt, history);
   const lessonsPath = path.join(ENGINE, "DEV_LESSONS.json");
-  const lessonsTxt = fs.existsSync(lessonsPath) ? "\n--- לקחי שגיאות עבר (חובה לציית) ---\n" + JSON.parse(fs.readFileSync(lessonsPath, "utf8").replace(/^\uFEFF/, "")).map(x => "• " + x.rule).join("\n") + "\n" : "";
+  const lessonsTxt = fs.existsSync(lessonsPath) ? "\n--- חוקי מתודולוגיית הפיתוח (אכיפה קשיחה) ---\n" + JSON.parse(fs.readFileSync(lessonsPath, "utf8").replace(/^\uFEFF/, "")).map(x => "• " + x.rule).join("\n") + "\n" : "";
   const histText = (history || []).slice(-6).map(h => `${h.role === "user" ? "משתמש" : "סוכן"}: ${h.text}`).join("\n");
-  const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext()}\n${textAttachments}\nהיסטוריית שיחה:\n${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות:\n- אם המשתמש מתייעץ או שואל ללא בקשה לשנות קוד: החזר JSON עם מערך edits ריק ותשובה מלאה בעברית בתוך summary.\n- אם המשתמש מבקש לבצע שינוי: החזר JSON עם summary ומערך edits.\nהחזר JSON בלבד:\n{"summary":"התשובה בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
+  const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext()}\n${textAttachments}\nהיסטוריית שיחה:\n${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות מחייבות:\n- חובה לאבחן עובדתית מתוך הקבצים הגלויים בלבד. אסור לנחש.\n- אם זו שאלה/ייעוץ ללא שינוי קוד: החזר edits ריק.\n- אם נדרש שינוי קוד: חובה למלא שדה evidence עם ציטוט מדויק של שורות הקוד הקיימות בקובץ לפני העריכה!\nהחזר JSON בלבד:\n{"evidence":"ציטוט שורות הקוד הקיימות מהקובץ","summary":"הסבר מבוסס עובדות בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
 
   let lastErr = "", plan = null, applied = [];
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const retryNote = attempt > 1 ? `\n\nשגיאה בניסיון קודם: ${lastErr}. החזר JSON מתוקן עם קטע find מדויק.` : "";
+    const retryNote = attempt > 1 ? `\n\nשגיאה בניסיון קודם: ${lastErr}. חובה להביא evidence מדויק מתוך הקובץ.` : "";
     const rawAi = await withTimeout(callAiFn(fullP + retryNote, partsExtra), 90000, "חריגת זמן (Timeout) בהמתנה למודל");
     plan = safeParseDevJson(rawAi);
-    if (!plan) return { summary: String(rawAi).replace(/```json|```/g, "").trim(), appliedFiles: [] };
+    if (!plan) {
+      if (taskId) manageSysTask(taskId, taskPrompt, "ממתין");
+      return { summary: String(rawAi).replace(/```json|```/g, "").trim(), appliedFiles: [] };
+    }
     applied = [];
     const baks = [];
     try {
-      for (const e of (plan.edits || [])) {
+      const edits = plan.edits || [];
+      if (edits.length > 0 && (!plan.evidence || String(plan.evidence).trim().length < 8)) {
+        throw new Error("חסימת מתודולוגיה: חסר אבחון עובדתי (evidence) מתוך הקובץ לפני ביצוע שינוי");
+      }
+      for (const e of edits) {
         if (!e || !e.file || !e.find) continue;
         const rel = e.file.replace(/^ENGINE[\\/]/i, ""), tp = path.join(ENGINE, rel);
         if (!fs.existsSync(tp)) continue;
-        const upd = smartReplace(fs.readFileSync(tp, "utf8"), e.find, e.replace || "");
+        const origTxt = fs.readFileSync(tp, "utf8");
+        const upd = smartReplace(origTxt, e.find, e.replace || "");
         if (upd === null) throw new Error(`לא נמצאה התאמה בקובץ ${rel}`);
         const b = backupFile(tp); if (b) baks.push({ tp, b });
         fs.writeFileSync(tp, upd, "utf8");
@@ -102,13 +133,20 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
     } catch (err) {
       for (const b of baks) if (fs.existsSync(b.b)) fs.copyFileSync(b.b, b.tp);
       lastErr = err.message;
-      if (attempt === 2) throw err;
+      if (attempt === 2) {
+        if (taskId) manageSysTask(taskId, taskPrompt, "ממתין");
+        writeAuditLog({ taskId, action: taskPrompt, evidence: plan?.evidence || "", status: "FAILED", error: lastErr });
+        throw err;
+      }
     }
   }
+
   upsertTopicMemory(taskPrompt, plan.summary || "", applied);
-  if (applied.length) appendSysTaskToDb(plan.summary || taskPrompt, "הושלם");
-  if (applied.length) setTimeout(syncToGitHub, 200); const synced = applied.length > 0;
-  return { summary: (plan.summary || "בוצע") + (synced ? " | 🚀 סונכרן ל-GitHub" : ""), appliedFiles: applied };
+  if (taskId) manageSysTask(taskId, plan.summary || taskPrompt, applied.length ? "הושלם" : "ממתין");
+  writeAuditLog({ taskId, action: taskPrompt, evidence: plan.evidence || "שאלה/ייעוץ", filesChanged: applied, status: "PASSED" });
+  if (applied.length) setTimeout(syncToGitHub, 200);
+  const tag = taskId ? `[${taskId}] ` : "";
+  return { summary: tag + (plan.summary || "בוצע") + (applied.length ? " | 🚀 סונכרן ל-GitHub" : ""), appliedFiles: applied };
 }
 
 module.exports = { backupFile, getSystemContext, runAutonomousDevTask };
