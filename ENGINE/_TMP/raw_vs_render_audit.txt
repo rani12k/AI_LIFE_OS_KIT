@@ -1,0 +1,125 @@
+=== LAST_RAW_RESULT ===
+היום יום שבת, 19 בדצמבר 2026, והשעה כעת היא 00:36 בלילה לפי שעון ישראל.
+
+• לבדוק את תחזית מזג האוויר להיום באזורך
+
+• לתכנן את המשימות והיעדים שלך לשבוע הקרוב
+
+• להמשיך בפיתוח ואפיון מערכת ניהול החיים האישית שלך
+
+=== DASHBOARD_1_115 ===
+1: function toggleDevMode(btn) {
+2:   const active = btn.dataset.active === '1' ? '0' : '1';
+3:   btn.dataset.active = active;
+4:   btn.innerText = active === '1' ? '🛠️ מצב פיתוח: פעיל' : '🛠️ מצב פיתוח: כבוי';
+5:   btn.style.background = active === '1' ? '#065f46' : '#1e293b';
+6:   btn.style.borderColor = active === '1' ? '#10b981' : '#475569';
+7:   btn.style.color = active === '1' ? '#ecfdf5' : '#94a3b8';
+8: }
+9: function isFuHiddenValue(val) {
+10:   if (val === null || val === undefined) return true;
+11:   const v = String(val).trim().toLowerCase();
+12:   return v === 'hide' || v === 'off' || v === 'no' || v === 'without' || v === 'none' || v.includes('ללא') || v.includes('הסתר');
+13: }
+14: 
+15: function ensureFollowUps(t){if(!t)return t;let x=String(t).trim(),m=x.match(/\n\n((?:\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4 \u05e9|\u05d4\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05d0\u05e9\u05de\u05d7 \u05dc\u05e2\u05d6\u05d5\u05e8|\u05d0\u05d9\u05d6\u05d4 \u05db\u05d9\u05d5\u05d5\u05df)[\s\S]+)$/);if(!m)return x;let b=x.slice(0,m.index).trim(),ls=m[1].split(/\n+/).map(l=>l.replace(/^[\s*\-\u2022\d.)]+/,'').trim()).filter(l=>l.length>6&&!/^(?:\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05ea\u05e8\u05e6\u05d4|\u05d4\u05d0\u05dd \u05ea\u05e8\u05e6\u05d4|\u05d0\u05d9\u05d6\u05d4).*[?:]$/.test(l));return ls.length?b+'\n\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n'+ls.slice(0,4).map(s=>'* [\uD83D\uDC49 '+s+'](followup://'+encodeURIComponent(s)+')').join('\n'):x;}
+16: const apiPost=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+17: function splitFollowUps(t){let s=String(t||''),i=s.search(/\n*###?\s*(?:\uD83D\uDCA1\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da|\u05e9\u05d0\u05dc\u05d5\u05ea \u05d4\u05de\u05e9\u05da)/);return i>=0?{mainText:s.slice(0,i).trim(),sugText:s.slice(i).trim()}:{mainText:s.trim(),sugText:''};}
+18: function setFollowUpPref(){localStorage.setItem('lifeos_followup_mode',document.getElementById('followUpMode')?.value||'hide');refreshChatModes();}
+19: function revealLastSuggestions(b){let x=b.parentElement.querySelector('.sug-box');if(x){x.style.display='block';b.remove();}}
+20: function extractDirectSummary(text, userQ = '') {
+21:   const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+22:   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
+23:   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
+24:   const count = isMultiQ && sents.length > 1 ? 2 : 1;
+25:   const core = sents.slice(0, count).join(' ').replace(/^(כעת|נכון לעכשיו|היום)\s+/g, '');
+26:   const alertSent = sents.slice(count).find(s => /אזהר|התרא|סכנ|חירום|חשש/.test(s));
+27:   return alertSent ? (core + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+28: }
+29: const MODE_LABELS = { normal: '📄 רגיל', short: '🎯 תמצית', detail: '📚 פירוט', tldr_full: '⚡ תמצית + פירוט' };
+30: function syncModeUI() {
+31:   const sel = document.getElementById('respMode');
+32:   const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
+33:   if (!sel) return;
+34:   const def = localStorage.getItem('lifeos_resp_mode') || 'tldr_full'; if (!sel.dataset.initDone) { sel.value = def; sel.dataset.initDone = '1'; }
+35:   [...sel.options].forEach(opt => {
+36:     const base = MODE_LABELS[opt.value] || opt.text;
+37:     opt.text = opt.value === def ? (base + ' (ברירת מחדל)') : base;
+38:   });
+39:   if (btn) {
+40:     const curName = (MODE_LABELS[sel.value] || '').replace(/^[^\s]+\s/, '');
+41:     if (sel.value === def) {
+42:       btn.innerText = '✅ ברירת המחדל הפעילה';
+43:       btn.style.borderColor = '#10b981'; btn.style.color = '#34d399';
+44:     } else {
+45:       btn.innerText = '📌 קבע "' + curName + '" כברירת מחדל';
+46:       btn.style.borderColor = '#3b82f6'; btn.style.color = '#93c5fd';
+47:     }
+48:   }
+49: }
+50: function applyResponseMode(text, userQ = '') {
+51:   const mode = document.getElementById('respMode')?.value || localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+52:   if (mode === 'normal') return text;
+53:   const sum = extractDirectSummary(text, userQ);
+54:   const sumSec = '🎯 ' + sum;
+55:   const detSec = '📚 ' + text;
+56:   if (mode === 'short') return sumSec;
+57:   if (mode === 'detail') return detSec;
+58:   return sumSec + '\n\n' + detSec;
+59: }
+60: function setDefaultRespMode() {
+61:   const val = document.getElementById('respMode')?.value || 'tldr_full';
+62:   localStorage.setItem('lifeos_resp_mode', val); apiPost('/api/prefs/mode', { mode: val });
+63:   const savedF = localStorage.getItem('lifeos_followup_mode'); if (savedF && document.getElementById('followUpMode')) document.getElementById('followUpMode').value = savedF; syncModeUI();
+64: }
+65: function renderBubbleContent(el){let raw=decodeURIComponent(el.dataset.raw||''),q=decodeURIComponent(el.dataset.q||''),body=el.querySelector('.bubble-body');if(!raw||!body)return;let fm=el.dataset.fuMode||document.getElementById('followUpMode')?.value||localStorage.getItem('lifeos_followup_mode')||'hide',{mainText,sugText}=splitFollowUps(raw);window.triggerFollowUp=x=>{let i=document.getElementById('taskInput');if(i){i.value=x;runTask();}};let base=renderRichMarkdown(applyResponseMode(mainText,q),'hide'),its=sugText.replace(/^\n*###?[^\n]+\n*/i,'').split(/\n+/).map(l=>{let m=l.match(/\[\uD83D\uDC49\s*([^\]]+)\]\(followup:\/\//);return m?m[1].trim():l.replace(/^[\s*\-\u2022\d.)]+/,'').trim();}).filter(l=>l.length>3),sh='';if(fm==='show'&&its.length){sh='<div style="margin-top:12px;padding:10px;background:#0f172a;border:1px solid #334155;border-radius:10px;"><div style="font-size:0.82rem;color:#60a5fa;font-weight:bold;margin-bottom:4px;">\uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da:</div>'+its.map(s=>'<button type="button" onclick="triggerFollowUp(this.dataset.q)" data-q="'+s.replace(/"/g,'&quot;')+'" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin-top:6px;cursor:pointer;font-size:0.86rem;">\uD83D\uDCAC '+s+'</button>').join('')+'</div>';}body.innerHTML=base+sh;}
+66: function refreshChatModes() {
+67:   syncModeUI();
+68:   const bubbles = [...document.querySelectorAll('.ai-bubble-raw')];
+69:   bubbles.forEach((el, idx) => renderBubbleContent(el, idx === bubbles.length - 1));
+70: }
+71: let boardData = { tasks: [], currentTab: 'admin' }, dragIdx = -1;
+72: async function toggleBoard() { const p = document.getElementById('boardPanel'); if (p.style.display === 'none') { p.style.display = 'block'; boardData.tasks = await (await fetch('/api/tasks')).json(); const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))]; document.getElementById('fDomain').innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => `<option value="${d}">${d}</option>`).join(''); showBoardTab(boardData.currentTab); } else p.style.display = 'none'; }
+73: function toggleCardSection(panelId, headerEl) { const p = document.getElementById(panelId); if (!p) return; p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
+74: function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
+75: async function cycleStatus(id) { boardData.tasks = await (await apiPost('/api/tasks/toggle', { id })).json(); applyFilters(); }
+76: function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = (boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st)); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>תאריך פתיחה</th><th>תאריך השלמה</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;font-size:0.82rem;color:#94a3b8;">${t.createdAt || t.date || '-'}</td><td style="padding:6px;font-size:0.82rem;color:#6ee7b7;">${t.status === 'הושלם' ? (t.completedAt || t.date || '-') : '-'}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
+77: 
+78: function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
+79: async function loadRuns() {
+80:   try {
+81:     const runs = await (await fetch('/api/runs')).json(), body = document.getElementById('runsTableBody') || document.getElementById('runsBody');
+82:     if (body) body.innerHTML = runs.map(r => `<tr style="border-bottom:1px solid #334155;vertical-align:top;"><td style="padding:8px 6px;font-family:monospace;color:#93c5fd;white-space:nowrap;">${r.runId}</td><td style="padding:8px 6px;font-size:0.82rem;color:#94a3b8;white-space:nowrap;">${r.timestamp}</td><td style="padding:8px 6px;font-weight:bold;max-width:200px;white-space:normal;">${r.task}</td><td style="padding:8px 6px;color:#c4b5fd;white-space:nowrap;">${r.tool}</td><td style="padding:8px 6px;font-size:0.82rem;white-space:nowrap;">${r.tokens} tok | ${(r.durationMs/1000).toFixed(2)}s</td><td style="padding:8px 6px;color:#10b981;white-space:nowrap;">0.00 ₪</td><td style="padding:8px 6px;max-width:480px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;">${formatErgonomicText(r.result)}</td></tr>`).join('');
+83:   } catch {}
+84: }
+85: 
+86: let chatHistory = [];
+87: function runFollowUpSuggestion(q) {
+88:   const inp = document.getElementById('taskInput');
+89:   if (inp) {
+90:     inp.value = q;
+91:     runTask();
+92:   } else {
+93:     console.warn('taskInput not found for follow up');
+94:   }
+95: }
+96: window.runFollowUpSuggestion = runFollowUpSuggestion;
+97: function clearChat(btn) {
+98:   chatHistory = [];
+99:   const box = document.getElementById('chatThread');
+100:   if (box) box.innerHTML = '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.95rem;">השיחה נוקתה. התחל נושא חדש למטה.</div>';
+101:   if (btn) { const o = btn.innerText; btn.innerText = '✅ נוקה!'; setTimeout(() => btn.innerText = o, 1200); }
+102: }
+103: function appendChatBubble(role, text, meta = '') {
+104:   const box = document.getElementById('chatThread');
+105:   if (!box) return null;
+106:   if (chatHistory.length === 0 && role === 'user') box.innerHTML = '';
+107:   const isUser = role === 'user';
+108:   const wrap = document.createElement('div');
+109:   if (!isUser) { wrap.classList.add('ai-bubble-raw'); wrap.dataset.raw = encodeURIComponent(text); } wrap.style.cssText = `max-width:88%;align-self:flex-start;margin-right:${isUser ? '0' : '18px'};background:${isUser ? '#1e3a8a' : '#1e293b'};border:1px solid ${isUser ? '#3b82f6' : '#334155'};border-radius:14px;padding:16px 20px;line-height:1.7;word-break:break-word;color:#f8fafc;box-shadow:0 4px 12px rgba(0,0,0,0.2);`;
+110:   wrap.innerHTML = (meta ? `<div style="font-size:0.78rem;color:#93c5fd;margin-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:4px;">${meta}</div>` : '') + `<div class="bubble-body"></div>`;
+111:   if (role === 'ai' && typeof renderRichMarkdown === 'function') wrap.querySelector('.bubble-body').innerHTML = renderRichMarkdown(text); else wrap.querySelector('.bubble-body').innerText = text;
+112:   box.appendChild(wrap);
+113:   box.scrollTop = box.scrollHeight;
+114:   return wrap;
+115: }

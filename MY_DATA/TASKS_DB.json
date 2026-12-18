@@ -1317,5 +1317,12 @@
     "status": "completed",
     "createdAt": "2026-12-18T22:32:40.923Z",
     "completedAt": "2026-12-18T22:33:10.165Z"
+  },
+  {
+    "id": "TASK_1797633442955",
+    "title": "פרסור הצעות AI כלחצנים וחיבור למסנן",
+    "status": "in_progress",
+    "createdAt": "2026-12-18T22:37:22.955Z",
+    "completedAt": null
   }
 ]
