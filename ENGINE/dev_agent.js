@@ -19,7 +19,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
   }
   const topicMem = getRelevantContexts(taskPrompt, history); const histText = (history || []).slice(-6).map(h => `${h.role === 'user' ? 'משתמש' : 'סוכן'}: ${h.text}`).join("\n");
   const fullP = `אתה סוכן הפיתוח, העיצוב והניתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext()}\n${textAttachments}\nהיסטוריית שיחה:\n${topicMem}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות:\n- אם המשתמש שואל שאלה, מבקש הסבר על קובץ/צילום מסך, או מתייעץ ללא בקשה לשנות קוד: החזר JSON עם מערך edits ריק ותשובה מלאה בעברית בתוך summary.\n- אם המשתמש מבקש לבצע שינוי עיצוב או קוד: החזר JSON עם summary ומערך edits.\nהחזר JSON בלבד במבנה (ודא ש-find מועתק מילה במילה מהקובץ הנכון, ושעריכות UI/מודלים מבוצעות ב-dashboard.js או DASHBOARD.html ולא ב-dev_memory.js):\n{"summary":"התשובה או ההסבר בעברית","edits":[]}`;
-  const rawAi = await callAiFn(fullP, partsExtra);
+  let lastErr = ''; for (let attempt = 1; attempt <= 2; attempt++) { try { const retryNote = attempt > 1 ? \n\nשגיאה בניסיון קודם: . החזר JSON מתוקן עם קטע find מדויק מתוך הקובץ. : ''; const rawAi = await callAiFn(fullP + retryNote, partsExtra);
   const m = String(rawAi).match(/\{[\s\S]*\}/);
   if (!m) return { summary: String(rawAi).trim() || "לא התקבלה תשובה", appliedFiles: [] };
   let plan;
@@ -37,7 +37,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
       if (tp.endsWith(".js")) execSync(`node --check "${tp}"`);
       applied.push(rel);
     }
-  } catch (err) { for (const b of baks) if (fs.existsSync(b.b)) fs.copyFileSync(b.b, b.tp); throw err; }
+  } catch (err) { for (const b of baks) if (fs.existsSync(b.b)) fs.copyFileSync(b.b, b.tp); lastErr = err.message; if (attempt === 2) throw err; continue; } break; }
   upsertTopicMemory(taskPrompt, plan.summary || "", applied); const synced = applied.length ? (updateRoadmap(taskPrompt.slice(0, 80)), syncToGitHub(plan.summary || taskPrompt)) : false;
   return { summary: (plan.summary || "בוצע") + (synced ? " | 🚀 סונכרן ל-GitHub" : ""), appliedFiles: applied };
 }

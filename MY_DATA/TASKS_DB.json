@@ -683,5 +683,25 @@
         "date":  "2026-12-18",
         "status":  "הושלם",
         "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-066",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "הטמעת תיקון עצמי (Auto-Retry) ומעבר למודל חזק (preview) בסוכן הפיתוח",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-067",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "שמירת היסטוריית שיחת הפיתוח ב-localStorage לשחזור ויזואלי ברענון דף",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
     }
 ]

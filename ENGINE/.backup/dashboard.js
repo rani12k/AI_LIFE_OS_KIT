@@ -382,21 +382,23 @@ async function openMemoryModal() {
   if (!modal) {
     modal = document.createElement('div');
     modal.id = 'memTopicsModal';
-    modal.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';
     document.body.appendChild(modal);
   }
   const r = await fetch('/api/memory-topics');
   const d = await r.json();
   window.setMemTopicStatus = async (ns, index, status) => { await fetch('/api/memory-topics/status', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ ns, index, status }) }); openMemoryModal(); refreshTopicFilter(); };
-  const renderList = (arr, ns, title) => `<h4 style="color:#93c5fd;margin:12px 0 8px;">${title} (${arr.length})</h4>` +
-    (arr.length ? arr.map((t, i) => `<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:start;gap:10px;opacity:${t.status==='ארכיון'?'0.65':'1'};"><div style="flex:1;"><strong style="color:#f8fafc;">${t.topic}</strong> <span style="font-size:0.75rem;color:#64748b;">(${t.updatedAt || ''})</span> <span style="font-size:0.72rem;padding:2px 8px;border-radius:99px;background:${t.status==='ארכיון'?'#334155':'#064e3b'};color:${t.status==='ארכיון'?'#cbd5e1':'#6ee7b7'};margin-right:6px;">${t.status||'פעיל'}</span><div style="font-size:0.86rem;color:#cbd5e1;margin-top:4px;line-height:1.45;">${t.summary}</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="setMemTopicStatus('${ns}',${i},'${t.status==='ארכיון'?'פעיל':'ארכיון'}')" style="background:#1e3a8a;color:#bfdbfe;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;">${t.status==='ארכיון'?'♻️ הפעל':'📦 ארכיון'}</button><button onclick="deleteMemTopic('${ns}',${i})" style="background:#7f1d1d;color:#fecaca;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;">מחק</button></div></div>`).join('') : '<div style="color:#64748b;font-size:0.85rem;">אין נושאים שמורים עדיין.</div>');
-  modal.innerHTML = `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:14px;max-width:1050px;width:92%;max-height:86vh;overflow-y:auto;padding:20px;direction:rtl;">
+  const renderTbl = (arr, ns, title) => `<h4 style="color:#93c5fd;margin:14px 0 8px;">${title} (${arr.length})</h4>` +
+    (arr.length ? `<div style="overflow-x:auto;border:1px solid #334155;border-radius:8px;"><table style="width:100%;border-collapse:collapse;font-size:0.86rem;background:#0f172a;text-align:right;"><thead><tr style="background:#1e293b;color:#93c5fd;border-bottom:1px solid #334155;"><th style="padding:9px;width:22%;">נושא</th><th style="padding:9px;">תמצית והקשר</th><th style="padding:9px;width:10%;">עדכון</th><th style="padding:9px;width:9%;">סטטוס</th><th style="padding:9px;width:15%;">פעולות</th></tr></thead><tbody>` +
+      arr.map((t, i) => `<tr style="border-bottom:1px solid #1e293b;opacity:${t.status==='ארכיון'?'0.6':'1'};"><td style="padding:9px;font-weight:bold;color:#f8fafc;">${t.topic}</td><td style="padding:9px;color:#cbd5e1;line-height:1.45;">${t.summary}</td><td style="padding:9px;color:#64748b;font-size:0.78rem;">${t.updatedAt||''}</td><td style="padding:9px;"><span style="font-size:0.74rem;padding:2px 8px;border-radius:99px;background:${t.status==='ארכיון'?'#334155':'#064e3b'};color:${t.status==='ארכיון'?'#cbd5e1':'#6ee7b7'};">${t.status||'פעיל'}</span></td><td style="padding:9px;white-space:nowrap;"><button onclick="setMemTopicStatus('${ns}',${i},'${t.status==='ארכיון'?'פעיל':'ארכיון'}')" style="background:#1e3a8a;color:#bfdbfe;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.76rem;margin-left:4px;">${t.status==='ארכיון'?'♻️ הפעל':'📦 ארכיון'}</button><button onclick="deleteMemTopic('${ns}',${i})" style="background:#7f1d1d;color:#fecaca;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.76rem;">מחק</button></td></tr>`).join('') +
+      `</tbody></table></div>` : '<div style="color:#64748b;font-size:0.85rem;padding:8px;">אין נושאים שמורים עדיין.</div>');
+  modal.innerHTML = `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:14px;width:95vw;max-width:1440px;max-height:88vh;overflow-y:auto;padding:20px;direction:rtl;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
-      <h3 style="margin:0;color:#f8fafc;">🧠 מרכז ניהול זיכרון נושאים (Notebooks אוטומטיים)</h3>
-      <button onclick="document.getElementById('memTopicsModal').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;">✕ סגור</button>
+      <h3 style="margin:0;color:#f8fafc;">🧠 מרכז ניהול זיכרון נושאים (תצוגה טבלאית)</h3>
+      <button onclick="document.getElementById('memTopicsModal').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;">✕ סגור</button>
     </div>
-    ${renderList(d.dev || [], 'dev', '🛠️ נושאי סוכן פיתוח (DEV_MEMORY)')}
-    ${renderList(d.chat || [], 'chat', '💬 נושאי שיחת AI (CHAT_MEMORY)')}
+    ${renderTbl(d.dev || [], 'dev', '🛠️ נושאי סוכן פיתוח (DEV_MEMORY)')}
+    ${renderTbl(d.chat || [], 'chat', '💬 נושאי שיחת AI (CHAT_MEMORY)')}
   </div>`;
   modal.style.display = 'flex';
 }
