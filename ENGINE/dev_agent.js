@@ -1,3 +1,7 @@
+function withTimeout(p, ms, msg) {
+  let t;
+  return Promise.race([Promise.resolve(p).finally(() => clearTimeout(t)), new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]);
+}
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const { revealFolder } = require("./modules/folder_focus");
 const { getRelevantContexts, upsertTopicMemory } = require("./dev_memory");
@@ -49,9 +53,9 @@ function appendSysTaskToDb(t, statusVal = "הושלם") {
 
 function syncToGitHub() {
   try {
-    execSync("git add -A", { cwd: ROOT, stdio: "ignore" });
-    execSync('git commit -m "Dev Agent Auto-Sync"', { cwd: ROOT, stdio: "ignore" });
-    execSync("git push origin HEAD:local-sync", { cwd: ROOT, stdio: "ignore" });
+    execSync("git add -A", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
+    execSync('git commit -m "Dev Agent Auto-Sync"', { cwd: ROOT, stdio: "ignore", timeout: 15000 });
+    execSync("git push origin HEAD:local-sync", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
     return true;
   } catch { return false; }
 }
@@ -76,7 +80,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
   let lastErr = "", plan = null, applied = [];
   for (let attempt = 1; attempt <= 2; attempt++) {
     const retryNote = attempt > 1 ? `\n\nשגיאה בניסיון קודם: ${lastErr}. החזר JSON מתוקן עם קטע find מדויק.` : "";
-    const rawAi = await callAiFn(fullP + retryNote, partsExtra);
+    const rawAi = await withTimeout(callAiFn(fullP + retryNote, partsExtra), 90000, "חריגת זמן (Timeout) בהמתנה למודל");
     plan = safeParseDevJson(rawAi);
     if (!plan) return { summary: String(rawAi).replace(/```json|```/g, "").trim(), appliedFiles: [] };
     applied = [];
@@ -91,7 +95,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
         const b = backupFile(tp); if (b) baks.push({ tp, b });
         fs.writeFileSync(tp, upd, "utf8");
         revealFolder(path.dirname(tp));
-        if (tp.endsWith(".js")) execSync(`node --check "${tp}"`);
+        if (tp.endsWith(".js")) execSync(`node --check "${tp}"`, { timeout: 10000 }); execSync("node ENGINE\\\\verify_all.js", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
         applied.push(rel);
       }
       break;

@@ -2,592 +2,76 @@
     {
         "value":  [
                       {
-                          "domain":  "מערכת",
-                          "id":  "SYS-061",
-                          "tool":  "Auto-Pilot",
-                          "title":  "אכיפת רישום ותעדוף אוטומטי בטבלת המשימות (בביצוע -\u003e הושלם) לפני כל פיתוח",
-                          "type":  "admin",
-                          "status":  "הושלם",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18"
-                      },
-                      {
-                          "domain":  "מערכת",
-                          "id":  "SYS-062",
-                          "tool":  "Auto-Pilot",
-                          "title":  "הרחבת חלון זיכרון נושאים (92% מסך) והגדלת תקרת תמצית ל-550 תווים",
-                          "type":  "admin",
-                          "status":  "הושלם",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18"
-                      },
-                      {
-                          "domain":  "מערכת",
-                          "id":  "SYS-063",
-                          "tool":  "Auto-Pilot",
-                          "title":  "הוספת סטטוסים (פעיל/ארכיון), סינון והעברה לארכיון בחלון זיכרון הנושאים",
-                          "type":  "admin",
-                          "status":  "הושלם",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18"
-                      },
-                      {
                           "value":  [
                                         {
-                                            "id":  "SYS-001",
-                                            "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הקמת שרת מקומי Node.js (פורט 3456) והפרדת MY_DATA",
+                                            "id":  "SYS-061",
+                                            "tool":  "Auto-Pilot",
+                                            "title":  "אכיפת רישום ותעדוף אוטומטי בטבלת המשימות (בביצוע -\u003e הושלם) לפני כל פיתוח",
+                                            "type":  "admin",
+                                            "status":  "הושלם",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
+                                            "date":  "2026-12-18"
                                         },
                                         {
-                                            "id":  "SYS-002",
-                                            "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "בניית אשף חיבור API Key ומנגנון זיכרון מבוסס קבצים",
+                                            "id":  "SYS-062",
+                                            "tool":  "Auto-Pilot",
+                                            "title":  "הרחבת חלון זיכרון נושאים (92% מסך) והגדלת תקרת תמצית ל-550 תווים",
+                                            "type":  "admin",
+                                            "status":  "הושלם",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
+                                            "date":  "2026-12-18"
                                         },
                                         {
-                                            "id":  "SYS-003",
-                                            "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "שדרוג לוח ניהול לטבלה אינטראקטיבית עם סטטוסים ו-ID",
+                                            "id":  "SYS-063",
+                                            "tool":  "Auto-Pilot",
+                                            "title":  "הוספת סטטוסים (פעיל/ארכיון), סינון והעברה לארכיון בחלון זיכרון הנושאים",
+                                            "type":  "admin",
+                                            "status":  "הושלם",
                                             "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
+                                            "date":  "2026-12-18"
                                         },
                                         {
-                                            "id":  "SYS-004",
+                                            "value":  "                                                          ",
+                                            "Count":  59
+                                        },
+                                        {
+                                            "id":  "SYS-061",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "פיצול מודולרי: מתאמי Storage (Drive/Local) ו-AI",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-17",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-005",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "העלאה ל-GitHub, פריסה לענן 24/7 וסביבות CI/CD",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-20",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "LIFE-001",
-                                            "type":  "life",
-                                            "domain":  "עבודה (01)",
-                                            "title":  "לבדוק חיבור GitHub עבור AI Life OS",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "ממתין",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-006",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת FLOW תיעוד תקלות לפני תיקון + סנכרון משימת בדיקת הדם",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "LIFE-002",
-                                            "type":  "life",
-                                            "domain":  "בריאות (02)",
-                                            "title":  "לקבוע בדיקת דם שנתית",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "ממתין",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-007",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הרחבת רוחב הדף למסך מלא, הוספת מסננים והתאמה למובייל",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-008",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון שגיאת תחביר JS בבלוק המסננים ואתחול השרת",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-009",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הוספת שורת מסננים פעילה, כרטיסיית כלים מחוברים ועמודת כלי מבצע",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-010",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הקמת יומן הרצות טבלאי קבוע (RUN_LOG.json) עם עלות וזמנים",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-011",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון תצוגת טבלת יומן הרצות וסיווג כלים מחוברים",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-012",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הרחבת פלט ל-8192 טוקנים ומדידת טוקנים מדויקת (usageMetadata)",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-014",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הסרת הפניה ישנה לאלמנט logList בתוך runTask",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-015",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הפיכת המערכת לעוזר AI אישי כללי עם זיכרון עובדות והעדפות",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-016",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון שגיאת Parse error וחיבור Google Search Grounding",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-017",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיעוד הרצות שנכשלו ביומן ו-Fallback אוטומטי ללא googleSearch",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-018",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הפעלת Google Search Grounding חכם על מודל ראשי",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-019",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון תחביר ואימות אתחול תקין של server.js",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-020",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "חיבור שליפת נתוני זמן-אמת (Open-Meteo + חיפוש רשת)",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-021",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון תחביר server.js וחיבור שליפת מזג אוויר חיה",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-023",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "שדרוג ברירת המחדל לעוזר AI מלא לכל נושא",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-024",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "החלפת מודל ראשי וניקוי הגבלות System Prompt",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-026",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "שכתוב ותיקון System Prompt ב-server.js ותמיכה ב-api/board",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-027",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת WF לחיבור כלים חדשים (/api/providers) ועדכון Fallback",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-028",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון קריאת UTF-8 BOM ב-storage.js ושחזור רשימת הכלים",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-029",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "חיבור הוספת כלים לאשף התלת-שלבי וניהול טוקנים ב-SECRETS.json",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-030",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "עדכון קישורים ישירים לדפי מפתחות API באשף החיבור",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-031",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "התאמה דינמית של טקסטים, כפתורים וכתובות URL באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-032",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון כתובות URL ישירות לדפי יצירת API Keys באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-033",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הגדרת נתיבים ישירים לדפי מפתחות ופתיחת חלון צד באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-034",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "התאמת מסכי שלב 2 ושלב 3 באשף לפי סוג הכלי",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-035",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון בלוק JS באשף החיבור",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-036",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון HOST ב-ai.js, הפעלת חיפוש חי וניקוי TOOL-09 הכפולה",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-037",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "ניתוב שאלות זמן-אמת למודל preview עם חיפוש חי",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-038",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת חיבור GitHub באשף המערכת + יצירת ערכת התקנה לחבר",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-039",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הטמעת התקנה אוטומטית של Git ו-Node.js ב-INSTALL_KIT.ps1",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-040",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "חיבור ישיר ל-GitHub API מתוך Node.js למניעת חסימות Windows",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-041",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון כתובת יצירת Token ב-GitHub ועדכון Placeholder באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-042",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "דיוק הנחיות שלב 2 באשף החיבור עבור GitHub",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-043",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון כתובת ב-github.js והוספת חיווי טעינה באשף",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-044",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הוספת חיווי טעינה לכפתור הפעלה באשף ואימות השרת",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-045",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הסרת TOOL-09 הכפולה והרחבת ניתוב חיפוש חי לשאלות מזג אוויר",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-046",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "בניית מנתב דינמי אוניברסלי רב-ספקים ברקע (router.js)",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-047",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הוספת שליטת עדיפויות, הפעלה/השבתה וניתוק ספקים בטבלת הכלים",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-16",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-048",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הקמת משגר חיצוני (START_LIFE_OS.ps1) + קיצור דרך שקט בשולחן העבודה",
+                                            "title":  "אכיפת רישום ותעדוף אוטומטי בטבלת המשימות (בביצוע -\u003e הושלם) לפני כל פיתוח",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
                                             "status":  "הושלם",
                                             "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-049",
+                                            "id":  "SYS-062",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "בניית פאנל שיחה מתגלגל לסוכן הפיתוח + העלאת קבצים וצילומי מסך",
+                                            "title":  "הרחבת חלון זיכרון נושאים (92% מסך) והגדלת תקרת תמצית ל-550 תווים",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
                                             "status":  "הושלם",
                                             "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-050",
+                                            "id":  "SYS-063",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הטמעת מנוע זיכרון נושאי מזוקק (DEV_MEMORY + CHAT_MEMORY) ונעילת נושא",
+                                            "title":  "הוספת סטטוסים (פעיל/ארכיון), סינון והעברה לארכיון בחלון זיכרון הנושאים",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
                                             "status":  "הושלם",
                                             "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-051",
+                                            "id":  "SYS-064",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הקמת מאגר ידע מקומי ואינדוקס מסמכים (DOCS/ Local RAG)",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-18",
-                                            "status":  "בביצוע",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-052",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "שדרוג מתאם AI לגיבוי רב-ספקים אוטומטי (Multi-Provider Failover)",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-18",
-                                            "status":  "בביצוע",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-053",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הקמת ארכיון שיחות מלא (ARCHIVE/) ומנוע חיפוש מהיר בדשבורד",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-18",
-                                            "status":  "בביצוע",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-054",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הוספת תשתית גישה מרחוק מאובטחת (Cloudflare/Tailscale Tunnel)",
-                                            "priority":  "בינונית",
-                                            "date":  "2026-12-18",
-                                            "status":  "ממתין",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-055",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "תיקון סנכרון אוטומטי של משימות מערכת (SYS-XXX) ל-MY_DATA/TASKS_DB.json",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-18",
-                                            "status":  "הושלם",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-056",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "הגדרת תיקיית זמניים ייעודית ENGINE/_TMP ומניעת קבצי זבל במערכת",
-                                            "priority":  "גבוהה",
-                                            "date":  "2026-12-18",
-                                            "status":  "בביצוע",
-                                            "tool":  "Auto-Pilot"
-                                        },
-                                        {
-                                            "id":  "SYS-057",
-                                            "type":  "admin",
-                                            "domain":  "מערכת",
-                                            "title":  "אכיפת מגבלת אורך ופורמט אחיד בבלוקי פקודה למניעת פיצול תצוגה",
+                                            "title":  "הוספת גילוי שגיאות חלקיות (   56d73b8..b8e9803  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    bbabacb..56d73b8  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\". At line:37 char:54\r\n+ $jc = $jc.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, ...\r\n+                                                      ~\nMissing \u0027)\u0027 in method call.\r\n\r\nAt line:37 char:54\r\n+ ... jc.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, \u0027\u003cspan ...\r\n+                                                   ~~~~~~~~~~~~~~~\nUnexpected token \u0027${ns}\\\u0027,${i})\"\u0027\u0027 in expression or statement.\r\n\r\nAt line:37 char:59\r\n+ ... jc.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, \u0027\u003cspan ...\r\n+                                                        ~~~~~~~~~~\nUnexpected token \u0027\\\u0027,${i})\"\u0027\u0027 in expression or statement.\r\n\r\nAt line:37 char:69\r\n+ ... c.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, \u0027\u003cspan  ...\r\n+                                                                 ~\nMissing argument in parameter list.\r\n\r\nAt line:37 char:613\r\n+ ...  ארכיון\\\u0027}\u003c/button\u003e\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027)\r\n+                                                                         ~\nUnexpected token \u0027)\u0027 in expression or statement.    78308e5..bbabacb  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/adapters/ai.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied    0937c31..fea5874  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    2cfd3e9..0937c31  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    6fa7370..2cfd3e9  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    b5ba5cc..6fa7370  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\".    722e107..b5ba5cc  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\".    5c4f6cf..722e107  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\".    97b5754..5c4f6cf  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    3e40946..97b5754  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    ae60c9f..3e40946  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027DEV_MEMORY.json\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    2e99ddd..ae60c9f  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot find path \u0027G:\\האחסון שלי\\AI_LIFE_OS_KIT\\where_tasks.txt\u0027 because it does not exist. Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    1c0cded..2e99ddd  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/adapters/ai.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot find a process with the process identifier 42060. Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied Method invocation failed because [System.Management.Automation.PSObject] does not contain a method named \u0027op_Addition\u0027.    12ef61d..1c0cded  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied    73885f2..12ef61d  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied    6c556e8..73885f2  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied    65c4062..6c556e8  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    92aeca5..65c4062  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot find a process with the name \"node\". Verify the process name and call the cmdlet again. Gatekeeper verification failed!    20a0669..92aeca5  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027START_LIFE_OS.ps1\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027START_LIFE_OS.bat\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/adapters/ai.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. Cannot find a process with the name \"node\". Verify the process name and call the cmdlet again. Gatekeeper verification failed! The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. No MSFT_NetTCPConnection objects found with property \u0027LocalPort\u0027 equal to \u00273456\u0027.  Verify the value of the property and retry. The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. No MSFT_NetTCPConnection objects found with property \u0027LocalPort\u0027 equal to \u00273456\u0027.  Verify the value of the property and retry.) בטייס האוטומטי והתראה ויזואלית בדשבורד",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
                                             "status":  "הושלם",
@@ -597,344 +81,294 @@
                                             "id":  "SYS-058",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "הקמת תהליך DEBUG מסודר ומובנה לאבחון תקלות לפני ביצוע תיקונים",
+                                            "title":  "הקמת תהליך DEBUG מובנה ושיפור דיוק smartReplace בסוכן הפיתוח",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
-                                            "status":  "ממתין",
+                                            "status":  "הושלם",
                                             "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-059",
+                                            "id":  "SYS-065",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "מיסוד פקודה בודדת קומפקטית ללא פיצול חלקים ותור הרצה בטייס האוטומטי",
+                                            "title":  "שדרוג מרכז ניהול זיכרון נושאים לתצוגה טבלאית רחבה (95% מסך) עם גלילה",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-066",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "הטמעת תיקון עצמי (Auto-Retry) ומעבר למודל חזק (preview) בסוכן הפיתוח",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-067",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "שמירת היסטוריית שיחת הפיתוח ב-localStorage לשחזור ויזואלי ברענון דף",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-068",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "הפיכת חיווי החיבור (connStatus) לבדיקת אמת בזמן אמת ותיקון קריסת dev_agent",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-069",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "תיקון קריסת שרת (ReferenceError: ROOT_DIR) בעת שמירת תשובות לארכיון",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-069",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "תיקון מאומת-תחביר של ROOT_DIR ב-server.js ומניעת קריסת שמירת ארכיון",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-070",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "מיסוד תהליך פיתוח מובנה: בידוד מודולים (ENGINE/modules) ויומן תחקור (DEV_AUDIT_LOG)",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-071",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "החלפת Rollback הרסני ב-Snapshot מקומי נקודתי (ENGINE/BACKUP/SNAP) להגנה על גרסאות",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
                                             "status":  "בביצוע",
                                             "tool":  "Auto-Pilot"
                                         },
                                         {
-                                            "id":  "SYS-060",
+                                            "id":  "SYS-071",
                                             "type":  "admin",
                                             "domain":  "מערכת",
-                                            "title":  "התאמת ערכי סטטוס המשימות (בביצוע) למסנן הסטטוסים של הדשבורד",
+                                            "title":  "החלפת Rollback הרסני ב-Snapshot ממוספר מלא (כולל adapters) ב-autopilot.ps1",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-072",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "תיקון תקיעת צ\u0027אט (ReferenceError: raw is not defined) ב-server.js",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-073",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "תיקון טעינת ברירת מחדל (תמצית) בתפריט respMode בטעינת הדף",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "בביצוע",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-074",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "הפיכת הצעות ההמשך לבלוק מובחן עם כפתורים לחיצים להפעלה מיידית",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "בביצוע",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-073",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "תיקון טעינת ברירת מחדל (sel.value = def) בתפריט מצב תשובה בטעינת הדף",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-074",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "הפיכת הצעות ההמשך לבלוק מובחן עם כפתורים לחיצים להפעלה מיידית",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-075",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "יצירת פונקציה כללית (revealFolder) להצגת תיקייה או הקפצתה לקדמת המסך ללא כפילות",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-076",
+                                            "type":  "admin",
+                                            "domain":  "?????",
+                                            "title":  "????? ????? ???? ?? ????? ???? ?????? ?????? followup ???????? ?????",
+                                            "priority":  "?????",
+                                            "date":  "2026-12-18",
+                                            "status":  "?????",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-076",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "שמירת ברירת מחדל של הצעות המשך והמרת קישורי followup לכפתורים נקיים",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-077",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "תיעוד אוטומטי של שגיאות Gatekeeper ב-DEV_LESSONS.json והזרקת לקחים לסוכן הפיתוח",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-078",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "המרת פריטי רשימה (li) בהצעות המשך לכפתורים לחיצים להפעלה מיידית",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-079",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "אכיפת ברירות מחדל (תמצית + הצעות) בטעינת דף והפיכת followup:// לכפתורים נקיים",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-080",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "המרת תחביר Markdown גולמי של followup:// לכפתורי פעולה נקיים בדשבורד",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-081",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "המרת הצעות המשך לכפתורים קומפקטיים בזמן הרינדור (ללא הבהוב קישורים ורווחים מיותרים)",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-082",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "ביטול קפיצת ממשק (MutationObserver מיידי) וצמצום מרווחי \u003cbr\u003e בין כפתורי המשך",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-082",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "ביטול קפיצת ממשק וצמצום רווחי \u003cbr\u003e בין כפתורי הצעות ההמשך",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-083",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "חיסון פענוח JSON ב-dev_agent.js מפני שגיאת Invalid or unexpected token",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-084",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "תיקון שגיאת Invalid or unexpected token ב-dev_agent.js בעת סנכרון/הרצה עם תווים מיוחדים",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-084",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "שכתוב נקי ומאומת-תחביר של dev_agent.js ותיקון שגיאת Invalid or unexpected token",
+                                            "priority":  "גבוהה",
+                                            "date":  "2026-12-18",
+                                            "status":  "הושלם",
+                                            "tool":  "Auto-Pilot"
+                                        },
+                                        {
+                                            "id":  "SYS-085",
+                                            "type":  "admin",
+                                            "domain":  "מערכת",
+                                            "title":  "עיגון מתודולוגיית פיתוח: אבחון עובדתי (_TMP), הקפצת תיקייה ואיסור הזרקות עיוורות",
                                             "priority":  "גבוהה",
                                             "date":  "2026-12-18",
                                             "status":  "הושלם",
                                             "tool":  "Auto-Pilot"
                                         }
                                     ],
-                          "Count":  59
-                      },
-                      {
-                          "id":  "SYS-061",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "אכיפת רישום ותעדוף אוטומטי בטבלת המשימות (בביצוע -\u003e הושלם) לפני כל פיתוח",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-062",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הרחבת חלון זיכרון נושאים (92% מסך) והגדלת תקרת תמצית ל-550 תווים",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-063",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הוספת סטטוסים (פעיל/ארכיון), סינון והעברה לארכיון בחלון זיכרון הנושאים",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-064",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הוספת גילוי שגיאות חלקיות (   56d73b8..b8e9803  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    bbabacb..56d73b8  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\". At line:37 char:54\r\n+ $jc = $jc.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, ...\r\n+                                                      ~\nMissing \u0027)\u0027 in method call.\r\n\r\nAt line:37 char:54\r\n+ ... jc.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, \u0027\u003cspan ...\r\n+                                                   ~~~~~~~~~~~~~~~\nUnexpected token \u0027${ns}\\\u0027,${i})\"\u0027\u0027 in expression or statement.\r\n\r\nAt line:37 char:59\r\n+ ... jc.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, \u0027\u003cspan ...\r\n+                                                        ~~~~~~~~~~\nUnexpected token \u0027\\\u0027,${i})\"\u0027\u0027 in expression or statement.\r\n\r\nAt line:37 char:69\r\n+ ... c.Replace(\u0027\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027, \u0027\u003cspan  ...\r\n+                                                                 ~\nMissing argument in parameter list.\r\n\r\nAt line:37 char:613\r\n+ ...  ארכיון\\\u0027}\u003c/button\u003e\u003cbutton onclick=\"deleteMemTopic(\\\u0027${ns}\\\u0027,${i})\"\u0027)\r\n+                                                                         ~\nUnexpected token \u0027)\u0027 in expression or statement.    78308e5..bbabacb  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/adapters/ai.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied    0937c31..fea5874  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    2cfd3e9..0937c31  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    6fa7370..2cfd3e9  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    b5ba5cc..6fa7370  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\".    722e107..b5ba5cc  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\".    5c4f6cf..722e107  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\".    97b5754..5c4f6cf  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    3e40946..97b5754  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    ae60c9f..3e40946  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027DEV_MEMORY.json\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    2e99ddd..ae60c9f  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot find path \u0027G:\\האחסון שלי\\AI_LIFE_OS_KIT\\where_tasks.txt\u0027 because it does not exist. Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Everything up-to-date warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    1c0cded..2e99ddd  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/adapters/ai.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot find a process with the process identifier 42060. Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied Method invocation failed because [System.Management.Automation.PSObject] does not contain a method named \u0027op_Addition\u0027.    12ef61d..1c0cded  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied    73885f2..12ef61d  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied    6c556e8..73885f2  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/dev_agent.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied    65c4062..6c556e8  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it    92aeca5..65c4062  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it Cannot find a process with the name \"node\". Verify the process name and call the cmdlet again. Gatekeeper verification failed!    20a0669..92aeca5  local-sync -\u003e local-sync To https://github.com/rani12k/AI_LIFE_OS_KIT.git warning: in the working copy of \u0027START_LIFE_OS.ps1\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027START_LIFE_OS.bat\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/adapters/ai.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/verify_all.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/server.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/dashboard.js\u0027, LF will be replaced by CRLF the next time Git touches it warning: in the working copy of \u0027ENGINE/.backup/DASHBOARD.html\u0027, LF will be replaced by CRLF the next time Git touches it The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied Cannot stop process \"Idle (0)\" because of the following error: Access is denied The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. Cannot find a process with the name \"node\". Verify the process name and call the cmdlet again. Gatekeeper verification failed! The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. No MSFT_NetTCPConnection objects found with property \u0027LocalPort\u0027 equal to \u00273456\u0027.  Verify the value of the property and retry. The term \u0027git\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. No MSFT_NetTCPConnection objects found with property \u0027LocalPort\u0027 equal to \u00273456\u0027.  Verify the value of the property and retry.) בטייס האוטומטי והתראה ויזואלית בדשבורד",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-058",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הקמת תהליך DEBUG מובנה ושיפור דיוק smartReplace בסוכן הפיתוח",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-065",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "שדרוג מרכז ניהול זיכרון נושאים לתצוגה טבלאית רחבה (95% מסך) עם גלילה",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-066",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הטמעת תיקון עצמי (Auto-Retry) ומעבר למודל חזק (preview) בסוכן הפיתוח",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-067",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "שמירת היסטוריית שיחת הפיתוח ב-localStorage לשחזור ויזואלי ברענון דף",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-068",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הפיכת חיווי החיבור (connStatus) לבדיקת אמת בזמן אמת ותיקון קריסת dev_agent",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-069",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "תיקון קריסת שרת (ReferenceError: ROOT_DIR) בעת שמירת תשובות לארכיון",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-069",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "תיקון מאומת-תחביר של ROOT_DIR ב-server.js ומניעת קריסת שמירת ארכיון",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-070",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "מיסוד תהליך פיתוח מובנה: בידוד מודולים (ENGINE/modules) ויומן תחקור (DEV_AUDIT_LOG)",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-071",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "החלפת Rollback הרסני ב-Snapshot מקומי נקודתי (ENGINE/BACKUP/SNAP) להגנה על גרסאות",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "בביצוע",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-071",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "החלפת Rollback הרסני ב-Snapshot ממוספר מלא (כולל adapters) ב-autopilot.ps1",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-072",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "תיקון תקיעת צ\u0027אט (ReferenceError: raw is not defined) ב-server.js",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-073",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "תיקון טעינת ברירת מחדל (תמצית) בתפריט respMode בטעינת הדף",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "בביצוע",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-074",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הפיכת הצעות ההמשך לבלוק מובחן עם כפתורים לחיצים להפעלה מיידית",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "בביצוע",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-073",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "תיקון טעינת ברירת מחדל (sel.value = def) בתפריט מצב תשובה בטעינת הדף",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-074",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "הפיכת הצעות ההמשך לבלוק מובחן עם כפתורים לחיצים להפעלה מיידית",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-075",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "יצירת פונקציה כללית (revealFolder) להצגת תיקייה או הקפצתה לקדמת המסך ללא כפילות",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-076",
-                          "type":  "admin",
-                          "domain":  "?????",
-                          "title":  "????? ????? ???? ?? ????? ???? ?????? ?????? followup ???????? ?????",
-                          "priority":  "?????",
-                          "date":  "2026-12-18",
-                          "status":  "?????",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-076",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "שמירת ברירת מחדל של הצעות המשך והמרת קישורי followup לכפתורים נקיים",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-077",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "תיעוד אוטומטי של שגיאות Gatekeeper ב-DEV_LESSONS.json והזרקת לקחים לסוכן הפיתוח",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-078",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "המרת פריטי רשימה (li) בהצעות המשך לכפתורים לחיצים להפעלה מיידית",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-079",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "אכיפת ברירות מחדל (תמצית + הצעות) בטעינת דף והפיכת followup:// לכפתורים נקיים",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-080",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "המרת תחביר Markdown גולמי של followup:// לכפתורי פעולה נקיים בדשבורד",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-081",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "המרת הצעות המשך לכפתורים קומפקטיים בזמן הרינדור (ללא הבהוב קישורים ורווחים מיותרים)",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-082",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "ביטול קפיצת ממשק (MutationObserver מיידי) וצמצום מרווחי \u003cbr\u003e בין כפתורי המשך",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-082",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "ביטול קפיצת ממשק וצמצום רווחי \u003cbr\u003e בין כפתורי הצעות ההמשך",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-083",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "חיסון פענוח JSON ב-dev_agent.js מפני שגיאת Invalid or unexpected token",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
-                      },
-                      {
-                          "id":  "SYS-084",
-                          "type":  "admin",
-                          "domain":  "מערכת",
-                          "title":  "תיקון שגיאת Invalid or unexpected token ב-dev_agent.js בעת סנכרון/הרצה עם תווים מיוחדים",
-                          "priority":  "גבוהה",
-                          "date":  "2026-12-18",
-                          "status":  "הושלם",
-                          "tool":  "Auto-Pilot"
+                          "Count":  37
                       },
                       {
                           "id":  "SYS-084",
@@ -957,23 +391,13 @@
                           "tool":  "Auto-Pilot"
                       }
                   ],
-        "Count":  37
+        "Count":  3
     },
     {
-        "id":  "SYS-084",
+        "id":  "SYS-086",
         "type":  "admin",
         "domain":  "מערכת",
-        "title":  "שכתוב נקי ומאומת-תחביר של dev_agent.js ותיקון שגיאת Invalid or unexpected token",
-        "priority":  "גבוהה",
-        "date":  "2026-12-18",
-        "status":  "הושלם",
-        "tool":  "Auto-Pilot"
-    },
-    {
-        "id":  "SYS-085",
-        "type":  "admin",
-        "domain":  "מערכת",
-        "title":  "עיגון מתודולוגיית פיתוח: אבחון עובדתי (_TMP), הקפצת תיקייה ואיסור הזרקות עיוורות",
+        "title":  "הגנת Timeout תלת-שכבתית (server/dev_agent/dashboard) + מניעת חיתוך JSON של סוכן הפיתוח",
         "priority":  "גבוהה",
         "date":  "2026-12-18",
         "status":  "הושלם",
