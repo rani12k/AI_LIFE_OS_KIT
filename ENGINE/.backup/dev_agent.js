@@ -29,7 +29,7 @@ function backupFile(p) {
 
 function getSystemContext() {
   return ["DASHBOARD.html", "dashboard.js", "server.js", "dev_agent.js", "adapters/storage.js", "dev_memory.js"]
-    .map(f => fs.existsSync(path.join(ENGINE, f)) ? `\n=== FILE: ${f} ===\n` + fs.readFileSync(path.join(ENGINE, f), "utf8") : "")
+    .map(f => fs.existsSync(path.join(ENGINE, f)) ? `\n=== FILE: ${f} ===\n` + fs.readFileSync(path.join(ENGINE, f), "utf8").slice(-6500) : "")
     .join("");
 }
 
