@@ -1,19 +1,19 @@
 const fs = require("fs");
 const path = require("path");
 
-const MEM_PATH = path.join("G:\\האחסון שלי\\AI_LIFE_OS_KIT", "DEV_MEMORY.json");
+const BASE_DIR = "G:\\האחסון שלי\\AI_LIFE_OS_KIT"; const getMemPath = (ns) => path.join(BASE_DIR, ns === "chat" ? "CHAT_MEMORY.json" : "DEV_MEMORY.json");
 const STOP_WORDS = new Set(["מה", "זה", "של", "על", "עם", "את", "אני", "רוצה", "תעשה", "בבקשה", "איך", "למה", "הוא", "היא", "קובץ", "תמונה", "מסך", "צילום"]);
 
-function loadTopics() {
+function loadTopics(ns = "dev") {
   try {
-    if (!fs.existsSync(MEM_PATH)) return [];
-    const data = JSON.parse(fs.readFileSync(MEM_PATH, "utf8"));
+    if (!fs.existsSync(getMemPath(ns))) return [];
+    const data = JSON.parse(fs.readFileSync(getMemPath(ns), "utf8"));
     return Array.isArray(data) ? data : [];
   } catch { return []; }
 }
 
-function saveTopics(list) {
-  fs.writeFileSync(MEM_PATH, JSON.stringify(list.slice(0, 15), null, 2), "utf8");
+function saveTopics(list, ns = "dev") {
+  fs.writeFileSync(getMemPath(ns), JSON.stringify(list.slice(0, 15), null, 2), "utf8");
 }
 
 function extractKeywords(text) {
@@ -26,8 +26,8 @@ function extractKeywords(text) {
   )];
 }
 
-function getRelevantContexts(prompt, currentHistory = []) {
-  const topics = loadTopics();
+function getRelevantContexts(prompt, currentHistory = [], ns = "dev") {
+  const topics = loadTopics(ns);
   if (!topics.length) return "";
   const qWords = extractKeywords(prompt + " " + currentHistory.map(h => h.text).join(" "));
   if (!qWords.length) return "";
@@ -43,14 +43,14 @@ function getRelevantContexts(prompt, currentHistory = []) {
     scored.map(x => `• נושא [${x.t.topic}] (עודכן ${x.t.updatedAt}): ${x.t.summary}`).join("\n") + "\n";
 }
 
-function upsertTopicMemory(prompt, summary, appliedFiles = []) {
+function upsertTopicMemory(prompt, summary, appliedFiles = [], ns = "dev") {
   const cleanP = String(prompt || "").trim();
   const cleanS = String(summary || "").trim();
   // סינון זבל: התעלמות מהודעות בדיקה קצרות או שאלות סרק ללא תוכן מהותי
   if (cleanP.length < 6 && !appliedFiles.length) return;
   if (/^(בדיקה|טסט|היי|שלום|מה המצב|מה זה הקובץ הזה)\??$/i.test(cleanP) && !appliedFiles.length) return;
 
-  const topics = loadTopics();
+  const topics = loadTopics(ns);
   const newWords = extractKeywords(cleanP + " " + cleanS + " " + appliedFiles.join(" "));
   if (!newWords.length) return;
 
@@ -82,7 +82,7 @@ function upsertTopicMemory(prompt, summary, appliedFiles = []) {
     topics.unshift({ topic: title, keywords: newWords.slice(0, 20), summary: compactSummary, updatedAt: now });
   }
 
-  saveTopics(topics);
+  saveTopics(topics, ns);
 }
 
 module.exports = { getRelevantContexts, upsertTopicMemory, loadTopics };

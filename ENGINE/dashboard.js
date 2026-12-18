@@ -362,3 +362,66 @@ let devAttachments=[],devChatHistory=[];function renderDevAttachments(){const b=
 document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('restartSystemBtn')){const b=document.createElement('button');b.id='restartSystemBtn';b.textContent='🔄 אתחל מערכת';b.style.cssText='background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:8px;';b.onclick=()=>{b.textContent='⏳ מאתחל...';fetch('/api/restart',{method:'POST'}).catch(()=>{});setTimeout(()=>location.reload(),3500);};st.parentNode.appendChild(b);}});
 
 document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('btnToggleApLog')){const b=document.createElement('button');b.id='btnToggleApLog';b.textContent='📜 לוג טייס';b.style.cssText='background:#1e293b;color:#cbd5e1;border:1px solid #475569;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:6px;';const box=document.createElement('pre');box.id='autopilotLogBox';box.style.cssText='display:none;max-width:900px;margin:8px auto 0;background:#0b1120;border:1px solid #334155;border-radius:8px;padding:8px 12px;font-size:0.78rem;color:#94a3b8;text-align:left;direction:ltr;max-height:110px;overflow-y:auto;white-space:pre-wrap;';b.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';};st.parentNode.appendChild(b);st.parentNode.appendChild(box);setInterval(async()=>{try{const r=await fetch('/api/autopilot-log');const d=await r.json();if(d.log){box.textContent=d.log;const hasErr=d.log.includes('ERROR')||d.log.includes('FAILED');b.style.borderColor=hasErr?'#ef4444':'#10b981';b.style.color=hasErr?'#fca5a5':'#6ee7b7';if(hasErr)box.style.display='block';}}catch{}},4000);}});
+
+window.lockedDevTopic = '';
+async function refreshTopicFilter() {
+  const sel = document.getElementById('topicLockSelect');
+  if (!sel) return;
+  try {
+    const r = await fetch('/api/memory-topics');
+    const d = await r.json();
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">🌐 כל ההקשרים (אוטומטי)</option>' +
+      (d.dev || []).map(t => `<option value="${t.topic}">📌 ${t.topic}</option>`).join('');
+    if (cur) sel.value = cur;
+  } catch {}
+}
+async function openMemoryModal() {
+  let modal = document.getElementById('memTopicsModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'memTopicsModal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+    document.body.appendChild(modal);
+  }
+  const r = await fetch('/api/memory-topics');
+  const d = await r.json();
+  const renderList = (arr, ns, title) => `<h4 style="color:#93c5fd;margin:10px 0 6px;">${title} (${arr.length})</h4>` +
+    (arr.length ? arr.map((t, i) => `<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:start;gap:10px;"><div><strong style="color:#f8fafc;">${t.topic}</strong> <span style="font-size:0.75rem;color:#64748b;">(${t.updatedAt || ''})</span><div style="font-size:0.83rem;color:#cbd5e1;margin-top:3px;">${t.summary}</div></div><button onclick="deleteMemTopic('${ns}',${i})" style="background:#7f1d1d;color:#fecaca;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;">מחק</button></div>`).join('') : '<div style="color:#64748b;font-size:0.85rem;">אין נושאים שמורים עדיין.</div>');
+  modal.innerHTML = `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:14px;max-width:720px;width:100%;max-height:80vh;overflow-y:auto;padding:20px;direction:rtl;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+      <h3 style="margin:0;color:#f8fafc;">🧠 מרכז ניהול זיכרון נושאים (Notebooks אוטומטיים)</h3>
+      <button onclick="document.getElementById('memTopicsModal').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;">✕ סגור</button>
+    </div>
+    ${renderList(d.dev || [], 'dev', '🛠️ נושאי סוכן פיתוח (DEV_MEMORY)')}
+    ${renderList(d.chat || [], 'chat', '💬 נושאי שיחת AI (CHAT_MEMORY)')}
+  </div>`;
+  modal.style.display = 'flex';
+}
+async function deleteMemTopic(ns, index) {
+  await fetch('/api/memory-topics/delete', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ ns, index }) });
+  openMemoryModal();
+  refreshTopicFilter();
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const st = document.getElementById('connStatus');
+  if (st && !document.getElementById('btnMemTopics')) {
+    const b = document.createElement('button');
+    b.id = 'btnMemTopics';
+    b.textContent = '🧠 זיכרון נושאים';
+    b.style.cssText = 'background:#1e293b;color:#c4b5fd;border:1px solid #8b5cf6;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:6px;';
+    b.onclick = openMemoryModal;
+    st.parentNode.appendChild(b);
+  }
+  const devHdr = document.querySelector('#devChatThread')?.previousElementSibling;
+  if (devHdr && !document.getElementById('topicLockSelect')) {
+    const sel = document.createElement('select');
+    sel.id = 'topicLockSelect';
+    sel.style.cssText = 'background:#0f172a;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:2px 6px;font-size:0.75rem;max-width:165px;';
+    sel.onchange = () => { window.lockedDevTopic = sel.value; };
+    devHdr.querySelector('div')?.prepend(sel);
+    refreshTopicFilter();
+  }
+});
+window.openMemoryModal = openMemoryModal;
+window.deleteMemTopic = deleteMemTopic;
