@@ -1,0 +1,50 @@
+=== SET_FOLLOWUP_PREF ===
+ns.push(l.trim());
+    } else {
+      main.push(l);
+    }
+  });
+  return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+}
+function setFollowUpPref() {
+  const val = document.getElementById('followUpMode')?.value || 'hide';
+  localStorage.setItem('lifeos_followup_mode', val);
+  refreshChatModes();
+}
+function revealLastSuggestions(btn) {
+  const box = btn.parentElement.querySelector('.sug-box');
+  if (box) { box.style.display = 'block'; btn.remove(); }
+}
+function splitFollowUps(text) {
+  const lines = (text || '').split('\n\n');
+  const main = [], suggestions = [];
+  lines.forEach(l => {
+    if (/^(אם תרצה|תרצה שא|האם תרצה|אשמח לעזור|האם זה יעזור|תרצה לבדוק|אפשר גם)/.test(l.trim()) || /\?\s*$/.test(l.trim()) && l.length < 140 && !l.startsWith('|') && !l.startsWith('• [')) {
+      suggestions.push(l.trim());
+    } else {
+      main.push(l);
+    }
+  });
+  return { mainText: main.join('\n\n'), sugText: suggestions.join('\n') };
+}
+function setFollowUpPref() {
+  const val = document.getElementById('followUpMode')?.value ||
+
+=== RENDER_BUBBLE_CONTENT ===
+function renderBubbleContent(el, isLast) {
+  const raw = decodeURIComponent(el.dataset.raw || '');
+  const q = decodeURIComponent(el.dataset.q || '');
+  const body = el.querySelector('.bubble-body');
+  if (!raw || !body) return;
+  const fMode = document.getElementById('followUpMode')?.value || localStorage.getItem('lifeos_followup_mode') || 'hide';
+  const { mainText, sugText } = splitFollowUps(raw);
+  window.triggerFollowUp = (txt) => { const inp = document.getElementById('taskInput'); if (inp) { inp.value = txt; runTask(); } };
+  const baseRendered = renderRichMarkdown(applyResponseMode(mainText, q));
+  let sugHtml = '';
+  if (fMode === 'show' && sugText) {
+    const lines = sugText.split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 3 && !/^הצעות|המשך|כדי ש/i.test(l));
+    const btns = (lines.length ? lines : [sugText.trim()]).map(s => `<button onclick="triggerFollowUp(this.dataset.q)" data-q="${s.replace(/"/g, '&quot;')}" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin-top:6px;cursor:pointer;font-size:0.86rem;">💬 ${s}</button>`).join('');
+    sugHtml = `<div style="margin-top:12px;padding:10px 12px;background:#0f172a;border:1px dashed #3b82f6;border-radius:10px;"><div style="font-size:0.8rem;color:#60a5fa;font-weight:bold;margin-bottom:4px;">💡 הצעות להמשך שיחה (לחץ להפעלה):</div>${btns}</div>`;
+  }
+  if (fMode === 'hide' && isLast && sugText) {
+    body.innerHTML = baseRendered + sugHtml; return; body.innerHTML = baseRendered + `
