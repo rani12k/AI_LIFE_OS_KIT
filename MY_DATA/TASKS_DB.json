@@ -753,5 +753,25 @@
         "date":  "2026-12-18",
         "status":  "בביצוע",
         "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-071",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "החלפת Rollback הרסני ב-Snapshot ממוספר מלא (כולל adapters) ב-autopilot.ps1",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-072",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "תיקון תקיעת צ\u0027אט (ReferenceError: raw is not defined) ב-server.js",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
     }
 ]
