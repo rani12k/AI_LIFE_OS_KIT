@@ -1,0 +1,48 @@
+e + ' ' + alertSent.replace(/^בנוסף,\s*/g, '')) : core;
+}
+const MODE_LABELS = { normal: '📄 רגיל', short: '🎯 תמצית', detail: '📚 פירוט', tldr_full: '⚡ תמצית + פירוט' };
+function syncModeUI() {
+  const sel = document.getElementById('respMode');
+  const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
+  if (!sel) return;
+  const def = localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+  [...sel.options].forEach(opt => {
+    const base = MODE_LABELS[opt.value] || opt.text;
+    opt.text = opt.value === def ? (base + ' (ברירת מחדל)') : base;
+  });
+  if (btn) {
+    const curName = (MODE_LABELS[sel.value] || '').replace(/^[^\s]+\s/, '');
+    if (sel.value === def) {
+      btn.innerText = '✅ ברירת המחדל הפעילה';
+      btn.style.borderColor = '#10b981'; btn.style.color = '#34d399';
+    } else {
+      btn.innerText = '📌 קבע "' + curName + '" כברירת מחדל';
+      btn.style.borderColor = '#3b82f6'; btn.style.color = '#93c5fd';
+    }
+  }
+}
+function applyResponseMode(text, userQ = '') {
+  const mode = document.getElementById('respMode')?.value || localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+  if (mode === 'normal') return text;
+  const sum = extractDirectSummary(text, userQ);
+  const sumSec = '🎯 ' + sum;
+  const detSec = '📚 ' + text;
+  if (mode === 'short') return sumSec;
+  if (mode === 'detail') return detSec;
+  return sumSec + '\n\n' + detSec;
+}
+function setDefaultRespMode() {
+  const val = document.getElementById('respMode')?.value || 'tldr_full';
+  localStorage.setItem('lifeos_resp_mode', val); apiPost('/api/prefs/mode', { mode: val });
+  const savedF = localStorage.getItem('lifeos_followup_mode'); if (savedF && document.getElementById('followUpMode')) document.getElementById('followUpMode').value = savedF; syncModeUI();
+}
+function renderBubbleContent(el, isLast) {
+  const raw = decodeURIComponent(el.dataset.raw || '');
+  const q = decodeURIComponent(el.dataset.q || '');
+  const body = el.querySelector('.bubble-body');
+  if (!raw || !body) return;
+  const fMode = document.getElementById('followUpMode')?.value || localStorage.getItem('lifeos_followup_mode') || 'hide';
+  const { mainText, sugText } = splitFollowUps(raw);
+  const baseRendered = renderRichMarkdown(applyResponseMode(fMode === 'show' ? raw : mainText, q));
+  if (fMode === 'hide' && isLast && sugText) {
+    body.innerHTML = baseRendered + `<div style="margin-top:10p
