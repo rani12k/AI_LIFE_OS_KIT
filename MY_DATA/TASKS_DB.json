@@ -1328,8 +1328,8 @@
   {
     "id": "TASK_1797633556067",
     "title": "אימות חיבור splitFollowUps ו-runTask ב-dashboard.js",
-    "status": "in_progress",
+    "status": "completed",
     "createdAt": "2026-12-18T22:39:16.067Z",
-    "completedAt": null
+    "completedAt": "2026-12-18T22:39:35.198Z"
   }
 ]
