@@ -27,7 +27,7 @@ function extractKeywords(text) {
 }
 
 function getRelevantContexts(prompt, currentHistory = [], ns = "dev", lockedTopic = "") {
-  const topics = loadTopics(ns);
+  const topics = loadTopics(ns).filter(t => t.status !== "ארכיון");
   if (!topics.length) return "";
   const qWords = extractKeywords(prompt + " " + currentHistory.map(h => h.text).join(" "));
   if (lockedTopic) { const exact = topics.filter(t => t.topic === lockedTopic); if (exact.length) return "\n--- הקשר נעול לפרויקט [" + lockedTopic + "] ---\n• " + exact[0].summary + "\n"; } if (!qWords.length) return "";
@@ -50,7 +50,7 @@ function upsertTopicMemory(prompt, summary, appliedFiles = [], ns = "dev") {
   if (cleanP.length < 6 && !appliedFiles.length) return;
   if (/^(בדיקה|טסט|היי|שלום|מה המצב|מה זה הקובץ הזה)\??$/i.test(cleanP) && !appliedFiles.length) return;
 
-  const topics = loadTopics(ns);
+  const topics = loadTopics(ns).filter(t => t.status !== "ארכיון");
   const newWords = extractKeywords(cleanP + " " + cleanS + " " + appliedFiles.join(" "));
   if (!newWords.length) return;
 

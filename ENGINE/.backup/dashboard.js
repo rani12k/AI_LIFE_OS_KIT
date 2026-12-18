@@ -389,7 +389,7 @@ async function openMemoryModal() {
   const d = await r.json();
   const renderList = (arr, ns, title) => `<h4 style="color:#93c5fd;margin:10px 0 6px;">${title} (${arr.length})</h4>` +
     (arr.length ? arr.map((t, i) => `<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:start;gap:10px;"><div><strong style="color:#f8fafc;">${t.topic}</strong> <span style="font-size:0.75rem;color:#64748b;">(${t.updatedAt || ''})</span><div style="font-size:0.83rem;color:#cbd5e1;margin-top:3px;">${t.summary}</div></div><button onclick="deleteMemTopic('${ns}',${i})" style="background:#7f1d1d;color:#fecaca;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;">מחק</button></div>`).join('') : '<div style="color:#64748b;font-size:0.85rem;">אין נושאים שמורים עדיין.</div>');
-  modal.innerHTML = `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:14px;max-width:720px;width:100%;max-height:80vh;overflow-y:auto;padding:20px;direction:rtl;">
+  modal.innerHTML = `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:14px;max-width:1050px;width:92%;max-height:86vh;overflow-y:auto;padding:20px;direction:rtl;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
       <h3 style="margin:0;color:#f8fafc;">🧠 מרכז ניהול זיכרון נושאים (Notebooks אוטומטיים)</h3>
       <button onclick="document.getElementById('memTopicsModal').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;">✕ סגור</button>
