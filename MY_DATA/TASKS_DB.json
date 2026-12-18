@@ -1303,5 +1303,12 @@
     "status": "completed",
     "createdAt": "2026-12-18T22:28:48.065Z",
     "completedAt": "2026-12-18T22:29:59.528Z"
+  },
+  {
+    "id": "TASK_1797633076518",
+    "title": "הוספת הנחיית הצעות המשך ל-AI בשרת",
+    "status": "in_progress",
+    "createdAt": "2026-12-18T22:31:16.518Z",
+    "completedAt": null
   }
 ]

@@ -1,0 +1,28 @@
+server.js:10: if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
+server.js:13: return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md');
+server.js:70: const out = await runAutonomousDevTask(d.prompt || '', (fullP, partsExtra) => new Promise((resolve, reject) => {
+server.js:94: if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []));
+server.js:192: if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
+server.js:195: const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
+verify_all.js:22: if (!htmlText.includes('id="taskInput"') || !htmlText.includes('id="followUpMode"')) {
+verify_all.js:28: document: { getElementById: (id) => id === 'followUpMode' ? { value: 'hide' } : {} },
+verify_all.js:37: console.log('🔍 [GATEKEEPER 4/4] Verifying Tables, Links & Follow-Up Filter...');
+dev_agent.js:30: function getSystemContext(query = "") {
+dev_agent.js:96: async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], history = []) {
+dev_agent.js:108: const isQuestionOnly = /\?$/.test(taskPrompt.trim()) && !/תקן|שנה|הוסף|הסר|עדכן|בנה|צור|הקטן|הגדל/i.test(taskPrompt);
+dev_agent.js:109: const taskId = isQuestionOnly ? null : manageSysTask(null, taskPrompt, "בביצוע");
+dev_agent.js:111: const topicMem = getRelevantContexts(taskPrompt, history);
+dev_agent.js:112: const sysRules = fs.existsSync(path.join(ENGINE, "SYSTEM_RULES.md")) ? "
+dev_agent.js:114: " + fs.readFileSync(path.join(ENGINE, "SYSTEM_RULES.md"), "utf8") + "
+dev_agent.js:118: const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext(taskPrompt)}\n${textAttachments}\nהיסטוריית שיחה:\n${sysRules}${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות מחייבות:\n- חובה לאבחן עובדתית מתוך הקבצים הגלויים בלבד. אסור לנחש.\n- אם זו שאלה/ייעוץ ללא שינוי קוד: החזר edits ריק.\n- אם נדרש שינוי קוד: חובה למלא שדה evidence עם ציטוט מדויק של שורות הקוד הקיימות בקובץ לפני העריכה!\nהחזר JSON בלבד:\n{"evidence":"ציטוט שורות הקוד הקיימות מהקובץ","summary":"הסבר מבוסס עובדות בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
+dev_agent.js:126: if (taskId) manageSysTask(taskId, taskPrompt, "ממתין");
+dev_agent.js:154: if (taskId) manageSysTask(taskId, taskPrompt, "ממתין");
+dev_agent.js:155: writeAuditLog({ taskId, action: taskPrompt, evidence: plan?.evidence || "", status: "FAILED", error: lastErr });
+dev_agent.js:161: upsertTopicMemory(taskPrompt, plan.summary || "", applied);
+dev_agent.js:162: if (taskId) manageSysTask(taskId, plan.summary || taskPrompt, applied.length ? "הושלם" : "ממתין");
+dev_agent.js:163: writeAuditLog({ taskId, action: taskPrompt, evidence: plan.evidence || "שאלה/ייעוץ", filesChanged: applied, status: "PASSED" });
+dev_agent.js:169: module.exports = { backupFile, getSystemContext, runAutonomousDevTask };
+dev_memory.js:29: function getRelevantContexts(prompt, currentHistory = [], ns = "dev", lockedTopic = "") {
+dev_memory.js:32: const qWords = extractKeywords(prompt + " " + currentHistory.map(h => h.text).join(" "));
+dev_memory.js:46: function upsertTopicMemory(prompt, summary, appliedFiles = [], ns = "dev") {
+dev_memory.js:47: const cleanP = String(prompt || "").trim();
