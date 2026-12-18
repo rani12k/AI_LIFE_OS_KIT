@@ -713,5 +713,35 @@
         "date":  "2026-12-18",
         "status":  "הושלם",
         "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-069",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "תיקון קריסת שרת (ReferenceError: ROOT_DIR) בעת שמירת תשובות לארכיון",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-069",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "תיקון מאומת-תחביר של ROOT_DIR ב-server.js ומניעת קריסת שמירת ארכיון",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
+    },
+    {
+        "id":  "SYS-070",
+        "type":  "admin",
+        "domain":  "מערכת",
+        "title":  "מיסוד תהליך פיתוח מובנה: בידוד מודולים (ENGINE/modules) ויומן תחקור (DEV_AUDIT_LOG)",
+        "priority":  "גבוהה",
+        "date":  "2026-12-18",
+        "status":  "הושלם",
+        "tool":  "Auto-Pilot"
     }
 ]
