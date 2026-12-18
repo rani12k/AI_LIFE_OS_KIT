@@ -126,7 +126,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     if (adapter === 'web-agent' && !(partsExtra && partsExtra.length)) {
       try {
         const target = /chatgpt|gpt/i.test(name) ? 'chatgpt' : 'gemini';
-        const fullPrompt = task;
+        const fullPrompt = (sysCtx && sysCtx.length > 180) ? `${sysCtx}\n\n--- שאלת המשתמש ---\n${task}` : task;
         const text = await webAgent.askConsumerWeb(target, fullPrompt);
         if (text) return cb({ text, model: name, tokens: 0 }, null);
       } catch (e) {

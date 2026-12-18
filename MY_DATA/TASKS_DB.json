@@ -1176,18 +1176,6 @@
     "tool": "Auto-Pilot"
   },
   {
-    "id": "SYS-103",
-    "type": "admin",
-    "domain": "מערכת",
-    "title": "",
-    "priority": "גבוהה",
-    "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "",
-    "status": "בביצוע",
-    "tool": "Dev Agent"
-  },
-  {
     "id": "SYS-100",
     "type": "admin",
     "domain": "מערכת",
@@ -1216,6 +1204,30 @@
     "type": "admin",
     "domain": "מערכת",
     "title": "הטמעת שליפת הקשר ממוקדת לפי מילות מפתח ב-dev_agent.js למניעת Timeout וקטיעת קבצים",
+    "priority": "גבוהה",
+    "date": "2026-12-18",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18",
+    "status": "הושלם",
+    "tool": "Auto-Pilot"
+  },
+  {
+    "id": "SYS-103",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הזרקת הקשר המערכת (LIFE OS + זיכרון + מצב פרויקט) גם למסלול Gemini Web ב-router.js וב-server.js",
+    "priority": "גבוהה",
+    "date": "2026-12-18",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18",
+    "status": "הושלם",
+    "tool": "Auto-Pilot"
+  },
+  {
+    "id": "SYS-104",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הסתרה מלאה של בלוק הצעות ההמשך במצב ללא הצעות (hide) וחשיפתו בלחיצה/שינוי מסנן",
     "priority": "גבוהה",
     "date": "2026-12-18",
     "createdAt": "2026-12-18",

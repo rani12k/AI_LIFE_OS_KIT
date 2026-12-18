@@ -29,6 +29,14 @@ function ensureFollowUps(rawText, userPrompt) {
 
 ﻿const apiPost = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 function splitFollowUps(text) {
+  const rawStr = String(text || '');
+  const idxBlock = rawStr.search(/\n*###?\s*(?:💡\s*)?(?:הצעות המשך|שאלות המשך|אפשרויות המשך)/);
+  if (idxBlock >= 0) {
+    return { mainText: rawStr.slice(0, idxBlock).trim(), sugText: rawStr.slice(idxBlock).trim() };
+  }
+  return _legacySplitFollowUps(rawStr);
+}
+function _legacySplitFollowUps(text) {
   const lines = (text || '').split('\n\n');
   const main = [], suggestions = [];
   lines.forEach(l => {
