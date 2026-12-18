@@ -1,0 +1,26 @@
+=== HTML ===
+לוח ניהול מערכת ומשימות</h3>
+                <button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button>
+            </div>
+            <div id="boardPanel" style="display:none; margin-top:14px; text-align:right;">
+                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                    <button id="btnAdmin" onclick="showBoardTab('admin')" class="btn btn-primary" style="padding:6px 12px; font-size:0.85rem;">מפת דרכים (Admin)</button>
+                    <button id="btnLife" onclick="showBoardTab('life')" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;">משימות חיים (01-04)</button>
+                </div>
+                                <div id="filterBar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                    <input type="text" id="fSearch" oninput="applyFilters()" placeholder="🔍 חיפוש חופשי..." style="flex:1; min-width:150px; padding:6px 10px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem; margin:0;">
+                    <select id="fDomain" onchange="applyFilters()" style="padding:6px 10px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem;"><option value="">כל התחומים</option></select>
+                    <select id="fPriority" onchange="applyFilters()" style="padding:6px 10px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem;">
+                        <option value="">כל הקדימויות</option><option value="גבוהה">🔴 גבוהה</option><option value="בינונית">🟡 בינונית</option><option value="נמוכה">🟢 נמוכה</option>
+                    </select>
+                    <select id="fStatus" onchange="applyFil
+
+=== JS ===
+les.forEach((el, idx) => renderBubbleContent(el, idx === bubbles.length - 1));
+}
+let boardData = { tasks: [], currentTab: 'admin' }, dragIdx = -1;
+async function toggleBoard() { const p = document.getElementById('boardPanel'); if (p.style.display === 'none') { p.style.display = 'block'; boardData.tasks = await (await fetch('/api/tasks')).json(); const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))]; document.getElementById('fDomain').innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => `<option value="${d}">${d}</option>`).join(''); showBoardTab(boardData.currentTab); } else p.style.display = 'none'; }
+function toggleCardSection(panelId, headerEl) { const p = document.getElementById(panelId); if (!p) return; p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
+function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
+async function cycleStatus(id) { boardData.tasks = await (await apiPost('/api/tasks/toggle', { id })).json(); applyFilters(); }
+function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = (boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st)); document.getElementById('boa

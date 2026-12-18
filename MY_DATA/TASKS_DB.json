@@ -7,7 +7,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-002",
@@ -17,7 +19,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-003",
@@ -27,7 +31,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-004",
@@ -37,7 +43,9 @@
     "priority": "בינונית",
     "date": "2026-12-17",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-17",
+    "completedAt": "2026-12-17"
   },
   {
     "id": "SYS-005",
@@ -47,7 +55,9 @@
     "priority": "בינונית",
     "date": "2026-12-20",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-20",
+    "completedAt": "2026-12-20"
   },
   {
     "id": "LIFE-001",
@@ -57,7 +67,8 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "ממתין",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16"
   },
   {
     "id": "SYS-006",
@@ -67,7 +78,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "LIFE-002",
@@ -77,7 +90,8 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "ממתין",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16"
   },
   {
     "id": "SYS-007",
@@ -87,7 +101,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-008",
@@ -97,7 +113,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-009",
@@ -107,7 +125,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-010",
@@ -117,7 +137,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-011",
@@ -127,7 +149,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-012",
@@ -137,7 +161,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-014",
@@ -147,7 +173,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-015",
@@ -157,7 +185,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-016",
@@ -167,7 +197,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-017",
@@ -177,7 +209,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-018",
@@ -187,7 +221,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-019",
@@ -197,7 +233,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-020",
@@ -207,7 +245,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-021",
@@ -217,7 +257,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-023",
@@ -227,7 +269,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-024",
@@ -237,7 +281,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-026",
@@ -247,7 +293,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-027",
@@ -257,7 +305,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-028",
@@ -267,7 +317,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-029",
@@ -277,7 +329,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-030",
@@ -287,7 +341,9 @@
     "priority": "בינונית",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-031",
@@ -297,7 +353,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-032",
@@ -307,7 +365,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-033",
@@ -317,7 +377,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-034",
@@ -327,7 +389,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-035",
@@ -337,7 +401,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-036",
@@ -347,7 +413,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-037",
@@ -357,7 +425,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-038",
@@ -367,7 +437,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-039",
@@ -377,7 +449,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-040",
@@ -387,7 +461,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-041",
@@ -397,7 +473,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-042",
@@ -407,7 +485,9 @@
     "priority": "בינונית",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-043",
@@ -417,7 +497,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-044",
@@ -427,7 +509,9 @@
     "priority": "בינונית",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-045",
@@ -437,7 +521,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-046",
@@ -447,7 +533,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-047",
@@ -457,7 +545,9 @@
     "priority": "גבוהה",
     "date": "2026-12-16",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-16",
+    "completedAt": "2026-12-16"
   },
   {
     "id": "SYS-048",
@@ -467,7 +557,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-049",
@@ -477,7 +569,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-050",
@@ -487,7 +581,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-051",
@@ -496,8 +592,10 @@
     "title": "מאגר ידע מקומי ואינדוקס מסמכים (DOCS/ RAG)",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "status": "בביצוע",
-    "tool": "Auto-Pilot"
+    "status": "הושלם",
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-052",
@@ -506,8 +604,10 @@
     "title": "גיבוי רב-ספקים אוטומטי (Multi-Provider Failover)",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "status": "בביצוע",
-    "tool": "Auto-Pilot"
+    "status": "הושלם",
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-053",
@@ -516,8 +616,9 @@
     "title": "ארכיון שיחות מלא (ARCHIVE/) וחיפוש בדשבורד",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "status": "בביצוע",
-    "tool": "Auto-Pilot"
+    "status": "ממתין",
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18"
   },
   {
     "id": "SYS-054",
@@ -527,7 +628,8 @@
     "priority": "בינונית",
     "date": "2026-12-18",
     "status": "ממתין",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18"
   },
   {
     "id": "SYS-055",
@@ -537,7 +639,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-056",
@@ -547,7 +651,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-057",
@@ -557,7 +663,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-058",
@@ -567,7 +675,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-059",
@@ -577,7 +687,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-060",
@@ -587,7 +699,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-061",
@@ -597,7 +711,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-062",
@@ -607,7 +723,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-063",
@@ -617,7 +735,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-064",
@@ -627,7 +747,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-065",
@@ -637,7 +759,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-066",
@@ -647,7 +771,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-067",
@@ -657,7 +783,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-068",
@@ -667,7 +795,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-069",
@@ -677,7 +807,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-070",
@@ -687,7 +819,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-071",
@@ -697,7 +831,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-072",
@@ -707,7 +843,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-073",
@@ -717,7 +855,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-074",
@@ -727,7 +867,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-075",
@@ -737,7 +879,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-076",
@@ -747,7 +891,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-077",
@@ -757,7 +903,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-078",
@@ -767,7 +915,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-079",
@@ -777,7 +927,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-080",
@@ -787,7 +939,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-081",
@@ -797,7 +951,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-082",
@@ -807,7 +963,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-083",
@@ -817,7 +975,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-084",
@@ -827,7 +987,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-085",
@@ -837,7 +999,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-086",
@@ -847,7 +1011,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-087",
@@ -857,7 +1023,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-088",
@@ -867,7 +1035,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-089",
@@ -877,7 +1047,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-090",
@@ -887,7 +1059,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-091",
@@ -897,7 +1071,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-092",
@@ -907,7 +1083,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-093",
@@ -917,7 +1095,9 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   },
   {
     "id": "SYS-094",
@@ -927,6 +1107,8 @@
     "priority": "גבוהה",
     "date": "2026-12-18",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
+    "tool": "Auto-Pilot",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18"
   }
 ]
