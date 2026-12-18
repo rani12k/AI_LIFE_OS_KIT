@@ -1,0 +1,14 @@
+aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);
+      const rawSelectVal = document.getElementById('followUpMode')?.value; const defaultFuMode = isFuHiddenValue(rawSelectVal) ? 'hide' : 'show';
+      aiBubble.dataset.fuMode = defaultFuMode;
+      const fuLabel = (defaultFuMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+      const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
+      aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
+      aiBubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(rawClean, defaultFuMode);
+    }
+    chatHistory.push({ role: 'ai', text: rawClean });
+    document.getElementById('chatThread').scrollTop = document.getElementById('chatThread').scrollHeight;
+    loadRuns(); document.getElementById('taskInput')?.focus();
+  } catch (e) { if (aiBubble) aiBubble.querySelector('.bubble-body').innerText = '❌ שגיאה: ' + e.message; }
+}
+function getToolUrl(t) { const n = (t.name || '').toLowerCase(); if (n.includes('gemini') && !n.includes('cli') && !n.includes('studio')) return 'https://' + 'gemini.' + 'google.com'; if (n.includes('studio')) return 'https://' + 'aistudio.' + 'google.com'; if (n.includes('ch
