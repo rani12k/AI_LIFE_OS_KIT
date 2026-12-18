@@ -18,7 +18,7 @@ function splitFollowUps(t){
   let s=String(t||'').trim();
   let i=s.search(/\n*###?\s*(?:\uD83D\uDCA1\s*)?(?:\u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da|\u05e9\u05d0\u05dc\u05d5\u05ea \u05d4\u05de\u05e9\u05da)/);
   if(i>=0)return {mainText:s.slice(0,i).trim(),sugText:s.slice(i).trim()};
-  let m=s.match(/\n\n((?:[•*\-]\s+[^\n]+\n*){2,5})$/);
+  let m=s.match(/\n\n((?:[\u2022*\-]\s+[^\n]+\n*){2,5})$/);
   if(m&&s.slice(0,m.index).trim().length>10)return {mainText:s.slice(0,m.index).trim(),sugText:m[1].trim()};
   return {mainText:s,sugText:''};
 }
@@ -233,7 +233,7 @@ function toggleBubbleFollowUp(btn) {
   btn.innerText = (nextMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
   const rawText = decodeURIComponent(bubble.dataset.raw);
   const qText = bubble.dataset.q ? decodeURIComponent(bubble.dataset.q) : '';
-  bubble.querySelector('.bubble-body').innerHTML = renderRichMarkdown(rawText, nextMode);
+  renderBubbleContent(bubble);
 }
 
 
