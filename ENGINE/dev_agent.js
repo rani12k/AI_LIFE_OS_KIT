@@ -1,89 +1,43 @@
-const fs = require("fs");
-const path = require("path");
-const { execSync } = require("child_process");
-
-const ROOT = "G:\\האחסון שלי\\AI_LIFE_OS_KIT";
-const ENGINE = path.join(ROOT, "ENGINE");
-const BACKUP = path.join(ENGINE, "BACKUP");
-
-function backupFile(filePath) {
-  if (!fs.existsSync(filePath)) return;
-  if (!fs.existsSync(BACKUP)) fs.mkdirSync(BACKUP, { recursive: true });
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  fs.copyFileSync(filePath, path.join(BACKUP, `${path.basename(filePath)}.${stamp}.bak`));
-}
-
-function getSystemContext() {
-  const files = ["DASHBOARD.html", "dashboard.js", "server.js", "dev_agent.js"];
-  let ctx = "";
-  for (const f of files) {
-    const full = path.join(ENGINE, f);
-    if (fs.existsSync(full)) {
-      ctx += `\n=== FILE: ${f} ===\n` + fs.readFileSync(full, "utf8");
+const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
+const ROOT = "G:\\האחסון שלי\\AI_LIFE_OS_KIT", ENGINE = path.join(ROOT, "ENGINE"), BACKUP = path.join(ENGINE, "BACKUP");
+function backupFile(p) { if (!fs.existsSync(p)) return null; if (!fs.existsSync(BACKUP)) fs.mkdirSync(BACKUP, { recursive: true }); const b = path.join(BACKUP, `${path.basename(p)}.${Date.now()}.bak`); fs.copyFileSync(p, b); return b; }
+function getSystemContext() { return ["DASHBOARD.html", "dashboard.js", "server.js", "dev_agent.js"].map(f => fs.existsSync(path.join(ENGINE, f)) ? `\n=== FILE: ${f} ===\n` + fs.readFileSync(path.join(ENGINE, f), "utf8") : "").join(""); }
+function smartReplace(c, f, r) { const nc = c.replace(/\r\n/g, "\n"), nf = f.replace(/\r\n/g, "\n"), nr = r.replace(/\r\n/g, "\n"); if (nc.includes(nf)) return nc.replace(nf, nr); const tf = nf.trim(); if (tf && nc.includes(tf)) return nc.replace(tf, nr.trim()); const rx = new RegExp(tf.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+")); return rx.test(nc) ? nc.replace(rx, nr.trim()) : null; }
+function updateRoadmap(t) { const p = fs.existsSync(path.join(ROOT, "ADMIN_ROADMAP.md")) ? path.join(ROOT, "ADMIN_ROADMAP.md") : path.join(ENGINE, "ADMIN_ROADMAP.md"); if (fs.existsSync(p)) { const txt = fs.readFileSync(p, "utf8"); if (!txt.includes(t)) fs.writeFileSync(p, txt.trimEnd() + `\n- [x] **Dev Agent:** ${t}\n`, "utf8"); } }
+function syncToGitHub(s) { try { execSync("git add -A", { cwd: ROOT, stdio: "ignore" }); execSync(`git commit -m "DevAgent: ${String(s).replace(/"/g, "'").slice(0, 60)}"`, { cwd: ROOT, stdio: "ignore" }); execSync("git push origin HEAD:local-sync", { cwd: ROOT, stdio: "ignore" }); return true; } catch { return false; } }
+async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], history = []) {
+  const partsExtra = [];
+  let textAttachments = "";
+  for (const att of (attachments || [])) {
+    if (att.dataUrl && att.dataUrl.startsWith("data:")) {
+      const m = att.dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+      if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } });
+    } else if (att.textContent) {
+      textAttachments += `\n--- קובץ מצורף: ${att.name} ---\n${att.textContent}\n`;
     }
   }
-  return ctx;
-}
-
-function updateRoadmap(taskTitle, status = "x") {
-  const rmPath = path.join(ROOT, "ADMIN_ROADMAP.md");
-  const target = fs.existsSync(rmPath) ? rmPath : path.join(ENGINE, "ADMIN_ROADMAP.md");
-  if (!fs.existsSync(target)) return;
-  let txt = fs.readFileSync(target, "utf8");
-  const line = `- [${status}] **Dev Agent (${new Date().toLocaleDateString('he-IL')}):** ${taskTitle}`;
-  if (!txt.includes(taskTitle)) {
-    fs.writeFileSync(target, txt.trimEnd() + "\n" + line + "\n", "utf8");
-  }
-}
-
-async function runAutonomousDevTask(taskPrompt, callAiFn) {
-  const sysContext = getSystemContext();
-  const fullInstruction = `אתה סוכן הפיתוח האוטונומי של AI_LIFE_OS_KIT.
-להלן קבצי המערכת המלאים כפי שהם שמורים כעת בדיסק:
-${sysContext}
-
-המשימה של המשתמש:
-${taskPrompt}
-
-החזר אך ורק JSON תקין במבנה הבא (ללא טקסט מסביב):
-{
-  "summary": "הסבר קצר בעברית מה בוצע",
-  "edits": [
-    {
-      "file": "dashboard.js",
-      "find": "קטע הקוד המדויק הקיים בקובץ להחלפה",
-      "replace": "קטע הקוד החדש"
+  const histText = (history || []).slice(-6).map(h => `${h.role === 'user' ? 'משתמש' : 'סוכן'}: ${h.text}`).join("\n");
+  const fullP = `אתה סוכן הפיתוח, העיצוב והניתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext()}\n${textAttachments}\nהיסטוריית שיחה:\n${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות:\n- אם המשתמש שואל שאלה, מבקש הסבר על קובץ/צילום מסך, או מתייעץ ללא בקשה לשנות קוד: החזר JSON עם מערך edits ריק ותשובה מלאה בעברית בתוך summary.\n- אם המשתמש מבקש לבצע שינוי עיצוב או קוד: החזר JSON עם summary ומערך edits.\nהחזר JSON בלבד במבנה:\n{"summary":"התשובה או ההסבר בעברית","edits":[]}`;
+  const rawAi = await callAiFn(fullP, partsExtra);
+  const m = String(rawAi).match(/\{[\s\S]*\}/);
+  if (!m) return { summary: String(rawAi).trim() || "לא התקבלה תשובה", appliedFiles: [] };
+  let plan;
+  try { plan = JSON.parse(m[0]); } catch { return { summary: String(rawAi).trim(), appliedFiles: [] }; }
+  const applied = [], baks = [];
+  try {
+    for (const e of (plan.edits || [])) {
+      if (!e || !e.file || !e.find) continue;
+      const rel = e.file.replace(/^ENGINE[\\/]/i, ""), tp = path.join(ENGINE, rel);
+      if (!fs.existsSync(tp)) continue;
+      const upd = smartReplace(fs.readFileSync(tp, "utf8"), e.find, e.replace || "");
+      if (upd === null) throw new Error(`לא נמצאה התאמה בקובץ ${rel}`);
+      const b = backupFile(tp); if (b) baks.push({ tp, b });
+      fs.writeFileSync(tp, upd, "utf8");
+      if (tp.endsWith(".js")) execSync(`node --check "${tp}"`);
+      applied.push(rel);
     }
-  ]
-}`;
-
-  const rawAi = await callAiFn(fullInstruction);
-  const jsonMatch = String(rawAi).match(/\{[\s\S]*\}/);
-  if (!jsonMatch) throw new Error("המודל לא החזיר פורמט שינויים תקין");
-  const plan = JSON.parse(jsonMatch[0]);
-
-  const applied = [];
-  for (const edit of (plan.edits || [])) {
-    const rel = edit.file.replace(/^ENGINE[\\/]/i, "");
-    const targetPath = path.join(ENGINE, rel);
-    if (!fs.existsSync(targetPath)) continue;
-    let content = fs.readFileSync(targetPath, "utf8");
-    if (!edit.find || !content.includes(edit.find)) {
-      throw new Error(`לא נמצאה התאמה מדויקת בקובץ ${rel}`);
-    }
-    backupFile(targetPath);
-    const updated = content.replace(edit.find, edit.replace);
-    fs.writeFileSync(targetPath, updated, "utf8");
-    if (targetPath.endsWith(".js")) {
-      execSync(`node --check "${targetPath}"`);
-    }
-    applied.push(rel);
-  }
-
-  if (applied.length > 0) {
-    updateRoadmap(taskPrompt.slice(0, 90), "x");
-  }
-  let syncMsg = ""; if (applied.length > 0) { try { execSync("git add -A && git commit -m \"DevAgent: auto-sync\" && git push origin HEAD:local-sync", { cwd: ROOT, stdio: "ignore" }); syncMsg = " | 🚀 סונכרן ל-GitHub"; } catch {} } return { summary: (plan.summary || "המשימה הושלמה") + syncMsg, appliedFiles: applied };
+  } catch (err) { for (const b of baks) if (fs.existsSync(b.b)) fs.copyFileSync(b.b, b.tp); throw err; }
+  const synced = applied.length ? (updateRoadmap(taskPrompt.slice(0, 80)), syncToGitHub(plan.summary || taskPrompt)) : false;
+  return { summary: (plan.summary || "בוצע") + (synced ? " | 🚀 סונכרן ל-GitHub" : ""), appliedFiles: applied };
 }
-
 module.exports = { backupFile, getSystemContext, updateRoadmap, runAutonomousDevTask };

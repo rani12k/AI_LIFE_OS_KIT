@@ -318,39 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* DEV_PANEL_SIDE_SECTION */
-document.addEventListener('DOMContentLoaded', () => {
-  const chatThread = document.getElementById('chatThread');
-  if (!chatThread || document.getElementById('devAgentSidePanel')) return;
-  const chatCard = chatThread.closest('.card') || chatThread.parentElement;
-  if (!chatCard || !chatCard.parentElement) return;
 
-  // יצירת מעטפת Grid דו-עמודתית: מימין פאנל פיתוח ייעודי, משמאל השיחה הראשית
-  const gridWrap = document.createElement('div');
-  gridWrap.id = 'workspaceSplitGrid';
-  gridWrap.style.cssText = 'display:grid;grid-template-columns:38% 62%;gap:20px;align-items:stretch;width:100%;max-width:100%;margin-bottom:1.5rem;';
-
-  const devPanel = document.createElement('div');
-  devPanel.id = 'devAgentSidePanel';
-  devPanel.className = 'card';
-  devPanel.style.cssText = 'background:#0f172a;border:1px solid #3b82f6;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px;position:sticky;top:12px;height:calc(100vh - 40px);';
-  chatCard.style.cssText = 'display:flex;flex-direction:column;height:100%;min-height:640px;';
-  devPanel.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b;padding-bottom:10px;">
-      <span style="font-weight:700;color:#60a5fa;font-size:1rem;">🛠️ סוכן פיתוח (Dev Agent)</span>
-      <span style="font-size:0.75rem;background:#1e3a8a;color:#93c5fd;padding:2px 8px;border-radius:999px;">אוטונומי + גיבוי</span>
-    </div>
-    <div style="font-size:0.82rem;color:#94a3b8;line-height:1.4;">
-      קורא ישירות את קבצי המערכת בדיסק, מבצע גיבוי אוטומטי ל-<b>BACKUP</b>, מיישם שינויים ומעדכן את מפת הדרכים.
-    </div>
-    <textarea id="devTaskInput" rows="6" placeholder="תאר משימת פיתוח או תיקון בקוד המערכת..." style="width:100%;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:10px;padding:12px;font-size:0.95rem;resize:vertical;flex-shrink:0;"></textarea>
-    <button type="button" id="runDevAgentBtn" onclick="executeSideDevTask()" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:10px;padding:12px 16px;font-weight:600;cursor:pointer;font-size:0.95rem;flex-shrink:0;">⚡ בצע משימת פיתוח</button>
-    <div id="devAgentStatus" style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px;font-size:0.88rem;color:#cbd5e1;flex:1;overflow-y:auto;white-space:pre-wrap;line-height:1.6;">מוכן למשימת פיתוח...</div>
-  `;
-
-  chatCard.parentElement.insertBefore(gridWrap, chatCard);
-  gridWrap.appendChild(devPanel); // עמודה 1 (מימין ב-RTL): סוכן פיתוח
-  gridWrap.appendChild(chatCard); // עמודה 2 (משמאל ב-RTL): שיחה ראשית
-});
 
 async function executeSideDevTask() {
   const inp = document.getElementById('devTaskInput');

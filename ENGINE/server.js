@@ -38,7 +38,7 @@ http.createServer((req, res) => {
         const { prompt } = JSON.parse(body || '{}');
         const { runAutonomousDevTask } = require('./dev_agent');
         const { routeTask } = require('./adapters/router');
-        const out = await runAutonomousDevTask(prompt, (fullP) => new Promise((resolve, reject) => {
+        const out = await runAutonomousDevTask(prompt, (fullP, partsExtra) => new Promise((resolve, reject) => {
       const aiMod = require('./adapters/ai');
       const storageMod = require('./adapters/storage');
       const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
@@ -48,8 +48,8 @@ http.createServer((req, res) => {
       aiMod.callGemini(key, fullP, null, mKey, (resObj, err) => {
         if (err) return reject(new Error(String(err)));
         resolve(resObj?.text || '');
-      }, false);
-    }));
+      }, false, partsExtra);
+    }), attachments, history);
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ ok: true, result: '✅ **הפיתוח הושלם אוטונומית!**\n' + out.summary + '\nקבצים שעודכנו: ' + (out.appliedFiles.join(', ') || 'ללא שינוי'), tool: 'Dev Agent' }));
       } catch (err) {
