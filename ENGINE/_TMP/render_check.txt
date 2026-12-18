@@ -1,0 +1,130 @@
+96: }
+97: const MODE_LABELS = { normal: '📄 רגיל', short: '🎯 תמצית', detail: '📚 פירוט', tldr_full: '⚡ תמצית + פירוט' };
+98: function syncModeUI() {
+99:   const sel = document.getElementById('respMode');
+100:   const btn = document.querySelector('button[onclick*="setDefaultRespMode"]');
+101:   if (!sel) return;
+102:   const def = localStorage.getItem('lifeos_resp_mode') || 'tldr_full'; if (!sel.dataset.initDone) { sel.value = def; sel.dataset.initDone = '1'; }
+103:   [...sel.options].forEach(opt => {
+104:     const base = MODE_LABELS[opt.value] || opt.text;
+105:     opt.text = opt.value === def ? (base + ' (ברירת מחדל)') : base;
+106:   });
+107:   if (btn) {
+108:     const curName = (MODE_LABELS[sel.value] || '').replace(/^[^\s]+\s/, '');
+109:     if (sel.value === def) {
+110:       btn.innerText = '✅ ברירת המחדל הפעילה';
+111:       btn.style.borderColor = '#10b981'; btn.style.color = '#34d399';
+112:     } else {
+113:       btn.innerText = '📌 קבע "' + curName + '" כברירת מחדל';
+114:       btn.style.borderColor = '#3b82f6'; btn.style.color = '#93c5fd';
+115:     }
+116:   }
+117: }
+118: function applyResponseMode(text, userQ = '') {
+119:   const mode = document.getElementById('respMode')?.value || localStorage.getItem('lifeos_resp_mode') || 'tldr_full';
+120:   if (mode === 'normal') return text;
+121:   const sum = extractDirectSummary(text, userQ);
+122:   const sumSec = '🎯 ' + sum;
+123:   const detSec = '📚 ' + text;
+124:   if (mode === 'short') return sumSec;
+125:   if (mode === 'detail') return detSec;
+126:   return sumSec + '\n\n' + detSec;
+127: }
+128: function setDefaultRespMode() {
+129:   const val = document.getElementById('respMode')?.value || 'tldr_full';
+130:   localStorage.setItem('lifeos_resp_mode', val); apiPost('/api/prefs/mode', { mode: val });
+131:   const savedF = localStorage.getItem('lifeos_followup_mode'); if (savedF && document.getElementById('followUpMode')) document.getElementById('followUpMode').value = savedF; syncModeUI();
+132: }
+133: function renderBubbleContent(el, isLast) {
+134:   const raw = decodeURIComponent(el.dataset.raw || '');
+135:   const q = decodeURIComponent(el.dataset.q || '');
+136:   const body = el.querySelector('.bubble-body');
+137:   if (!raw || !body) return;
+138:   const fMode = document.getElementById('followUpMode')?.value || localStorage.getItem('lifeos_followup_mode') || 'hide';
+139:   const { mainText, sugText } = splitFollowUps(raw);
+140:   window.triggerFollowUp = (txt) => { const inp = document.getElementById('taskInput'); if (inp) { inp.value = txt; runTask(); } };
+141:   const baseRendered = renderRichMarkdown(applyResponseMode(mainText, q));
+142:   let sugHtml = '';
+143:   if (fMode === 'show' && sugText) {
+144:     const lines = sugText.split(/\n+/).map(l => l.replace(/^[\s*\-•\d.)]+/, '').trim()).filter(l => l.length > 3 && !/^הצעות|המשך|כדי ש/i.test(l));
+145:     const btns = (lines.length ? lines : [sugText.trim()]).map(s => `<button onclick="triggerFollowUp(this.dataset.q)" data-q="${s.replace(/"/g, '&quot;')}" style="display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin-top:6px;cursor:pointer;font-size:0.86rem;">💬 ${s}</button>`).join('');
+146:     sugHtml = `<div style="margin-top:12px;padding:10px 12px;background:#0f172a;border:1px dashed #3b82f6;border-radius:10px;"><div style="font-size:0.8rem;color:#60a5fa;font-weight:bold;margin-bottom:4px;">💡 הצעות להמשך שיחה (לחץ להפעלה):</div>${btns}</div>`;
+147:   }
+148:   if (fMode === 'hide' && isLast && sugText) {
+149:     body.innerHTML = baseRendered + `<div style="margin-top:10px;"><button onclick="revealLastSuggestions(this)" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px dashed #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💡 הצעות להמשך השיחה</button><div class="sug-box" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #334155;color:#cbd5e1;font-size:0.9rem;">${renderRichMarkdown(sugText)}</div></div>`;
+150:   } else {
+151:     body.innerHTML = baseRendered;
+152:   }
+153: }
+154: function refreshChatModes() {
+155:   syncModeUI();
+156:   const bubbles = [...document.querySelectorAll('.ai-bubble-raw')];
+157:   bubbles.forEach((el, idx) => renderBubbleContent(el, idx === bubbles.length - 1));
+158: }
+159: let boardData = { tasks: [], currentTab: 'admin' }, dragIdx = -1;
+160: async function toggleBoard() { const p = document.getElementById('boardPanel'); if (p.style.display === 'none') { p.style.display = 'block'; boardData.tasks = await (await fetch('/api/tasks')).json(); const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))]; document.getElementById('fDomain').innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => `<option value="${d}">${d}</option>`).join(''); showBoardTab(boardData.currentTab); } else p.style.display = 'none'; }
+161: function toggleCardSection(panelId, headerEl) { const p = document.getElementById(panelId); if (!p) return; p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
+162: function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
+163: async function cycleStatus(id) { boardData.tasks = await (await apiPost('/api/tasks/toggle', { id })).json(); applyFilters(); }
+164: function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = (boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st)); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>תאריך פתיחה</th><th>תאריך השלמה</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;font-size:0.82rem;color:#94a3b8;">${t.createdAt || t.date || '-'}</td><td style="padding:6px;font-size:0.82rem;color:#6ee7b7;">${t.status === 'הושלם' ? (t.completedAt || t.date || '-') : '-'}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
+165: 
+166: function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
+167: async function loadRuns() {
+168:   try {
+169:     const runs = await (await fetch('/api/runs')).json(), body = document.getElementById('runsTableBody') || document.getElementById('runsBody');
+170:     if (body) body.innerHTML = runs.map(r => `<tr style="border-bottom:1px solid #334155;vertical-align:top;"><td style="padding:8px 6px;font-family:monospace;color:#93c5fd;white-space:nowrap;">${r.runId}</td><td style="padding:8px 6px;font-size:0.82rem;color:#94a3b8;white-space:nowrap;">${r.timestamp}</td><td style="padding:8px 6px;font-weight:bold;max-width:200px;white-space:normal;">${r.task}</td><td style="padding:8px 6px;color:#c4b5fd;white-space:nowrap;">${r.tool}</td><td style="padding:8px 6px;font-size:0.82rem;white-space:nowrap;">${r.tokens} tok | ${(r.durationMs/1000).toFixed(2)}s</td><td style="padding:8px 6px;color:#10b981;white-space:nowrap;">0.00 ₪</td><td style="padding:8px 6px;max-width:480px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;">${formatErgonomicText(r.result)}</td></tr>`).join('');
+171:   } catch {}
+172: }
+173: 
+174: let chatHistory = [];
+175: function runFollowUpSuggestion(q) {
+176:   const inp = document.getElementById('taskInput');
+177:   if (inp) {
+178:     inp.value = q;
+179:     runTask();
+180:   } else {
+181:     console.warn('taskInput not found for follow up');
+182:   }
+183: }
+184: window.runFollowUpSuggestion = runFollowUpSuggestion;
+185: function clearChat(btn) {
+186:   chatHistory = [];
+187:   const box = document.getElementById('chatThread');
+188:   if (box) box.innerHTML = '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.95rem;">השיחה נוקתה. התחל נושא חדש למטה.</div>';
+189:   if (btn) { const o = btn.innerText; btn.innerText = '✅ נוקה!'; setTimeout(() => btn.innerText = o, 1200); }
+190: }
+191: function appendChatBubble(role, text, meta = '') {
+192:   const box = document.getElementById('chatThread');
+193:   if (!box) return null;
+194:   if (chatHistory.length === 0 && role === 'user') box.innerHTML = '';
+195:   const isUser = role === 'user';
+196:   const wrap = document.createElement('div');
+197:   if (!isUser) { wrap.classList.add('ai-bubble-raw'); wrap.dataset.raw = encodeURIComponent(text); } wrap.style.cssText = `max-width:88%;align-self:flex-start;margin-right:${isUser ? '0' : '18px'};background:${isUser ? '#1e3a8a' : '#1e293b'};border:1px solid ${isUser ? '#3b82f6' : '#334155'};border-radius:14px;padding:16px 20px;line-height:1.7;word-break:break-word;color:#f8fafc;box-shadow:0 4px 12px rgba(0,0,0,0.2);`;
+198:   wrap.innerHTML = (meta ? `<div style="font-size:0.78rem;color:#93c5fd;margin-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:4px;">${meta}</div>` : '') + `<div class="bubble-body"></div>`;
+199:   if (role === 'ai' && typeof renderRichMarkdown === 'function') wrap.querySelector('.bubble-body').innerHTML = renderRichMarkdown(text); else wrap.querySelector('.bubble-body').innerText = text;
+200:   box.appendChild(wrap);
+201:   box.scrollTop = box.scrollHeight;
+202:   return wrap;
+203: }
+204: async function runTask() {
+205:   const inp = document.getElementById('taskInput'), prompt = inp.value.trim();
+206:   if (!prompt) return;
+207:   inp.value = ''; inp.focus();
+208:   appendChatBubble('user', prompt, '👤 אתה');
+209:   const isFollowUp = chatHistory.length > 0 && prompt.split(/\s+/).length <= 7 && /^(ו?מה|ו?מתי|ו?איפה|ו?למה|כמה|תסביר|הרחב|עוד|אותו|לגבי|ו?איך)/.test(prompt);
+210:   const prevUser = [...chatHistory].reverse().find(m => m.role === 'user');
+211:   const fullPrompt = (isFollowUp && prevUser) ? ('בהמשך לשאלה: ' + prevUser.text + ' — ' + prompt) : prompt;
+212:   chatHistory.push({ role: 'user', text: prompt });
+213:   const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
+214:   try {
+215:     const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt })).json();
+216:     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
+217:     const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const modeText = (typeof applyResponseMode === 'function') ? applyResponseMode(baseText, prompt) : baseText; const rawClean = ensureFollowUps(modeText, prompt); const cleanOut = rawClean;
+218:     document.getElementById('taskStatus').innerText = cleanOut;
+219:     if (aiBubble) {
+220:       aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);
+221:       const rawSelectVal = document.getElementById('followUpMode')?.value; const defaultFuMode = isFuHiddenValue(rawSelectVal) ? 'hide' : 'show';
+222:       aiBubble.dataset.fuMode = defaultFuMode;
+223:       const fuLabel = (defaultFuMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+224:       const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
+225:       aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
