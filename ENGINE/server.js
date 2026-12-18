@@ -192,9 +192,9 @@ http.createServer((req, res) => {
   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
-        const p = JSON.parse(b), task = p.task || p.prompt || '', t0 = Date.now();
+        const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
         const providers = store.readJson('PROVIDERS.json', []);
-        router.routeTask({ key: getKey(), task, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
+        router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
           const ms = Date.now() - t0;
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
           else { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }

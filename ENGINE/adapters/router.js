@@ -113,7 +113,7 @@ function callGeminiCliHeadless(task, sysCtx, providerName) {
 
 // מנתב דינמי אוניברסלי: מריץ רק כלים שהמשתמש חיבר דרך האשף, לפי סדר הופעתם
 function applyLifeOsPromptStyle(prompt) { return prompt; }
-async function routeTask({ key, task, sysCtx, providers }, cb) {
+async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) {
   const secrets = store.readJson('SECRETS.json', {});
   const activeProviders = (providers || []).filter(p => p.status && p.status.includes('מחובר'));
   const errors = [];
@@ -123,7 +123,7 @@ async function routeTask({ key, task, sysCtx, providers }, cb) {
     const name = p.name || '';
 
     // 0. מוצר צרכני ברקע (Gemini Web / ChatGPT Web - מכסה צרכנית מלאה + חיפוש חי)
-    if (adapter === 'web-agent') {
+    if (adapter === 'web-agent' && !(partsExtra && partsExtra.length)) {
       try {
         const target = /chatgpt|gpt/i.test(name) ? 'chatgpt' : 'gemini';
         const fullPrompt = task;
@@ -139,7 +139,7 @@ async function routeTask({ key, task, sysCtx, providers }, cb) {
       const gemKey = process.env.GEMINI_API_KEY || secrets.GEMINI_API_KEY || key;
       if (!gemKey) continue;
       const pref = (task.length > 350 || /תכנן|נתח|קוד|מסלול|plan|analyze|code/i.test(task)) ? 'preview' : 'lite';
-      const res = await new Promise(r => ai.callGemini(gemKey, task, sysCtx, pref, (ok, err) => r({ ok, err })));
+      const res = await new Promise(r => ai.callGemini(gemKey, task, sysCtx, pref, (ok, err) => r({ ok, err }), false, partsExtra));
       if (res.ok) return cb(res.ok, null);
       errors.push(`${name}: ${res.err}`);
     }

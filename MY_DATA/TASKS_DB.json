@@ -1162,5 +1162,17 @@
     "completedAt": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot"
+  },
+  {
+    "id": "SYS-099",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "חיבור עיבוד קבצים ותמונות מצורפות (attachments) בתוך /api/run ו-router.js",
+    "priority": "גבוהה",
+    "date": "2026-12-18",
+    "createdAt": "2026-12-18",
+    "completedAt": "2026-12-18",
+    "status": "הושלם",
+    "tool": "Auto-Pilot"
   }
 ]
