@@ -1357,3 +1357,29 @@ setTimeout(() => {
     bar.appendChild(b);
   }
 }, 800);
+
+
+// --- Floating Toast Notification After Bulk Provider Health Check ---
+setTimeout(() => {
+  if (typeof window.testAllProviders === 'function' && !window.testAllProviders._wrappedToast) {
+    const origTestAll = window.testAllProviders;
+    window.testAllProviders = async function(btn) {
+      await origTestAll(btn);
+      const badges = Array.from(document.querySelectorAll('[id^="badge-"]'));
+      const failedCount = badges.filter(b => (b.textContent || '').includes('❌')).length;
+      let toast = document.getElementById('healthCheckToast');
+      if (toast) toast.remove();
+      toast = document.createElement('div');
+      toast.id = 'healthCheckToast';
+      const isErr = failedCount > 0;
+      toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99999;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:0.95rem;box-shadow:0 8px 24px rgba(0,0,0,0.45);direction:rtl;transition:opacity 0.4s;' +
+        (isErr ? 'background:#7f1d1d;color:#fecaca;border:2px solid #ef4444;' : 'background:#065f46;color:#d1fae5;border:2px solid #10b981;');
+      toast.textContent = isErr
+        ? ('⚠️ ' + failedCount + ' כלים נכשלו בבדיקת החיבור')
+        : '✅ כל הכלים נבדקו ונמצאו תקינים!';
+      document.body.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 4500);
+    };
+    window.testAllProviders._wrappedToast = true;
+  }
+}, 900);
