@@ -1612,3 +1612,45 @@ setTimeout(() => {
     if (typeof prevRun === 'function') return prevRun.apply(this, arguments);
   };
 })();
+
+
+// --- Sync Privacy Routing Toggle Button Inside Providers Table Header ---
+(function() {
+  function syncProvHeaderBtn() {
+    const provPanel = document.getElementById('provPanel');
+    const provCard = provPanel ? provPanel.closest('.card') : null;
+    const provHeader = provCard ? provCard.firstElementChild : null;
+    if (!provHeader) return;
+
+    let btn = document.getElementById('provHeaderPrivacyBtn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'provHeaderPrivacyBtn';
+      btn.type = 'button';
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const cur = localStorage.getItem('lifeos_privacy_routing') || 'network';
+        if (typeof window.setPrivacyRoutingMode === 'function') {
+          window.setPrivacyRoutingMode(cur === 'local' ? 'network' : 'local');
+        }
+      };
+      provHeader.insertBefore(btn, provHeader.lastElementChild);
+    }
+
+    const isLocal = (localStorage.getItem('lifeos_privacy_routing') || 'network') === 'local';
+    if (isLocal) {
+      btn.style.cssText = 'background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
+      btn.textContent = '☁️ עבור למצב רשת (מהיר)';
+    } else {
+      btn.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
+      btn.textContent = '🛡️ נעל למצב מקומי בלבד';
+    }
+  }
+
+  const prevSet = window.setPrivacyRoutingMode;
+  window.setPrivacyRoutingMode = function(mode) {
+    if (typeof prevSet === 'function') prevSet(mode);
+    syncProvHeaderBtn();
+  };
+  setTimeout(syncProvHeaderBtn, 1650);
+})();
