@@ -1008,6 +1008,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (roleObj) {
       const toolsStr = (roleObj.allowedTools && roleObj.allowedTools.length) ? roleObj.allowedTools.join(', ') : 'כל הכלים';
+      localStorage.setItem('lifeos_allowed_tools', JSON.stringify(roleObj.allowedTools || []));
       const pathsStr = (roleObj.allowedPaths && roleObj.allowedPaths.length) ? roleObj.allowedPaths.join(', ') : 'ללא הגבלת נתיב';
       banner.innerHTML = userLabel + orgLabel + teamLabel +
         ' | 🎭 <b style="color:#fbbf24;">' + roleObj.roleName + '</b>' +

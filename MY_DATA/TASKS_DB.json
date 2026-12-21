@@ -1709,5 +1709,17 @@
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-16T09:00:00.000Z",
     "completedAt": ""
+  },
+  {
+    "id": "SYS-164",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "חיבור ממשק שיוך הכלים לתפקיד ב-dashboard.js כך שישמור את רשימת הכלים המותרים לתפקיד המוגדר בלוק הבאנר/בחירה.",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
