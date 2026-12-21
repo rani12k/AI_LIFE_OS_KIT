@@ -1962,6 +1962,8 @@ setTimeout(() => {
 }, 2200);
 
 
+
+
 // --- Intuitive Side Utility Drawer (Tab 1: Side Scratchpad/Summary | Tab 2: System Commands) ---
 setTimeout(() => {
   const toggleBtn = document.getElementById('btnToggleSideActions');
@@ -2030,8 +2032,7 @@ setTimeout(() => {
     const res = await fetch('/api/run', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: 'סכם ונתח בקיצור ובבהירות את הטקסט הבא:
-' + txt, localOnlyMode: isLocal })
+      body: JSON.stringify({ prompt: 'סכם ונתח בקיצור ובבהירות את הטקסט הבא:\n' + txt, localOnlyMode: isLocal })
     });
     const d = await res.json();
     out.textContent = d.result || d.output || 'אין תוצאה';
