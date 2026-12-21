@@ -2376,3 +2376,16 @@ setTimeout(() => {
     return prevFetch.call(this, url, opts);
   };
 })();
+
+
+// --- Override ensureFollowUps & Default Response Mode (No Bullet Stealing, Default 'normal') ---
+window.ensureFollowUps = function(txt) { return String(txt || '').trim(); };
+setTimeout(() => {
+  const sel = document.getElementById('respMode');
+  if (sel && localStorage.getItem('lifeos_resp_mode') === 'short' && !localStorage.getItem('lifeos_resp_mode_v2')) {
+    localStorage.setItem('lifeos_resp_mode', 'normal');
+    localStorage.setItem('lifeos_resp_mode_v2', '1');
+    sel.value = 'normal';
+    if (typeof refreshChatModes === 'function') refreshChatModes();
+  }
+}, 900);

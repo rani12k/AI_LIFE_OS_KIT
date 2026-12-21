@@ -34,7 +34,7 @@ async function askConsumerWeb(target, prompt) {
     await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
     await page.setRequestInterception(true);
     page.on('request', r => ['image', 'font', 'media'].includes(r.resourceType()) ? r.abort() : r.continue());
-    const aiModeUrl = ['https:/', 'www.' + 'google.' + 'com', 'search?udm=50&hl=iw&q=' + encodeURIComponent(/^מי ראש הממשלה/.test(prompt.trim()) ? 'מיהו ראש ממשלת ישראל המכהן בפועל היום ומה שם הממשלה הנוכחית' : prompt)].join('/');
+    const aiModeUrl = ['https:/', 'www.' + 'google.' + 'com', 'search?udm=50&hl=iw&q=' + encodeURIComponent((prompt.includes('הודעה נוכחית:') ? prompt.split('הודעה נוכחית:').pop() : prompt).trim().slice(0, 1100))].join('/');
     await page.goto(aiModeUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
 
         let lastText = '', stable = 0;
