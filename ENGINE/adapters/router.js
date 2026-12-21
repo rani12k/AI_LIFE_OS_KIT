@@ -292,6 +292,12 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
   const activeProviders = rawProviders.filter(p => p.status && p.status.includes('מחובר')).sort((a, b) => {
     const adA = (a.adapter || '').toLowerCase();
     const adB = (b.adapter || '').toLowerCase();
+    if (partsExtra && partsExtra.length) {
+      if (adA === 'gemini-api') return -1;
+      if (adB === 'gemini-api') return 1;
+      if (adA === 'web-agent') return 1;
+      if (adB === 'web-agent') return -1;
+    }
     if (intent === 'web_search') {
       if (adA === 'web-agent') return -1;
       if (adB === 'web-agent') return 1;
