@@ -216,31 +216,7 @@ async function runTask() {
       const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
       const tasksBtn = `<button type="button" onclick="createTasksFromBubble(this)" data-raw="${encodeURIComponent(rawClean)}" style="background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.45);color:#6ee7b7;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">📋 צור משימות בלוח</button>`;
 
-async function createTasksFromBubble(btn) {
-  const raw = decodeURIComponent(btn.dataset.raw || '');
-  if (!raw) return;
-  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => /^[•*\-\d+.]/.test(l));
-  if (!lines.length) {
-    alert('לא נמצאו סעיפי משימות ברורים בבועה זו.');
-    return;
-  }
-  btn.disabled = true;
-  btn.innerText = '⏳ יוצר משימות...';
-  let createdCount = 0;
-  for (const line of lines) {
-    const title = line.replace(/^[\s*\-\u2022\d.)]+/,'').trim();
-    if (title.length < 5) continue;
-    try {
-      const res = await apiPost('/api/tasks', { type: 'life', domain: 'חיים (04)', title: title.slice(0, 100), priority: 'בינונית', status: 'ממתין' });
-      if (res.ok) createdCount++;
-    } catch {}
-  }
-  btn.innerText = `✅ נוצרו ${createdCount} משימות`;
-  setTimeout(() => { btn.disabled = false; btn.innerText = '📋 צור משימות בלוח'; }, 3000);
-  if (typeof toggleBoard === 'function' && document.getElementById('boardPanel')?.style.display === 'block') {
-    toggleBoard(); toggleBoard();
-  }
-}
+
       aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
       renderBubbleContent(aiBubble);
     }
@@ -2697,3 +2673,43 @@ window.copyResult = function(btn) {
   if (btn) { const orig = btn.innerHTML; btn.innerHTML = '✅ הועתק'; setTimeout(() => btn.innerHTML = orig, 1800); }
   if (window.notifySystem) window.notifySystem('success', '📋 התשובה הועתקה ללוח!');
 };
+
+
+async function createTasksFromBubble(btn) {
+  const raw = decodeURIComponent(btn.dataset.raw || '');
+  if (!raw) return;
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => /^[•*\-\d+.]/.test(l));
+  if (!lines.length) {
+    alert('לא נמצאו סעיפי משימות ברורים בבועה זו.');
+    return;
+  }
+  btn.disabled = true;
+  btn.innerText = '⏳ יוצר משימות...';
+  let createdCount = 0;
+  for (const line of lines) {
+    const title = line.replace(/^[\s*\-\u2022\d.)]+/,'').trim();
+    if (title.length < 5) continue;
+    try {
+      const res = await apiPost('/api/tasks', { type: 'life', domain: 'חיים (04)', title: title.slice(0, 100), priority: 'בינונית', status: 'ממתין' });
+      if (res.ok) createdCount++;
+    } catch {}
+  }
+  btn.innerText = `✅ נוצרו ${createdCount} משימות`;
+  setTimeout(() => { btn.disabled = false; btn.innerText = '📋 צור משימות בלוח'; }, 3000);
+  if (typeof toggleBoard === 'function' && document.getElementById('boardPanel')?.style.display === 'block') {
+    toggleBoard(); toggleBoard();
+  }
+}
+
+// hardClearBind_v1
+
+setTimeout(() => {
+  document.querySelectorAll('button').forEach(b => {
+    if (b.textContent && b.textContent.includes('נקה')) {
+      b.onclick = async (ev) => {
+        ev.preventDefault();
+        if (typeof window.clearChat === 'function') await window.clearChat();
+      };
+    }
+  });
+}, 1200);
