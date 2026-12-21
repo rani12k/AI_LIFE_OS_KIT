@@ -36,14 +36,29 @@ http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify({ok:true}));
     setTimeout(() => {
-      const child = require('child_process').spawn(process.execPath, [__filename], {
+      require('child_process').spawn('cmd.exe', ['/c', 'start', '/b', process.execPath, __filename], {
         cwd: ROOT_DIR,
         detached: true,
         stdio: 'ignore'
-      });
-      child.unref();
+      }).unref();
       process.exit(0);
     }, 250);
+    return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/roles/tools') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      try {
+        const { roleId, allowedTools } = JSON.parse(b || '{}');
+        const roles = store.readJson('TEAM_ROLES.json', []);
+        const r = roles.find(x => x.id === roleId);
+        if (r) {
+          r.allowedTools = allowedTools || [];
+          store.writeJson('TEAM_ROLES.json', roles);
+        }
+        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: true, role: r }));
+      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ error: e.message })); }
+    });
     return;
   }
   

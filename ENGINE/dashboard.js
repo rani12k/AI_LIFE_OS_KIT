@@ -1289,3 +1289,71 @@ setTimeout(() => {
     };
   }
 }, 700);
+
+
+// --- Assign System Tools to Specific Roles UI ---
+window.openAssignRoleTools = async function() {
+  const roleId = document.getElementById('activeRoleSelector')?.value;
+  if (!roleId) return alert('בחר תפקיד ספציפי בתפריט כדי לשייך לו כלים');
+  const orgRes = await (await fetch('/api/org-structure')).json();
+  const provs = await (await fetch('/api/providers')).json();
+  const roleObj = (orgRes.roles || []).find(r => r.id === roleId);
+  if (!roleObj) return;
+
+  const sysCaps = [
+    { id: 'planner', name: 'Planner & Roadmap (תכנון ומשימות)' },
+    { id: 'tasks_db', name: 'Tasks DB (עריכת משימות)' },
+    { id: 'analyzer', name: 'Schema & Architecture Analyzer (ניתוח קוד)' },
+    { id: 'code_editor', name: 'Code Editor (כתיבת ועריכת קוד)' },
+    { id: 'terminal', name: 'Terminal Execution (הרצת פקודות)' },
+    { id: 'test_runner', name: 'QA Test Runner (בדיקות תקינות)' }
+  ];
+  const allOptions = [
+    ...sysCaps,
+    ...(provs || []).map(p => ({ id: p.id, name: p.name + ' (' + p.id + ')' }))
+  ];
+  const current = new Set(roleObj.allowedTools || []);
+
+  let m = document.getElementById('assignRoleToolsModal');
+  if (m) m.remove();
+  m = document.createElement('div');
+  m.id = 'assignRoleToolsModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
+  const checksHtml = allOptions.map(opt =>
+    '<label style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:#0f172a;border:1px solid #334155;border-radius:6px;cursor:pointer;">' +
+    '<input type="checkbox" class="role-tool-chk" value="' + opt.id + '" ' + (current.has(opt.id) ? 'checked' : '') + '>' +
+    '<span style="font-size:0.86rem;color:#e2e8f0;">' + opt.name + '</span></label>'
+  ).join('');
+
+  m.innerHTML = '<div style="background:#1e293b;border:2px solid #f59e0b;border-radius:14px;width:94vw;max-width:500px;padding:22px;color:#f8fafc;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+    '<h3 style="margin:0;color:#fbbf24;font-size:1.1rem;">🔧 שיוך כלים לתפקיד: ' + roleObj.roleName + '</h3>' +
+    '<button type="button" onclick="document.getElementById(\'assignRoleToolsModal\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    '<div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">' + checksHtml + '</div>' +
+    '<button type="button" onclick="window.saveAssignRoleTools(\'' + roleId + '\')" class="btn btn-success">✔ שמור הרשאות תפקיד</button></div>';
+  document.body.appendChild(m);
+};
+
+window.saveAssignRoleTools = async function(roleId) {
+  const checked = Array.from(document.querySelectorAll('.role-tool-chk:checked')).map(c => c.value);
+  await fetch('/api/roles/tools', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ roleId, allowedTools: checked })
+  });
+  document.getElementById('assignRoleToolsModal')?.remove();
+  location.reload();
+};
+
+setTimeout(() => {
+  const bar = document.getElementById('enterpriseControlBar');
+  if (bar && !document.getElementById('btnAssignRoleTools')) {
+    const b = document.createElement('button');
+    b.id = 'btnAssignRoleTools';
+    b.type = 'button';
+    b.textContent = '🔧 שייך כלים לתפקיד';
+    b.style.cssText = 'background:#1e293b;color:#fbbf24;border:1px solid #f59e0b;border-radius:8px;padding:5px 10px;font-size:0.8rem;cursor:pointer;';
+    b.onclick = window.openAssignRoleTools;
+    bar.appendChild(b);
+  }
+}, 800);
