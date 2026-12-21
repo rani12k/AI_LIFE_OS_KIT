@@ -166,8 +166,8 @@ function assembleRollingContext(task, sysCtx) {
     let openTasksStr = '';
     let systemState = '';
     try {
-      productBible = store.readText('PRODUCT_BIBLE.md').slice(0, 2500);
-      systemState = store.readText('SYSTEM_STATE.md').slice(0, 1500);
+      productBible = store.readText('PRODUCT_BIBLE.md').split('\n').slice(0, 45).join('\n');
+      systemState = store.readText('SYSTEM_STATE.md').split('\n').slice(0, 25).join('\n');
       const allTasks = store.readJson('TASKS_DB.json', []);
       const openTasks = allTasks.filter(t => t.status !== 'הושלם' && t.status !== 'completed').slice(0, 15);
       openTasksStr = JSON.stringify(openTasks.slice(0, 6).map(t => ({id:t.id, title:t.title, status:t.status})));

@@ -1265,6 +1265,13 @@ window.initUnifiedWorkspace = async function() {
     if (['role-pm', 'role-arch', 'role-dev', 'role-qa'].includes(rId)) {
       taskInput.value = '';
       window.appendRoleMsg(rId, 'user', txt);
+      const tStartRole = Date.now();
+      const threadEl = document.getElementById('chatThread');
+      const liveTimerDiv = document.createElement('div');
+      liveTimerDiv.style.cssText = 'align-self:flex-end;background:#1e293b;color:#93c5fd;border:1px solid #334155;border-radius:10px;padding:8px 12px;font-size:0.86rem;';
+      liveTimerDiv.textContent = '⏳ מעבד תשובה... (0.0s)';
+      if (threadEl) { threadEl.appendChild(liveTimerDiv); threadEl.scrollTop = threadEl.scrollHeight; }
+      const roleIv = setInterval(() => { liveTimerDiv.textContent = '⏳ מעבד תשובה... (' + ((Date.now() - tStartRole) / 1000).toFixed(1) + 's)'; }, 100);
       try {
         const roleTag = rId === 'role-pm' ? '#PM ' : (rId === 'role-arch' ? '#ARCH ' : '');
         const res = await fetch('/api/run', {
@@ -1273,9 +1280,13 @@ window.initUnifiedWorkspace = async function() {
           body: JSON.stringify({ prompt: roleTag + txt, roleId: rId })
         });
         const d = await res.json();
+        clearInterval(roleIv);
+        liveTimerDiv.remove();
         if (!res.ok || !d.success) throw new Error(d.error || d.result || 'שגיאת שרת לא ידועה');
-        window.appendRoleMsg(rId, 'assistant', d.result || ('✅ ' + (d.summary || 'בוצע בהצלחה')));
-      } catch (e) { window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message); }
+        const elapsed = ((Date.now() - tStartRole) / 1000).toFixed(2);
+        const headerMeta = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + elapsed + 's | 💰 0.00 ₪\n\n';
+        window.appendRoleMsg(rId, 'assistant', headerMeta + (d.result || ('✅ ' + (d.summary || 'בוצע בהצלחה'))));
+      } catch (e) { clearInterval(roleIv); liveTimerDiv.remove(); window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message); }
       return;
     }
     window.appendRoleMsg(rId, 'user', txt);
