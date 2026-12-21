@@ -71,9 +71,15 @@ http.createServer((req, res) => {
         const buf = Buffer.from(base64 || '', 'base64');
         let txt = '';
         if (/\.pdf$/i.test(name)) {
-          const pdfParse = require('pdf-parse');
-          const parsed = await pdfParse(buf);
-          txt = parsed.text || '';
+          const mod = require('pdf-parse');
+          if (typeof mod === 'function') {
+            const p = await mod(buf);
+            txt = p.text || '';
+          } else if (mod && mod.PDFParse) {
+            const parser = new mod.PDFParse({ data: buf });
+            const p = await parser.getText();
+            txt = p.text || '';
+          }
         } else if (/\.docx$/i.test(name)) {
           const matches = buf.toString('utf8').match(/<w:t[^>]*>([^<]+)<\/w:t>/g) || [];
           txt = matches.map(m => m.replace(/<[^>]+>/g, '')).join(' ');
@@ -83,7 +89,11 @@ http.createServer((req, res) => {
         txt = (txt || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').trim().slice(0, 14000);
         res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
         res.end(JSON.stringify({ ok: true, text: txt }));
-      } catch (e) { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ ok: false, text: '' })); }
+      } catch (e) {
+        console.error('Extract error:', e.message);
+        res.writeHead(200, {'Content-Type':'application/json'});
+        res.end(JSON.stringify({ ok: false, error: e.message, text: '' }));
+      }
     });
     return;
   }
