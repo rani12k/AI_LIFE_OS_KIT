@@ -190,6 +190,18 @@ http.createServer((req, res) => {
             const r = await fetch('https://github.com', { headers: { Authorization: 'token ' + sec.GITHUB_TOKEN, 'User-Agent': 'AI-Life-OS' } });
             return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'GitHub Token מאומת' : 'HTTP ' + r.status });
           }
+          if (nm.includes('ollama')) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 1500);
+            try {
+              const r = await fetch('http://127.0.0', { signal: ctrl.signal });
+              clearTimeout(timer);
+              return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'Ollama פעיל' : 'HTTP ' + r.status });
+            } catch {
+              clearTimeout(timer);
+              return jRes(200, { ok: false, ms: Date.now() - t0, error: 'שרת Ollama לא מותקן או לא פעיל (11434)' });
+            }
+          }
           if (nm.includes('gemini')) {
             if (!sec.GEMINI_API_KEY) return jRes(200, { ok: false, ms: 0, error: 'חסר GEMINI_API_KEY בכספת' });
             const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + sec.GEMINI_API_KEY);

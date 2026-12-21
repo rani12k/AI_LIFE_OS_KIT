@@ -1413,3 +1413,36 @@ setTimeout(() => {
     window.testAllProviders._wrappedStd = true;
   }
 }, 900);
+
+
+// --- Auto-Inject "Connect Tool" Button Next to Failed Provider Checks ---
+setInterval(() => {
+  document.querySelectorAll('[id^="badge-"]').forEach(badge => {
+    const row = badge.closest('tr');
+    if (!row) return;
+    const isFailed = (badge.textContent || '').includes('❌');
+    let fixBtn = row.querySelector('.btn-quick-connect');
+    if (isFailed && !fixBtn) {
+      const toolName = (row.children[1]?.textContent || '').replace('↗', '').trim();
+      fixBtn = document.createElement('button');
+      fixBtn.type = 'button';
+      fixBtn.className = 'btn-quick-connect';
+      fixBtn.textContent = '🔌 חבר כלי';
+      fixBtn.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:6px;padding:2px 8px;font-size:0.74rem;cursor:pointer;margin-right:6px;font-weight:bold;';
+      fixBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (typeof window.showWizard === 'function') {
+          window.showWizard(true);
+          const sel = document.getElementById('gtwPreset');
+          if (sel) {
+            const match = Array.from(sel.options).find(o => toolName.toLowerCase().includes(o.text.toLowerCase().split('/')[0].trim()));
+            if (match) { sel.value = match.value; if (window.onGtwChange) window.onGtwChange(); }
+          }
+        }
+      };
+      badge.parentNode.appendChild(fixBtn);
+    } else if (!isFailed && fixBtn) {
+      fixBtn.remove();
+    }
+  });
+}, 600);
