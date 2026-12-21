@@ -689,8 +689,26 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
   window.handleChatFiles = function(fl) {
     Array.from(fl || []).forEach(function(f) {
       var r = new FileReader();
-      if (f.type.startsWith('image/')) { r.onload = function(e) { chatAttachments.push({ name: f.name, dataUrl: e.target.result }); window.renderChatAttachments(); }; r.readAsDataURL(f); }
-      else { r.onload = function(e) { chatAttachments.push({ name: f.name, textContent: e.target.result }); window.renderChatAttachments(); }; r.readAsText(f); }
+      if (f.type && f.type.startsWith('image/')) {
+        r.onload = function(e) { chatAttachments.push({ name: f.name, dataUrl: e.target.result }); window.renderChatAttachments(); };
+        r.readAsDataURL(f);
+      } else if (/\.(pdf|docx)$/i.test(f.name)) {
+        r.onload = async function(e) {
+          var b64 = (String(e.target.result || '').split(',')[1]) || '';
+          try {
+            var res = await fetch('/api/extract-file', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: f.name, base64: b64 }) });
+            var data = await res.json();
+            chatAttachments.push({ name: f.name, textContent: data.text || '' });
+          } catch (err) {
+            chatAttachments.push({ name: f.name, textContent: '' });
+          }
+          window.renderChatAttachments();
+        };
+        r.readAsDataURL(f);
+      } else {
+        r.onload = function(e) { chatAttachments.push({ name: f.name, textContent: e.target.result }); window.renderChatAttachments(); };
+        r.readAsText(f);
+      }
     });
   };
   window.handleChatPaste = function(e) {
