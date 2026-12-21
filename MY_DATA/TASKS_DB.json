@@ -1863,5 +1863,29 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-177",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הפונקציה handleSideFiles כבר מעדכנת את window.chatAttachments עם ה-dataUrl הבינארי, כך שקריאות /api/run עושות ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "ממתין",
+    "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-178",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא שצירוף קבצים בערוץ העזר המקביל מעביר את ה-dataUrl הבינארי במערך attachments ל-/api/run בדיוק כמו הצ'אט ה",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
