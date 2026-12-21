@@ -1,6 +1,7 @@
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const { revealFolder } = require("./modules/folder_focus");
 const { getRelevantContexts, upsertTopicMemory } = require("./dev_memory");
+const { enforceRolePolicy } = require("./adapters/enterprise");
 
 const ROOT = "G:\\האחסון שלי\\AI_LIFE_OS_KIT";
 const ENGINE = path.join(ROOT, "ENGINE");
@@ -93,7 +94,7 @@ function syncToGitHub() {
   } catch { return false; }
 }
 
-async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], history = []) {
+async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], history = [], roleId = null) {
   const partsExtra = [];
   let textAttachments = "";
   for (const att of (attachments || [])) {
@@ -109,10 +110,8 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
   const taskId = isQuestionOnly ? null : manageSysTask(null, taskPrompt, "בביצוע");
 
   const topicMem = getRelevantContexts(taskPrompt, history);
-  const sysRules = fs.existsSync(path.join(ENGINE, "SYSTEM_RULES.md")) ? "
-=== חוקת פיתוח מחייבת ===
-" + fs.readFileSync(path.join(ENGINE, "SYSTEM_RULES.md"), "utf8") + "
-" : ""; const lessonsPath = path.join(ENGINE, "DEV_LESSONS.json");
+  const sysRules = fs.existsSync(path.join(ENGINE, "SYSTEM_RULES.md")) ? "\n=== ???? ????? ?????? ===\n" + fs.readFileSync(path.join(ENGINE, "SYSTEM_RULES.md"), "utf8") + "\n" : "";
+  const lessonsPath = path.join(ENGINE, "DEV_LESSONS.json");
   const lessonsTxt = fs.existsSync(lessonsPath) ? "\n--- חוקי מתודולוגיית הפיתוח (אכיפה קשיחה) ---\n" + JSON.parse(fs.readFileSync(lessonsPath, "utf8").replace(/^\uFEFF/, "")).map(x => "• " + x.rule).join("\n") + "\n" : "";
   const histText = (history || []).slice(-6).map(h => `${h.role === "user" ? "משתמש" : "סוכן"}: ${h.text}`).join("\n");
   const fullP = `אתה סוכן הפיתוח של AI_LIFE_OS_KIT.\nקבצי המערכת:\n${getSystemContext(taskPrompt)}\n${textAttachments}\nהיסטוריית שיחה:\n${sysRules}${topicMem}${lessonsTxt}${histText}\n\nהודעת המשתמש:\n${taskPrompt}\n\nהוראות מחייבות:\n- חובה לאבחן עובדתית מתוך הקבצים הגלויים בלבד. אסור לנחש.\n- אם זו שאלה/ייעוץ ללא שינוי קוד: החזר edits ריק.\n- אם נדרש שינוי קוד: חובה למלא שדה evidence עם ציטוט מדויק של שורות הקוד הקיימות בקובץ לפני העריכה!\nהחזר JSON בלבד:\n{"evidence":"ציטוט שורות הקוד הקיימות מהקובץ","summary":"הסבר מבוסס עובדות בעברית","edits":[{"file":"dashboard.js","find":"קטע מדויק","replace":"קטע חדש"}]}`;
@@ -140,6 +139,11 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
         const origTxt = fs.readFileSync(tp, "utf8");
         const upd = smartReplace(origTxt, e.find, e.replace || "");
         if (upd === null) throw new Error(`לא נמצאה התאמה בקובץ ${rel}`);
+        const relCheck = path.relative(ROOT, tp).replace(/\\/g, "/");
+        if (roleId) {
+          const policy = enforceRolePolicy(roleId, "code_editor", relCheck);
+          if (!policy.allowed) throw new Error(policy.reason);
+        }
         const b = backupFile(tp); if (b) baks.push({ tp, b });
         fs.writeFileSync(tp, upd, "utf8");
         revealFolder(tp);

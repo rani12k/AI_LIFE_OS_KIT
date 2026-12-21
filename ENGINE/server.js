@@ -1,7 +1,7 @@
 const { saveChatArchive, searchArchive, startRemoteTunnel } = require('./modules/archive_and_tunnel');
 const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
 const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
-const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent');
+const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent'), enterprise = require('./adapters/enterprise');
 const PORT = 3456;
 const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
 
@@ -33,6 +33,24 @@ http.createServer((req, res) => {
 
   const cleanUrl = (req.url || '').split('?')[0];
   if (req.method === 'POST' && cleanUrl === '/api/restart') { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); setTimeout(() => { require('child_process').spawn('powershell.exe', ['-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File', 'G:\\האחסון שלי\\AI_LIFE_OS_KIT\\START_LIFE_OS.ps1'], {detached:true, stdio:'ignore'}).unref(); process.exit(0); }, 300); return; }
+  
+  if (req.method === 'GET' && cleanUrl === '/api/org-structure') {
+    res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
+    res.end(JSON.stringify(enterprise.getOrgStructure()));
+    return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/enforce-policy') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      try {
+        const { roleId, requestedTool, targetPath } = JSON.parse(b || '{}');
+        const result = enterprise.enforceRolePolicy(roleId, requestedTool, targetPath);
+        res.writeHead(result.allowed ? 200 : 403, {'Content-Type': 'application/json; charset=utf-8'});
+        res.end(JSON.stringify(result));
+      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ error: e.message })); }
+    });
+    return;
+  }
+
   if (req.method === 'GET' && cleanUrl === '/api/autopilot-log') { const lp = path.join(__dirname, 'autopilot.log'); const txt = fs.existsSync(lp) ? fs.readFileSync(lp, 'utf8').split(/\r?\n/).slice(-12).join('\n') : 'הטייס האוטומטי פעיל וממתין לפקודות.'; res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({log: txt})); return; }
   if (req.method === 'GET' && cleanUrl === '/api/memory-topics') {
     const dm = require('./dev_memory');
@@ -74,7 +92,7 @@ http.createServer((req, res) => {
           const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
           if (!key) return reject(new Error('Missing GEMINI_API_KEY'));
           aiMod.callGemini(key, fullP, null, 'preview', (r, e) => e ? reject(new Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []);
-        }), d.attachments || [], d.history || []);
+        }), d.attachments || [], d.history || [], d.roleId || d.role || null);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ success: true, ...out }));
       } catch (err) {

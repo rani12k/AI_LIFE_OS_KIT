@@ -46,5 +46,67 @@
         "type": "advisory",
         "seatCapacity": "Tri-Modal",
         "description": "ייעוץ מקיף בנושאי בריאות, קריירה ומשפט"
+    },
+    {
+        "id": "role-pm",
+        "teamId": "team-002",
+        "roleName": "Product Manager (PM)",
+        "type": "management",
+        "seatCapacity": "Tri-Modal",
+        "allowedTools": [
+            "planner",
+            "tasks_db"
+        ],
+        "allowedPaths": [
+            "MY_DATA/TASKS_DB.json",
+            "MY_DATA/PRODUCT_BIBLE.md"
+        ],
+        "description": "ניהול דרישות, תעדוף משימות וכתיבת אפיון בלבד. חסום מעריכת קוד."
+    },
+    {
+        "id": "role-arch",
+        "teamId": "team-002",
+        "roleName": "System Architect (ARCH)",
+        "type": "architecture",
+        "seatCapacity": "Tri-Modal",
+        "allowedTools": [
+            "analyzer",
+            "schema_validator"
+        ],
+        "allowedPaths": [
+            "MY_DATA/",
+            "ENGINE/adapters/"
+        ],
+        "description": "תכנון מבנה נתונים וסכמות. חסום מדריסת ממשק המשתמש."
+    },
+    {
+        "id": "role-dev",
+        "teamId": "team-002",
+        "roleName": "Lead Developer (DEV)",
+        "type": "technical",
+        "seatCapacity": "Tri-Modal",
+        "allowedTools": [
+            "code_editor",
+            "terminal"
+        ],
+        "allowedPaths": [
+            "ENGINE/"
+        ],
+        "description": "ביצוע שינויי קוד ממוקדים בהתאם למשימה שאושרה."
+    },
+    {
+        "id": "role-qa",
+        "teamId": "team-002",
+        "roleName": "QA & Gatekeeper (QA)",
+        "type": "verification",
+        "seatCapacity": "Tri-Modal",
+        "allowedTools": [
+            "test_runner",
+            "linter"
+        ],
+        "allowedPaths": [
+            "ENGINE/verify_all.js"
+        ],
+        "description": "בדיקות תקינות, אימות כפתורים ומניעת רגרסיות."
     }
 ]

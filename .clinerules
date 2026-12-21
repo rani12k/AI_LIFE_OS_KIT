@@ -1,4 +1,11 @@
-﻿Always read MY_DATA/SYSTEM_STATE.md, MY_DATA/PRODUCT_BIBLE.md, and MY_DATA/TASKS_DB.json before designing or modifying features.
-Bug/Fix Workflow: Before fixing any issue, log it first as a task in MY_DATA/TASKS_DB.json (status: בביצוע), apply the fix, then update its status to הושלם and update SYSTEM_STATE.md.
-Dynamic Sequential IDs: Never hardcode or guess SYS-XXX IDs. Always inspect the highest existing `SYS-` ID at the end of `MY_DATA/TASKS_DB.json` and increment by +1.
-Always suggest starting a New Task (+) when switching from Plan mode to Act mode so token count resets to 0.
+# AI_LIFE_OS_KIT - STRICT DEVELOPMENT & ROLE GOVERNANCE RULES
+
+1. **NO ROOT SCRIPTS**: Never create temporary scripts (e.g., update_task.js, repair.js, merge_tasks.js) in the root directory.
+2. **NO FULL-FILE REWRITES**: Only make targeted, minimal edits to existing files. Never delete existing UI buttons, event listeners, or storage hooks.
+3. **UTF-8 ENCODING**: Always read and write all files (.js, .html, .json, .md) strictly in UTF-8 encoding to preserve Hebrew text.
+4. **ROLE SEPARATION ENFORCEMENT**:
+   - **PM (role-pm)**: Allowed ONLY to read project files and edit MY_DATA/TASKS_DB.json or MY_DATA/PRODUCT_BIBLE.md. Forbidden from editing ENGINE/.
+   - **ARCH (role-arch)**: Allowed to design schemas and plan in MY_DATA/ or ENGINE/adapters/. Forbidden from overwriting UI files.
+   - **DEV (role-dev)**: Allowed to edit code in ENGINE/ strictly for a single approved task at a time.
+   - **QA (role-qa)**: Allowed to run syntax checks (node -c) and verification scripts without rewriting features.
+5. **SYNTAX VERIFICATION**: Always run `node -c` on any modified .js file immediately after editing.
