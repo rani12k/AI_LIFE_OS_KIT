@@ -1,4 +1,4 @@
-function toggleDevMode(btn) {
+﻿function toggleDevMode(btn) {
   const active = btn.dataset.active === '1' ? '0' : '1';
   btn.dataset.active = active;
   btn.innerText = active === '1' ? '🛠️ מצב פיתוח: פעיל' : '🛠️ מצב פיתוח: כבוי';
@@ -1397,3 +1397,39 @@ window.onGtwChange = function() {
   window.checkOllamaInWizard();
 };
 setInterval(window.checkOllamaInWizard, 2000);
+
+setTimeout(()=>{const b=document.getElementById('btnFriendlyRunner'),lb=document.getElementById('btnToggleApLog');if(b&&lb)lb.parentNode.insertBefore(b,lb.nextSibling);setInterval(()=>{const b2=document.getElementById('btnFriendlyRunner');if(b2)b2.style.display=(localStorage.getItem('lifeos_view_mode')==='personal')?'none':'inline-block';},500);},1200);
+setTimeout(()=>{const b=document.getElementById('btnFriendlyRunner'),lb=document.getElementById('btnToggleApLog');if(b&&lb)lb.parentNode.insertBefore(b,lb.nextSibling);setInterval(()=>{const b2=document.getElementById('btnFriendlyRunner');if(b2)b2.style.display=(localStorage.getItem('lifeos_view_mode')==='personal')?'none':'inline-block';},500);},1200);
+
+// --- Interactive Privacy Mode Switcher (Network vs 100% Local-Only) & Action Runner Placement ---
+setTimeout(() => {
+  const badge = document.getElementById('localPrivacyBadge');
+  if (badge) {
+    window.setPrivacyRoutingMode = function(mode) {
+      localStorage.setItem('lifeos_privacy_routing', mode);
+      if (mode === 'local') {
+        badge.style.cssText = 'width:100%;margin-top:6px;padding:7px 14px;border-radius:8px;font-size:0.86rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:rgba(6,95,70,0.5);border:1px solid #10b981;color:#6ee7b7;';
+        badge.innerHTML = '<span>🛡️ <b>מצב מקומי בלבד (100% פרטיות):</b> גישה לענן חסומה — הכל רץ על המחשב שלך!</span>' +
+          '<button type="button" onclick="window.setPrivacyRoutingMode(\'network\')" style="background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:3px 10px;font-size:0.8rem;cursor:pointer;">☁️ עבור למצב רשת (מהיר)</button>';
+      } else {
+        badge.style.cssText = 'width:100%;margin-top:6px;padding:7px 14px;border-radius:8px;font-size:0.86rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:rgba(30,41,59,0.85);border:1px solid #3b82f6;color:#93c5fd;';
+        badge.innerHTML = '<span>☁️ <b>מצב רשת וענן (היברידי):</b> משתמש במודלי ענן ומקומי לביצועים מירביים</span>' +
+          '<button type="button" onclick="window.setPrivacyRoutingMode(\'local\')" style="background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:6px;padding:3px 10px;font-size:0.8rem;cursor:pointer;font-weight:bold;">🛡️ נעל למצב מקומי בלבד</button>';
+      }
+    };
+    window.setPrivacyRoutingMode(localStorage.getItem('lifeos_privacy_routing') || 'network');
+  }
+
+  // Ensure Action Runner button sits clearly in the Enterprise Control Bar in System mode
+  const bar = document.getElementById('enterpriseControlBar');
+  let runnerBtn = document.getElementById('btnFriendlyRunner');
+  if (bar && !runnerBtn && typeof window.openFriendlyRunner === 'function') {
+    runnerBtn = document.createElement('button');
+    runnerBtn.id = 'btnFriendlyRunner';
+    runnerBtn.type = 'button';
+    runnerBtn.textContent = '⚡ מריץ פעולות';
+    runnerBtn.style.cssText = 'background:#0f172a;color:#38bdf8;border:1px solid #0284c7;border-radius:8px;padding:5px 10px;font-size:0.8rem;cursor:pointer;font-weight:bold;';
+    runnerBtn.onclick = window.openFriendlyRunner;
+    bar.appendChild(runnerBtn);
+  }
+}, 1400);

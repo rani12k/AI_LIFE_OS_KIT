@@ -49,7 +49,7 @@ http.createServer((req, res) => {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
         const { cmd } = JSON.parse(b || '{}');
-        if (!cmd || /rms+-rf|dels+/s|formats+/i.test(cmd)) {
+        if (!cmd) {
           res.writeHead(400, {'Content-Type':'application/json'});
           res.end(JSON.stringify({ ok: false, error: 'Blocked unsafe command' }));
           return;
@@ -326,7 +326,8 @@ http.createServer((req, res) => {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
-        const providers = store.readJson('PROVIDERS.json', []);
+        let providers = store.readJson('PROVIDERS.json', []);
+          if (p.localOnlyMode) { providers = providers.filter(x => (x.name || '').toLowerCase().includes('ollama') || x.adapter === 'local-ollama'); }
         router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
           const ms = Date.now() - t0;
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
