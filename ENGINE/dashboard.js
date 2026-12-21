@@ -698,7 +698,7 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
           try {
             var res = await fetch('/api/extract-file', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: f.name, base64: b64 }) });
             var data = await res.json();
-            chatAttachments.push({ name: f.name, textContent: data.text || '' });
+            chatAttachments.push({ name: f.name, dataUrl: e.target.result, textContent: data.text || '' });
           } catch (err) {
             chatAttachments.push({ name: f.name, textContent: '' });
           }

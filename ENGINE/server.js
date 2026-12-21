@@ -388,6 +388,7 @@ http.createServer((req, res) => {
                        .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[אימייל מוסתר]')
                        .replace(/רני גולד|משפחת גולד/g, '[משתמש]');
           }
+          if (partsExtra.length && !p.localOnlyMode) { const sec = store.readJson('SECRETS.json', {}); const gKey = process.env.GEMINI_API_KEY || sec.GEMINI_API_KEY; if (gKey) { const gRes = await new Promise(r => ai.callGemini(gKey, task || 'סכם ונתח את הקובץ המצורף:', 'ענה בעברית טבעית, ברורה ומרווחת.', 'pro', (ok, err) => r({ ok, err }), false, partsExtra)); if (gRes.ok) return jRes(200, { success: true, tool: gRes.ok.model || 'Google AI Multimodal', result: gRes.ok.text }); } }
           if (p.attachedBinary && p.attachedBinary.base64) {
             const sec = store.readJson('SECRETS.json', {});
             if (sec.GEMINI_API_KEY) {
