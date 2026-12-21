@@ -1614,43 +1614,51 @@ setTimeout(() => {
 })();
 
 
+
+
 // --- Sync Privacy Routing Toggle Button Inside Providers Table Header ---
-(function() {
-  function syncProvHeaderBtn() {
-    const provPanel = document.getElementById('provPanel');
-    const provCard = provPanel ? provPanel.closest('.card') : null;
-    const provHeader = provCard ? provCard.firstElementChild : null;
-    if (!provHeader) return;
+window.syncProvHeaderBtn = function() {
+  const provPanel = document.getElementById('provPanel');
+  const provCard = provPanel ? provPanel.closest('.card') : null;
+  const provHeader = provCard ? provCard.firstElementChild : null;
+  if (!provHeader) return;
 
-    let btn = document.getElementById('provHeaderPrivacyBtn');
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.id = 'provHeaderPrivacyBtn';
-      btn.type = 'button';
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        const cur = localStorage.getItem('lifeos_privacy_routing') || 'network';
-        if (typeof window.setPrivacyRoutingMode === 'function') {
-          window.setPrivacyRoutingMode(cur === 'local' ? 'network' : 'local');
-        }
-      };
-      provHeader.insertBefore(btn, provHeader.lastElementChild);
-    }
-
-    const isLocal = (localStorage.getItem('lifeos_privacy_routing') || 'network') === 'local';
-    if (isLocal) {
-      btn.style.cssText = 'background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
-      btn.textContent = '☁️ עבור למצב רשת (מהיר)';
-    } else {
-      btn.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
-      btn.textContent = '🛡️ נעל למצב מקומי בלבד';
-    }
+  let btn = document.getElementById('provHeaderPrivacyBtn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'provHeaderPrivacyBtn';
+    btn.type = 'button';
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const cur = localStorage.getItem('lifeos_privacy_routing') || 'network';
+      const next = cur === 'local' ? 'network' : 'local';
+      if (typeof window.setPrivacyRoutingMode === 'function') {
+        window.setPrivacyRoutingMode(next);
+      }
+      window.syncProvHeaderBtn();
+      if (typeof loadProviders === 'function') loadProviders();
+    };
+    provHeader.insertBefore(btn, provHeader.lastElementChild);
   }
 
-  const prevSet = window.setPrivacyRoutingMode;
-  window.setPrivacyRoutingMode = function(mode) {
-    if (typeof prevSet === 'function') prevSet(mode);
-    syncProvHeaderBtn();
-  };
-  setTimeout(syncProvHeaderBtn, 1650);
-})();
+  const isLocal = (localStorage.getItem('lifeos_privacy_routing') || 'network') === 'local';
+  if (isLocal) {
+    btn.style.cssText = 'background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
+    btn.textContent = '☁️ עבור למצב רשת (מהיר)';
+  } else {
+    btn.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
+    btn.textContent = '🛡️ נעל למצב מקומי בלבד';
+  }
+};
+
+// Also hook top banner clicks & compact "+ חבר כלי חדש" button onto single row
+setTimeout(() => {
+  window.syncProvHeaderBtn();
+  const badge = document.getElementById('localPrivacyBadge');
+  if (badge) badge.addEventListener('click', () => setTimeout(() => { window.syncProvHeaderBtn(); if (typeof loadProviders === 'function') loadProviders(); }, 50));
+  const addBtn = document.querySelector('.moved-add-tool');
+  if (addBtn) {
+    addBtn.style.width = 'auto';
+    addBtn.style.whiteSpace = 'nowrap';
+  }
+}, 1700);
