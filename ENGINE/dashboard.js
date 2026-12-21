@@ -2468,7 +2468,7 @@ window.startAutonomousLoop = async function() {
       }
 
       if (out) out.textContent += '\n✔ אומת ונשמר: ' + (execRes.summary || nextTask.title);
-      if (typeof loadTasks === 'function') loadTasks();
+      try { await apiPost('/api/tasks/toggle', { id: nextTask.id }); } catch {} if (typeof applyFilters === 'function') applyFilters();
       await new Promise(r => setTimeout(r, 1200));
     } catch (e) {
       if (out) out.textContent += '\n❌ שגיאת ריצה: ' + e.message;
@@ -2493,3 +2493,29 @@ setTimeout(() => {
     sysBody.insertBefore(btn, sysBody.firstChild);
   }
 }, 3000);
+
+
+// --- Live Stopwatch Timer + Guaranteed Sequential Task Advancement for AutoPilot ---
+(function() {
+  const origStart = window.startAutonomousLoop;
+  if (!origStart || window._autoPilotTimerWrapped) return;
+  window._autoPilotTimerWrapped = true;
+
+  window.startAutonomousLoop = async function() {
+    const btn = document.getElementById('btnStartAutoPilot');
+    const tStart = Date.now();
+    const iv = setInterval(() => {
+      if (window._autoPilotRunning && btn) {
+        btn.textContent = '⏹️ עצור טייס רץ... (' + ((Date.now() - tStart) / 1000).toFixed(1) + 's)';
+      } else if (!window._autoPilotRunning) {
+        clearInterval(iv);
+      }
+    }, 100);
+    try {
+      return await origStart.apply(this, arguments);
+    } finally {
+      clearInterval(iv);
+      if (btn) btn.textContent = '🤖 הפעל טייס אוטונומי';
+    }
+  };
+})();
