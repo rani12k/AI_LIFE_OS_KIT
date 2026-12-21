@@ -123,41 +123,18 @@ function appendChatBubble(role, text, meta = '') {
   return wrap;
 }
 async function runTask() {
-  const inp = document.getElementById('taskInput');
-  let prompt = inp.value.trim();
+  const inp = document.getElementById('taskInput'), prompt = inp.value.trim();
   if (!prompt) return;
-  if (typeof activeFounderRole !== 'undefined' && activeFounderRole) {
-    const prefix = '#' + activeFounderRole.toUpperCase() + ' ';
-    if (!prompt.toUpperCase().startsWith('#' + activeFounderRole.toUpperCase())) {
-      prompt = prefix + prompt;
-    }
-  }
   inp.value = ''; inp.focus();
   appendChatBubble('user', prompt, '👤 אתה');
   const isFollowUp = chatHistory.length > 0 && prompt.split(/\s+/).length <= 7 && /^(ו?מה|ו?מתי|ו?איפה|ו?למה|כמה|תסביר|הרחב|עוד|אותו|לגבי|ו?איך)/.test(prompt);
   const prevUser = [...chatHistory].reverse().find(m => m.role === 'user');
   const fullPrompt = (isFollowUp && prevUser) ? ('בהמשך לשאלה: ' + prevUser.text + ' — ' + prompt) : prompt;
   chatHistory.push({ role: 'user', text: prompt });
-  const aiBubble = appendChatBubble('ai', '⏳ [1/3] ניתוח ומפרק משימה...', '🤖 AI');
-  const stepTimer2 = setTimeout(() => {
-    if (aiBubble && !aiBubble.dataset.completed) {
-      aiBubble.querySelector('div').innerHTML = '🤖 AI | 🧠 [2/3] מנתב למודל AI...';
-    }
-  }, 450);
+  const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
   try {
     const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt })).json();
-    clearTimeout(stepTimer2);
-    if (aiBubble) aiBubble.dataset.completed = '1';
     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
-    const hasErr = d.error || (d.result && d.result.includes('שגיאה'));
-
-    // Refresh Sidebar if AI requested
-    if (d.refreshChips) refreshSidebar();
-    
-    // Auto-trigger wizard if requested
-    if (d.triggerWizard) window.showWizard(d.triggerWizard);
-
-    const step3Badge = hasErr ? '❌ נכשל' : (d.fallbackUsed ? '⚠️ עבר לספק גיבוי' : '✅ [3/3] הושלם');
     const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const rawClean = ensureFollowUps(baseText); const cleanOut = rawClean;
     document.getElementById('taskStatus').innerText = cleanOut;
     if (aiBubble) {
@@ -166,30 +143,13 @@ async function runTask() {
       aiBubble.dataset.fuMode = defaultFuMode;
       const fuLabel = (defaultFuMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
       const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
-      aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | ' + step3Badge + ' ' + fuBtn;
+      aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
       renderBubbleContent(aiBubble);
     }
     chatHistory.push({ role: 'ai', text: rawClean });
     document.getElementById('chatThread').scrollTop = document.getElementById('chatThread').scrollHeight;
     loadRuns(); document.getElementById('taskInput')?.focus();
-  } catch (e) {
-    clearTimeout(stepTimer2);
-    if (aiBubble) {
-      aiBubble.dataset.completed = '1';
-      aiBubble.querySelector('div').innerHTML = '🤖 AI | ❌ נכשל';
-      aiBubble.querySelector('.bubble-body').innerText = '❌ שגיאה: ' + e.message;
-    }
-  }
-
-function sendQuickPrompt(prompt) {
-  const inp = document.getElementById('taskInput');
-  if (inp) {
-    inp.value = prompt;
-    runTask();
-  }
-}
-window.sendQuickPrompt = sendQuickPrompt;
-
+  } catch (e) { if (aiBubble) aiBubble.querySelector('.bubble-body').innerText = '❌ שגיאה: ' + e.message; }
 }
 function getToolUrl(t) { const n = (t.name || '').toLowerCase(); if (n.includes('gemini') && !n.includes('cli') && !n.includes('studio')) return 'https://' + 'gemini.' + 'google.com'; if (n.includes('studio')) return 'https://' + 'aistudio.' + 'google.com'; if (n.includes('chatgpt') || n.includes('openai')) return 'https://' + 'chatgpt.com'; if (n.includes('claude')) return 'https://' + 'claude.ai'; if (n.includes('groq')) return 'https://' + 'console.' + 'groq.com'; if (n.includes('openrouter')) return 'https://' + 'openrouter.ai'; if (n.includes('github')) return 'https://' + 'github.com'; if (n.includes('drive')) return 'https://' + 'drive.' + 'google.com'; if (n.includes('node')) return 'http://localhost:3456/'; return ''; }
 async function moveProvider(index, dir) { await apiPost('/api/providers/move', { index, dir }); loadProviders(); }
@@ -203,25 +163,13 @@ function renderProviderRow(t, priIdx, totalLen, allowReorder) {
   const nameHtml = url ? `<a href="${url}" target="_blank" style="color:#60a5fa;text-decoration:none;border-bottom:1px dashed #60a5fa;">${t.name} ↗</a>` : t.name;
   const dragAttrs = allowReorder ? `draggable="true" ondragstart="dragIdx=${priIdx};this.style.opacity='0.4'" ondragend="this.style.opacity='1'" ondragover="event.preventDefault()" ondrop="if(dragIdx>=0&&dragIdx!==${priIdx}){apiPost('/api/providers/reorder',{from:dragIdx,to:${priIdx}}).then(loadProviders);}"` : '';
   const moveBtns = allowReorder ? `<button onclick="moveProvider(${priIdx},'up')" ${priIdx===0?'disabled':''} title="העלה עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:2px;">⬆️</button><button onclick="moveProvider(${priIdx},'down')" ${priIdx===totalLen-1?'disabled':''} title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>` : '';
-  
-  const cm = t.connectionMethod || 'API';
-  const cmColors = {
-    'API': 'background:rgba(59,130,246,0.2);color:#93c5fd;border:1px solid #3b82f6;',
-    'Local': 'background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid #10b981;',
-    'Web': 'background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid #a855f7;',
-    'OAuth': 'background:rgba(245,158,11,0.2);color:#fde68a;border:1px solid #f59e0b;',
-    'System': 'background:rgba(100,116,139,0.2);color:#cbd5e1;border:1px solid #64748b;'
-  };
-  const cmBadge = `<span style="padding:2px 7px;border-radius:6px;font-size:0.75rem;font-weight:bold;${cmColors[cm] || cmColors['API']}">${cm}</span>`;
-  const connectedAtDate = t.connectedAt ? `<span style="font-size:0.78rem;color:#94a3b8;margin-right:6px;">(${t.connectedAt})</span>` : '';
-
   return `<tr ${dragAttrs} style="border-bottom:1px solid #334155;cursor:${allowReorder?'grab':'default'};opacity:${isOff ? '0.55' : '1'};">` +
     `<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">${allowReorder?'⋮⋮ ':''}#${priIdx+1} <span style="color:#64748b;font-size:0.75rem;">(${t.id})</span></td>` +
     `<td style="font-weight:bold;">${nameHtml}</td>` +
     `<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">${t.category}</span></td>` +
     `<td style="color:#cbd5e1;white-space:normal;min-width:180px;">${t.role}</td>` +
     `<td style="color:#10b981;font-weight:bold;white-space:nowrap;">${t.cost}</td>` +
-    `<td style="white-space:nowrap;">${cmBadge} ${connectedAtDate}<br><span style="color:${isOff ? '#f59e0b' : '#10b981'};">${t.status}</span> <span id="badge-${t.id}" style="font-size:0.78rem;color:#94a3b8;">—</span></td>` +
+    `<td style="white-space:nowrap;"><span style="color:${isOff ? '#f59e0b' : '#10b981'};">${t.status}</span> <span id="badge-${t.id}" style="font-size:0.78rem;color:#94a3b8;">—</span></td>` +
     `<td style="white-space:nowrap;">${moveBtns}` +
     `<button class="btn-test-single" data-id="${t.id}" onclick="testProvider('${t.id}',this)" title="בדוק חיבור" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">🔍</button>` +
     `<button onclick="toggleProvider('${t.id}')" title="${isOff ? 'הפעל כלי' : 'השבת כלי'}" style="background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">${isOff ? '▶️' : '⏸️'}</button>` +
@@ -237,33 +185,8 @@ async function loadProviders() {
     const filtered = byPriority.filter(t => { const isOff = t.status && t.status.includes('מושבת'); if (stFilter === 'active' && isOff) return false; if (stFilter === 'disabled' && !isOff) return false; if (q && !t.name.toLowerCase().includes(q) && !(t.role || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false; return true; });
     const tbody = document.getElementById('providersBody');
     if (mode === 'group') {
-      const sectionOrder = [
-        '🧠 מנועי AI פעילים (API / Local)',
-        '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)',
-        '🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית'
-      ];
-      const groups = {};
-      filtered.forEach(t => {
-        let cat = t.category || '🧠 מנועי AI פעילים (API / Local)';
-        if (cat.includes('AI') || cat.includes('מודל')) cat = '🧠 מנועי AI פעילים (API / Local)';
-        else if (cat.includes('מקורות') || cat.includes('מידע') || cat.includes('Gmail') || cat.includes('Drive') || cat.includes('Custom')) cat = '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)';
-        else cat = '🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית';
-        (groups[cat] = groups[cat] || []).push(t);
-      });
-      let html = '';
-      sectionOrder.forEach(secName => {
-        if (groups[secName] && groups[secName].length) {
-          html += `<tr style="background:rgba(30,41,59,0.95);border-top:2px solid #3b82f6;"><td colspan="7" style="padding:9px 12px;font-weight:bold;color:#93c5fd;font-size:0.9rem;">${secName} (${groups[secName].length})</td></tr>` +
-            groups[secName].map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, false)).join('');
-        }
-      });
-      Object.entries(groups).forEach(([cat, items]) => {
-        if (!sectionOrder.includes(cat)) {
-          html += `<tr style="background:rgba(30,41,59,0.95);border-top:2px solid #3b82f6;"><td colspan="7" style="padding:9px 12px;font-weight:bold;color:#93c5fd;font-size:0.9rem;">${cat} (${items.length})</td></tr>` +
-            items.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, false)).join('');
-        }
-      });
-      tbody.innerHTML = html;
+      const groups = {}; filtered.forEach(t => { const cat = t.category || 'אחר'; (groups[cat] = groups[cat] || []).push(t); });
+      tbody.innerHTML = Object.entries(groups).map(([cat, items]) => `<tr style="background:rgba(30,41,59,0.9);"><td colspan="7" style="padding:7px 10px;font-weight:bold;color:#93c5fd;font-size:0.86rem;">${cat} (${items.length})</td></tr>` + items.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, false)).join('')).join('');
     } else {
       const list = mode === 'name' ? [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'he')) : filtered;
       tbody.innerHTML = list.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, mode === 'priority')).join('');
@@ -271,185 +194,8 @@ async function loadProviders() {
   } catch {}
 }
 
-
-
-
-window.showWizard = async function(isNew) {
-  let m = document.getElementById('toolWizardModal');
-  if (!m) { m = document.createElement('div'); m.id = 'toolWizardModal'; m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;'; document.body.appendChild(m); }
-  let existingProviders = [];
-  try { existingProviders = await (await fetch('/api/providers')).json(); } catch {}
-  const presets = [
-    { id: 'groq', name: '🧠 Groq', cat: '🧠 מנועי AI פעילים (API / Local)', role: 'Fast & Free', keyName: 'GROQ_API_KEY', link: 'https://console.groq.com/keys', linkText: 'קבל מפתח ב-Groq ↗', placeholder: 'gsk_...', adapter: 'groq-api', connMethod: 'API' },
-    { id: 'ollama', name: '🦙 Ollama (100% Local)', cat: '🧠 מנועי AI פעילים (API / Local)', role: '100% Local', local: true, adapter: 'ollama-local', connMethod: 'Local' },
-    { id: 'openai', name: '🤖 OpenAI', cat: '🧠 מנועי AI פעילים (API / Local)', role: 'GPT-4o', keyName: 'OPENAI_API_KEY', link: 'https://platform.openai.com/api-keys', linkText: 'קבל מפתח ב-OpenAI ↗', placeholder: 'sk-...', adapter: 'openai-api', connMethod: 'API' },
-    { id: 'gemini', name: '✨ Google Gemini', cat: '🧠 מנועי AI פעילים (API / Local)', role: 'Google AI Studio', keyName: 'GEMINI_API_KEY', link: 'https://aistudio.google.com/app/apikey', linkText: 'קבל מפתח ב-AI Studio ↗', placeholder: 'AIzaSy...', adapter: 'gemini-api', connMethod: 'API' },
-    { id: 'drive', name: '📂 Gmail / Google Drive', cat: '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)', role: 'Local Zero-Knowledge', keyName: 'DRIVE_CREDENTIALS', link: '', linkText: '', placeholder: 'OAuth Token', adapter: 'local-drive', connMethod: 'OAuth' },
-    { id: 'home_assistant', name: '🏠 Home Assistant', cat: '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)', role: 'Smart Home Webhook', haForm: true, adapter: 'home-assistant', connMethod: 'Local' },
-    { id: 'custom_folder', name: '📂 תיקייה מקומית / דרייב', cat: '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)', role: 'Local Docs Scanner', folderForm: true, adapter: 'local-drive', connMethod: 'Local' },
-    { id: 'custom', name: '⚙️ כלי מותאם אישית (Custom Tool)', cat: '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)', role: 'Custom Integration', customForm: true, adapter: 'custom', connMethod: 'API' }
-  ];
-  window.selectWizardPreset = function(id) {
-    const p = presets.find(x => x.id === id); if (!p) return;
-    const bodyEl = document.getElementById('wizardModalBody'); if (!bodyEl) return;
-    if (p.local) {
-      bodyEl.innerHTML = `<div style="background:#064e3b;border:1px solid #10b981;border-radius:10px;padding:12px;text-align:center;margin-bottom:12px;"><div style="font-weight:bold;color:#6ee7b7;margin-bottom:4px;">${p.name}</div><p style="color:#d1fae5;font-size:0.85rem;margin:0;">רץ מקומית - ללא מפתח!</p></div><form onsubmit="submitPresetForm(event, '${p.name}', '${p.cat}', '${p.role}', 'http://localhost:11434', 'OLLAMA_URL', '${p.adapter}', '${p.connMethod}')"><button type="submit" style="background:#10b981;color:#fff;width:100%;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;">🚀 התחבר ל-Ollama מקומי</button></form>`;
-    } else if (p.haForm) {
-      bodyEl.innerHTML = `<div style="margin-bottom:10px;color:#38bdf8;font-weight:bold;">🏠 Home Assistant (Smart Home)</div><form onsubmit="submitHaForm(event)" style="display:flex;flex-direction:column;gap:10px;"><input id="haUrlInput" type="text" required placeholder="כתובת (למשל: http://homeassistant.local:8123)" style="width:100%;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;"><input id="haTokenInput" type="password" required placeholder="Long-Lived Access Token" style="width:100%;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;"><button type="submit" style="background:#10b981;color:#fff;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;">💾 שמור וחבר Home Assistant</button></form>`;
-    } else if (p.folderForm) {
-      bodyEl.innerHTML = `<div style="margin-bottom:10px;color:#38bdf8;font-weight:bold;">📂 תיקייה מקומית / דרייב (Custom Folder)</div><form onsubmit="submitFolderForm(event)" style="display:flex;flex-direction:column;gap:10px;"><input id="folderPathInput" type="text" required placeholder="נתיב (למשל: G:/האחסון שלי או C:/Users/.../Documents)" style="width:100%;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;"><button type="submit" style="background:#10b981;color:#fff;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;">💾 סרוק והוסף תיקייה</button></form>`;
-    } else if (p.customForm) {
-      bodyEl.innerHTML = `<div style="margin-bottom:10px;color:#38bdf8;font-weight:bold;">${p.name}</div><form onsubmit="submitCustomToolForm(event)" style="display:flex;flex-direction:column;gap:10px;"><input id="customToolName" type="text" required placeholder="שם הכלי (למשל: Slack)" style="width:100%;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;"><input id="customToolKey" type="password" required placeholder="API Key / Token" style="width:100%;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;"><button type="submit" style="background:#10b981;color:#fff;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;">💾 הוסף כלי</button></form>`;
-    } else {
-      bodyEl.innerHTML = `<div style="margin-bottom:10px;color:#38bdf8;font-weight:bold;">כלי: ${p.name}</div><form onsubmit="submitPresetForm(event, '${p.name}', '${p.cat}', '${p.role}', '', '${p.keyName}', '${p.adapter}', '${p.connMethod}')" style="display:flex;flex-direction:column;gap:10px;"><input id="presetKeyInput" type="password" required placeholder="${p.placeholder}" style="width:100%;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">${p.link ? `<a href="${p.link}" target="_blank" style="color:#38bdf8;font-size:0.83rem;text-decoration:underline;">🔗 ${p.linkText}</a>` : ''}<button type="submit" style="background:#10b981;color:#fff;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;">💾 שמור וחבר</button></form>`;
-    }
-  };
-  window.submitPresetForm = async function(e, name, cat, role, defaultVal, keyName, adapter, connMethod) {
-    e.preventDefault();
-    const apiKey = document.getElementById('presetKeyInput') ? document.getElementById('presetKeyInput').value.trim() : defaultVal;
-    if (!apiKey) return alert('נא להזין מפתח');
-    try {
-      const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey, keyName: keyName || 'CUSTOM_API_KEY', providerName: name, category: cat, role, adapter: adapter || 'api-adapter', connectionMethod: connMethod || 'API' }) });
-      const d = await res.json();
-      if (d.success !== false) { document.getElementById('toolWizardModal').style.display = 'none'; if (typeof loadProviders === 'function') loadProviders(); if (typeof checkKey === 'function') checkKey(); alert('✅ הכלי חובר בהצלחה!'); }
-    } catch (err) { alert('שגיאה: ' + err.message); }
-  };
-  window.submitHaForm = async function(e) {
-    e.preventDefault();
-    const url = document.getElementById('haUrlInput')?.value.trim();
-    const token = document.getElementById('haTokenInput')?.value.trim();
-    if (!url || !token) return alert('נא למלא את כל השדות');
-    try {
-      const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey: token, keyName: 'HOME_ASSISTANT_TOKEN', extraSecrets: { HOME_ASSISTANT_URL: url }, providerName: 'Home Assistant', category: '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)', role: 'Smart Home Webhook', adapter: 'home-assistant', connectionMethod: 'Local' }) });
-      const d = await res.json();
-      if (d.success !== false) { document.getElementById('toolWizardModal').style.display = 'none'; if (typeof loadProviders === 'function') loadProviders(); if (typeof checkKey === 'function') checkKey(); alert('✅ Home Assistant חובר בהצלחה!'); }
-    } catch (err) { alert('שגיאה: ' + err.message); }
-  };
-  window.submitFolderForm = async function(e) {
-    e.preventDefault();
-    const folderPath = document.getElementById('folderPathInput')?.value.trim();
-    if (!folderPath) return alert('נא להזין נתיב תיקייה');
-    try {
-      const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey: folderPath, keyName: 'LOCAL_CUSTOM_FOLDER', extraSecrets: { LOCAL_CUSTOM_FOLDER: folderPath }, providerName: 'תיקייה מקומית: ' + folderPath.split('/').pop(), category: '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)', role: 'Custom Local Folder Scanner', adapter: 'local-drive', connectionMethod: 'Local' }) });
-      const d = await res.json();
-      if (d.success !== false) { document.getElementById('toolWizardModal').style.display = 'none'; if (typeof loadProviders === 'function') loadProviders(); if (typeof checkKey === 'function') checkKey(); alert('✅ התיקייה המקומית נוספה בהצלחה!'); }
-    } catch (err) { alert('שגיאה: ' + err.message); }
-  };
-  window.submitCustomToolForm = async function(e) {
-    e.preventDefault();
-    const name = document.getElementById('customToolName')?.value.trim();
-    const key = document.getElementById('customToolKey')?.value.trim();
-    if (!name || !key) return alert('נא למלא את כל השדות');
-    try {
-      const res = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey: key, keyName: 'CUSTOM_' + name.toUpperCase().replace(/\s+/g, '_') + '_KEY', providerName: name, category: '📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)', role: 'Custom Tool Integration', adapter: 'custom', connectionMethod: 'API' }) });
-      const d = await res.json();
-      if (d.success !== false) { document.getElementById('toolWizardModal').style.display = 'none'; if (typeof loadProviders === 'function') loadProviders(); if (typeof checkKey === 'function') checkKey(); alert('✅ הכלי נוסף בהצלחה!'); }
-    } catch (err) { alert('שגיאה: ' + err.message); }
-  };
-  const cardsHtml = presets.map(p => {
-    const isConnected = existingProviders.some(ep => {
-      const epName = (ep.name || '').toLowerCase(); const epAdp = (ep.adapter || '').toLowerCase();
-      if (p.id === 'groq') return epName.includes('groq') || epAdp.includes('groq');
-      if (p.id === 'ollama') return epName.includes('ollama') || epAdp.includes('ollama');
-      if (p.id === 'openai') return epName.includes('openai') || epAdp.includes('openai');
-      if (p.id === 'gemini') return epName.includes('gemini') || epAdp.includes('gemini');
-      if (p.id === 'drive') return epName.includes('drive') || epName.includes('gmail') || epAdp.includes('drive');
-      if (p.id === 'home_assistant') return epName.includes('home assistant') || epAdp.includes('home-assistant');
-      if (p.id === 'custom_folder') return epName.includes('תיקייה מקומית') || epAdp.includes('local-drive');
-      return false;
-    });
-    const badgeHtml = isConnected ? `<span style="background:#064e3b;color:#6ee7b7;padding:2px 6px;border-radius:6px;font-size:0.7rem;font-weight:bold;float:left;">✓ מחובר</span>` : '';
-    return `<div onclick="window.selectWizardPreset('${p.id}')" style="background:#0f172a;border:1px solid ${isConnected ? '#10b981' : '#334155'};border-radius:8px;padding:12px;cursor:pointer;"><span style="color:#f8fafc;font-weight:bold;">${badgeHtml}${p.name}</span><div style="font-size:0.75rem;color:#94a3b8;margin-top:4px;">${p.role}</div></div>`;
-  }).join('');
-  m.innerHTML = `<div style="background:#1e293b;border:2px solid #3b82f6;border-radius:14px;width:92vw;max-width:560px;padding:22px;color:#f8fafc;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><h3 style="margin:0;color:#38bdf8;font-size:1.15rem;">➕ חבר כלי חדש (1-Click Wizard)</h3><button onclick="document.getElementById('toolWizardModal').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer;">✕</button></div><div id="wizardModalBody"><p style="color:#cbd5e1;font-size:0.88rem;margin-bottom:12px;">בחר ספק או כלי לחיבור מהיר:</p><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">${cardsHtml}</div></div></div>`;
-  m.style.display = 'flex';
-};
-
-
-
 async function checkKey() { try { const d = await (await fetch('/api/key')).json(); if (d.hasKey) { document.getElementById('wizard').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); setTimeout(() => document.getElementById('taskInput')?.focus(), 50); document.getElementById('connStatus').innerText = "🟢 מחובר"; } else { showWizard(false); document.getElementById('connStatus').innerText = "🔴 לא מחובר"; } } catch { document.getElementById('connStatus').innerText = "⚠️ שגיאה - לחץ על 'הגדרות חיבור'"; showWizard(false); } }
 loadRuns(); document.getElementById('taskInput')?.focus(); loadProviders(); checkKey();
-
-function setUiMode(mode) {
-  localStorage.setItem('lifeos_ui_mode', mode);
-  const userBtn = document.getElementById('modeUserBtn');
-  const adminBtn = document.getElementById('modeAdminBtn');
-  if (mode === 'admin') {
-    document.body.classList.remove('mode-user');
-    document.body.classList.add('mode-admin');
-    if (adminBtn) { adminBtn.style.background = '#3b82f6'; adminBtn.style.color = '#fff'; adminBtn.style.borderColor = '#3b82f6'; }
-    if (userBtn) { userBtn.style.background = '#334155'; userBtn.style.color = '#94a3b8'; userBtn.style.borderColor = '#475569'; }
-  } else {
-    document.body.classList.remove('mode-admin');
-    document.body.classList.add('mode-user');
-    if (userBtn) { userBtn.style.background = '#3b82f6'; userBtn.style.color = '#fff'; userBtn.style.borderColor = '#3b82f6'; }
-    if (adminBtn) { adminBtn.style.background = '#334155'; adminBtn.style.color = '#94a3b8'; adminBtn.style.borderColor = '#475569'; }
-  }
-}
-window.setUiMode = setUiMode;
-
-async function showMyTools() {
-  let m = document.getElementById('toolWizardModal');
-  if (!m) {
-    m = document.createElement('div');
-    m.id = 'toolWizardModal';
-    m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
-    document.body.appendChild(m);
-  }
-  try {
-    const providers = await (await fetch('/api/providers')).json();
-    const activeTools = (providers || []).filter(p => {
-      const isAct = p.status && (p.status.includes('מחובר') || p.status.includes('active') || p.status.includes('🟢'));
-      const isStorageOrAI = p.category === 'AI Providers' || p.category === 'Personal Storage' || p.name.toLowerCase().includes('gmail') || p.name.toLowerCase().includes('drive') || p.name.toLowerCase().includes('gemini') || p.name.toLowerCase().includes('groq') || p.name.toLowerCase().includes('openai');
-      return isAct || isStorageOrAI;
-    });
-    const html = activeTools.map(t => `<div style="background:#0f172a;border:1px solid #10b981;border-radius:8px;padding:12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:#f8fafc;font-weight:bold;">${t.name}</span><span style="font-size:0.75rem;background:#10b981;color:#fff;padding:2px 6px;border-radius:4px;">${t.status || 'פעיל'}</span></div><div style="font-size:0.8rem;color:#94a3b8;margin-top:4px;">${t.role || t.category}</div></div>`).join('');
-    m.innerHTML = `<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:92vw;max-width:500px;padding:22px;color:#f8fafc;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><h3 style="margin:0;color:#34d399;font-size:1.15rem;">🛠️ הכלים שלי (ספקים ואחסון פעילים)</h3><button onclick="document.getElementById('toolWizardModal').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer;">✕</button></div><div style="max-height:320px;overflow-y:auto;">${html || '<div style="color:#94a3b8;text-align:center;padding:20px;">אין כלים פעילים עדיין.</div>'}</div></div>`;
-    m.style.display = 'flex';
-  } catch(e) {
-    console.error(e);
-  }
-}
-window.showMyTools = showMyTools;
-
-let activeFounderRole = null; // null, 'pm', 'arch', 'qa', 'dev'
-function setFounderRole(role) {
-  if (activeFounderRole === role) {
-    activeFounderRole = null;
-  } else {
-    activeFounderRole = role;
-  }
-  const buttons = {
-    pm: document.getElementById('rolePmBtn'),
-    arch: document.getElementById('roleArchBtn'),
-    qa: document.getElementById('roleQaBtn'),
-    dev: document.getElementById('roleDevBtn')
-  };
-  const colors = {
-    pm: { border: '#3b82f6', text: '#93c5fd', activeBg: '#3b82f6', activeText: '#fff' },
-    arch: { border: '#8b5cf6', text: '#c4b5fd', activeBg: '#8b5cf6', activeText: '#fff' },
-    qa: { border: '#10b981', text: '#6ee7b7', activeBg: '#10b981', activeText: '#fff' },
-    dev: { border: '#f59e0b', text: '#fcd34d', activeBg: '#f59e0b', activeText: '#fff' }
-  };
-
-  for (const [k, btn] of Object.entries(buttons)) {
-    if (!btn) continue;
-    const cfg = colors[k];
-    if (activeFounderRole === k) {
-      btn.style.background = cfg.activeBg;
-      btn.style.color = cfg.activeText;
-      btn.style.borderColor = cfg.activeBg;
-    } else {
-      btn.style.background = 'transparent';
-      btn.style.color = cfg.text;
-      btn.style.borderColor = cfg.border;
-    }
-  }
-}
-window.setFounderRole = setFounderRole;
-window.togglePmMode = function(btn) { setFounderRole(activeFounderRole === 'pm' ? null : 'pm'); };
-
-setUiMode(localStorage.getItem('lifeos_ui_mode') || 'user');
 
 
 function renderRichMarkdown(text) {
@@ -466,132 +212,10 @@ function renderRichMarkdown(text) {
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
     const idx = links.length;
     links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">' + label + '<' + '/a>');
-
-async function refreshSidebar() {
-    const rail = document.querySelector('.rail-system');
-    if (!rail) return;
-    
-    // Clear dynamic chips, keep title
-    const title = rail.querySelector('h4');
-    rail.innerHTML = '';
-    rail.appendChild(title);
-    
-    try {
-        const chips = await (await fetch('/api/chips')).json();
-        (chips || []).forEach(chip => {
-            const btn = document.createElement('button');
-            btn.className = 'btn btn-secondary';
-            btn.style.cssText = 'padding:6px 10px; font-size:0.8rem; text-align:right; border-color:#334155;';
-            btn.innerText = chip.label;
-            btn.onclick = () => sendQuickPrompt(chip.prompt);
-            rail.appendChild(btn);
-        });
-    } catch(e) {
-        // Fallback: Add 5 default system chips even if empty
-        const defaults = [
-            { label: '⚙️ מצב מערכת', prompt: 'מה מצב המערכת?' },
-            { label: '🔍 סרוק קבצים', prompt: 'סרוק תיקיות אחרונות' },
-            { label: '📊 דוח עלויות', prompt: 'הצג דוח עלויות' },
-            { label: '🔧 בדוק כלים', prompt: 'בדוק תקינות כלים' },
-            { label: '🚀 רענון זיכרון', prompt: 'רענן זיכרון נושאים' }
-        ];
-        defaults.forEach(d => {
-            const btn = document.createElement('button');
-            btn.className = 'btn btn-secondary';
-            btn.style.cssText = 'padding:6px 10px; font-size:0.8rem; text-align:right; border-color:#334155;';
-            btn.innerText = d.label;
-            btn.onclick = () => sendQuickPrompt(d.prompt);
-            rail.appendChild(btn);
-        });
-    }
-}
-document.addEventListener('DOMContentLoaded', refreshSidebar);
-
-// Populate Sidebar Chips
-async function refreshSidebar() {
-  const sysChips = [
-    '📂 קובץ אחרון בדרייב',
-    '📝 סכם קובץ אחרון',
-    '🌤️ תחזית מזג אוויר',
-    '📋 מה המשימות הפתוחות?',
-    '🏠 הדלק אור בסלון'
-  ];
-  const sysRail = document.querySelector('.rail-system');
-  if(sysRail) sysRail.innerHTML = '<h4 style="font-size: 0.8rem; color: var(--muted); margin-bottom: 5px;">מערכת</h4>' +
-    sysChips.map(c => `<button onclick="sendQuickPrompt('${c}')" class="btn btn-secondary" style="padding:4px 8px; font-size:0.8rem; text-align:right;">${c}</button>`).join('');
-
-  const userChipsRes = await fetch('/api/chips');
-  const userChips = await userChipsRes.json();
-  const userRail = document.querySelector('.rail-user');
-  if(userRail) userRail.innerHTML = `<div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h4 style="font-size: 0.8rem; color: var(--muted);">אישי</h4>
-                        <button onclick="addCustomChip()" style="background: none; border: 1px solid var(--border); color: var(--text); border-radius: 50%; width: 20px; height: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;">+</button>
-                    </div>` + userChips.map(c => `<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 8px; background:var(--card); border:1px solid var(--border); border-radius:6px; font-size:0.8rem; margin-top:4px;">
-    <span onclick="sendQuickPrompt('${c.text}')" style="cursor:pointer; flex:1;">${c.text}</span>
-    <button onclick="deleteChip('${c.id}')" style="background:none; border:none; cursor:pointer; color:#ef4444; margin-right:5px;">×</button>
-    </div>`).join('');
-}
-window.refreshSidebar = refreshSidebar;
-window.deleteChip = async (id) => { await fetch('/api/chips/'+id, {method: 'DELETE'}); refreshSidebar(); };
-window.addCustomChip = async () => { const text = prompt('מה הפרומפט המהיר?'); if(text) { await fetch('/api/chips', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text})}); refreshSidebar(); } };
-refreshSidebar();
-
     return '@@LINK_' + idx + '@@';
   });
   let h = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   h = h.replace(/((?:^[ \t]*\|.+\|[ \t]*\n?)+)/gm, (tb) => {
-
-// --- Sidebar Rail Logic ---
-async function refreshSidebar() {
-  const sysRail = document.querySelector('.rail-system');
-  const userRail = document.querySelector('.rail-user');
-  if (!sysRail || !userRail) return;
-  
-  // Standard chips
-  const defaults = [
-    { label: "Check System", prompt: "מה מצב המערכת כרגע?" },
-    { label: "Summarize", prompt: "סכם את השיחה האחרונה ב-3 נקודות." },
-    { label: "New Task", prompt: "פתח משימה חדשה למערכת." },
-    { label: "Clean Cache", prompt: "נקה קבצים זמניים ורענן זיכרון." },
-    { label: "Check Logs", prompt: "הצג יומן הרצות אחרון." }
-  ];
-  
-  sysRail.innerHTML = '<h4 style="font-size: 0.8rem; color: var(--muted); margin-bottom: 5px;">מערכת</h4>' + 
-    defaults.map(c => `<button onclick="sendQuickPrompt('${c.prompt}')" style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 10px; border-radius:6px; cursor:pointer; text-align:right; font-size:0.85rem;">${c.label}</button>`).join('');
-
-  const userChips = await (await fetch('/api/chips')).json();
-  const userNodes = userChips.map(c => `
-    <div style="display:flex; gap:4px; align-items:center; background:var(--bg); border:1px solid var(--border); padding:4px 8px; border-radius:6px;">
-        <button onclick="sendQuickPrompt('${c.prompt}')" style="background:none; border:none; color:var(--text); flex:1; cursor:pointer; text-align:right; font-size:0.85rem;">${c.label}</button>
-        <button onclick="removeChip('${c.label}')" style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:bold;">×</button>
-    </div>
-  `).join('');
-  
-  const userList = userRail.querySelector('.user-list') || document.createElement('div');
-  userList.className = 'user-list';
-  userList.style.cssText = 'display:flex; flex-direction:column; gap:8px; margin-top:8px;';
-  userList.innerHTML = userNodes;
-  if (!userRail.contains(userList)) userRail.appendChild(userList);
-}
-
-async function removeChip(label) {
-  await apiPost('/api/chips', { action: 'remove', label });
-  refreshSidebar();
-}
-
-async function addCustomChip() {
-  const label = prompt("שם הקיצור:");
-  const promptTxt = prompt("הפקודה ל-AI:");
-  if (label && promptTxt) {
-    await apiPost('/api/chips', { action: 'add', label, prompt: promptTxt });
-    refreshSidebar();
-  }
-}
-window.addCustomChip = addCustomChip;
-window.removeChip = removeChip;
-// Initial load
-refreshSidebar();
-
     const rows = tb.trim().split('\n').map(l => l.trim()).filter(r => r && !/^\|[\s\-:\|]+\|$/.test(r));
     if (rows.length < 2) return tb;
     return '<table style="width:100%;border-collapse:collapse;margin:10px 0;">' + rows.map((row, ri) => '<tr>' + row.replace(/^\||\|$/g, '').split('|').map(c => '<' + (ri === 0 ? 'th' : 'td') + ' style="padding:8px;text-align:right;">' + c.trim() + '<' + '/' + (ri === 0 ? 'th' : 'td') + '>').join('') + '<' + '/tr>').join('') + '<' + '/table>';
@@ -678,9 +302,9 @@ async function executeSideDevTask() {
 
 let devAttachments=[],devChatHistory=[];function renderDevAttachments(){const b=document.getElementById('devAttachmentsPreview');if(!b)return;if(!devAttachments.length){b.style.display='none';b.innerHTML='';return;}b.style.display='flex';b.innerHTML='';devAttachments.forEach((a,i)=>{const c=document.createElement('div');c.style.cssText='display:flex;align-items:center;gap:6px;background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:4px 8px;font-size:0.8rem;color:#e2e8f0;';if(a.dataUrl){const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='width:24px;height:24px;object-fit:cover;border-radius:4px;';c.appendChild(m);}const s=document.createElement('span');s.textContent=(a.dataUrl?'':'📄 ')+a.name;c.appendChild(s);const d=document.createElement('button');d.textContent='✕';d.style.cssText='background:none;border:none;color:#f87171;cursor:pointer;';d.onclick=()=>{devAttachments.splice(i,1);renderDevAttachments();};c.appendChild(d);b.appendChild(c);});}function handleDevFiles(fl){for(const f of Array.from(fl||[])){const r=new FileReader();if(f.type.startsWith('image/')){r.onload=e=>{devAttachments.push({name:f.name,dataUrl:e.target.result});renderDevAttachments();};r.readAsDataURL(f);}else{r.onload=e=>{devAttachments.push({name:f.name,textContent:e.target.result});renderDevAttachments();};r.readAsText(f);}}}function handleDevPaste(e){const items=(e.clipboardData||e.originalEvent?.clipboardData)?.items||[];for(const it of items){if(it.type&&it.type.startsWith('image/')){e.preventDefault();const f=it.getAsFile();if(!f)continue;const r=new FileReader();r.onload=ev=>{devAttachments.push({name:'shot-'+Date.now()+'.png',dataUrl:ev.target.result});renderDevAttachments();};r.readAsDataURL(f);}}}function appendDevBubble(role,text,atts=[]){const feed=document.getElementById('devChatThread');if(!feed)return;if(feed.children.length===1&&feed.firstElementChild.style.textAlign==='center')feed.innerHTML='';const u=role==='user',d=document.createElement('div');d.style.cssText='align-self:'+(u?'flex-start':'flex-end')+';max-width:88%;padding:8px 12px;border-radius:10px;font-size:0.9rem;white-space:pre-wrap;'+(u?'background:#1e3a8a;color:#eff6ff;':'background:#1e293b;color:#f8fafc;border:1px solid #334155;');d.textContent=text;(atts||[]).filter(a=>a.dataUrl).forEach(a=>{const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='max-width:160px;max-height:110px;border-radius:6px;margin-top:6px;display:block;';d.appendChild(m);});feed.appendChild(d);feed.scrollTop=feed.scrollHeight;}function clearDevChat(){devChatHistory=[];devAttachments=[];renderDevAttachments();const f=document.getElementById('devChatThread');if(f)f.innerHTML='';}async function sendDevChat(){const inp=document.getElementById('devPromptInput'),btn=document.getElementById('btnDevSend'),prompt=(inp?.value||'').trim();if(!prompt&&!devAttachments.length)return;const atts=[...devAttachments];inp.value='';devAttachments=[];renderDevAttachments();appendDevBubble('user',prompt||'קובץ מצורף',atts);devChatHistory.push({role:'user',text:prompt});if(btn){btn.disabled=true;btn.innerText='⏳';}try{const res=await fetch('/api/dev-task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,attachments:atts,history:devChatHistory})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||'שגיאה');const rep='✅ '+data.summary+(data.appliedFiles?.length?'\nעודכנו: '+data.appliedFiles.join(', '):'');appendDevBubble('assistant',rep);devChatHistory.push({role:'assistant',text:rep});}catch(err){appendDevBubble('assistant','❌ '+err.message);}finally{if(btn){btn.disabled=false;btn.innerText='⚡ בצע';}}}window.handleDevFiles=handleDevFiles;window.handleDevPaste=handleDevPaste;window.clearDevChat=clearDevChat;window.sendDevChat=sendDevChat;
 
-document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('restartSystemBtn')){const b=document.createElement('button');b.id='restartSystemBtn';b.className='admin-only';b.textContent='🔄 אתחל מערכת';b.style.cssText='background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:8px;';b.onclick=()=>{b.textContent='⏳ מאתחל...';fetch('/api/restart',{method:'POST'}).catch(()=>{});setTimeout(()=>location.reload(),3500);};st.parentNode.appendChild(b);}});
+document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('restartSystemBtn')){const b=document.createElement('button');b.id='restartSystemBtn';b.textContent='🔄 אתחל מערכת';b.style.cssText='background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:8px;';b.onclick=()=>{b.textContent='⏳ מאתחל...';fetch('/api/restart',{method:'POST'}).catch(()=>{});setTimeout(()=>location.reload(),3500);};st.parentNode.appendChild(b);}});
 
-document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('btnToggleApLog')){const b=document.createElement('button');b.id='btnToggleApLog';b.className='admin-only';b.textContent='📜 לוג טייס';b.style.cssText='background:#1e293b;color:#cbd5e1;border:1px solid #475569;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:6px;';const box=document.createElement('pre');box.id='autopilotLogBox';box.className='admin-only';box.style.cssText='display:none;max-width:900px;margin:8px auto 0;background:#0b1120;border:1px solid #334155;border-radius:8px;padding:8px 12px;font-size:0.78rem;color:#94a3b8;text-align:left;direction:ltr;max-height:110px;overflow-y:auto;white-space:pre-wrap;';b.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';};st.parentNode.appendChild(b);st.parentNode.appendChild(box);setInterval(async()=>{try{const r=await fetch('/api/autopilot-log');const d=await r.json();if(d.log){box.textContent=d.log;const hasErr=d.log.includes('ERROR')||d.log.includes('FAILED');b.style.borderColor=hasErr?'#ef4444':'#10b981';b.style.color=hasErr?'#fca5a5':'#6ee7b7';if(hasErr)box.style.display='block';}}catch{}},4000);}});
+document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('btnToggleApLog')){const b=document.createElement('button');b.id='btnToggleApLog';b.textContent='📜 לוג טייס';b.style.cssText='background:#1e293b;color:#cbd5e1;border:1px solid #475569;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:6px;';const box=document.createElement('pre');box.id='autopilotLogBox';box.style.cssText='display:none;max-width:900px;margin:8px auto 0;background:#0b1120;border:1px solid #334155;border-radius:8px;padding:8px 12px;font-size:0.78rem;color:#94a3b8;text-align:left;direction:ltr;max-height:110px;overflow-y:auto;white-space:pre-wrap;';b.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';};st.parentNode.appendChild(b);st.parentNode.appendChild(box);setInterval(async()=>{try{const r=await fetch('/api/autopilot-log');const d=await r.json();if(d.log){box.textContent=d.log;const hasErr=d.log.includes('ERROR')||d.log.includes('FAILED');b.style.borderColor=hasErr?'#ef4444':'#10b981';b.style.color=hasErr?'#fca5a5':'#6ee7b7';if(hasErr)box.style.display='block';}}catch{}},4000);}});
 
 window.lockedDevTopic = '';
 async function refreshTopicFilter() {
@@ -730,7 +354,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (st && !document.getElementById('btnMemTopics')) {
     const b = document.createElement('button');
     b.id = 'btnMemTopics';
-    b.className = 'admin-only';
     b.textContent = '🧠 זיכרון נושאים';
     b.style.cssText = 'background:#1e293b;color:#c4b5fd;border:1px solid #8b5cf6;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:6px;';
     b.onclick = openMemoryModal;
@@ -969,13 +592,11 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
       if (st && st.parentNode && !document.getElementById('btnArchTop')) {
         var b1 = document.createElement('button');
         b1.id = 'btnArchTop';
-        b1.className = 'admin-only';
         b1.textContent = '🔍 ארכיון';
         b1.style.cssText = 'background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
         b1.onclick = window.openArchiveModal;
         var b2 = document.createElement('button');
         b2.id = 'btnTunnelTop';
-        b2.className = 'admin-only';
         b2.textContent = '🌐 גישה מרחוק';
         b2.style.cssText = 'background:#1e293b;color:#34d399;border:1px solid #059669;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
         b2.onclick = function() { fetch('/api/remote-tunnel', { method: 'POST' }); alert('מפעיל מנהרה מאובטחת (Cloudflare/Tailscale) בחלון נפרד...'); };
@@ -1143,7 +764,6 @@ window.toggleBubbleFollowUp=function(b){var el=b.closest('[data-raw]')||b.parent
       if (st && st.parentNode && !document.getElementById('btnCopyRulesTop')) {
         var b = document.createElement('button');
         b.id = 'btnCopyRulesTop';
-        b.className = 'admin-only';
         b.textContent = '📜 העתק חוקי פיתוח';
         b.title = 'העתק את מתודולוגיית הפיתוח להדבקה בשיחת צ׳אט חדשה';
         b.style.cssText = 'background:#1e293b;color:#fde047;border:1px solid #ca8a04;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;';
@@ -1159,129 +779,3 @@ window.toggleBubbleFollowUp=function(b){var el=b.closest('[data-raw]')||b.parent
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountRulesBtn);
     else mountRulesBtn();
   })();
-
-// --- Sovereign Org & Vault Integration (SYS-150) ---
-let orgStructureData = { orgs: [], teams: [], roles: [], assignments: [] };
-let currentOrgId = '', currentTeamId = '', currentRoleId = '';
-
-async function initOrgStructure() {
-  try {
-    const res = await fetch('/api/org-structure');
-    orgStructureData = await res.json();
-    const orgSelect = document.getElementById('orgSelect');
-    if (!orgSelect) return;
-    orgSelect.innerHTML = orgStructureData.orgs.map(o => `<option value="${o.id}">${o.name}</option>`).join('');
-    if (orgStructureData.orgs.length > 0) { currentOrgId = orgStructureData.orgs[0].id; orgSelect.value = currentOrgId; onOrgChange(); }
-  } catch (e) {}
-}
-
-function onOrgChange() {
-  const orgSelect = document.getElementById('orgSelect');
-  if (!orgSelect) return;
-  currentOrgId = orgSelect.value;
-  const teams = orgStructureData.teams.filter(t => t.orgId === currentOrgId || !t.orgId);
-  const teamSelect = document.getElementById('teamSelect');
-  if (teamSelect) {
-    teamSelect.innerHTML = teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-    if (teams.length > 0) { currentTeamId = teams[0].id; teamSelect.value = currentTeamId; onTeamChange(); }
-    else { currentTeamId = ''; teamSelect.innerHTML = '<option value="">ללא צוות</option>'; onTeamChange(); }
-  }
-}
-
-function onTeamChange() {
-  const teamSelect = document.getElementById('teamSelect');
-  if (teamSelect) currentTeamId = teamSelect.value;
-  const roles = orgStructureData.roles.filter(r => !currentTeamId || r.teamId === currentTeamId || !r.teamId);
-  const roleSelect = document.getElementById('roleSelect');
-  if (roleSelect) {
-    roleSelect.innerHTML = roles.map(r => `<option value="${r.id}">${r.name} (${r.title || r.category || ''})</option>`).join('');
-    if (roles.length > 0) { currentRoleId = roles[0].id; roleSelect.value = currentRoleId; } else { currentRoleId = ''; }
-  }
-  loadActiveRoleChat();
-}
-
-function onRoleChange() {
-  const roleSelect = document.getElementById('roleSelect');
-  if (roleSelect) currentRoleId = roleSelect.value;
-  loadActiveRoleChat();
-}
-
-function getActiveChatStorageKey() {
-  return `lifeos_chat_${currentOrgId || 'org'}_${currentRoleId || 'role'}`;
-}
-
-function loadActiveRoleChat() {
-  try { chatHistory = JSON.parse(localStorage.getItem(getActiveChatStorageKey()) || '[]'); } catch { chatHistory = []; }
-  renderChatThread();
-}
-
-function saveActiveRoleChat() {
-  try { localStorage.setItem(getActiveChatStorageKey(), JSON.stringify(chatHistory)); } catch {}
-}
-
-function renderChatThread() {
-  const box = document.getElementById('chatThread');
-  if (!box) return;
-  if (!chatHistory || chatHistory.length === 0) {
-    const isUserMode = document.body.classList.contains('mode-user');
-    const roleSelect = document.getElementById('roleSelect');
-    const roleName = roleSelect && roleSelect.options[roleSelect.selectedIndex] ? roleSelect.options[roleSelect.selectedIndex].text : 'העוזר';
-    const greeting = isUserMode ? "היי רני, איך אני יכול לעזור לך?" : `היי רני, ${roleName} מוכן לביצוע פעולות`;
-    box.innerHTML = `<div style="color:#94a3b8;text-align:center;margin:auto;font-size:1rem;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;height:100%;"><div style="font-size:1.4rem;font-weight:bold;color:#f8fafc;">${greeting}</div><div style="font-size:0.9rem;color:#64748b;">שאל כל שאלה או בחר משימה מהסרגל הצדדי</div></div>`;
-    return;
-  }
-  box.innerHTML = '';
-  chatHistory.forEach(m => appendChatBubble(m.role, m.text, m.role === 'user' ? '👤 אתה' : '🤖 AI'));
-}
-
-window.clearChat = function(btn) {
-  chatHistory = [];
-  saveActiveRoleChat();
-  renderChatThread();
-  if (btn) { const o = btn.innerText; btn.innerText = '✅ נוקה!'; setTimeout(() => btn.innerText = o, 1200); }
-};
-
-async function showVaultModal() {
-  let m = document.getElementById('toolWizardModal');
-  if (!m) {
-    m = document.createElement('div');
-    m.id = 'toolWizardModal';
-    m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.92);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
-    document.body.appendChild(m);
-  }
-  m.innerHTML = `<div style="background:#1e293b;border:2px solid #f59e0b;border-radius:14px;width:95vw;max-width:900px;max-height:85vh;padding:22px;color:#f8fafc;display:flex;flex-direction:column;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #334155;padding-bottom:8px;"><h3 style="margin:0;color:#fcd34d;">🔒 הכספת והשליטה שלי</h3><button onclick="document.getElementById('toolWizardModal').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer;">✕</button></div><div style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="switchVaultTab('passports')" id="vTabPassports" class="btn btn-primary" style="padding:5px 10px;font-size:0.8rem;width:auto;">🛂 Passports</button><button onclick="switchVaultTab('engagements')" id="vTabEngagements" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;width:auto;">📂 Engagements</button><button onclick="switchVaultTab('contracts')" id="vTabContracts" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;width:auto;">⚖️ Contracts & Log</button></div><div id="vaultContentArea" style="flex:1;overflow-y:auto;padding:6px;"><div style="text-align:center;color:#94a3b8;padding:20px;">טוען נתוני כספת...</div></div></div>`;
-  m.style.display = 'flex';
-  loadVaultDataTab('passports');
-}
-window.showVaultModal = showVaultModal;
-
-let vaultCache = null;
-async function loadVaultDataTab(tab) {
-  const area = document.getElementById('vaultContentArea');
-  if (!area) return;
-  document.getElementById('vTabPassports').className = tab === 'passports' ? 'btn btn-primary' : 'btn btn-secondary';
-  document.getElementById('vTabEngagements').className = tab === 'engagements' ? 'btn btn-primary' : 'btn btn-secondary';
-  document.getElementById('vTabContracts').className = tab === 'contracts' ? 'btn btn-primary' : 'btn btn-secondary';
-  try {
-    if (!vaultCache) vaultCache = await (await fetch('/api/vault-data')).json();
-    const d = vaultCache;
-    if (tab === 'passports') {
-      area.innerHTML = `<h4 style="color:#60a5fa;margin-top:0;">Access Passports & 1-Click Revoke</h4>` + (d.lineage || []).map(i => `<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-bottom:8px;"><strong>${i.itemName || i.itemId}</strong><div style="font-size:0.8rem;color:#94a3b8;">חשיפה: ${(i.futureAllowedExposure||[]).join(', ')}</div><div style="margin-top:6px;">${(i.futureAllowedExposure||[]).map(e=>`<button onclick="revokeVaultAccess('${i.itemId||i.id}','${e}')" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid #ef4444;border-radius:4px;padding:2px 6px;font-size:0.75rem;cursor:pointer;">🚫 בטל גישה ל-${e}</button>`).join('')}</div></div>`).join('');
-    } else if (tab === 'engagements') {
-      area.innerHTML = `<h4 style="color:#60a5fa;margin-top:0;">Engagement Dossiers</h4>` + (d.engagements || []).map(en => `<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;"><div><strong>${en.vendorName}</strong> (${en.type})<div style="font-size:0.8rem;color:#34d399;">סכום: ${en.amount}</div></div><button onclick="alert('בוצעה פנייה מחדש')" class="btn btn-secondary" style="padding:4px 8px;font-size:0.78rem;width:auto;">🔄 Re-Engage</button></div>`).join('');
-    } else if (tab === 'contracts') {
-      area.innerHTML = `<h4 style="color:#60a5fa;margin-top:0;">Legal Contracts & SHA-256 Audit Log</h4>` + (d.contracts || []).map(c=>`<div style="background:#0f172a;padding:8px;border-radius:6px;margin-bottom:6px;font-size:0.85rem;"><strong>${c.title}</strong> (${c.party}) | SHA-256: <span style="font-family:monospace;color:#93c5fd;">${c.sha256}</span></div>`).join('') + `<div style="font-weight:bold;color:#fcd34d;margin-top:10px;">🔒 SHA-256 Audit Log:</div>` + `<div style="background:#0b1120;padding:8px;font-family:monospace;font-size:0.75rem;max-height:120px;overflow-y:auto;color:#cbd5e1;">` + (d.auditLog || []).map(l=>`[${l.timestamp}] ${l.action} (${l.entity})`).join('<br>') + `</div>`;
-    }
-  } catch (e) { area.innerHTML = `<div style="color:#f87171;">שגיאה: ${e.message}</div>`; }
-}
-window.switchVaultTab = loadVaultDataTab;
-
-async function revokeVaultAccess(itemId, entityId) {
-  if (!confirm(`לבטל את גישת ${entityId} ל-${itemId}?`)) return;
-  const res = await (await fetch('/api/vault/revoke', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({itemId, entityId}) })).json();
-  if (res.ok) { vaultCache = null; loadVaultDataTab('passports'); alert('✅ בוטל בהצלחה'); }
-}
-window.revokeVaultAccess = revokeVaultAccess;
-
-document.addEventListener('DOMContentLoaded', initOrgStructure);
-
