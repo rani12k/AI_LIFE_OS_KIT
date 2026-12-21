@@ -2424,7 +2424,7 @@ window.startAutonomousLoop = async function() {
       break;
     }
 
-    if (out) out.textContent += '\n⚙️ מבצע: ' + (nextTask.title || nextTask.id) + '...';
+    if (out) out.textContent += '\n⚙️ מבצע [' + nextTask.id + ']: ' + (nextTask.title || '') + '...';
 
     // 3. Execute task autonomously via /api/dev-task
     try {
@@ -2439,9 +2439,9 @@ window.startAutonomousLoop = async function() {
       }
 
       // 4. Self-Verify syntax & commit
-      const ver = await window.runGuidedCmd('node -c ENGINE/server.js; node -c ENGINE/dashboard.js', null);
+      const ver = await window.runGuidedCmd('node -c ENGINE/server.js && node -c ENGINE/dashboard.js', null);
       if (!ver?.ok) {
-        if (out) out.textContent += '\n⚠️ בדיקת תקינות נכשלה — עוצר לבדיקתך.';
+        if (out) out.textContent += '\n⚠️ בדיקת תקינות נכשלה ב-[' + nextTask.id + '] (' + (ver?.output || 'שגיאת הרשאה/תחביר') + ') — עוצר לבדיקתך.';
         break;
       }
 
