@@ -1707,5 +1707,17 @@
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-16",
     "completedAt": ""
+  },
+  {
+    "id": "SYS-164",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוסף בתחתית בועות תשובה של סיכום מסמך כפתור צור משימות בלוח השולח את סעיפי הפעולה אל POST /api/tasks.",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "ממתין",
+    "tool": "Dev Agent"
   }
 ]

@@ -2392,7 +2392,7 @@ window.startAutonomousLoop = async function() {
     // 1. Fetch open tasks from TASKS_DB
     let tasks = [];
     try { tasks = await (await fetch('/api/tasks')).json(); } catch {}
-    const nextTask = (Array.isArray(tasks) ? tasks : []).find(t => t.status !== 'הושלם' && t.status !== 'completed' && String(t.id || '').startsWith('SYS-'));
+    const nextTask = (Array.isArray(tasks) ? tasks : []).filter(t => t.status !== 'הושלם' && t.status !== 'completed' && String(t.id || '').startsWith('SYS-')).sort((a,b) => (parseInt(a.id.replace(/\D/g,''))||0) - (parseInt(b.id.replace(/\D/g,''))||0))[0];
 
     if (!nextTask) {
       if (out) out.textContent += '\n✅ כל המשימות הושלמו! המערכת ממתינה להנחיות חדשות.';
