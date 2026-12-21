@@ -1581,6 +1581,8 @@ setTimeout(() => {
 }, 850);
 
 
+
+
 // --- Strict Local-Only Interception in Unified Chat ---
 (function() {
   const prevRun = window.runTask;
@@ -1601,8 +1603,7 @@ setTimeout(() => {
         });
         const d = await res.json();
         const ans = d.result || d.output || d.error || 'אין תשובה מקומית';
-        if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', '🛡️ [Ollama Local]
-' + ans);
+        if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', '🛡️ [Ollama Local]\n' + ans);
       } catch (e) {
         if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message);
       }
