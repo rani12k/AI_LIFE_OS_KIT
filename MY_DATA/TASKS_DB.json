@@ -32,69 +32,6 @@
     "completedAt": "2026-12-21T17:33:14.007Z"
   },
   {
-    "id": "TASK_1797634157588",
-    "title": "תיקון שגיאת Invalid or unexpected token בסוכן הפיתוח (Dev Agent)",
-    "status": "in_progress",
-    "createdAt": "2026-12-18T22:49:17.588Z",
-    "completedAt": null
-  },
-  {
-    "id": "TASK_1797633774164",
-    "title": "תיקון חילוץ הצעות לפני מקורות מידע וסנכרון כפתור הבועה",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:42:54.164Z",
-    "completedAt": "2026-12-18T22:43:15.597Z"
-  },
-  {
-    "id": "TASK_1797633556067",
-    "title": "אימות חיבור splitFollowUps ו-runTask ב-dashboard.js",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:39:16.067Z",
-    "completedAt": "2026-12-18T22:39:35.198Z"
-  },
-  {
-    "id": "TASK_1797633442955",
-    "title": "פרסור הצעות AI כלחצנים וחיבור למסנן",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:37:22.955Z",
-    "completedAt": "2026-12-18T22:38:25.979Z"
-  },
-  {
-    "id": "TASK_1797633160923",
-    "title": "בדיקת שורות 1-35 ו-190-230 ב-server.js להזרקת פרומפט הצעות",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:32:40.923Z",
-    "completedAt": "2026-12-18T22:33:10.165Z"
-  },
-  {
-    "id": "TASK_1797633076518",
-    "title": "הוספת הנחיית הצעות המשך ל-AI בשרת",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:31:16.518Z",
-    "completedAt": "2026-12-18T22:31:46.140Z"
-  },
-  {
-    "id": "TASK_1797632928065",
-    "title": "בדיקת מקור הכפילות וההצעות הגנריות בשרת ובקליינט",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:28:48.065Z",
-    "completedAt": "2026-12-18T22:29:59.528Z"
-  },
-  {
-    "id": "TASK_1797632714323",
-    "title": "הוספת חוק איסור פיצול בלוק קוד למתודולוגיית הפיתוח",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:25:14.323Z",
-    "completedAt": "2026-12-18T22:27:27.361Z"
-  },
-  {
-    "id": "TASK_1797632565966",
-    "title": "תיקון הצעות המשך כפולות וגנריות",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:22:45.966Z",
-    "completedAt": "2026-12-18T22:23:35.822Z"
-  },
-  {
     "id": "SYS-163",
     "title": "כפתור הפיכת סעיפים מתוך סיכום/מסמך למשימות בלוח הניהול בלחיצה אחת",
     "status": "הושלם",
@@ -1773,11 +1710,11 @@
     "id": "SYS-169",
     "type": "admin",
     "domain": "מערכת",
-    "title": "עדכן את ENGINE/server.js בנתיב POST /api/dev-task כך שלאחר בדיקת התחביר (node -c) ולפני החזרת התשובה, ירוץ סוכ",
+    "title": "מיון טבלת המשימות בדאשבורד לפי תאריך ושעת פתיחה יורד תוך הצמדת תתי-משימות לאב",
     "priority": "גבוהה",
     "date": "2026-12-21",
-    "createdAt": "2026-12-21T18:06:41.493Z",
-    "completedAt": "2026-12-21T18:06:41.493Z",
+    "createdAt": "2026-12-21T18:50:04.180Z",
+    "completedAt": "2026-12-21T18:50:04.180Z",
     "status": "הושלם",
     "tool": "Dev Agent"
   },
@@ -1785,11 +1722,11 @@
     "id": "SYS-170",
     "type": "admin",
     "domain": "מערכת",
-    "title": "עדכן את ENGINE/server.js בנתיב POST /api/dev-task כך שלאחר בדיקת התחביר (node -c) ולפני החזרת התשובה, ירוץ סוכ",
-    "priority": "גבוהה",
+    "title": "עיגון חוקת פתרונות רוחביים וגנריים בלבד (איסור פתרונות נקודתיים ללא אישור מפורש)",
+    "priority": "קריטית",
     "date": "2026-12-21",
-    "createdAt": "2026-12-21",
-    "completedAt": "2026-12-21T18:46:18.451Z",
+    "createdAt": "2026-12-21T18:50:04.180Z",
+    "completedAt": "2026-12-21T18:50:04.180Z",
     "status": "הושלם",
     "tool": "Dev Agent"
   },
@@ -1797,24 +1734,26 @@
     "id": "SYS-171",
     "type": "admin",
     "domain": "מערכת",
-    "title": "הוספת מנגנון סוכן ביקורת קוד (Code Review Agent) בנתיב POST /api/dev-task בשרת (server.js), המבצע בדיקת תחביר ",
-    "priority": "גבוהה",
+    "title": "תרגום והתאמת RTL מלאה של כפתורי ההפעלה המהירה בתחתית הצ׳אט לעברית",
+    "priority": "בינונית",
     "date": "2026-12-21",
-    "createdAt": "2026-12-21",
+    "createdAt": "2026-12-21T18:50:04.180Z",
     "completedAt": "2026-12-21",
-    "status": "הושלם",
-    "tool": "Dev Agent"
+    "status": "ממתין",
+    "tool": "Dev Agent",
+    "prompt": "הוסף בסוף ENGINE/dashboard.js פונקציה המתרגמת אוטומטית את כפתורי ההפעלה המהירה בתחתית הצ׳אט לעברית (Check Logs -> בדיקת לוגים, Clean Cache -> ניקוי מטמון, New Task -> משימה חדשה, Summarize -> סיכום שיחה, Check System -> בדיקת מערכת)."
   },
   {
     "id": "SYS-172",
     "type": "admin",
     "domain": "מערכת",
-    "title": "הוסף בסוף ENGINE/dashboard.js פונקציית ניקוי אוטומטית על #chatThread שמסירה מתצוגת הבועות כל תגית מערכת פנימית",
+    "title": "מנגנון רוחבי למניעת שליחה כפולה (Double-Submit Guard) בתיבת הקלט של הצ׳אט",
     "priority": "גבוהה",
     "date": "2026-12-21",
-    "createdAt": "2026-12-21",
+    "createdAt": "2026-12-21T18:50:04.180Z",
     "completedAt": "",
     "status": "ממתין",
-    "tool": "Dev Agent"
+    "tool": "Dev Agent",
+    "prompt": "הוסף ב-ENGINE/dashboard.js נעילת ריצה רוחבית (window._chatSendingLock) בעת שליחת הודעה או לחיצה כפולה על Enter כדי למנוע שליחת הודעות כפולות ברצף."
   }
 ]
