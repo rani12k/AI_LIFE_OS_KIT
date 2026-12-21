@@ -1,5 +1,15 @@
 [
   {
+    "id": "SYS-173",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הטמעת חוקת חיווי מיידי לכל פקד במערכת (Global Control Feedback + חיווי ב-🔄 רענן לוח)",
+    "status": "הושלם",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T18:51:39.434Z",
+    "completedAt": "2026-12-21T18:51:39.434Z"
+  },
+  {
     "id": "SYS-168",
     "type": "admin",
     "domain": "מערכת",

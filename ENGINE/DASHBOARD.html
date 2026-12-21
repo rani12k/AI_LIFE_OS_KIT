@@ -141,7 +141,7 @@
         <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleBoard()">
                 <h3 style="margin:0;">🛠️ לוח ניהול מערכת ומשימות</h3>
-                <div style="display:flex;gap:6px;align-items:center;"><button type="button" onclick="event.stopPropagation(); refreshBoard();" class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">🔄 רענן לוח</button><button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button></div>
+                <div style="display:flex;gap:6px;align-items:center;"><button type="button" onclick="event.stopPropagation(); refreshBoard(this);" class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">🔄 רענן לוח</button><button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button></div>
             </div>
             <div id="boardPanel" style="display:none; margin-top:14px; text-align:right;">
                 <div style="display:flex; gap:8px; margin-bottom:10px;">

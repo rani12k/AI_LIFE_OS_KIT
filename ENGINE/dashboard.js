@@ -2752,6 +2752,8 @@ setTimeout(() => {
 
 // --- Generic Live Board Refresh (without full page reload) & Error Gate Action Buttons ---
 window.refreshBoard = async function(btn) {
+  const origHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '⏳ מרענן...'; }
   const p = document.getElementById('boardPanel');
   if (p && p.style.display === 'none') p.style.display = 'block';
   try {
@@ -2760,6 +2762,7 @@ window.refreshBoard = async function(btn) {
     const fDom = document.getElementById('fDomain');
     if (fDom) fDom.innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => '<option value="' + d + '">' + d + '</option>').join('');
     if (typeof applyFilters === 'function') applyFilters();
+    if (btn) { btn.innerHTML = '✅ רוענן!'; btn.style.borderColor = '#10b981'; btn.style.color = '#6ee7b7'; setTimeout(() => { btn.innerHTML = origHtml; btn.style.borderColor = ''; btn.style.color = ''; btn.disabled = false; }, 1600); }
     if (window.notifySystem) window.notifySystem('success', '🔄 לוח המשימות רוענן בזמן אמת!');
   } catch {}
 };
@@ -2773,3 +2776,13 @@ window.skipAndCancelTask = async function(taskId) {
     window.startAutonomousLoop();
   } catch {}
 };
+
+
+// --- [SYS-173] Global Interactive Control Feedback Standard (Every Action Control Gives Immediate Feedback) ---
+document.addEventListener('click', (e) => {
+  const btn = e.target?.closest('button');
+  if (!btn || btn.disabled || btn.dataset.noAutoFeedback) return;
+  btn.style.transition = 'transform 0.08s ease, box-shadow 0.15s ease';
+  btn.style.transform = 'scale(0.96)';
+  setTimeout(() => { btn.style.transform = ''; }, 110);
+}, true);
