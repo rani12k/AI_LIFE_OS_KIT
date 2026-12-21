@@ -7,9 +7,9 @@ const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json'
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 function getSysCtx(task = '') {
-  if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
-    return "ענה בפסקה טבעית, ברורה וקריאה בעברית מלאה (תרגם מידות ומונחים לעברית, ללא מילים באנגלית וללא פלט גולמי). אל תשאל שאלות הבהרה ואל תכתוב הקדמות.\n\nסיים תמיד את תשובתך בבדיוק 3 הצעות המשך קצרות ורלוונטיות להקשר בעברית תחת הכותרת המדויקת:\n### 💡 הצעות המשך\n* <הצעה 1>\n* <הצעה 2>\n* <הצעה 3>";
-  }
+    if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
+      return "ענה בעברית טבעית, קצרה, מדויקת וישירה (השתמש בספרות רגילות לתאריכים ומספרים). אל תכתוב הקדמות, אל תאריך שלא לצורך, ואל תוסיף רשימות של הצעות המשך.";
+    }
   return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md') + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>";
 }
 
@@ -327,7 +327,7 @@ http.createServer((req, res) => {
       try {
         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
         let providers = store.readJson('PROVIDERS.json', []);
-          if (p.localOnlyMode) { providers = providers.filter(x => (x.name || '').toLowerCase().includes('ollama') || x.adapter === 'local-ollama'); }
+          if (p.localOnlyMode) { providers = providers.filter(x => (x.name || '').toLowerCase().includes('ollama') || x.adapter === 'local-ollama'); if (!providers.length) return jRes(200, { success: true, tool: 'Ollama Local', result: '🛡️ מצב מקומי פעיל: הגישה לענן חסומה. ודא שהתקנת מודל מקומי ב-Ollama כדי לקבל תשובות אופליין.' }); }
         router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
           const ms = Date.now() - t0;
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
