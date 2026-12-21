@@ -2389,3 +2389,90 @@ setTimeout(() => {
     if (typeof refreshChatModes === 'function') refreshChatModes();
   }
 }, 900);
+
+
+// --- Autonomous Self-Healing Dev Loop with Human Approval Gate ---
+window._autoPilotRunning = false;
+
+window.startAutonomousLoop = async function() {
+  const out = document.getElementById('dockedOutBox');
+  const startBtn = document.getElementById('btnStartAutoPilot');
+  if (window._autoPilotRunning) {
+    window._autoPilotRunning = false;
+    if (startBtn) startBtn.textContent = '🤖 הפעל טייס אוטונומי';
+    if (out) out.textContent += '\n🛑 הטייס נעצר על ידי המשתמש.';
+    return;
+  }
+
+  window._autoPilotRunning = true;
+  if (startBtn) startBtn.textContent = '⏹️ עצור טייס רץ...';
+  if (out) out.textContent = '🚀 מתחיל לולאת פיתוח ובדיקה אוטונומית...';
+
+  while (window._autoPilotRunning) {
+    // 1. Fetch open tasks from TASKS_DB
+    let tasks = [];
+    try { tasks = await (await fetch('/api/tasks')).json(); } catch {}
+    const nextTask = (Array.isArray(tasks) ? tasks : []).find(t => t.status !== 'הושלם' && t.status !== 'completed');
+
+    if (!nextTask) {
+      if (out) out.textContent += '\n✅ כל המשימות הושלמו! המערכת ממתינה להנחיות חדשות.';
+      break;
+    }
+
+    // 2. Check if task requires human approval before execution
+    if (nextTask.requiresApproval || /delete|secret|key|מחק|מפתח|אישור/i.test(nextTask.title || '')) {
+      if (out) {
+        out.innerHTML += '\n<div style="margin-top:8px;padding:8px;background:#451a03;border:1px solid #f59e0b;border-radius:8px;color:#fde68a;">' +
+          '⚠️ <b>נדרש אישור שלך:</b> ' + (nextTask.title || '') +
+          '<div style="margin-top:6px;"><button type="button" onclick="window.approveAndResumeTask(\'' + nextTask.id + '\')" style="background:#10b981;color:#022c22;border:none;border-radius:6px;padding:4px 12px;font-weight:bold;cursor:pointer;">✅ אשר והמשך</button></div></div>';
+      }
+      break;
+    }
+
+    if (out) out.textContent += '\n⚙️ מבצע: ' + (nextTask.title || nextTask.id) + '...';
+
+    // 3. Execute task autonomously via /api/dev-task
+    try {
+      const execRes = await (await fetch('/api/dev-task', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: nextTask.prompt || nextTask.title, roleId: 'ROLE-DEV' })
+      })).json();
+
+      if (!execRes.success) {
+        if (out) out.textContent += '\n❌ נעצר עקב שגיאה וממתין לאישורך: ' + (execRes.error || '');
+        break;
+      }
+
+      // 4. Self-Verify syntax & commit
+      const ver = await window.runGuidedCmd('node -c ENGINE/server.js && node -c ENGINE/dashboard.js && git add . && git commit -m "AutoPilot: ' + String(nextTask.id || 'task').replace(/"/g, '') + '"', null);
+      if (!ver?.ok) {
+        if (out) out.textContent += '\n⚠️ בדיקת תקינות נכשלה — עוצר לבדיקתך.';
+        break;
+      }
+
+      if (out) out.textContent += '\n✔ אומת ונשמר: ' + (execRes.summary || nextTask.title);
+      if (typeof loadTasks === 'function') loadTasks();
+      await new Promise(r => setTimeout(r, 1200));
+    } catch (e) {
+      if (out) out.textContent += '\n❌ שגיאת ריצה: ' + e.message;
+      break;
+    }
+  }
+
+  window._autoPilotRunning = false;
+  if (startBtn) startBtn.textContent = '🤖 הפעל טייס אוטונומי';
+};
+
+setTimeout(() => {
+  const sysBody = document.getElementById('sideTabSysBody');
+  if (sysBody && !document.getElementById('btnStartAutoPilot')) {
+    const btn = document.createElement('button');
+    btn.id = 'btnStartAutoPilot';
+    btn.type = 'button';
+    btn.className = 'btn btn-success';
+    btn.style.cssText = 'width:100%;padding:8px 12px;font-size:0.85rem;font-weight:bold;margin:0;';
+    btn.textContent = '🤖 הפעל טייס אוטונומי';
+    btn.onclick = window.startAutonomousLoop;
+    sysBody.insertBefore(btn, sysBody.firstChild);
+  }
+}, 3000);
