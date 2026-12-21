@@ -159,53 +159,90 @@ async function testProvider(id, btn) { const badge = document.getElementById('ba
 async function testAllProviders(btn) { if (btn) { btn.innerText = '⏳ בודק...'; btn.disabled = true; } await Promise.all([...document.querySelectorAll('.btn-test-single')].map(b => testProvider(b.dataset.id, b))); if (btn) { btn.innerText = '🔍 בדוק הכל במקביל'; btn.disabled = false; } }
 
 function renderProviderRow(t, priIdx, totalLen, allowReorder) {
-  const isOff = t.status && t.status.includes('מושבת'), url = getToolUrl(t);
-  const nameHtml = url ? `<a href="${url}" target="_blank" style="color:#60a5fa;text-decoration:none;border-bottom:1px dashed #60a5fa;">${t.name} ↗</a>` : t.name;
-  const dragAttrs = allowReorder ? `draggable="true" ondragstart="dragIdx=${priIdx};this.style.opacity='0.4'" ondragend="this.style.opacity='1'" ondragover="event.preventDefault()" ondrop="if(dragIdx>=0&&dragIdx!==${priIdx}){apiPost('/api/providers/reorder',{from:dragIdx,to:${priIdx}}).then(loadProviders);}"` : '';
-  const moveBtns = allowReorder ? `<button onclick="moveProvider(${priIdx},'up')" ${priIdx===0?'disabled':''} title="העלה עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:2px;">⬆️</button><button onclick="moveProvider(${priIdx},'down')" ${priIdx===totalLen-1?'disabled':''} title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>` : '';
-  return `<tr ${dragAttrs} style="border-bottom:1px solid #334155;cursor:${allowReorder?'grab':'default'};opacity:${isOff ? '0.55' : '1'};">` +
-    `<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">${allowReorder?'⋮⋮ ':''}#${priIdx+1} <span style="color:#64748b;font-size:0.75rem;">(${t.id})</span></td>` +
-    `<td style="font-weight:bold;">${nameHtml}</td>` +
-    `<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">${t.category}</span></td>` +
-    `<td style="color:#cbd5e1;white-space:normal;min-width:180px;">${t.role}</td>` +
-    `<td style="color:#10b981;font-weight:bold;white-space:nowrap;">${t.cost}</td>` +
-    `<td style="white-space:nowrap;"><span style="color:${isOff ? '#f59e0b' : '#10b981'};">${t.status}</span> <span id="badge-${t.id}" style="font-size:0.78rem;color:#94a3b8;"></span></td>` +
-    `<td style="white-space:nowrap;">${moveBtns}` +
-    `<button class="btn-test-single" data-id="${t.id}" onclick="testProvider('${t.id}',this)" title="בדוק חיבור" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">🔍</button>` +
-    `<button onclick="toggleProvider('${t.id}')" title="${isOff ? 'הפעל כלי' : 'השבת כלי'}" style="background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">${isOff ? '▶️' : '⏸️'}</button>` +
-    `<button onclick="disconnectProvider('${t.id}','${t.name.replace(/'/g,"")}')" title="נתק והסר כלי" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid #ef4444;border-radius:4px;padding:3px 7px;cursor:pointer;">🗑️</button></td></tr>`;
+  const isCore = t.adapter === 'node-core' || t.id === 'TOOL-10' || (t.name || '').toLowerCase().includes('local node.js');
+  const isOff = !isCore && isToolEffectivelyDisabled(t);
+  const url = getToolUrl(t);
+  const nameHtml = url ? '<a href="' + url + '" target="_blank" style="color:#60a5fa;text-decoration:none;border-bottom:1px dashed #60a5fa;">' + t.name + ' ↗</a>' : t.name;
+  const canDrag = allowReorder && !isCore;
+  const dragAttrs = canDrag
+    ? 'draggable="true" ondragstart="dragIdx=' + priIdx + ';this.style.opacity=\'0.35\';" ondragend="this.style.opacity=\'1\';document.querySelectorAll(\'#providersBody tr\').forEach(r=>r.style.borderTop=\'\');" ondragover="event.preventDefault();if(dragIdx!== ' + priIdx + ')this.style.borderTop=\'3px solid #38bdf8\';" ondragleave="this.style.borderTop=\'\';" ondrop="event.preventDefault();this.style.borderTop=\'\';if(dragIdx>=0&&dragIdx!== ' + priIdx + '){const tb=this.parentNode;const rows=[...tb.children];const src=rows.find(r=>r.dataset.pri==dragIdx);if(src)tb.insertBefore(src,this);apiPost(\'/api/providers/reorder\',{from:dragIdx,to:' + priIdx + '}).then(loadProviders);}"'
+    : '';
+  const moveBtns = isCore
+    ? '<span style="background:rgba(59,130,246,0.2);color:#93c5fd;padding:2px 7px;border-radius:6px;font-size:0.74rem;margin-left:6px;">📌 ליבה</span>'
+    : (allowReorder
+      ? '<button onclick="moveProvider(' + priIdx + ',\'up\')" ' + (priIdx <= 1 ? 'disabled' : '') + ' title="העלה עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:2px;">⬆️</button>' +
+        '<button onclick="moveProvider(' + priIdx + ',\'down\')" ' + (priIdx >= totalLen - 1 ? 'disabled' : '') + ' title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>'
+      : '');
+  const idxBadge = isCore ? '📌 #1' : ((canDrag ? '⋮⋮ ' : '') + '#' + (priIdx + 1));
+  return '<tr data-pri="' + priIdx + '" ' + dragAttrs + ' style="border-bottom:1px solid #334155;transition:background 0.15s;cursor:' + (canDrag ? 'grab' : 'default') + ';opacity:' + (isOff ? '0.55' : '1') + ';' + (isCore ? 'background:rgba(30,58,138,0.22);' : '') + '">' +
+    '<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">' + idxBadge + ' <span style="color:#64748b;font-size:0.75rem;">(' + t.id + ')</span></td>' +
+    '<td style="font-weight:bold;">' + nameHtml + '</td>' +
+    '<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">' + t.category + '</span></td>' +
+    '<td style="color:#cbd5e1;white-space:normal;min-width:180px;">' + t.role + '</td>' +
+    '<td style="color:#10b981;font-weight:bold;white-space:nowrap;">' + t.cost + '</td>' +
+    '<td style="white-space:nowrap;"><span style="color:' + (isOff ? '#f59e0b' : '#10b981') + ';">' + t.status + '</span> <span id="badge-' + t.id + '" style="font-size:0.78rem;color:#94a3b8;"></span></td>' +
+    '<td style="white-space:nowrap;">' + moveBtns +
+    '<button class="btn-test-single" data-id="' + t.id + '" onclick="testProvider(\'' + t.id + '\',this)" title="בדוק חיבור" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">🔍</button>' +
+    (isCore ? '' : '<button onclick="toggleProvider(\'' + t.id + '\')" title="' + (isOff ? 'הפעל כלי' : 'השבת כלי') + '" style="background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">' + (isOff ? '▶️' : '⏸️') + '</button>' +
+    '<button onclick="disconnectProvider(\'' + t.id + '\',\'' + t.name.replace(/'/g, '') + '\')" title="נתק והסר כלי" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid #ef4444;border-radius:4px;padding:3px 7px;cursor:pointer;">🗑️</button>') +
+    '</td></tr>';
 }
 
-function isToolEffectivelyDisabled(t) {
-  if (t.status && (t.status.includes('מושבת') || t.status.includes('מושהה'))) return true;
-  if (localStorage.getItem('lifeos_privacy_routing') === 'local') {
-    const nm = (t.name || '').toLowerCase();
-    const isLocal = nm.includes('ollama') || nm.includes('local node') || nm.includes('vs code');
-    if (!isLocal) return true;
-  }
-  return false;
-}
 async function loadProviders() {
   try {
     const raw = await (await fetch('/api/providers')).json();
-    const byPriority = [...raw].sort((a, b) => (a.status?.includes('מושבת') ? 1 : 0) - (b.status?.includes('מושבת') ? 1 : 0) || (a.priority || 99) - (b.priority || 99));
+    const isCoreFn = t => t.adapter === 'node-core' || t.id === 'TOOL-10' || (t.name || '').toLowerCase().includes('local node.js');
+    const coreTool = raw.find(isCoreFn);
+    const others = raw.filter(t => !isCoreFn(t)).sort((a, b) => (isToolEffectivelyDisabled(a) ? 1 : 0) - (isToolEffectivelyDisabled(b) ? 1 : 0) || (a.priority || 99) - (b.priority || 99));
+    const byPriority = coreTool ? [coreTool, ...others] : others;
     const priMap = new Map(byPriority.map((item, idx) => [item.id, idx]));
-    const mode = document.getElementById('provViewMode')?.value || 'group', stFilter = document.getElementById('provFilterStatus')?.value || 'all', q = (document.getElementById('provSearch')?.value || '').toLowerCase();
-    const filtered = byPriority.filter(t => { const isOff = isToolEffectivelyDisabled(t); if (stFilter === 'active' && isOff) return false; if (stFilter === 'disabled' && !isOff) return false; if (q && !t.name.toLowerCase().includes(q) && !(t.role || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false; return true; });
+
+    const mode = document.getElementById('provViewMode')?.value || 'group';
+    const stFilter = document.getElementById('provFilterStatus')?.value || 'all';
+    const q = (document.getElementById('provSearch')?.value || '').toLowerCase();
+
+    const filteredOthers = others.filter(t => {
+      const isOff = isToolEffectivelyDisabled(t);
+      if (stFilter === 'active' && isOff) return false;
+      if (stFilter === 'disabled' && !isOff) return false;
+      if (q && !t.name.toLowerCase().includes(q) && !(t.role || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+
     const tbody = document.getElementById('providersBody');
+    const coreRowHtml = coreTool ? renderProviderRow(coreTool, 0, byPriority.length, false) : '';
+
     if (mode === 'group') {
-      const groups = {}; filtered.forEach(t => { const cat = t.category || 'אחר'; (groups[cat] = groups[cat] || []).push(t); });
-      tbody.innerHTML = Object.entries(groups).map(([cat, items]) => `<tr style="background:rgba(30,41,59,0.9);"><td colspan="7" style="padding:7px 10px;font-weight:bold;color:#93c5fd;font-size:0.86rem;">${cat} (${items.length})</td></tr>` + items.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, false)).join('')).join('');
+      const groups = {};
+      filteredOthers.forEach(t => { const cat = t.category || 'אחר'; (groups[cat] = groups[cat] || []).push(t); });
+      tbody.innerHTML = coreRowHtml + Object.entries(groups).map(([cat, items]) =>
+        '<tr style="background:rgba(30,41,59,0.9);"><td colspan="7" style="padding:7px 10px;font-weight:bold;color:#93c5fd;font-size:0.86rem;">' + cat + ' (' + items.length + ')</td></tr>' +
+        items.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, false)).join('')
+      ).join('');
     } else {
-      const list = mode === 'name' ? [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'he')) : filtered;
-      tbody.innerHTML = list.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, mode === 'priority')).join('');
+      const list = mode === 'name' ? [...filteredOthers].sort((a, b) => a.name.localeCompare(b.name, 'he')) : filteredOthers;
+      tbody.innerHTML = coreRowHtml + list.map(t => renderProviderRow(t, priMap.get(t.id), byPriority.length, mode === 'priority')).join('');
     }
+    if (typeof window.applyPrivacyTableState === 'function') window.applyPrivacyTableState();
   } catch {}
 }
 
-async function checkKey() { try { const d = await (await fetch('/api/key')).json(); if (d.hasKey) { document.getElementById('wizard').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); setTimeout(() => document.getElementById('taskInput')?.focus(), 50); document.getElementById('connStatus').innerText = "🟢 מחובר"; } else { showWizard(false); document.getElementById('connStatus').innerText = "🔴 לא מחובר"; } } catch { document.getElementById('connStatus').innerText = "⚠️ שגיאה - לחץ על 'הגדרות חיבור'"; showWizard(false); } }
+async function checkKey() {
+  try {
+    const d = await (await fetch('/api/key')).json();
+    if (d.hasKey) {
+      document.getElementById('wizard').classList.add('hidden');
+      document.getElementById('main').classList.remove('hidden');
+      setTimeout(() => document.getElementById('taskInput')?.focus(), 50);
+      document.getElementById('connStatus').innerText = '🟢 מחובר';
+    } else {
+      document.getElementById('connStatus').innerText = '🔴 לא מחובר';
+    }
+  } catch {
+    document.getElementById('connStatus').innerText = '⚠️ שגיאה';
+  }
+}
 loadRuns(); document.getElementById('taskInput')?.focus(); loadProviders(); checkKey();
-
 
 function renderRichMarkdown(text) {
   if (!text) return '';

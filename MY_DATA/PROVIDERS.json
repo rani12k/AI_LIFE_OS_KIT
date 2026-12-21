@@ -1,63 +1,15 @@
 [
   {
-    "id": "TOOL-01",
-    "name": "🧠 Groq",
-    "category": "🧠 מנועי AI פעילים (API / Local)",
-    "role": "מענה מיידי ברקע (0 ₪)",
+    "id": "TOOL-08",
+    "name": "GitHub + Cloud CI/CD",
+    "category": "🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית",
+    "role": "גיבוי קוד, שיתוף לחברים וסביבות DEV/PROD",
     "cost": "0.00 ₪",
     "status": "🟢 מחובר",
-    "adapter": "groq-api",
+    "adapter": "api-adapter",
     "connectionMethod": "API",
     "connectedAt": "2026-12-20",
     "priority": 1
-  },
-  {
-    "id": "TOOL-02",
-    "name": "Google AI (Gemini 3.5 Flash-Lite)",
-    "category": "🧠 מנועי AI פעילים (API / Local)",
-    "role": "משימות שוטפות, סיכומים וניהול טבלאות",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "gemini-api",
-    "connectionMethod": "API",
-    "connectedAt": "2026-12-20",
-    "priority": 2
-  },
-  {
-    "id": "TOOL-03",
-    "name": "OpenAI / ChatGPT API",
-    "category": "🧠 מנועי AI פעילים (API / Local)",
-    "role": "סיעור מוחות מקביל וניתוח GPT-4o",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "openai-api",
-    "connectionMethod": "API",
-    "connectedAt": "2026-12-20",
-    "priority": 3
-  },
-  {
-    "id": "TOOL-04",
-    "name": "Ollama Local (100% מקומי)",
-    "category": "🧠 מנועי AI פעילים (API / Local)",
-    "role": "הרצת מודלים מקומיים בדפדפן ובשרת",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "ollama-local",
-    "connectionMethod": "Local",
-    "connectedAt": "2026-12-20",
-    "priority": 4
-  },
-  {
-    "id": "TOOL-05",
-    "name": "Google Drive / Gmail (אפס-ידע מקומי)",
-    "category": "📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)",
-    "role": "שמירת MY_DATA, משימות, יומנים וגיבוי ענן",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "local-drive",
-    "connectionMethod": "OAuth",
-    "connectedAt": "2026-12-20",
-    "priority": 5
   },
   {
     "id": "TOOL-06",
@@ -69,7 +21,7 @@
     "adapter": "custom",
     "connectionMethod": "API",
     "connectedAt": "2026-12-20",
-    "priority": 6
+    "priority": 2
   },
   {
     "id": "TOOL-07",
@@ -81,19 +33,31 @@
     "adapter": "web-agent",
     "connectionMethod": "Web",
     "connectedAt": "2026-12-20",
-    "priority": 7
+    "priority": 3
   },
   {
-    "id": "TOOL-08",
-    "name": "GitHub + Cloud CI/CD",
-    "category": "🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית",
-    "role": "גיבוי קוד, שיתוף לחברים וסביבות DEV/PROD",
+    "id": "TOOL-05",
+    "name": "Google Drive / Gmail (אפס-ידע מקומי)",
+    "category": "📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)",
+    "role": "שמירת MY_DATA, משימות, יומנים וגיבוי ענן",
     "cost": "0.00 ₪",
     "status": "🟢 מחובר",
-    "adapter": "api-adapter",
-    "connectionMethod": "API",
+    "adapter": "local-drive",
+    "connectionMethod": "OAuth",
     "connectedAt": "2026-12-20",
-    "priority": 8
+    "priority": 4
+  },
+  {
+    "id": "TOOL-04",
+    "name": "Ollama Local (100% מקומי)",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
+    "role": "הרצת מודלים מקומיים בדפדפן ובשרת",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "ollama-local",
+    "connectionMethod": "Local",
+    "connectedAt": "2026-12-20",
+    "priority": 5
   },
   {
     "id": "TOOL-09",
@@ -105,7 +69,7 @@
     "adapter": "local-ide",
     "connectionMethod": "System",
     "connectedAt": "2026-12-20",
-    "priority": 9
+    "priority": 6
   },
   {
     "id": "TOOL-10",
@@ -116,6 +80,42 @@
     "status": "🟢 פעיל",
     "adapter": "node-core",
     "connectionMethod": "System",
+    "connectedAt": "2026-12-20",
+    "priority": 7
+  },
+  {
+    "id": "TOOL-03",
+    "name": "OpenAI / ChatGPT API",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
+    "role": "סיעור מוחות מקביל וניתוח GPT-4o",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "openai-api",
+    "connectionMethod": "API",
+    "connectedAt": "2026-12-20",
+    "priority": 8
+  },
+  {
+    "id": "TOOL-02",
+    "name": "Google AI (Gemini 3.5 Flash-Lite)",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
+    "role": "משימות שוטפות, סיכומים וניהול טבלאות",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "gemini-api",
+    "connectionMethod": "API",
+    "connectedAt": "2026-12-20",
+    "priority": 9
+  },
+  {
+    "id": "TOOL-01",
+    "name": "🧠 Groq",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
+    "role": "מענה מיידי ברקע (0 ₪)",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "groq-api",
+    "connectionMethod": "API",
     "connectedAt": "2026-12-20",
     "priority": 10
   }
