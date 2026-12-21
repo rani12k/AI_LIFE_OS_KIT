@@ -32,6 +32,18 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 http.createServer((req, res) => {
 
   const cleanUrl = (req.url || '').split('?')[0];
+  
+  if (req.method === 'POST' && cleanUrl === '/api/ollama/install') {
+    res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+    res.end(JSON.stringify({ ok: true, msg: 'Installing Ollama & pulling local model in background' }));
+    const cmd = 'if (!(Get-Command ollama -ErrorAction SilentlyContinue)) { winget install -e --id Ollama.Ollama --silent --accept-package-agreements --accept-source-agreements }; Start-Sleep -Seconds 3; ollama pull gemma2:2b';
+    require('child_process').spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', cmd], {
+      detached: true,
+      stdio: 'ignore'
+    }).unref();
+    return;
+  }
+
   if (req.method === 'POST' && cleanUrl === '/api/restart') {
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify({ok:true}));

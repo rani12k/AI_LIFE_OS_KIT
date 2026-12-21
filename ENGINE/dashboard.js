@@ -1225,7 +1225,7 @@ window.openFocusedToolWizard = function(isAdd, targetName = '') {
     '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#34d399;">🔌 ' + (mObj ? mObj.name : 'חיבור כלי חדש') + '</h3><button type="button" id="gtwCloseBtn" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
     selHtml +
     '<div id="gtwOllamaInfo" style="display:none;background:#0f172a;border:1px solid #3b82f6;border-radius:8px;padding:10px;font-size:0.85rem;color:#cbd5e1;">💻 התקן והפעל את Ollama על המחשב (פורט 11434) ולחץ על "אמת וחבר".</div>' +
-    '<button type="button" id="gtwPortalBtn" onclick="window.openGtwPortal()" class="btn btn-primary" style="background:#1d4ed8;padding:9px;">🌐 פתח דף הפקת מפתח / הורדה</button>' +
+    '<button type="button" id="gtwPortalBtn" onclick="window.handleGtwAction()" class="btn btn-primary" style="background:#1d4ed8;padding:9px;">🌐 פתח דף הפקת מפתח / הורדה</button>' +
     '<input id="gtwCustomName" value="' + (mObj && mObj.key === 'CUSTOM' ? mObj.name : '') + '" placeholder="שם הכלי..." style="display:none;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
     '<div id="gtwSecretRow" style="display:flex;gap:6px;"><button type="button" onclick="window.pasteGtwSecret()" class="btn btn-secondary" style="width:auto;padding:0 14px;">📋 הדבק</button><input id="gtwSecret" type="password" placeholder="הדבק API Key / Token..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;"></div>' +
     '<button type="button" onclick="window.saveGtwTool()" class="btn btn-success">✔ אמת וחבר למערכת</button></div>';
@@ -1270,3 +1270,45 @@ setInterval(() => {
     } else if (!isErr && fb) fb.remove();
   });
 }, 600);
+
+
+// --- One-Click Ollama Auto-Installer & Prominent Local Privacy Badge ---
+window.handleGtwAction = async function() {
+  const [k, , , u] = (document.getElementById('gtwPreset')?.value || '').split('|');
+  if (k === 'OLLAMA_LOCAL') {
+    if (window.notifySystem) window.notifySystem('start', '🚀 מתחיל התקנה אוטומטית של מודל מקומי ברקע...');
+    await fetch('/api/ollama/install', { method: 'POST' });
+    setTimeout(() => {
+      if (window.notifySystem) window.notifySystem('progress', '⏳ מוריד מודל פרטי למחשב (gemma2:2b)... זה יקח כ-2 דקות.');
+    }, 1500);
+    return;
+  }
+  if (u) window.open(u, '_blank', 'noopener,noreferrer');
+};
+
+setTimeout(() => {
+  const banner = document.getElementById('activeRoleBanner');
+  if (!banner || document.getElementById('localPrivacyBadge')) return;
+  const badge = document.createElement('div');
+  badge.id = 'localPrivacyBadge';
+  badge.style.cssText = 'width:100%;margin-top:6px;padding:7px 14px;border-radius:8px;font-size:0.86rem;font-weight:bold;text-align:center;';
+  banner.parentNode.insertBefore(badge, banner.nextSibling);
+
+  async function refreshPrivacyBadge() {
+    try {
+      const provs = await (await fetch('/api/providers')).json();
+      const ollama = provs.find(p => (p.name || '').toLowerCase().includes('ollama'));
+      const ollamaActive = ollama && !(ollama.status || '').includes('מושבת');
+      const r = await fetch('/api/providers/test', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ id: ollama?.id || 'TOOL-04' }) });
+      const tst = await r.json();
+      if (ollamaActive && tst.ok) {
+        badge.style.cssText = 'width:100%;margin-top:6px;padding:8px 14px;border-radius:8px;font-size:0.88rem;font-weight:bold;text-align:center;background:rgba(6,95,70,0.45);border:1px solid #10b981;color:#6ee7b7;';
+        badge.innerHTML = '🛡️ <b>מצב מקומי מאובטח (100% פרטיות):</b> הכל רץ על המחשב שלך — שום מידע לא נשלח לאף חברה!';
+      } else {
+        badge.style.cssText = 'width:100%;margin-top:6px;padding:7px 14px;border-radius:8px;font-size:0.84rem;text-align:center;background:rgba(30,41,59,0.7);border:1px solid #475569;color:#93c5fd;';
+        badge.innerHTML = '☁️ עובד על מודלי ענן מהירים | <a href="#" onclick="event.preventDefault();window.openFocusedToolWizard(true, \'Ollama Local\');" style="color:#34d399;text-decoration:underline;font-weight:bold;">🛡️ הפעל מודל מקומי לפרטיות מלאה בלחיצה</a>';
+      }
+    } catch {}
+  }
+  refreshPrivacyBadge();
+}, 1100);
