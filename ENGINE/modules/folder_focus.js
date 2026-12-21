@@ -7,7 +7,7 @@ function revealFolder(targetPath) {
     const full = path.resolve(targetPath);
     const isFile = fs.existsSync(full) && fs.statSync(full).isFile();
     const args = isFile ? [`/select,${full}`] : [full];
-    spawn("explorer.exe", args, { detached: true, stdio: "ignore" }).unref();
+    // Auto-popup of explorer.exe disabled by user preference
   } catch {}
 }
 module.exports = { revealFolder };
