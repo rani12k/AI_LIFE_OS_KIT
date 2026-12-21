@@ -185,7 +185,11 @@ async function runTask() {
   chatHistory.push({ role: 'user', text: prompt });
   const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
   try {
-    const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt, attachments: (window.chatAttachments || []).filter(a => a.dataUrl), localOnlyMode: localStorage.getItem('lifeos_privacy_routing') === 'local' })).json();
+    const t0 = performance.now(), runPayload = { prompt: fullPrompt, attachments: (window.chatAttachments || []).filter(a => a.dataUrl), localOnlyMode: localStorage.getItem('lifeos_privacy_routing') === 'local' };
+    let d = await (await apiPost('/api/run', runPayload)).json();
+    if (d.result && /אין באפשרותי|אינו זמין במצב מקומי|מצב מקומי אינו תומך|מידע מעודכן|חיבור רשת/.test(d.result) && localStorage.getItem('lifeos_privacy_routing') === 'local') {
+      d.result += '\n\n<div style="margin-top:10px;padding:8px 12px;background:rgba(239,68,68,0.15);border:1px solid #ef4444;border-radius:8px;display:flex;justify-content:space-between;align-items:center;"><span style="color:#fca5a5;font-size:0.85rem;">🔒 השאלה דורשת גישה חיצונית אך אתה במצב מקומי מלא.</span><button onclick="localStorage.setItem(\'lifeos_privacy_routing\', \'hybrid\'); location.reload();" class="btn btn-primary" style="padding:4px 10px;font-size:0.8rem;width:auto;margin:0;">⚡ עבור למצב היברידי והרץ שוב</button></div>';
+    }
     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
     const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const rawClean = ensureFollowUps(baseText); const cleanOut = rawClean;
     document.getElementById('taskStatus').innerText = cleanOut;
