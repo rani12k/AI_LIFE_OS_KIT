@@ -1285,7 +1285,14 @@ window.initUnifiedWorkspace = async function() {
         if (!res.ok || !d.success) throw new Error(d.error || d.result || 'שגיאת שרת לא ידועה');
         const elapsed = ((Date.now() - tStartRole) / 1000).toFixed(2);
         const headerMeta = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + elapsed + 's | 💰 0.00 ₪\n\n';
-        window.appendRoleMsg(rId, 'assistant', headerMeta + (d.result || ('✅ ' + (d.summary || 'בוצע בהצלחה'))));
+        const rawAns = String(d.result || ('✅ ' + (d.summary || 'בוצע בהצלחה')));
+        const oT = ['<', 'FOLLOWUPS', '>'].join(''), cT = ['</', 'FOLLOWUPS', '>'].join('');
+        const mFu = rawAns.match(new RegExp(oT + '([\\s\\S]*?)' + cT, 'i'));
+        const cleanBody = rawAns.replace(new RegExp(oT + '[\\s\\S]*?' + cT, 'gi'), '').trim();
+        const fuList = mFu ? mFu[1].split('\n').map(x => x.replace(/^[\s*•\-\d.]+/, '').replace(/\*\*/g, '').trim()).filter(Boolean) : [];
+        const showFu = document.getElementById('followUpMode')?.value === 'show' && fuList.length > 0;
+        const fuBoxHtml = showFu ? ('\n\n💡 הצעות המשך:\n' + fuList.map(x => '• ' + x).join('\n')) : '';
+        window.appendRoleMsg(rId, 'assistant', headerMeta + cleanBody + fuBoxHtml);
       } catch (e) { clearInterval(roleIv); liveTimerDiv.remove(); window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message); }
       return;
     }
