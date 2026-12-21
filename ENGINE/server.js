@@ -553,7 +553,7 @@ http.createServer((req, res) => {
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(200, {success:false, run:runEntry, tool:'Router-Fallback', error:err, result:"❌ " + err}); }
           else { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
         });
-      } catch (e) { jRes(400, {success:false, error:e.message}); }
+      } catch (e) { const { runEntry } = saveResponse('(שגיאת קלט/מערכת)', 'Server-Guard', 0, 0, '❌ ' + e.message); jRes(200, {success:false, run:runEntry, tool:'Server-Guard', error:e.message, result:'❌ ' + e.message}); }
     }); return;
   }
   res.writeHead(404); res.end('Not Found');
