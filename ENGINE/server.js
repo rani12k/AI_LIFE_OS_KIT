@@ -545,7 +545,7 @@ http.createServer((req, res) => {
           }
         router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + (pMode === 'hybrid' ? '\n[הנחיית מידור היברידי: ענה על השאלה הכללית בלבד ללא חשיפת מידע אישי]' : getRelevantContexts(task, [], 'chat'))), providers }, (r, err) => {
           const ms = Date.now() - t0;
-          if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
+          if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(200, {success:false, run:runEntry, tool:'Router-Fallback', error:err, result:"❌ " + err}); }
           else { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
         });
       } catch (e) { jRes(400, {success:false, error:e.message}); }
