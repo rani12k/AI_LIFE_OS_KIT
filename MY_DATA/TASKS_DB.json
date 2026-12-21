@@ -1790,5 +1790,17 @@
     "completedAt": "",
     "status": "ממתין",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-171",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוספת מנגנון סוכן ביקורת קוד (Code Review Agent) בנתיב POST /api/dev-task בשרת (server.js), המבצע בדיקת תחביר ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]

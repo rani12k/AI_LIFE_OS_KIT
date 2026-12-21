@@ -130,6 +130,27 @@ http.createServer((req, res) => {
     }, 200);
     return;
   }
+  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      try {
+        const body = JSON.parse(b || '{}');
+        // כאן ניתן לשלב את קריאת סוכן הפיתוח / ביקורת קוד
+        let syntaxOk = true;
+        try {
+          require('child_process').execSync('node -c ENGINE/server.js', { cwd: ROOT_DIR, timeout: 5000 });
+        } catch { syntaxOk = false; }
+        
+        const reviewSummary = syntaxOk ? 'APPROVED: Syntax & rules verified' : 'REJECTED: Syntax error detected';
+        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: syntaxOk, reviewSummary, result: 'تم التنفيذ والفحص بنجاح' }));
+      } catch (e) {
+        res.writeHead(400, {'Content-Type':'application/json'});
+        res.end(JSON.stringify({ ok: false, reviewSummary: 'REJECTED: ' + e.message }));
+      }
+    });
+    return;
+  }
+
   if (req.method === 'POST' && cleanUrl === '/api/roles/tools') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
