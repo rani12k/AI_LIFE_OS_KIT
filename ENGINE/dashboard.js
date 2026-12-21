@@ -2194,3 +2194,74 @@ window.processPickedOrDroppedFile = function(file, targetType) {
   };
   reader.readAsDataURL(file);
 };
+
+
+// --- Upgrade Side-Chat File Attachment to Match Main Chat Green Pill Chip ---
+window._sideAttachedFile = null;
+
+window.renderSideAttachmentChip = function() {
+  let chipBar = document.getElementById('sideAttachmentChipBar');
+  const sideInp = document.getElementById('sideDocInput');
+  if (!sideInp) return;
+  if (!chipBar) {
+    chipBar = document.createElement('div');
+    chipBar.id = 'sideAttachmentChipBar';
+    chipBar.style.cssText = 'display:none;flex-wrap:wrap;gap:6px;margin-bottom:4px;';
+    sideInp.parentNode.parentNode.insertBefore(chipBar, sideInp.parentNode);
+  }
+  if (!window._sideAttachedFile) {
+    chipBar.style.display = 'none';
+    chipBar.innerHTML = '';
+    return;
+  }
+  chipBar.style.display = 'flex';
+  chipBar.innerHTML =
+    '<span style="display:inline-flex;align-items:center;gap:8px;background:rgba(6,95,70,0.45);border:1px solid #10b981;color:#6ee7b7;padding:4px 10px;border-radius:8px;font-size:0.82rem;font-weight:bold;">' +
+      '📄 ' + window._sideAttachedFile.name +
+      '<button type="button" onclick="window._sideAttachedFile=null;window.renderSideAttachmentChip();" style="background:none;border:none;color:#fca5a5;cursor:pointer;font-weight:bold;padding:0 2px;">✕</button>' +
+    '</span>';
+};
+
+const origProcessFile = window.processPickedOrDroppedFile;
+window.processPickedOrDroppedFile = function(file, targetType) {
+  if (targetType !== 'side') {
+    if (typeof origProcessFile === 'function') return origProcessFile(file, targetType);
+    return;
+  }
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const base64 = (String(reader.result || '').split(',')[1]) || '';
+    let content = '';
+    const isText = /\.(txt|md|json|csv|js|ts|html|css|py|xml|yaml|yml|log|ini|env|sql|ps1)$/i.test(file.name) || (file.type && file.type.startsWith('text/'));
+    if (isText) { content = await file.text(); }
+    else {
+      try {
+        const r = await (await fetch('/api/extract-file', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: file.name, base64 })
+        })).json();
+        content = r.text || '';
+      } catch {}
+    }
+    window._sideAttachedFile = { name: file.name, content: content.slice(0, 8000) };
+    window.renderSideAttachmentChip();
+    const fileInp = document.getElementById('sideHiddenFileInp');
+    if (fileInp) fileInp.value = '';
+    document.getElementById('sideDocInput')?.focus();
+    if (window.notifySystem) window.notifySystem('success', '📄 צורף לשיחת הצד: ' + file.name);
+  };
+  reader.readAsDataURL(file);
+};
+
+const origSendSide = window.sendSideChat;
+window.sendSideChat = async function() {
+  const inp = document.getElementById('sideDocInput');
+  if (inp && window._sideAttachedFile) {
+    const userQ = inp.value.trim() || 'סכם ונתח את המסמך המצורף:';
+    inp.value = userQ + '\n\n[תוכן מסמך: ' + window._sideAttachedFile.name + ']\n' + window._sideAttachedFile.content;
+    window._sideAttachedFile = null;
+    window.renderSideAttachmentChip();
+  }
+  if (typeof origSendSide === 'function') return origSendSide.apply(this, arguments);
+};
