@@ -2091,5 +2091,29 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-196",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וודא שצירוף קבצים בערוץ העזר המקביל (sideHiddenFileInp) מעביר את הקובץ הבינארי (dataUrl) במערך attachments ל-/",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "ממתין",
+    "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-197",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא שצירוף קבצים דרך ערוץ העזר המקביל מעביר את ה-dataUrl הבינארי במערך window.chatAttachments עבור /api/run ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
