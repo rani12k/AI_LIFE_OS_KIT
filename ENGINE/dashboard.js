@@ -1266,10 +1266,11 @@ window.initUnifiedWorkspace = async function() {
       taskInput.value = '';
       window.appendRoleMsg(rId, 'user', txt);
       try {
-        const res = await fetch('/api/dev-task', {
+        const roleTag = rId === 'role-pm' ? '#PM ' : (rId === 'role-arch' ? '#ARCH ' : '');
+        const res = await fetch('/api/run', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: txt, roleId: rId, history: [] })
+          body: JSON.stringify({ prompt: roleTag + txt, roleId: rId })
         });
         const d = await res.json();
         if (!res.ok || !d.success) throw new Error(d.error || d.result || 'שגיאת שרת לא ידועה');
