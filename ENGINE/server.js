@@ -389,7 +389,17 @@ http.createServer((req, res) => {
           if (p.attachedBinary && p.attachedBinary.base64) {
             const sec = store.readJson('SECRETS.json', {});
             if (sec.GEMINI_API_KEY) {
-                            const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+                                          // Dynamically discover active Flash/Pro models available for this API key
+              let modelsToTry = [];
+              try {
+                const listRes = await fetch('https://googleapis.com' + sec.GEMINI_API_KEY);
+                const listJson = await listRes.json();
+                modelsToTry = (listJson.models || [])
+                  .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini.*flash/i.test(m.name) && !/embedding|vision|audio|tts/i.test(m.name))
+                  .map(m => m.name.replace('models/', ''))
+                  .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+              } catch {}
+              if (!modelsToTry.length) modelsToTry = ['gemini-flash-latest'];
               let ans = '';
               for (const mdl of modelsToTry) {
                 const gEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + mdl + ':generateContent?key=' + sec.GEMINI_API_KEY;
