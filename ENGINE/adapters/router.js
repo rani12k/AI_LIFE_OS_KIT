@@ -272,7 +272,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
   if (/סכם|קרא|פתח את קובץ|סכם לי את הקובץ/i.test(task)) {
     const fileName = task.replace(/סכם|קרא|פתח את קובץ|סכם לי את הקובץ|הקובץ/gi, '').trim();
     if (fileName) {
-       const docContent = mcpTools.read_document_zero_knowledge(fileName);
+       const docContent = (typeof mcpTools.read_document_zero_knowledge === "function" ? mcpTools.read_document_zero_knowledge(fileName) : Promise.resolve(""));
        if (docContent) extraToolsContext += '\n\n' + docContent;
     }
   }

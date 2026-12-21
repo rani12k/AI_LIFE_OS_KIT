@@ -1,3 +1,5 @@
+process.on('uncaughtException', e => console.error('[SERVER SHIELD]', e.message));
+process.on('unhandledRejection', e => console.error('[SERVER SHIELD]', e.message));
 const { saveChatArchive, searchArchive, startRemoteTunnel } = require('./modules/archive_and_tunnel');
 const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
 const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
