@@ -2295,3 +2295,51 @@ setTimeout(() => {
   };
   window.renderSideAttachmentChip();
 }, 2800);
+
+
+// --- Wire Main Chat Attached File into Local & Hybrid Inference + Clear Chip on Send ---
+(function() {
+  window._mainAttachedFile = null;
+  document.addEventListener('change', async (e) => {
+    const inp = e.target;
+    if (!inp || inp.type !== 'file' || inp.id === 'sideHiddenFileInp') return;
+    const file = inp.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64 = (String(reader.result || '').split(',')[1]) || '';
+      const isText = /\.(txt|md|json|csv|js|ts|html|css|py|xml|yaml|yml|log|ini|env|sql|ps1)$/i.test(file.name);
+      let content = isText ? await file.text() : '';
+      if (!isText) {
+        try {
+          const r = await (await fetch('/api/extract-file', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: file.name, base64 })
+          })).json();
+          content = r.text || '';
+        } catch {}
+      }
+      window._mainAttachedFile = { name: file.name, content: content.slice(0, 8000) };
+    };
+    reader.readAsDataURL(file);
+  }, true);
+
+  const prevRunTask = window.runTask;
+  window.runTask = async function() {
+    const inp = document.getElementById('taskInput');
+    if (inp && window._mainAttachedFile) {
+      const q = inp.value.trim() || 'סכם ונתח את המסמך המצורף:';
+      const docPart = window._mainAttachedFile.content
+        ? ('\n\n[תוכן המסמך ' + window._mainAttachedFile.name + ']:\n' + window._mainAttachedFile.content)
+        : ('\n[קובץ מצורף: ' + window._mainAttachedFile.name + ']');
+      inp.value = q + docPart;
+      window._mainAttachedFile = null;
+      // Clear visual attachment pill & file input
+      document.querySelectorAll('input[type="file"]').forEach(f => { try { f.value = ''; } catch {} });
+      document.querySelectorAll('[id*="attach"], [class*="attach"]').forEach(el => {
+        if (el.textContent && el.textContent.includes('.pdf')) el.style.display = 'none';
+      });
+    }
+    if (typeof prevRunTask === 'function') return prevRunTask.apply(this, arguments);
+  };
+})();
