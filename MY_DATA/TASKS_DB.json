@@ -1743,5 +1743,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-167",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "אימות קוד ניהול מצב משתמש ומצב פיתוח בקובץ dashboard.js בהתאם להוראות חוקת הפיתוח.",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "ממתין",
+    "tool": "Dev Agent"
   }
 ]
