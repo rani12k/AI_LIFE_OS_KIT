@@ -1755,5 +1755,17 @@
     "completedAt": "",
     "status": "ממתין",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-168",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "השלמת הסתרת רכיבי הניהול באמצעות מחלקת .admin-only כאשר מצב המשתמש פעיל, והוספת תמיכה בנתיב גיבוי חיצוני לתיקי",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
