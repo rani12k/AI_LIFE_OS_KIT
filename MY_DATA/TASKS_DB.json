@@ -1779,5 +1779,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-170",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוספת תמיכה בצירוף קבצים גם בערוץ העזר המקביל על ידי הוספת משתנה הקבצים והפונקציות המקבילות ב-dashboard.js כך ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
