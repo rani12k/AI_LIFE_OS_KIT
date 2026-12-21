@@ -1195,14 +1195,83 @@ setTimeout(() => {
 
 
 
-// --- Wire Add Tool Button to Original showWizard(true) ---
+
+
+// --- Global Tool & Vault Connector Wizard (System-Wide) ---
+window.showWizard = function(isAddToolMode) {
+  let m = document.getElementById('globalToolWizard');
+  if (m) m.remove();
+  m = document.createElement('div');
+  m.id = 'globalToolWizard';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
+  m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:94vw;max-width:460px;padding:22px;color:#f8fafc;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+    '<h3 style="margin:0;color:#34d399;font-size:1.15rem;">🔌 חיבור כלי / ספק למערכת</h3>' +
+    '<button type="button" onclick="document.getElementById(\'globalToolWizard\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;flex-direction:column;gap:11px;">' +
+    '<label style="font-size:0.84rem;color:#94a3b8;">1. בחר ספק או כלי לחיבור:</label>' +
+    '<select id="gtwPreset" onchange="window.onGtwChange()" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
+    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT|api-adapter|https://openai.com">OpenAI / ChatGPT</option>' +
+    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude|api-adapter|https://anthropic.com">Anthropic / Claude</option>' +
+    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter|https://groq.com">Groq Fast AI</option>' +
+    '<option value="GEMINI_API_KEY|Google Gemini|api-adapter|https://google.com">Google Gemini</option>' +
+    '<option value="GITHUB_TOKEN|GitHub Auto-Sync|github-sync|https://github.com">GitHub Auto-Sync</option>' +
+    '<option value="HOME_ASSISTANT_TOKEN|Home Assistant|mcp-home|http://homeassistant.local">Home Assistant (בית חכם)</option>' +
+    '<option value="CUSTOM|כלי מותאם אישית (Web / MCP)|web-agent|">כלי מותאם אישית (Web / MCP)</option></select>' +
+    '<button type="button" id="gtwPortalBtn" onclick="window.openGtwPortal()" class="btn btn-primary" style="background:#1d4ed8;border:1px solid #3b82f6;padding:8px;font-size:0.88rem;">🌐 2. פתח דף הפקת מפתח / Token ישיר</button>' +
+    '<input id="gtwCustomName" placeholder="שם הכלי (למשל: Notion, Telegram)" style="display:none;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
+    '<div id="gtwSecretRow" style="display:flex;gap:6px;">' +
+    '<button type="button" onclick="window.pasteGtwSecret()" class="btn btn-secondary" style="width:auto;padding:0 12px;">📋 הדבק</button>' +
+    '<input id="gtwSecret" type="password" placeholder="3. הדבק API Key / Token..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;"></div>' +
+    '<button type="button" onclick="window.saveGtwTool()" class="btn btn-success" style="margin-top:6px;">✔ שמור וחבר למערכת</button></div></div>';
+  document.body.appendChild(m);
+};
+
+window.onGtwChange = function() {
+  const [keyName, , , url] = (document.getElementById('gtwPreset')?.value || '').split('|');
+  const customInp = document.getElementById('gtwCustomName');
+  const secRow = document.getElementById('gtwSecretRow');
+  const portalBtn = document.getElementById('gtwPortalBtn');
+  if (customInp) customInp.style.display = keyName === 'CUSTOM' ? 'block' : 'none';
+  if (secRow) secRow.style.display = keyName === 'CUSTOM' ? 'none' : 'flex';
+  if (portalBtn) portalBtn.style.display = url ? 'block' : 'none';
+};
+
+window.openGtwPortal = function() {
+  const url = (document.getElementById('gtwPreset')?.value || '').split('|')[3];
+  if (url) window.open(url, '_blank', 'noopener,noreferrer');
+};
+
+window.pasteGtwSecret = async function() {
+  try {
+    const txt = await navigator.clipboard.readText();
+    if (txt) document.getElementById('gtwSecret').value = txt.trim();
+  } catch { document.getElementById('gtwSecret')?.focus(); }
+};
+
+window.saveGtwTool = async function() {
+  const [keyName, presetName, adapter] = (document.getElementById('gtwPreset')?.value || '').split('|');
+  const providerName = keyName === 'CUSTOM'
+    ? (document.getElementById('gtwCustomName')?.value || '').trim()
+    : presetName;
+  const apiKey = (document.getElementById('gtwSecret')?.value || '').trim();
+  if (!providerName) return;
+  const endpoint = (keyName !== 'CUSTOM' && apiKey) ? '/api/key' : '/api/providers';
+  const payload = endpoint === '/api/key'
+    ? { keyName, apiKey, providerName, role: 'כלי מערכת מחובר', adapter }
+    : { name: providerName, role: 'כלי מערכת מחובר', adapter: adapter || 'web-agent', status: '🟢 מחובר' };
+  await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  document.getElementById('globalToolWizard')?.remove();
+  if (typeof loadProviders === 'function') loadProviders();
+};
+
 setTimeout(() => {
   const btn = document.querySelector('.moved-add-tool');
   if (btn) {
     btn.removeAttribute('onclick');
     btn.onclick = (ev) => {
       if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-      if (typeof showWizard === 'function') showWizard(true);
+      window.showWizard(true);
     };
   }
 }, 700);
