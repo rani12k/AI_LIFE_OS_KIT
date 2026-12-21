@@ -1959,5 +1959,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-185",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "עדכון פונקציית handleSideHiddenFile בקובץ dashboard.js כך שתשמור את הקובץ גם במערך window.chatAttachments בצור",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
