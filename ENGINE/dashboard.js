@@ -1211,12 +1211,12 @@ window.showWizard = function(isAddToolMode) {
     '<div style="display:flex;flex-direction:column;gap:11px;">' +
     '<label style="font-size:0.84rem;color:#94a3b8;">1. בחר ספק או כלי לחיבור:</label>' +
     '<select id="gtwPreset" onchange="window.onGtwChange()" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT|api-adapter|https://openai.com">OpenAI / ChatGPT</option>' +
-    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude|api-adapter|https://anthropic.com">Anthropic / Claude</option>' +
-    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter|https://groq.com">Groq Fast AI</option>' +
-    '<option value="GEMINI_API_KEY|Google Gemini|api-adapter|https://google.com">Google Gemini</option>' +
-    '<option value="GITHUB_TOKEN|GitHub Auto-Sync|github-sync|https://github.com">GitHub Auto-Sync</option>' +
-    '<option value="HOME_ASSISTANT_TOKEN|Home Assistant|mcp-home|http://homeassistant.local">Home Assistant (בית חכם)</option>' +
+    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT|api-adapter|https://platform.https://openai.com">OpenAI / ChatGPT</option>' +
+    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude|api-adapter|https://console.https://anthropic.com">Anthropic / Claude</option>' +
+    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter|https://console.https://groq.com">Groq Fast AI</option>' +
+    '<option value="GEMINI_API_KEY|Google Gemini|api-adapter|https://aistudio.https://google.com">Google Gemini</option>' +
+    '<option value="GITHUB_TOKEN|GitHub Auto-Sync|github-sync|https://github.com?scopes=repo&description=AI_LIFE_OS_KIT">GitHub Auto-Sync</option>' +
+    '<option value="HOME_ASSISTANT_TOKEN|Home Assistant|mcp-home|http://homeassistant.local:8123/profile/security">Home Assistant (בית חכם)</option>' +
     '<option value="CUSTOM|כלי מותאם אישית (Web / MCP)|web-agent|">כלי מותאם אישית (Web / MCP)</option></select>' +
     '<button type="button" id="gtwPortalBtn" onclick="window.openGtwPortal()" class="btn btn-primary" style="background:#1d4ed8;border:1px solid #3b82f6;padding:8px;font-size:0.88rem;">🌐 2. פתח דף הפקת מפתח / Token ישיר</button>' +
     '<input id="gtwCustomName" placeholder="שם הכלי (למשל: Notion, Telegram)" style="display:none;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
