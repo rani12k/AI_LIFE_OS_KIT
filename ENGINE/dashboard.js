@@ -2393,7 +2393,7 @@ window.startAutonomousLoop = async function() {
     // 1. Fetch open tasks from TASKS_DB
     let tasks = [];
     try { tasks = await (await fetch('/api/tasks')).json(); } catch {}
-    const nextTask = (Array.isArray(tasks) ? tasks : []).filter(t => t.status !== 'הושלם' && t.status !== 'completed' && String(t.id || '').startsWith('SYS-')).sort((a,b) => (parseInt(a.id.replace(/\D/g,''))||0) - (parseInt(b.id.replace(/\D/g,''))||0))[0];
+    const nextTask = (Array.isArray(tasks) ? tasks : []).filter(t => t.status !== 'הושלם' && t.status !== 'completed' && String(t.id || '').startsWith('SYS-') && (parseInt(String(t.id).replace(/\D/g, ''), 10) || 0) >= 159).sort((a,b) => (parseInt(a.id.replace(/\D/g,''))||0) - (parseInt(b.id.replace(/\D/g,''))||0))[0];
 
     if (!nextTask) {
       if (out) out.textContent += '\n✅ כל המשימות הושלמו! המערכת ממתינה להנחיות חדשות.';
@@ -2425,7 +2425,7 @@ window.startAutonomousLoop = async function() {
       }
 
       // 4. Self-Verify syntax & commit
-      const ver = await window.runGuidedCmd('node -c ENGINE/server.js && node -c ENGINE/dashboard.js && git add . && git commit -m "AutoPilot: ' + String(nextTask.id || 'task').replace(/"/g, '') + '"', null);
+      const ver = await window.runGuidedCmd('node -c ENGINE/server.js && node -c ENGINE/dashboard.js && git add . && (git diff --cached --quiet || git commit -m "AutoPilot: ' + String(nextTask.id || 'task').replace(/"/g, '') + '")', null);
       if (!ver?.ok) {
         if (out) out.textContent += '\n⚠️ בדיקת תקינות נכשלה — עוצר לבדיקתך.';
         break;
