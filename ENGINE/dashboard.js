@@ -1238,8 +1238,16 @@ window.onGtwChange = function() {
 };
 
 window.openGtwPortal = function() {
-  const url = (document.getElementById('gtwPreset')?.value || '').split('|')[3];
-  if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  const keyName = (document.getElementById('gtwPreset')?.value || '').split('|')[0];
+  const map = {
+    OPENAI_API_KEY: 'https://platform.openai.com/api-keys',
+    ANTHROPIC_API_KEY: 'https://console.anthropic.com/settings/keys',
+    GROQ_API_KEY: 'https://console.groq.com/keys',
+    GEMINI_API_KEY: 'https://aistudio.google.com/app/apikey',
+    GITHUB_TOKEN: 'https://github.com/settings/tokens/new?scopes=repo&description=AI_LIFE_OS_KIT',
+    HOME_ASSISTANT_TOKEN: 'http://homeassistant.local'
+  };
+  if (map[keyName]) window.open(map[keyName], '_blank', 'noopener,noreferrer');
 };
 
 window.pasteGtwSecret = async function() {
