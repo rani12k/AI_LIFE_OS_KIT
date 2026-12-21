@@ -124,7 +124,7 @@ function appendChatBubble(role, text, meta = '') {
   return wrap;
 }
 async function runTask() {
-  const inp = document.getElementById('taskInput'); const attDocs = (window.chatAttachments || []).filter(a => a.textContent).map(a => '\n\n--- תוכן מסמך מצורף (' + a.name + ') ---\n' + a.textContent + '\n--- סוף מסמך ---').join(''); const rawUserTxt = (inp?.value || '').trim(); const prompt = (rawUserTxt || (attDocs ? 'סכם ונתח את המסמך המצורף:' : '')) + attDocs;
+  const inp = document.getElementById('taskInput'); const atts = window.chatAttachments || []; const attDocs = atts.filter(a => a.textContent).map(a => '\n\n--- תוכן מסמך מצורף (' + a.name + ') ---\n' + a.textContent + '\n--- סוף מסמך ---').join(''); const rawUserTxt = (inp?.value || '').trim(); const prompt = (rawUserTxt || (attDocs ? 'סכם ונתח את המסמך המצורף:' : '')) + attDocs;
   if (!prompt) return;
   inp.value = ''; inp.focus();
   appendChatBubble('user', prompt, '👤 אתה');
@@ -135,7 +135,7 @@ async function runTask() {
   chatHistory.push({ role: 'user', text: prompt });
   const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
   try {
-    const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt, localOnlyMode: localStorage.getItem('lifeos_privacy_routing') === 'local' })).json();
+    const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt, attachments: (window.chatAttachments || []).filter(a => a.dataUrl), localOnlyMode: localStorage.getItem('lifeos_privacy_routing') === 'local' })).json();
     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
     const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const rawClean = ensureFollowUps(baseText); const cleanOut = rawClean;
     document.getElementById('taskStatus').innerText = cleanOut;
