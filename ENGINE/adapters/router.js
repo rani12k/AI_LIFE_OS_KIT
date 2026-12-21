@@ -161,7 +161,7 @@ function assembleRollingContext(task, sysCtx) {
   let recentMessagesStr = '';
   let summaryStr = '';
 
-  if (intent === 'product_manager') {
+  if (intent === 'product_manager' && /#pm\b|product_bible|ai\s*life\s*os|דשבורד|מערכת/i.test(task)) {
     let productBible = '';
     let openTasksStr = '';
     let systemState = '';

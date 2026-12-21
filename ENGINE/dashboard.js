@@ -129,7 +129,8 @@ async function runTask() {
   appendChatBubble('user', prompt, '👤 אתה');
   const isFollowUp = chatHistory.length > 0 && prompt.split(/\s+/).length <= 7 && /^(ו?מה|ו?מתי|ו?איפה|ו?למה|כמה|תסביר|הרחב|עוד|אותו|לגבי|ו?איך)/.test(prompt);
   const prevUser = [...chatHistory].reverse().find(m => m.role === 'user');
-  const fullPrompt = (isFollowUp && prevUser) ? ('בהמשך לשאלה: ' + prevUser.text + ' — ' + prompt) : prompt;
+  const recentCtx = (Array.isArray(chatHistory) && chatHistory.length) ? ('[הקשר שיחה קודמת:\n' + chatHistory.slice(-4).map(m => (m.role === 'user' ? 'משתמש: ' : 'עוזר: ') + String(m.text || '').slice(0, 1800)).join('\n') + ']\n\nהודעה נוכחית: ') : '';
+  const fullPrompt = recentCtx + prompt;
   chatHistory.push({ role: 'user', text: prompt });
   const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
   try {
