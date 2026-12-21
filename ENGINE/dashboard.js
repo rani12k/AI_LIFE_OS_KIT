@@ -27,7 +27,7 @@ function splitFollowUps(t){
 function setFollowUpPref(){localStorage.setItem('lifeos_followup_mode',document.getElementById('followUpMode')?.value||'hide');refreshChatModes();}
 function revealLastSuggestions(b){let x=b.parentElement.querySelector('.sug-box');if(x){x.style.display='block';b.remove();}}
 function extractDirectSummary(text, userQ = '') {
-  const clean = (text || '').split('\n').filter(l => l.trim() && !l.startsWith('|') && !l.startsWith('###') && !l.startsWith('• [') && !/^(אם תרצה|תרצה שאציג)/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
+  const clean = (text || '').split('\n').filter(l => l.trim() && !/^(אם תרצה|תרצה שאציג)/.test(l)).join('\n').trim();
   const sents = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s && !/לקבלת מידע עדכני|למידע העדכני ביותר|ניתן לעיין באתר|ניתן לפנות לאתר|אין באפשרותי/.test(s));
   const isMultiQ = (userQ.match(/[,?]|(\s+ו(כמה|מה|מי|איך|מתי|איפה)\b)/g) || []).length >= 1;
   const count = isMultiQ && sents.length > 1 ? 2 : 1;
@@ -1189,7 +1189,7 @@ window.initUnifiedWorkspace = async function() {
       if (last) {
         let msgs = JSON.parse(localStorage.getItem(window.getRoleChatKey(rId)) || '[]');
         if (!msgs.length || msgs[msgs.length - 1].role === 'user') {
-          msgs.push({ role: 'assistant', text: last.textContent, ts: Date.now() });
+          const metaEl = last.firstElementChild; const bodyEl = last.querySelector('.bubble-body'); msgs.push({ role: 'assistant', meta: metaEl ? metaEl.innerText.replace(/\u05d4\u05e1\u05ea\u05e8.*|\u05db\u05dc\u05d5\u05dc.*/g,'').trim() : '', text: bodyEl ? bodyEl.innerText : last.textContent, ts: Date.now() });
           localStorage.setItem(window.getRoleChatKey(rId), JSON.stringify(msgs.slice(-60)));
         }
       }
@@ -1662,3 +1662,57 @@ setTimeout(() => {
     addBtn.style.whiteSpace = 'nowrap';
   }
 }, 1700);
+
+
+// --- Clean Airy Chat Bubbles & Top-Left Subtle Metadata ---
+window.loadRoleHistory = function(rId) {
+  const chatThread = document.getElementById('chatThread');
+  if (!chatThread) return;
+  const roleObj = (window._orgData?.roles || []).find(r => r.id === rId);
+  let msgs = [];
+  try { msgs = JSON.parse(localStorage.getItem(window.getRoleChatKey(rId)) || '[]'); } catch {}
+  chatThread.innerHTML = '';
+  if (!msgs.length) {
+    const title = roleObj ? roleObj.roleName : 'מצב מייסד';
+    chatThread.innerHTML = '<div style="color:#94a3b8;text-align:center;margin:auto;padding:24px;"><div style="font-size:1.2rem;font-weight:bold;color:#f8fafc;">היי רני, ' + title + ' מוכן לעבודה</div></div>';
+    return;
+  }
+  msgs.forEach(m => {
+    const isUser = m.role === 'user';
+    const d = document.createElement('div');
+    d.style.cssText = 'align-self:' + (isUser ? 'flex-start' : 'flex-end') + ';max-width:86%;padding:14px 18px;border-radius:14px;font-size:0.95rem;line-height:1.75;margin-bottom:6px;' +
+      (isUser ? 'background:#1e3a8a;color:#eff6ff;' : 'background:#1e293b;color:#f8fafc;border:1px solid #334155;box-shadow:0 4px 14px rgba(0,0,0,0.22);');
+
+    if (isUser) {
+      d.textContent = m.text;
+    } else {
+      // Separate top-left subtle metadata from clean response body
+      let metaStr = m.meta || '';
+      let bodyText = m.text || '';
+      const metaMatch = bodyText.match(/^([^
+]*?(?:gemini|groq|ollama|gpt|claude|d+.d+s)[^
+]*)
+([sS]*)$/i);
+      if (metaMatch && !metaStr) {
+        metaStr = metaMatch[1].replace(/הסתר הצעת המשך|כלול הצעת המשך/g, '').trim();
+        bodyText = metaMatch[2].trim();
+      }
+      // Ensure clear spacing before numbered items (1. 2. 3.)
+      bodyText = bodyText.replace(/([^
+])s+(d+.s)/g, '$1
+
+$2');
+
+      const metaHtml = metaStr
+        ? '<div style="text-align:left;direction:ltr;font-size:0.73rem;color:#64748b;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid rgba(148,163,184,0.15);">' + metaStr + '</div>'
+        : '';
+      const renderedBody = (typeof window.renderRichMarkdown === 'function')
+        ? window.renderRichMarkdown(bodyText, 'hide')
+        : bodyText.replace(/
+/g, '<br>');
+      d.innerHTML = metaHtml + '<div style="direction:rtl;text-align:right;">' + renderedBody + '</div>';
+    }
+    chatThread.appendChild(d);
+  });
+  chatThread.scrollTop = chatThread.scrollHeight;
+};
