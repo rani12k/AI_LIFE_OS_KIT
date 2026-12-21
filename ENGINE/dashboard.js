@@ -199,6 +199,7 @@ async function runTask() {
       aiBubble.dataset.fuMode = defaultFuMode;
       const fuLabel = (defaultFuMode === 'hide') ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
       const fuBtn = `<button type="button" onclick="toggleBubbleFollowUp(this)" title="לחץ להחלפת הצגת הצעות המשך בתשובה זו" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">${fuLabel}</button>`;
+      const tasksBtn = `<button type="button" onclick="createTasksFromBubble(this)" data-raw="${encodeURIComponent(rawClean)}" style="background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.45);color:#6ee7b7;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">📋 צור משימות בלוח</button>`;
       aiBubble.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + sec + 's | 💰 0.00 ₪ ' + fuBtn;
       renderBubbleContent(aiBubble);
     }
@@ -2466,6 +2467,7 @@ window.startAutonomousLoop = async function() {
     }
 
     if (out) out.textContent += '\n⚙️ מבצע [' + nextTask.id + ']: ' + (nextTask.title || '') + '...';
+    try { boardData.tasks = await (await apiPost('/api/tasks/set-status', { id: nextTask.id, status: 'בביצוע' })).json(); if (typeof applyFilters === 'function') applyFilters(); } catch {}
 
     // 3. Execute task autonomously via /api/dev-task
     try {

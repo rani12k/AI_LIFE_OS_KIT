@@ -76,13 +76,14 @@
   {
     "id": "SYS-162",
     "title": "התראת מעבר חכמה (Smart Actuality Switch) במצב אופליין לשאלות זמן אמת",
-    "status": "ממתין",
+    "status": "הושלם",
     "priority": "בינונית",
     "category": "מערכת",
     "prompt": "כאשר המשתמש במצב מקומי (local) ושואל שאלת אקטואליה, הצג כפתור מעבר מהיר למצב היברידי ממודר והרץ מחדש את השאלה.",
     "createdAt": "2026-12-21T16:48:53.926Z",
     "type": "admin",
-    "domain": "מערכת"
+    "domain": "מערכת",
+    "completedAt": "2026-12-21T17:19:15.472Z"
   },
   {
     "id": "SYS-161",
@@ -291,8 +292,8 @@
     "priority": "גבוהה",
     "date": "2026-12-20",
     "createdAt": "2026-12-20T09:00:00.000Z",
-    "completedAt": "",
-    "status": "בביצוע",
+    "completedAt": "2026-12-21T17:21:10.015Z",
+    "status": "בוטלה",
     "tool": "Auto-Pilot"
   },
   {
@@ -1733,6 +1734,18 @@
     "createdAt": "2026-12-21",
     "completedAt": "2026-12-21",
     "status": "הושלם",
+    "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-166",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוסף בתחתית בועות תשובה של סיכום מסמך כפתור צור משימות בלוח השולח את סעיפי הפעולה אל POST /api/tasks.",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "ממתין",
     "tool": "Dev Agent"
   }
 ]
