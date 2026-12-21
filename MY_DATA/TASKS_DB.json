@@ -2067,5 +2067,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-194",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא שצירוף קבצים בערוץ העזר המקביל מעביר את הנתונים הבינאריים המלאים (dataUrl) במערך attachments ל-/api/run ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
