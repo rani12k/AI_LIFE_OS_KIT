@@ -2471,7 +2471,7 @@ window.startAutonomousLoop = async function() {
   if (startBtn) startBtn.textContent = '⏹️ עצור טייס רץ...';
   if (out) out.textContent = '🚀 מתחיל לולאת פיתוח ובדיקה אוטונומית...';
 
-  while (window._autoPilotRunning) {
+  let _apCount = 0; while (window._autoPilotRunning && _apCount++ < 5) {
     // 1. Fetch open tasks from TASKS_DB
     let tasks = [];
     try { tasks = await (await fetch('/api/tasks')).json(); } catch {}

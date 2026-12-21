@@ -1,5 +1,15 @@
 [
   {
+    "id": "SYS-166",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "אכיפת מספור רציף (MAX+1) וסיווג אוטומטי (type: admin, domain: מערכת) לכל משימת SYS-* בשרת",
+    "status": "הושלם",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T17:33:14.007Z",
+    "completedAt": "2026-12-21T17:33:14.007Z"
+  },
+  {
     "id": "TASK_1797634157588",
     "title": "תיקון שגיאת Invalid or unexpected token בסוכן הפיתוח (Dev Agent)",
     "status": "in_progress",
@@ -1721,8 +1731,8 @@
     "priority": "גבוהה",
     "date": "2026-12-21",
     "createdAt": "2026-12-21",
-    "completedAt": "",
-    "status": "בביצוע",
+    "completedAt": "2026-12-21T17:25:07.736Z",
+    "status": "הושלם",
     "tool": "Dev Agent"
   },
   {
