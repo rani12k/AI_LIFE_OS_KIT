@@ -2673,3 +2673,27 @@ window.delegateToArchitectSubTask = async function(parentTask, outBox) {
     return archRes.result || '';
   } catch { return ''; }
 };
+
+
+// --- Fix Clear Chat & Copy Result Buttons in Chat Header ---
+window.clearChat = async function() {
+  chatHistory = [];
+  const rId = document.getElementById('activeRoleSelector')?.value || '';
+  try {
+    if (typeof window.getRoleChatKey === 'function') localStorage.removeItem(window.getRoleChatKey(rId));
+    Object.keys(localStorage).filter(k => k.includes('chat') || k.includes('history')).forEach(k => localStorage.removeItem(k));
+  } catch {}
+  try { await fetch('/api/clear-chat', { method: 'POST' }); } catch {}
+  const box = document.getElementById('chatThread');
+  if (box) box.innerHTML = '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.92rem;">✨ השיחה נוקתה. התחל נושא חדש למטה.</div>';
+  if (window.notifySystem) window.notifySystem('success', '🗑️ היסטוריית השיחה נוקתה בהצלחה!');
+};
+
+window.copyResult = function(btn) {
+  const bubbles = document.querySelectorAll('#chatThread [data-raw]');
+  const last = bubbles[bubbles.length - 1];
+  const txt = last ? decodeURIComponent(last.dataset.raw || '') : (document.getElementById('chatThread')?.innerText || '');
+  navigator.clipboard?.writeText(txt.trim());
+  if (btn) { const orig = btn.innerHTML; btn.innerHTML = '✅ הועתק'; setTimeout(() => btn.innerHTML = orig, 1800); }
+  if (window.notifySystem) window.notifySystem('success', '📋 התשובה הועתקה ללוח!');
+};
