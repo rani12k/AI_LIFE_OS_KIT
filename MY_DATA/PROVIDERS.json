@@ -118,14 +118,5 @@
     "connectionMethod": "System",
     "connectedAt": "2026-12-20",
     "priority": 10
-  },
-  {
-    "id": "TOOL-11",
-    "name": "OpenAI / ChatGPT",
-    "category": "🧠 מודל AI",
-    "role": "כלי מערכת מחובר",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "api-adapter"
   }
 ]

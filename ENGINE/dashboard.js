@@ -133,7 +133,7 @@ async function runTask() {
   chatHistory.push({ role: 'user', text: prompt });
   const aiBubble = appendChatBubble('ai', '⏳ חושב ומעבד...', '🤖 AI');
   try {
-    const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt })).json();
+    const t0 = performance.now(), d = await (await apiPost('/api/run', { prompt: fullPrompt, localOnlyMode: localStorage.getItem('lifeos_privacy_routing') === 'local' })).json();
     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
     const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const rawClean = ensureFollowUps(baseText); const cleanOut = rawClean;
     document.getElementById('taskStatus').innerText = cleanOut;
@@ -169,7 +169,7 @@ function renderProviderRow(t, priIdx, totalLen, allowReorder) {
     `<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">${t.category}</span></td>` +
     `<td style="color:#cbd5e1;white-space:normal;min-width:180px;">${t.role}</td>` +
     `<td style="color:#10b981;font-weight:bold;white-space:nowrap;">${t.cost}</td>` +
-    `<td style="white-space:nowrap;"><span style="color:${isOff ? '#f59e0b' : '#10b981'};">${t.status}</span> <span id="badge-${t.id}" style="font-size:0.78rem;color:#94a3b8;">—</span></td>` +
+    `<td style="white-space:nowrap;"><span style="color:${isOff ? '#f59e0b' : '#10b981'};">${t.status}</span> <span id="badge-${t.id}" style="font-size:0.78rem;color:#94a3b8;"></span></td>` +
     `<td style="white-space:nowrap;">${moveBtns}` +
     `<button class="btn-test-single" data-id="${t.id}" onclick="testProvider('${t.id}',this)" title="בדוק חיבור" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">🔍</button>` +
     `<button onclick="toggleProvider('${t.id}')" title="${isOff ? 'הפעל כלי' : 'השבת כלי'}" style="background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">${isOff ? '▶️' : '⏸️'}</button>` +
@@ -1433,3 +1433,55 @@ setTimeout(() => {
     bar.appendChild(runnerBtn);
   }
 }, 1400);
+
+
+// --- Sync Providers Table Visual & Functional Pause State in Local-Only Mode ---
+(function() {
+  const origSetMode = window.setPrivacyRoutingMode;
+  window.setPrivacyRoutingMode = function(mode) {
+    if (typeof origSetMode === 'function') origSetMode(mode);
+    applyPrivacyTableState(mode);
+  };
+
+  window.applyPrivacyTableState = function(mode) {
+    const isLocal = (mode || localStorage.getItem('lifeos_privacy_routing')) === 'local';
+    const tbody = document.getElementById('providersBody');
+    if (!tbody) return;
+    Array.from(tbody.querySelectorAll('tr')).forEach(tr => {
+      const nameCell = tr.children[1];
+      if (!nameCell) return;
+      const nameTxt = (nameCell.textContent || '').toLowerCase();
+      const isLocalTool = nameTxt.includes('ollama') || nameTxt.includes('local node') || nameTxt.includes('vs code');
+      const statusCell = tr.children[5];
+      if (!statusCell) return;
+      const statusSpan = statusCell.querySelector('span');
+      if (isLocal && !isLocalTool) {
+        tr.style.opacity = '0.45';
+        if (statusSpan && !statusSpan.dataset.origStatus) {
+          statusSpan.dataset.origStatus = statusSpan.innerHTML;
+          statusSpan.dataset.origColor = statusSpan.style.color;
+        }
+        if (statusSpan) {
+          statusSpan.style.color = '#f59e0b';
+          statusSpan.textContent = '⏸️ מושהה (מצב מקומי)';
+        }
+      } else {
+        tr.style.opacity = '1';
+        if (statusSpan && statusSpan.dataset.origStatus) {
+          statusSpan.innerHTML = statusSpan.dataset.origStatus;
+          statusSpan.style.color = statusSpan.dataset.origColor || '#10b981';
+          delete statusSpan.dataset.origStatus;
+        }
+      }
+    });
+  };
+
+  if (typeof window.loadProviders === 'function') {
+    const origLoad = window.loadProviders;
+    window.loadProviders = async function() {
+      await origLoad();
+      window.applyPrivacyTableState();
+    };
+  }
+  setTimeout(() => window.applyPrivacyTableState(), 1600);
+})();
