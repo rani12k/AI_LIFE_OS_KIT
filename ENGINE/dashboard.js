@@ -1858,185 +1858,95 @@ setInterval(() => {
 }, 1000);
 
 
-// --- Clean Hierarchical UI & Role-Aware Action Center ---
-window.rebuildActionCenterUI = async function() {
+
+
+// --- Clean 2-Tab Side Utility Drawer (Scratchpad/Summary + System Commands) ---
+window.rebuildActionCenterUI = function() {
   const panel = document.getElementById('dockedActionRunner');
   if (!panel) return;
-
-  const roleId = document.getElementById('activeRoleSelector')?.value || '';
-  const roleObj = (window._orgData?.roles || []).find(r => r.id === roleId);
-  const roleName = (roleObj?.roleName || '').toLowerCase();
-  const isDevRole = /dev|cto|פיתוח|קוד|ארכיטקט|מערכת/.test(roleName);
-  const isSystemView = localStorage.getItem('lifeos_view_mode') !== 'personal';
-
-  let hasLocalModel = false;
-  try {
-    const r = await (await fetch('/api/exec-guided', {
-      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ cmd: 'ollama list' })
-    })).json();
-    if (r.ok && /gemma|llama|mistral|qwen/i.test(r.output || '')) hasLocalModel = true;
-  } catch {}
-
-  const actionsHtml = isDevRole
-    ? (hasLocalModel
-        ? '<div style="background:rgba(6,95,70,0.35);border:1px solid #10b981;color:#6ee7b7;padding:8px 12px;border-radius:8px;font-size:0.83rem;font-weight:bold;">✅ מודל פרטי פעיל: gemma2:2b</div>'
-        : '<button type="button" onclick="window.runGuidedCmd(\'ollama pull gemma2:2b\', \'dockedOutBox\')" class="btn btn-success" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">🛡️ התקן מודל פרטי (gemma2:2b)</button>') +
-      '<button type="button" onclick="window.runGuidedCmd(\'git status -s\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">🔍 בדוק שינויי קוד (Git)</button>' +
-      '<button type="button" onclick="window.runGuidedCmd(\'node -c ENGINE/server.js && node -c ENGINE/dashboard.js\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">✔ אמת תקינות קוד מערכת</button>'
-    : '<button type="button" onclick="const i=document.getElementById(\'taskInput\');if(i){i.value=\'תן לי סיכום מצב ומשימות דחופות להיום\';window.runTask();}" class="btn btn-primary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">📋 סיכום מצב ומשימות להיום</button>' +
-      '<button type="button" onclick="window.showPrivacyGuideModal()" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">🛡️ בדיקת פרטיות ומידור נתונים</button>' +
-      '<button type="button" onclick="window.runGuidedCmd(\'git add . && git commit -m "Manual Backup Snapshot"\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">💾 שמור גיבוי מיידי לנתונים</button>';
-
-  const cliRow = isSystemView
-    ? '<div style="display:flex;gap:6px;align-items:center;"><input id="dockedCmdInp" placeholder="פקודת מערכת ישירה..." style="flex:1;height:34px;padding:0 10px;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-size:0.82rem;direction:ltr;"><button type="button" onclick="window.runGuidedCmd(document.getElementById(\'dockedCmdInp\').value, \'dockedOutBox\')" class="btn btn-primary" style="width:38px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;">▶️</button></div>'
-    : '';
-
   panel.innerHTML =
-    '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:10px;gap:6px;">' +
-      '<h3 style="margin:0;color:#38bdf8;font-size:0.98rem;">' + (isDevRole ? '⚡ כלי פיתוח ובקרה' : '✨ פעולות מהירות לתפקיד') + '</h3>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;">' +
+      '<h3 style="margin:0;color:#38bdf8;font-size:0.98rem;">🧰 כלי עזר ופקודות צד</h3>' +
       '<div style="display:flex;gap:4px;">' +
-        '<button type="button" id="btnWidenRunner" title="הרחב/כווץ" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">◧ הרחב</button>' +
-        '<button type="button" id="btnCollapseRunner" title="צמצם" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">↔️</button>' +
+        '<button type="button" id="btnWidenRunner" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">◧ הרחב</button>' +
+        '<button type="button" onclick="document.getElementById(\'btnToggleSideActions\')?.click()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">✕</button>' +
       '</div>' +
     '</div>' +
-    '<div id="dockedRunnerBody" style="display:flex;flex-direction:column;gap:8px;flex:1;">' +
-      actionsHtml +
-      cliRow +
-      '<div style="display:flex;flex-direction:column;flex:1;background:#020617;border:1px solid #1e293b;border-radius:10px;overflow:hidden;margin-top:2px;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#0f172a;border-bottom:1px solid #1e293b;">' +
-          '<span style="font-size:0.76rem;color:#64748b;">פלט מערכת</span>' +
-          '<div style="display:flex;gap:6px;">' +
-            '<button type="button" onclick="navigator.clipboard?.writeText(document.getElementById(\'dockedOutBox\').textContent||\'\');if(window.notifySystem)window.notifySystem(\'success\',\'📋 הועתק!\');" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">📋 העתק</button>' +
-            '<button type="button" onclick="const i=document.getElementById(\'taskInput\');if(i){i.value=\'נתח את הפלט הבא:\\n\'+(document.getElementById(\'dockedOutBox\').textContent||\'\');i.focus();}" style="background:#1e3a8a;color:#93c5fd;border:1px solid #3b82f6;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">💬 לשיחה</button>' +
-          '</div>' +
+    '<div style="display:flex;gap:6px;">' +
+      '<button type="button" id="tabSideScratch" onclick="window.switchSideTab(\'scratch\')" style="flex:1;padding:6px;border-radius:7px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:0.82rem;font-weight:bold;cursor:pointer;">📄 סיכום ובדיקה בצד</button>' +
+      '<button type="button" id="tabSideSys" onclick="window.switchSideTab(\'sys\')" style="flex:1;padding:6px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-size:0.82rem;cursor:pointer;">⚙️ פקודות והתקנות</button>' +
+    '</div>' +
+    '<div id="sideTabScratchBody" style="display:flex;flex-direction:column;gap:8px;">' +
+      '<textarea id="sideDocInput" rows="4" placeholder="הדבק כאן טקסט, מסמך או שאלה צדדית לסיכום ובדיקה מבלי לקטוע את השיחה..." style="width:100%;padding:8px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;font-size:0.84rem;resize:vertical;"></textarea>' +
+      '<button type="button" onclick="window.runSideSummary()" class="btn btn-primary" style="width:100%;padding:7px;font-size:0.84rem;">✨ סכם / בדוק בצד</button>' +
+    '</div>' +
+    '<div id="sideTabSysBody" style="display:none;flex-direction:column;gap:8px;">' +
+      '<div style="display:flex;gap:6px;"><input id="dockedCmdInp" placeholder="פקודת מערכת / התקנה..." style="flex:1;height:34px;padding:0 10px;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-size:0.82rem;direction:ltr;"><button type="button" onclick="window.runGuidedCmd(document.getElementById(\'dockedCmdInp\').value, \'dockedOutBox\')" class="btn btn-primary" style="width:38px;height:34px;padding:0;">▶️</button></div>' +
+      '<button type="button" onclick="window.runGuidedCmd(\'git add . && git commit -m "Quick Backup"\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:7px 10px;font-size:0.82rem;text-align:right;">💾 שמור גיבוי מערכת מיידי</button>' +
+      '<button type="button" onclick="window.runGuidedCmd(\'node -c ENGINE/server.js && node -c ENGINE/dashboard.js\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:7px 10px;font-size:0.82rem;text-align:right;">✔ אמת תקינות קוד</button>' +
+    '</div>' +
+    '<div style="display:flex;flex-direction:column;flex:1;background:#020617;border:1px solid #1e293b;border-radius:10px;overflow:hidden;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#0f172a;border-bottom:1px solid #1e293b;">' +
+        '<span style="font-size:0.76rem;color:#64748b;">תוצאה</span>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<button type="button" onclick="navigator.clipboard?.writeText(document.getElementById(\'dockedOutBox\').textContent||\'\');if(window.notifySystem)window.notifySystem(\'success\',\'📋 הועתק!\');" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">📋 העתק</button>' +
+          '<button type="button" onclick="const i=document.getElementById(\'taskInput\');if(i){i.value=\'בהמשך לבדיקה הצדדית:\\n\'+(document.getElementById(\'dockedOutBox\').textContent||\'\');i.focus();}" style="background:#1e3a8a;color:#93c5fd;border:1px solid #3b82f6;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">💬 לשיחה</button>' +
         '</div>' +
-        '<pre id="dockedOutBox" style="flex:1;min-height:110px;max-height:240px;overflow-y:auto;padding:10px;color:#6ee7b7;font-size:0.88rem;line-height:1.55;direction:rtl;text-align:right;white-space:pre-wrap;user-select:text;margin:0;">מוכן לפעולה...</pre>' +
       '</div>' +
+      '<pre id="dockedOutBox" style="flex:1;min-height:110px;max-height:240px;overflow-y:auto;padding:10px;color:#e2e8f0;font-size:0.88rem;line-height:1.6;direction:rtl;text-align:right;white-space:pre-wrap;user-select:text;margin:0;">מוכן...</pre>' +
     '</div>';
 
   let wide = false;
   document.getElementById('btnWidenRunner').onclick = function() {
     wide = !wide;
-    panel.style.flex = wide ? '0 0 54%' : '0 0 340px';
-    panel.style.maxWidth = wide ? '56%' : '360px';
+    panel.style.flex = wide ? '0 0 54%' : '0 0 360px';
+    panel.style.maxWidth = wide ? '56%' : '380px';
     this.textContent = wide ? '◨ כווץ' : '◧ הרחב';
-  };
-  document.getElementById('btnCollapseRunner').onclick = function() {
-    const b = document.getElementById('dockedRunnerBody');
-    const hide = b.style.display !== 'none';
-    b.style.display = hide ? 'none' : 'flex';
-    panel.style.flex = hide ? '0 0 48px' : '0 0 340px';
   };
 };
 
-setTimeout(() => {
-  window.rebuildActionCenterUI();
-  document.getElementById('activeRoleSelector')?.addEventListener('change', window.rebuildActionCenterUI);
-}, 2100);
+window.switchSideTab = function(tab) {
+  const isScratch = tab === 'scratch';
+  document.getElementById('sideTabScratchBody').style.display = isScratch ? 'flex' : 'none';
+  document.getElementById('sideTabSysBody').style.display = isScratch ? 'none' : 'flex';
+  document.getElementById('tabSideScratch').style.background = isScratch ? '#0284c7' : '#1e293b';
+  document.getElementById('tabSideSys').style.background = isScratch ? '#1e293b' : '#0284c7';
+};
 
+window.runSideSummary = async function() {
+  const txt = (document.getElementById('sideDocInput')?.value || '').trim();
+  const out = document.getElementById('dockedOutBox');
+  if (!txt || !out) return;
+  out.textContent = '⏳ מסכם ובודק...';
+  const isLocal = localStorage.getItem('lifeos_privacy_routing') === 'local';
+  const res = await fetch('/api/run', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: 'סכם ונתח בקיצור ובבהירות את הטקסט הבא:\n' + txt, localOnlyMode: isLocal })
+  });
+  const d = await res.json();
+  out.textContent = d.result || d.output || 'אין תוצאה';
+};
 
-// --- Enforce Single Focal Point (Chat 100% Width; Action Drawer Collapsed by Default) ---
 setTimeout(() => {
   const panel = document.getElementById('dockedActionRunner');
   const chatCard = document.getElementById('chatThread')?.closest('.card');
   const chatHeader = chatCard?.firstElementChild;
   if (!panel || !chatHeader) return;
-
-  // Collapse side panel completely by default so Chat is the sole focal point
   panel.style.display = 'none';
-
   if (!document.getElementById('btnToggleSideActions')) {
-    const toggleBtn = document.createElement('button');
-    toggleBtn.id = 'btnToggleSideActions';
-    toggleBtn.type = 'button';
-    toggleBtn.textContent = '✨ פעולות מהירות';
-    toggleBtn.style.cssText = 'background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;font-weight:bold;';
-    toggleBtn.onclick = () => {
-      const isHidden = panel.style.display === 'none';
-      panel.style.display = isHidden ? 'flex' : 'none';
-      toggleBtn.style.background = isHidden ? '#0284c7' : '#1e293b';
-      toggleBtn.style.color = isHidden ? '#fff' : '#38bdf8';
+    const b = document.createElement('button');
+    b.id = 'btnToggleSideActions';
+    b.type = 'button';
+    b.textContent = '🧰 כלי עזר ופקודות';
+    b.style.cssText = 'background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;font-weight:bold;';
+    b.onclick = () => {
+      const hide = panel.style.display !== 'none';
+      panel.style.display = hide ? 'none' : 'flex';
+      b.style.background = hide ? '#1e293b' : '#0284c7';
+      b.style.color = hide ? '#38bdf8' : '#fff';
     };
-    chatHeader.insertBefore(toggleBtn, chatHeader.firstElementChild.nextSibling);
+    chatHeader.insertBefore(b, chatHeader.firstElementChild.nextSibling);
   }
-}, 2200);
-
-
-
-
-// --- Intuitive Side Utility Drawer (Tab 1: Side Scratchpad/Summary | Tab 2: System Commands) ---
-setTimeout(() => {
-  const toggleBtn = document.getElementById('btnToggleSideActions');
-  const panel = document.getElementById('dockedActionRunner');
-  if (!toggleBtn || !panel) return;
-
-  toggleBtn.textContent = '🧰 כלי עזר ופקודות';
-  toggleBtn.title = 'פתח פאנל צד לסיכום מסמכים, בדיקות ופקודות מערכת מבלי לקטוע את השיחה';
-
-  window.rebuildActionCenterUI = function() {
-    panel.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;">' +
-        '<h3 style="margin:0;color:#38bdf8;font-size:0.98rem;">🧰 כלי עזר ופקודות צד</h3>' +
-        '<div style="display:flex;gap:4px;">' +
-          '<button type="button" id="btnWidenRunner" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">◧ הרחב</button>' +
-          '<button type="button" onclick="document.getElementById(\'btnToggleSideActions\').click()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">✕</button>' +
-        '</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:6px;">' +
-        '<button type="button" id="tabSideScratch" onclick="window.switchSideTab(\'scratch\')" style="flex:1;padding:6px;border-radius:7px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:0.82rem;font-weight:bold;cursor:pointer;">📄 סיכום ובדיקה בצד</button>' +
-        '<button type="button" id="tabSideSys" onclick="window.switchSideTab(\'sys\')" style="flex:1;padding:6px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-size:0.82rem;cursor:pointer;">⚙️ פקודות והתקנות</button>' +
-      '</div>' +
-      '<div id="sideTabScratchBody" style="display:flex;flex-direction:column;gap:8px;">' +
-        '<textarea id="sideDocInput" rows="4" placeholder="הדבק כאן טקסט, מסמך או שאלה צדדית לסיכום ובדיקה מבלי לקטוע את השיחה..." style="width:100%;padding:8px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;font-size:0.84rem;resize:vertical;"></textarea>' +
-        '<button type="button" onclick="window.runSideSummary()" class="btn btn-primary" style="width:100%;padding:7px;font-size:0.84rem;">✨ סכם / בדוק בצד</button>' +
-      '</div>' +
-      '<div id="sideTabSysBody" style="display:none;flex-direction:column;gap:8px;">' +
-        '<div style="display:flex;gap:6px;"><input id="dockedCmdInp" placeholder="פקודת מערכת / התקנה..." style="flex:1;height:34px;padding:0 10px;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-size:0.82rem;direction:ltr;"><button type="button" onclick="window.runGuidedCmd(document.getElementById(\'dockedCmdInp\').value, \'dockedOutBox\')" class="btn btn-primary" style="width:38px;height:34px;padding:0;">▶️</button></div>' +
-        '<button type="button" onclick="window.runGuidedCmd(\'git add . && git commit -m "Quick Backup"\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:7px 10px;font-size:0.82rem;text-align:right;">💾 שמור גיבוי מערכת מיידי</button>' +
-        '<button type="button" onclick="window.runGuidedCmd(\'node -c ENGINE/server.js && node -c ENGINE/dashboard.js\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:7px 10px;font-size:0.82rem;text-align:right;">✔ אמת תקינות קוד</button>' +
-      '</div>' +
-      '<div style="display:flex;flex-direction:column;flex:1;background:#020617;border:1px solid #1e293b;border-radius:10px;overflow:hidden;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#0f172a;border-bottom:1px solid #1e293b;">' +
-          '<span style="font-size:0.76rem;color:#64748b;">תוצאה</span>' +
-          '<div style="display:flex;gap:6px;">' +
-            '<button type="button" onclick="navigator.clipboard?.writeText(document.getElementById(\'dockedOutBox\').textContent||\'\');if(window.notifySystem)window.notifySystem(\'success\',\'📋 הועתק!\');" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">📋 העתק</button>' +
-            '<button type="button" onclick="const i=document.getElementById(\'taskInput\');if(i){i.value=\'בהמשך לבדיקה הצדדית:\\n\'+(document.getElementById(\'dockedOutBox\').textContent||\'\');i.focus();}" style="background:#1e3a8a;color:#93c5fd;border:1px solid #3b82f6;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">💬 לשיחה</button>' +
-          '</div>' +
-        '</div>' +
-        '<pre id="dockedOutBox" style="flex:1;min-height:110px;max-height:240px;overflow-y:auto;padding:10px;color:#e2e8f0;font-size:0.88rem;line-height:1.6;direction:rtl;text-align:right;white-space:pre-wrap;user-select:text;margin:0;">מוכן...</pre>' +
-      '</div>';
-
-    let wide = false;
-    document.getElementById('btnWidenRunner').onclick = function() {
-      wide = !wide;
-      panel.style.flex = wide ? '0 0 54%' : '0 0 360px';
-      panel.style.maxWidth = wide ? '56%' : '380px';
-      this.textContent = wide ? '◨ כווץ' : '◧ הרחב';
-    };
-  };
-
-  window.switchSideTab = function(tab) {
-    const isScratch = tab === 'scratch';
-    document.getElementById('sideTabScratchBody').style.display = isScratch ? 'flex' : 'none';
-    document.getElementById('sideTabSysBody').style.display = isScratch ? 'none' : 'flex';
-    document.getElementById('tabSideScratch').style.background = isScratch ? '#0284c7' : '#1e293b';
-    document.getElementById('tabSideSys').style.background = isScratch ? '#1e293b' : '#0284c7';
-  };
-
-  window.runSideSummary = async function() {
-    const txt = (document.getElementById('sideDocInput')?.value || '').trim();
-    const out = document.getElementById('dockedOutBox');
-    if (!txt || !out) return;
-    out.textContent = '⏳ מסכם ובודק...';
-    const isLocal = localStorage.getItem('lifeos_privacy_routing') === 'local';
-    const res = await fetch('/api/run', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: 'סכם ונתח בקיצור ובבהירות את הטקסט הבא:\n' + txt, localOnlyMode: isLocal })
-    });
-    const d = await res.json();
-    out.textContent = d.result || d.output || 'אין תוצאה';
-  };
-
   window.rebuildActionCenterUI();
-}, 2350);
+}, 1800);
