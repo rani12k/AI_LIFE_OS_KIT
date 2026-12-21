@@ -335,7 +335,8 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       if (!gemKey) continue;
       
       const startTime = Date.now();
-      const pref = (task.length > 350 || intent === 'code_dev' || intent === 'deep_analysis') ? 'preview' : 'pro';
+      const isDeepOrDoc = (partsExtra && partsExtra.length > 0) || task.length > 260 || /סכם|נתח|השווה|בנה|תכנן|קורות חיים|חוזה|דוח|code|dev/i.test(task);
+      const pref = isDeepOrDoc ? 'pro' : 'lite';
       const res = await new Promise(r => ai.callGemini(gemKey, task, enrichedSysCtx, pref, (ok, err) => r({ ok, err }), false, partsExtra));
       
       const latency = Date.now() - startTime;

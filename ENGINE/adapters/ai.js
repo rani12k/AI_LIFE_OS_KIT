@@ -3,9 +3,29 @@ const https = require('https');
 const MODELS = { lite: 'gemini-3.5-flash-lite', pro: 'gemini-3.8-flash', preview: 'gemini-2.5-flash' };
 const API_HOST = 'generativelanguage.' + 'googleapis.com';
 
-function callGemini(key, prompt, sys, mKey, cb, useSearch = true, partsExtra = []) {
+let _cachedModels = null, _cacheTs = 0;
+async function resolveDynamicGeminiModels(key) {
+  if (_cachedModels && Date.now() - _cacheTs < 3600000) return _cachedModels;
+  try {
+    const res = await fetch('https://' + API_HOST + '/v1beta/models?key=' + key);
+    const j = await res.json();
+    const list = (j.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name) && !/embedding|vision|audio|tts|image/i.test(m.name))
+      .map(m => m.name.replace('models/', ''))
+      .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+    const proModel = list.find(n => /pro/i.test(n)) || list.find(n => /flash/i.test(n) && !/lite/i.test(n)) || 'gemini-2.5-flash';
+    const liteModel = list.find(n => /lite/i.test(n)) || list.find(n => /flash/i.test(n)) || 'gemini-2.5-flash-lite';
+    _cachedModels = { lite: liteModel, pro: proModel, preview: proModel };
+    _cacheTs = Date.now();
+    return _cachedModels;
+  } catch {
+    return MODELS;
+  }
+}
+async function callGemini(key, prompt, sys, mKey, cb, useSearch = true, partsExtra = []) {
   if (!key) return cb(null, 'Missing API Key');
-  const model = MODELS[mKey] || MODELS.lite;
+  const dyn = await resolveDynamicGeminiModels(key);
+  const model = dyn[mKey] || dyn.lite;
   const payload = { contents: [{ parts: [{ text: prompt }, ...(Array.isArray(partsExtra) ? partsExtra : [])] }], systemInstruction: sys ? { parts: [{ text: sys }] } : undefined, generationConfig: { maxOutputTokens: 8192, temperature: 0.4 } };
   if (useSearch) payload.tools = [{ googleSearch: {} }];
   const body = JSON.stringify(payload);
