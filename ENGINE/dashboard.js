@@ -1755,3 +1755,81 @@ setTimeout(() => {
 
   rowWrap.appendChild(runnerPanel);
 }, 1600);
+
+
+// --- Upgrade Docked Action Runner: Live Timer, Clean ANSI Output, Copy & Send-to-Chat ---
+(function() {
+  const origRun = window.runGuidedCmd;
+  window.runGuidedCmd = async function(cmd, outputBoxId) {
+    const outEl = outputBoxId ? document.getElementById(outputBoxId) : null;
+    const t0 = Date.now();
+    let timerId = null;
+    if (outEl) {
+      outEl.style.display = 'block';
+      outEl.textContent = '⏳ מבצע... 0.0s';
+      timerId = setInterval(() => {
+        outEl.textContent = '⏳ מבצע... ' + ((Date.now() - t0) / 1000).toFixed(1) + 's';
+      }, 100);
+    }
+    try {
+      const res = await origRun(cmd, null);
+      if (timerId) clearInterval(timerId);
+      const sec = ((Date.now() - t0) / 1000).toFixed(1);
+      const cleanOut = String(res?.output || '')
+        .replace(/\x1B\[[0-9;?]*[a-zA-Z]/g, '')
+        .replace(/\[\?[0-9]+[hl]|\[[0-9]*[GKJ]/g, '')
+        .replace(/\r/g, '\n')
+        .split('\n').map(l => l.trim()).filter(Boolean).slice(-25).join('\n');
+      if (outEl) {
+        outEl.textContent = '✅ הושלם (' + sec + 's):\n' + (cleanOut || 'בוצע בהצלחה');
+      }
+      return res;
+    } catch (e) {
+      if (timerId) clearInterval(timerId);
+      if (outEl) outEl.textContent = '❌ ' + e.message;
+    }
+  };
+
+  setTimeout(() => {
+    const panel = document.getElementById('dockedActionRunner');
+    const outBox = document.getElementById('dockedOutBox');
+    if (!panel || !outBox || document.getElementById('runnerActionToolbar')) return;
+
+    // Larger, cleaner readable output font + selectable text
+    outBox.style.fontSize = '0.9rem';
+    outBox.style.lineHeight = '1.55';
+    outBox.style.userSelect = 'text';
+
+    // Interactive toolbar between input & output: Copy, Send-to-Chat, and Expand/Shrink width
+    const bar = document.createElement('div');
+    bar.id = 'runnerActionToolbar';
+    bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;';
+    bar.innerHTML =
+      '<button type="button" id="btnCopyRunnerOut" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">📋 העתק פלט</button>' +
+      '<button type="button" id="btnSendRunnerToChat" style="background:#1e3a8a;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;">💬 שלח לשיחה</button>' +
+      '<button type="button" id="btnWidenRunner" style="background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;margin-right:auto;">◧ הרחב תצוגה</button>';
+    outBox.parentNode.insertBefore(bar, outBox);
+
+    document.getElementById('btnCopyRunnerOut').onclick = () => {
+      navigator.clipboard?.writeText(outBox.textContent || '');
+      if (window.notifySystem) window.notifySystem('success', '📋 הפלט הועתק ללוח!');
+    };
+
+    document.getElementById('btnSendRunnerToChat').onclick = () => {
+      const inp = document.getElementById('taskInput');
+      if (inp) {
+        inp.value = 'נתח את פלט המערכת הבא:\n' + (outBox.textContent || '');
+        inp.focus();
+        if (window.notifySystem) window.notifySystem('start', '💬 הפלט הועבר לתיבת השיחה!');
+      }
+    };
+
+    let wide = false;
+    document.getElementById('btnWidenRunner').onclick = function() {
+      wide = !wide;
+      panel.style.flex = wide ? '0 0 54%' : '0 0 340px';
+      panel.style.maxWidth = wide ? '56%' : '360px';
+      this.textContent = wide ? '◨ כווץ תצוגה' : '◧ הרחב תצוגה';
+    };
+  }, 1800);
+})();
