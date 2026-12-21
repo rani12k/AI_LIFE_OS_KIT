@@ -1,5 +1,15 @@
 [
   {
+    "runId": "RUN-231",
+    "timestamp": "2026-12-21 18:04:04",
+    "task": "סכם\n[קובץ מצורף: ‏‏‏‏קורות חיים - רני קשי.pdf]",
+    "tool": "Router-Fallback",
+    "durationMs": 8601,
+    "tokens": 0,
+    "cost": 0,
+    "result": "❌ כל כלי ה-AI המחוברים נכשלו או הגיעו למגבלת מכסה (Gemini Web & AI Studio: This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started). | OpenAI / ChatGPT API: The model `llama-3.3-70b-versatile` does not exist or you do not have access to it. | Google AI (Gemini 3.5 Flash-Lite): This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started). | 🧠 Groq: The model `llama-3.3-70b-versatile` does not exist or you do not have access to it. | Default Gemini Fallback: getaddrinfo ENOTFOUND https://groq.com). ניתן לחבר כלי נוסף דרך האשף (#wizard)."
+  },
+  {
     "runId": "RUN-230",
     "timestamp": "2026-12-21 18:01:04",
     "task": "סכם\n[קובץ מצורף: ‏‏‏‏קורות חיים - רני קשי.pdf]",

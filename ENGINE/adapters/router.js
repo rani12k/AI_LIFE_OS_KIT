@@ -309,7 +309,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     const name = p.name || '';
 
     // 0. מוצר צרכני ברקע (Gemini Web / ChatGPT Web - חיפוש חי ומכסה צרכנית מלאה)
-    if (adapter === 'web-agent' && !(partsExtra && partsExtra.length)) {
+    if (adapter === 'web-agent') {
       try {
         const target = /chatgpt|gpt/i.test(name) ? 'chatgpt' : 'gemini';
         const fullPrompt = (enrichedSysCtx && enrichedSysCtx.length > 180) ? `${enrichedSysCtx}\n\n--- שאלת המשתמש ---\n${task}` : task;
@@ -353,7 +353,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         hostname: 'api.' + 'openai.com',
         path: '/v1/chat/completions',
         apiKey: oaiKey,
-        model: 'llama-3.3-70b-versatile',
+        model: 'llama-3.1-8b-instant',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
@@ -368,7 +368,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       if (!antKey) continue;
       const res = await new Promise(r => callAnthropic({
         apiKey: antKey,
-        model: 'llama-3.3-70b-versatile',
+        model: 'llama-3.1-8b-instant',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
@@ -385,7 +385,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         hostname: 'api.' + 'groq.com',
         path: '/openai/v1/chat/completions',
         apiKey: grqKey,
-        model: 'llama-3.3-70b-versatile',
+        model: 'llama-3.1-8b-instant',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
@@ -402,7 +402,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         hostname: 'openrouter.' + 'ai',
         path: '/api/v1/chat/completions',
         apiKey: orKey,
-        model: 'llama-3.3-70b-versatile',
+        model: 'llama-3.1-8b-instant',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
