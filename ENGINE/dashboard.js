@@ -2532,7 +2532,7 @@ window.startAutonomousLoop = async function() {
       })).json();
 
       if (!execRes.success) {
-        if (out) out.innerHTML += '\n<div style="margin-top:6px;padding:8px;background:#450a0a;border:1px solid #ef4444;border-radius:8px;color:#fecaca;">❌ <b>נעצר עקב שגיאה ב-[' + nextTask.id + '] ומתמתין לאישורך:</b> ' + (execRes.error || 'שגיאת ביצוע') + '<div style="margin-top:6px;display:flex;gap:8px;"><button type="button" onclick="window.startAutonomousLoop()" style="background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:bold;">🔄 נסה שוב</button><button type="button" onclick="window.skipAndCancelTask(\'' + nextTask.id + '\')" style="background:#475569;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">⏭️ דלג וסמן כבוטלה</button></div></div>';
+        if (out) out.innerHTML += '\n<div style="margin-top:6px;padding:8px;background:#450a0a;border:1px solid #ef4444;border-radius:8px;color:#fecaca;">❌ <b>נעצר עקב שגיאה ב-[' + nextTask.id + '] וממתין לאישורך:</b> ' + (execRes.error || 'שגיאת ביצוע') + '<div style="margin-top:6px;display:flex;gap:8px;"><button type="button" onclick="window.startAutonomousLoop()" style="background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:bold;">🔄 נסה שוב</button><button type="button" onclick="window.skipAndCancelTask(\'' + nextTask.id + '\')" style="background:#475569;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">⏭️ דלג וסמן כבוטלה</button></div></div>';
         break;
       }
 
@@ -2786,3 +2786,45 @@ document.addEventListener('click', (e) => {
   btn.style.transform = 'scale(0.96)';
   setTimeout(() => { btn.style.transform = ''; }, 110);
 }, true);
+
+
+// --- [SYS-171] Generic Hebrew Localization for Quick Action Chips ---
+(function() {
+  const quickMap = {
+    'Check Logs': '📜 בדיקת לוגים',
+    'Clean Cache': '🧹 ניקוי מטמון',
+    'New Task': '➕ משימה חדשה',
+    'Summarize': '📝 סיכום שיחה',
+    'Check System': '🩺 בדיקת מערכת'
+  };
+  setInterval(() => {
+    document.querySelectorAll('button').forEach(b => {
+      const txt = (b.textContent || '').trim();
+      if (quickMap[txt]) b.textContent = quickMap[txt];
+    });
+  }, 1000);
+})();
+
+// --- [SYS-172] Global Double-Submit Guard (Debounce) on Chat Input & Submit ---
+(function() {
+  if (window._doubleSubmitGuardInstalled) return;
+  window._doubleSubmitGuardInstalled = true;
+  let lastSentTxt = '', lastSentAt = 0;
+  const origRunTask = window.runTask;
+  if (typeof origRunTask === 'function') {
+    window.runTask = async function() {
+      const inp = document.getElementById('taskInput');
+      const cur = (inp?.value || '').trim();
+      const now = Date.now();
+      if (window._chatSendingLock || (cur && cur === lastSentTxt && (now - lastSentAt) < 2500)) return;
+      window._chatSendingLock = true;
+      lastSentTxt = cur;
+      lastSentAt = now;
+      try {
+        return await origRunTask.apply(this, arguments);
+      } finally {
+        setTimeout(() => { window._chatSendingLock = false; }, 600);
+      }
+    };
+  }
+})();

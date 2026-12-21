@@ -1748,8 +1748,8 @@
     "priority": "בינונית",
     "date": "2026-12-21",
     "createdAt": "2026-12-21T18:50:04.180Z",
-    "completedAt": "2026-12-21",
-    "status": "ממתין",
+    "completedAt": "2026-12-21T18:53:33.791Z",
+    "status": "הושלם",
     "tool": "Dev Agent",
     "prompt": "הוסף בסוף ENGINE/dashboard.js פונקציה המתרגמת אוטומטית את כפתורי ההפעלה המהירה בתחתית הצ׳אט לעברית (Check Logs -> בדיקת לוגים, Clean Cache -> ניקוי מטמון, New Task -> משימה חדשה, Summarize -> סיכום שיחה, Check System -> בדיקת מערכת)."
   },
@@ -1761,8 +1761,8 @@
     "priority": "גבוהה",
     "date": "2026-12-21",
     "createdAt": "2026-12-21T18:50:04.180Z",
-    "completedAt": "",
-    "status": "ממתין",
+    "completedAt": "2026-12-21T18:53:33.791Z",
+    "status": "הושלם",
     "tool": "Dev Agent",
     "prompt": "הוסף ב-ENGINE/dashboard.js נעילת ריצה רוחבית (window._chatSendingLock) בעת שליחת הודעה או לחיצה כפולה על Enter כדי למנוע שליחת הודעות כפולות ברצף."
   }
