@@ -1,5 +1,25 @@
 [
   {
+    "id": "SYS-168",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "ניקוי והסתרת תגי מערכת גולמיים (<UPDATE>, <MEM>, JSON) מתצוגת בועות הצ׳אט",
+    "prompt": "הוסף בסוף ENGINE/dashboard.js פונקציית ניקוי אוטומטית על #chatThread שמסירה מתצוגת הבועות כל תגית מערכת פנימית (<UPDATE>, <MEM>, <QUEUE_TASK>, <FOLLOWUPS> ובלוקי JSON גולמיים עם edits/evidence) כך שיוצג רק טקסט נקי בעברית.",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T17:40:38.545Z"
+  },
+  {
+    "id": "SYS-167",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הטמעת סוכן Code Reviewer עצמאי (#QA / #ARCH) בלולאת /api/dev-task לפני אישור משימה",
+    "prompt": "עדכן את ENGINE/server.js בנתיב POST /api/dev-task כך שלאחר בדיקת התחביר (node -c) ולפני החזרת התשובה, ירוץ סוכן ביקורת קוד נפרד הסורק את השינויים מול חוקת .clinerules ומוסיף את סיכום הביקורת (APPROVED / REJECTED) לשדה reviewSummary בתשובה.",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T17:40:38.545Z"
+  },
+  {
     "id": "SYS-166",
     "type": "admin",
     "domain": "מערכת",

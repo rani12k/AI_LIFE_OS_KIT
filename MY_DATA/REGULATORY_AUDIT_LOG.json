@@ -1,5 +1,13 @@
 [
     {
+        "timestamp": "2026-12-21T17:38:36.287Z",
+        "status": "DENIED",
+        "roleId": "role-pm",
+        "requestedTool": "code_editor",
+        "targetPath": "ENGINE/dashboard.js",
+        "reason": "BLOCKED: Role \"Product Manager (PM)\" is not permitted to use tool \"code_editor\". Allowed: [planner, tasks_db]"
+    },
+    {
         "timestamp": "2026-12-21T17:28:43.694Z",
         "status": "DENIED",
         "roleId": "role-pm",
