@@ -1694,5 +1694,17 @@
     "completedAt": "",
     "status": "בביצוע",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-212",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "בוצע אבחון של קבצי המערכת הגלויים להוראת המשתמש. מאחר שנדרש טיפול רוחבי ומפורט ב-5 משימות מערכת חדשות (SYS-206",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "ממתין",
+    "tool": "Dev Agent"
   }
 ]

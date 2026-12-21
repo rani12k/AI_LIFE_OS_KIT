@@ -382,8 +382,10 @@ http.createServer((req, res) => {
       try {
         const body = JSON.parse(rawB || '{}');
         const rules = fs.existsSync(path.join(ROOT_DIR, '.clinerules')) ? fs.readFileSync(path.join(ROOT_DIR, '.clinerules'), 'utf8') : '';
-        const bible = fs.existsSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md')) ? fs.readFileSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md'), 'utf8').slice(0, 6000) : '';
-        const devSys = 'אתה מהנדס פיתוח וארכיטקט ראשי של AI Life OS. חובה עליך לפעול לפי חוקת הפיתוח הבאה:\n' + rules + '\n\nאפיון המערכת:\n' + bible + '\n\nהנחיות קריטיות: 1) אל תנחש — תחקור את המבנה הקיים לפני עריכה. 2) שמור על RTL, Look & Feel אחיד, ותחביר JavaScript תקין לחלוטין (בלי שורות חדשות לא מוברחות בתוך מחרוזות). 3) החזר JSON תקני בלבד עם מפתחות: summary (תיאור בעברית מה בוצע) ו-files (מערך של {path, content} או פקודות).';
+        const bible = fs.existsSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md')) ? fs.readFileSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md'), 'utf8').slice(0, 4000) : '';
+        const mcpCode = fs.existsSync(path.join(ROOT_DIR, 'ENGINE/adapters/mcp_tools.js')) ? fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/adapters/mcp_tools.js'), 'utf8').slice(0, 4000) : '';
+        const dashTail = fs.existsSync(path.join(ROOT_DIR, 'ENGINE/dashboard.js')) ? fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/dashboard.js'), 'utf8').slice(-6000) : '';
+        const devSys = 'קובצי מקור רלוונטיים מהדיסק:\n--- mcp_tools.js ---\n' + mcpCode + '\n--- dashboard.js (tail) ---\n' + dashTail + '\n\nאתה מהנדס פיתוח וארכיטקט ראשי של AI Life OS. חובה עליך לפעול לפי חוקת הפיתוח הבאה:\n' + rules + '\n\nאפיון המערכת:\n' + bible + '\n\nהנחיות קריטיות: 1) אל תנחש — תחקור את המבנה הקיים לפני עריכה. 2) שמור על RTL, Look & Feel אחיד, ותחביר JavaScript תקין לחלוטין (בלי שורות חדשות לא מוברחות בתוך מחרוזות). 3) החזר JSON תקני בלבד עם מפתחות: summary (תיאור בעברית מה בוצע) ו-files (מערך של {path, content} או פקודות).';
         const provs = store.readJson('PROVIDERS.json', []);
         router.routeTask({ key: getKey(), task: '[משימת פיתוח אוטונומית - מודל דגל]\n' + (body.prompt || ''), sysCtx: devSys, providers: provs }, (r, err) => {
           if (err) return jRes(200, { success: false, error: err });
