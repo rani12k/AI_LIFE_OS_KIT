@@ -104,6 +104,8 @@ function handleSideFiles(files) {
     const reader = new FileReader();
     reader.onload = e => {
       sideChatAttachments.push({ name: f.name, dataUrl: e.target.result, textContent: '' });
+      if (!window.chatAttachments) window.chatAttachments = [];
+      window.chatAttachments.push({ name: f.name, dataUrl: e.target.result, textContent: '' });
       p.innerHTML += `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:4px 8px;font-size:0.8rem;display:flex;align-items:center;gap:6px;">📎 ${f.name}</div>`;
     };
     reader.readAsDataURL(f);

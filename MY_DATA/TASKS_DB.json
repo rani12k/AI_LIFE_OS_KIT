@@ -1851,5 +1851,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-176",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוספת תמיכה מלאה בצירוף קבצים בערוץ העזר המקביל כך שיעביר את ה-dataUrl הבינארי במערך attachments ל-/api/run בד",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
