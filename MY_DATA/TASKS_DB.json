@@ -2079,5 +2079,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-195",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "עדכון פונקציית handleSideHiddenFile ב-dashboard.js כך שתתמוך גם בטעינת קבצי טקסט/מסמכים באמצעות textContent לצ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
