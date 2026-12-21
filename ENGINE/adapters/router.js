@@ -172,7 +172,7 @@ function assembleRollingContext(task, sysCtx) {
       const sysRoadmap = allTasks.filter(t => String(t.id || '').startsWith('SYS-')).map(t => `${t.id} [${t.status}] (${t.priority || 'רגילה'}): ${t.title}`).join('\n');
       openTasksStr = sysRoadmap || 'אין משימות מערכת רשומות';
     } catch {}
-    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### FULL SYSTEM ROADMAP (TASKS_DB.json - SSOT)\n${openTasksStr}\n\nהנחיה רוחבית ל-PM: ענה בעברית ברורה ומדויקת על שאלת המשתמש בהתבסס על נתוני האמת שלמעלה. בסיום התשובה בלבד הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות.
+    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### FULL SYSTEM ROADMAP (TASKS_DB.json - SSOT)\n${openTasksStr}\n\nהנחיה רוחבית ל-PM: ענה בעברית ברורה ומדויקת על שאלת המשתמש בהתבסס על נתוני האמת שלמעלה. בסיום התשובה בלבד הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
   }
 
   if (intent === 'architect') {
