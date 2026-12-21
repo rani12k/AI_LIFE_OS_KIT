@@ -1583,18 +1583,28 @@ setTimeout(() => {
 
 
 
+
+
 // --- Strict Local-Only Interception in Unified Chat ---
 (function() {
   const prevRun = window.runTask;
+  let isBusy = false;
   window.runTask = async function() {
     const isLocal = localStorage.getItem('lifeos_privacy_routing') === 'local';
     if (isLocal) {
+      if (isBusy) return;
       const inp = document.getElementById('taskInput');
       const txt = (inp?.value || '').trim();
       if (!txt) return;
+      isBusy = true;
       const rId = document.getElementById('activeRoleSelector')?.value || '';
       inp.value = '';
       if (window.appendRoleMsg) window.appendRoleMsg(rId, 'user', txt);
+      const chatThread = document.getElementById('chatThread');
+      const loader = document.createElement('div');
+      loader.style.cssText = 'align-self:flex-end;padding:12px 16px;border-radius:12px;background:#1e293b;color:#34d399;border:1px solid #10b981;font-size:0.9rem;';
+      loader.textContent = '🛡️ מעבד במודל מקומי (100% פרטי)...';
+      if (chatThread) { chatThread.appendChild(loader); chatThread.scrollTop = chatThread.scrollHeight; }
       try {
         const res = await fetch('/api/run', {
           method: 'POST',
@@ -1602,109 +1612,17 @@ setTimeout(() => {
           body: JSON.stringify({ prompt: txt, localOnlyMode: true })
         });
         const d = await res.json();
+        loader.remove();
         const ans = d.result || d.output || d.error || 'אין תשובה מקומית';
-        if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', '🛡️ [Ollama Local]\n' + ans);
+        if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', (d.tool || 'Ollama Local') + '\n' + ans);
       } catch (e) {
+        loader.remove();
         if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message);
+      } finally {
+        isBusy = false;
       }
       return;
     }
     if (typeof prevRun === 'function') return prevRun.apply(this, arguments);
   };
 })();
-
-
-
-
-// --- Sync Privacy Routing Toggle Button Inside Providers Table Header ---
-window.syncProvHeaderBtn = function() {
-  const provPanel = document.getElementById('provPanel');
-  const provCard = provPanel ? provPanel.closest('.card') : null;
-  const provHeader = provCard ? provCard.firstElementChild : null;
-  if (!provHeader) return;
-
-  let btn = document.getElementById('provHeaderPrivacyBtn');
-  if (!btn) {
-    btn = document.createElement('button');
-    btn.id = 'provHeaderPrivacyBtn';
-    btn.type = 'button';
-    btn.onclick = (e) => {
-      e.stopPropagation();
-      const cur = localStorage.getItem('lifeos_privacy_routing') || 'network';
-      const next = cur === 'local' ? 'network' : 'local';
-      if (typeof window.setPrivacyRoutingMode === 'function') {
-        window.setPrivacyRoutingMode(next);
-      }
-      window.syncProvHeaderBtn();
-      if (typeof loadProviders === 'function') loadProviders();
-    };
-    provHeader.insertBefore(btn, provHeader.lastElementChild);
-  }
-
-  const isLocal = (localStorage.getItem('lifeos_privacy_routing') || 'network') === 'local';
-  if (isLocal) {
-    btn.style.cssText = 'background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
-    btn.textContent = '☁️ עבור למצב רשת (מהיר)';
-  } else {
-    btn.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:auto;margin-left:8px;width:auto;font-weight:bold;';
-    btn.textContent = '🛡️ נעל למצב מקומי בלבד';
-  }
-};
-
-// Also hook top banner clicks & compact "+ חבר כלי חדש" button onto single row
-setTimeout(() => {
-  window.syncProvHeaderBtn();
-  const badge = document.getElementById('localPrivacyBadge');
-  if (badge) badge.addEventListener('click', () => setTimeout(() => { window.syncProvHeaderBtn(); if (typeof loadProviders === 'function') loadProviders(); }, 50));
-  const addBtn = document.querySelector('.moved-add-tool');
-  if (addBtn) {
-    addBtn.style.width = 'auto';
-    addBtn.style.whiteSpace = 'nowrap';
-  }
-}, 1700);
-
-
-
-
-// --- Clean Airy Chat Bubbles & Top-Left Subtle Metadata ---
-window.loadRoleHistory = function(rId) {
-  const chatThread = document.getElementById('chatThread');
-  if (!chatThread) return;
-  const roleObj = (window._orgData?.roles || []).find(r => r.id === rId);
-  let msgs = [];
-  try { msgs = JSON.parse(localStorage.getItem(window.getRoleChatKey(rId)) || '[]'); } catch {}
-  chatThread.innerHTML = '';
-  if (!msgs.length) {
-    const title = roleObj ? roleObj.roleName : 'מצב מייסד';
-    chatThread.innerHTML = '<div style="color:#94a3b8;text-align:center;margin:auto;padding:24px;"><div style="font-size:1.2rem;font-weight:bold;color:#f8fafc;">היי רני, ' + title + ' מוכן לעבודה</div></div>';
-    return;
-  }
-  msgs.forEach(m => {
-    const isUser = m.role === 'user';
-    const d = document.createElement('div');
-    d.style.cssText = 'align-self:' + (isUser ? 'flex-start' : 'flex-end') + ';max-width:86%;padding:14px 18px;border-radius:14px;font-size:0.95rem;line-height:1.75;margin-bottom:6px;' +
-      (isUser ? 'background:#1e3a8a;color:#eff6ff;' : 'background:#1e293b;color:#f8fafc;border:1px solid #334155;box-shadow:0 4px 14px rgba(0,0,0,0.22);');
-
-    if (isUser) {
-      d.textContent = m.text;
-    } else {
-      let metaStr = m.meta || '';
-      let bodyText = String(m.text || '');
-      const lines = bodyText.split(/\r?\n/);
-      if (!metaStr && lines.length > 1 && /(gemini|groq|ollama|gpt|claude|\d+\.\d+s)/i.test(lines[0])) {
-        metaStr = lines[0].replace(/\u05D4\u05E1\u05EA\u05E8.*|\u05DB\u05DC\u05D5\u05DC.*/g, '').trim();
-        bodyText = lines.slice(1).join('\n').trim();
-      }
-      bodyText = bodyText.replace(/([^\n])\s+(\d+\.\s)/g, '$1\n\n$2');
-      const metaHtml = metaStr
-        ? '<div style="text-align:left;direction:ltr;font-size:0.73rem;color:#64748b;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid rgba(148,163,184,0.15);">' + metaStr + '</div>'
-        : '';
-      const renderedBody = (typeof window.renderRichMarkdown === 'function')
-        ? window.renderRichMarkdown(bodyText, 'hide')
-        : bodyText.replace(/\n/g, '<br>');
-      d.innerHTML = metaHtml + '<div style="direction:rtl;text-align:right;">' + renderedBody + '</div>';
-    }
-    chatThread.appendChild(d);
-  });
-  chatThread.scrollTop = chatThread.scrollHeight;
-};

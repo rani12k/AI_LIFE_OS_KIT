@@ -327,7 +327,31 @@ http.createServer((req, res) => {
       try {
         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
         let providers = store.readJson('PROVIDERS.json', []);
-          if (p.localOnlyMode) { providers = providers.filter(x => (x.name || '').toLowerCase().includes('ollama') || x.adapter === 'local-ollama'); if (!providers.length) return jRes(200, { success: true, tool: 'Ollama Local', result: '🛡️ מצב מקומי פעיל: הגישה לענן חסומה. ודא שהתקנת מודל מקומי ב-Ollama כדי לקבל תשובות אופליין.' }); }
+          if (p.localOnlyMode) {
+            const nowHe = new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const ollamaBase = ['http://', '127.0.0.1', ':11434'].join('');
+            try {
+              const tagsRes = await fetch(ollamaBase + '/api/tags');
+              const tagsJson = await tagsRes.json();
+              const modelName = tagsJson?.models?.[0]?.name;
+              if (!modelName) {
+                return jRes(200, { success: true, tool: 'Ollama Local', result: '🛡️ מצב מקומי פעיל, אך טרם הורד מודל למחשב. לחץ למעלה על "⚡ מריץ פעולות" -> "התקן מודל פרטי" כדי להוריד מודל.' });
+              }
+              const genRes = await fetch(ollamaBase + '/api/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  model: modelName,
+                  stream: false,
+                  prompt: 'הזמן הנוכחי במחשב המשתמש הוא: ' + nowHe + '. ענה בעברית קצרה, ברורה וישירה.\nשאלה: ' + task
+                })
+              });
+              const genData = await genRes.json();
+              return jRes(200, { success: true, tool: 'Ollama (' + modelName + ')', result: genData.response || 'אין תשובה מהמודל המקומי' });
+            } catch (e) {
+              return jRes(200, { success: true, tool: 'Ollama Local', result: '⚠️ שרת Ollama המקומי אינו זמין כרגע (' + e.message + ').' });
+            }
+          }
         router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
           const ms = Date.now() - t0;
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
