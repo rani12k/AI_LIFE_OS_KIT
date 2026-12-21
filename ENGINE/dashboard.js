@@ -1288,6 +1288,12 @@ window.initUnifiedWorkspace = async function() {
         const rawAns = String(d.result || ('✅ ' + (d.summary || 'בוצע בהצלחה')));
         if (typeof appendChatBubble === 'function' && typeof renderBubbleContent === 'function' && typeof ensureFollowUps === 'function') {
           const cleanR = ensureFollowUps(rawAns);
+          try {
+            const k = typeof window.getRoleChatKey === 'function' ? window.getRoleChatKey(rId) : ('lifeos_role_chat_' + rId);
+            const arr = JSON.parse(localStorage.getItem(k) || '[]');
+            arr.push({ role: 'assistant', text: headerMeta + cleanR, ts: Date.now() });
+            localStorage.setItem(k, JSON.stringify(arr.slice(-40)));
+          } catch {}
           const bEl = appendChatBubble('ai', cleanR, '🤖 ' + (d.tool || 'AI'));
           if (bEl) {
             bEl.dataset.raw = encodeURIComponent(cleanR);
