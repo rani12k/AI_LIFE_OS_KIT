@@ -44,6 +44,25 @@ http.createServer((req, res) => {
     return;
   }
 
+  
+  if (req.method === 'POST' && cleanUrl === '/api/exec-guided') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      try {
+        const { cmd } = JSON.parse(b || '{}');
+        if (!cmd || /rms+-rf|dels+/s|formats+/i.test(cmd)) {
+          res.writeHead(400, {'Content-Type':'application/json'});
+          res.end(JSON.stringify({ ok: false, error: 'Blocked unsafe command' }));
+          return;
+        }
+        exec(cmd, { cwd: ROOT_DIR, timeout: 60000 }, (err, stdout, stderr) => {
+          res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+          res.end(JSON.stringify({ ok: !err, output: (stdout || stderr || (err ? err.message : 'הפעולה הושלמה בהצלחה')).trim() }));
+        });
+      } catch (e) { res.writeHead(500); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+    return;
+  }
+
   if (req.method === 'POST' && cleanUrl === '/api/restart') {
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify({ok:true}));

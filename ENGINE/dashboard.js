@@ -1312,3 +1312,56 @@ setTimeout(() => {
   }
   refreshPrivacyBadge();
 }, 1100);
+
+
+// --- Friendly Guided Action Runner (No-Code Terminal Alternative) ---
+window.runGuidedCmd = async function(cmd, outputBoxId) {
+  if (window.notifySystem) window.notifySystem('start', '▶️ מריץ פעולה במערכת...');
+  const outEl = outputBoxId ? document.getElementById(outputBoxId) : null;
+  if (outEl) { outEl.style.display = 'block'; outEl.textContent = '⏳ מבצע...'; }
+  try {
+    const res = await fetch('/api/exec-guided', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ cmd })
+    });
+    const d = await res.json();
+    if (outEl) outEl.textContent = d.output || '';
+    if (window.notifySystem) window.notifySystem(d.ok ? 'success' : 'error', d.ok ? '✅ הפעולה הושלמה בהצלחה' : '⚠️ הפעולה הסתיימה עם הערה');
+    return d;
+  } catch (e) {
+    if (outEl) outEl.textContent = e.message;
+    if (window.notifySystem) window.notifySystem('error', '❌ ' + e.message);
+  }
+};
+
+window.openFriendlyRunner = function() {
+  let m = document.getElementById('friendlyRunnerModal');
+  if (m) m.remove();
+  m = document.createElement('div');
+  m.id = 'friendlyRunnerModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
+  m.innerHTML = '<div style="background:#1e293b;border:2px solid #38bdf8;border-radius:14px;width:94vw;max-width:600px;padding:22px;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#38bdf8;">⚡ מריץ פעולות ידידותי (ללא צורך ב-VS Code)</h3><button onclick="this.closest(\'#friendlyRunnerModal\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+    '<button type="button" onclick="window.runGuidedCmd(\'ollama pull gemma2:2b\', \'frOutBox\')" class="btn btn-success" style="width:auto;padding:7px 14px;font-size:0.85rem;">🛡️ התקן מודל פרטי (gemma2:2b)</button>' +
+    '<button type="button" onclick="window.runGuidedCmd(\'ollama list\', \'frOutBox\')" class="btn btn-secondary" style="width:auto;padding:7px 14px;font-size:0.85rem;">📋 הצג מודלים מותקנים</button>' +
+    '<button type="button" onclick="window.runGuidedCmd(\'git status -s\', \'frOutBox\')" class="btn btn-secondary" style="width:auto;padding:7px 14px;font-size:0.85rem;">🔍 בדוק סטטוס קבצים</button></div>' +
+    '<div style="display:flex;gap:8px;"><input id="frCustomCmd" placeholder="או הדבק כאן פקודה להרצה ישירה..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#38bdf8;border:1px solid #475569;direction:ltr;">' +
+    '<button type="button" onclick="window.runGuidedCmd(document.getElementById(\'frCustomCmd\').value, \'frOutBox\')" class="btn btn-primary" style="width:auto;padding:0 16px;">▶️ הרץ</button></div>' +
+    '<pre id="frOutBox" style="display:none;background:#0b1120;border:1px solid #334155;border-radius:8px;padding:12px;color:#6ee7b7;font-size:0.84rem;max-height:220px;overflow-y:auto;direction:ltr;text-align:left;white-space:pre-wrap;"></pre></div>';
+  document.body.appendChild(m);
+};
+
+setTimeout(() => {
+  const st = document.getElementById('connStatus');
+  if (st && !document.getElementById('btnFriendlyRunner')) {
+    const b = document.createElement('button');
+    b.id = 'btnFriendlyRunner';
+    b.type = 'button';
+    b.textContent = '⚡ מריץ פעולות';
+    b.style.cssText = 'background:#0f172a;color:#38bdf8;border:1px solid #0284c7;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:6px;font-weight:bold;';
+    b.onclick = window.openFriendlyRunner;
+    st.parentNode.appendChild(b);
+  }
+}, 900);
