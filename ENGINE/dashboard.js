@@ -2540,3 +2540,18 @@ setTimeout(() => {
     }
   };
 })();
+
+setTimeout(() => {
+  const outBox = document.getElementById('dockedOutBox');
+  if (outBox && !document.getElementById('btnCopyAutoPilotLog')) {
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;';
+    bar.innerHTML = '<span style="font-size:0.76rem;color:#94a3b8;">לוג ריצה ואימות</span>' +
+      '<button type="button" id="btnCopyAutoPilotLog" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:2px 10px;font-size:0.76rem;cursor:pointer;font-weight:bold;">📋 העתק לוג</button>';
+    outBox.parentNode.insertBefore(bar, outBox);
+    document.getElementById('btnCopyAutoPilotLog').onclick = () => {
+      navigator.clipboard?.writeText(outBox.innerText || outBox.textContent || '');
+      if (window.notifySystem) window.notifySystem('success', '📋 לוג הטייס הועתק ללוח!');
+    };
+  }
+}, 2800);
