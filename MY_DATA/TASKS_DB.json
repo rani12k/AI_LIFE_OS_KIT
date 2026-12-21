@@ -1911,5 +1911,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-181",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "עדכון פונקציית טיפול בקבצים בערוץ העזר כך שתעביר את הקבצים בפורמט הבינארי המלא (dataUrl) למערך ה-attachments ב",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
