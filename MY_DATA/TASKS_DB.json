@@ -1971,5 +1971,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-186",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא שפונקציית טעינת הקבצים בערוץ העזר מעדכנית ותקינה כך שהקבצים הבינאריים נשמרים ישירות במערך window.chatAtt",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
