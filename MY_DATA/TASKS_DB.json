@@ -15,7 +15,7 @@
     "domain": "מערכת",
     "title": "הטמעת סוכן Code Reviewer עצמאי (#QA / #ARCH) בלולאת /api/dev-task לפני אישור משימה",
     "prompt": "עדכן את ENGINE/server.js בנתיב POST /api/dev-task כך שלאחר בדיקת התחביר (node -c) ולפני החזרת התשובה, ירוץ סוכן ביקורת קוד נפרד הסורק את השינויים מול חוקת .clinerules ומוסיף את סיכום הביקורת (APPROVED / REJECTED) לשדה reviewSummary בתשובה.",
-    "status": "ממתין",
+    "status": "בביצוע",
     "priority": "גבוהה",
     "createdAt": "2026-12-21T17:40:38.545Z"
   },
@@ -1765,6 +1765,18 @@
     "createdAt": "2026-12-21",
     "completedAt": "2026-12-21",
     "status": "הושלם",
+    "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-169",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "עדכן את ENGINE/server.js בנתיב POST /api/dev-task כך שלאחר בדיקת התחביר (node -c) ולפני החזרת התשובה, ירוץ סוכ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "ממתין",
     "tool": "Dev Agent"
   }
 ]

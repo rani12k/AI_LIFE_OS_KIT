@@ -2499,7 +2499,7 @@ window.startAutonomousLoop = async function() {
     try {
       const execRes = await (await fetch('/api/dev-task', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taskId: nextTask.id, prompt: nextTask.prompt || nextTask.title, roleId: 'ROLE-DEV' })
+        body: JSON.stringify({ taskId: nextTask.id, prompt: nextTask.prompt || nextTask.title, roleId: /#arch|server\.js|router\.js|reviewer|אבטחה|תשתית|ארכיטקט/i.test((nextTask.title||'') + ' ' + (nextTask.prompt||'')) ? 'ROLE-ARCH' : 'ROLE-DEV' })
       })).json();
 
       if (!execRes.success) {
