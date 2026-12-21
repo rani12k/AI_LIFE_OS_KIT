@@ -2151,3 +2151,46 @@ setTimeout(() => {
   };
   window.rebuildActionCenterUI();
 }, 2600);
+
+
+// --- Clean Single File Picker & Reader (PDF, DOCX, XLSX, TXT, Images) ---
+setTimeout(() => {
+  document.getElementById('sideFilePickBtn')?.remove();
+  document.querySelectorAll('#sideHiddenFileInp').forEach((el, idx) => { if (idx > 0) el.remove(); });
+}, 3000);
+
+window.processPickedOrDroppedFile = function(file, targetType) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const dataUrl = String(reader.result || '');
+    const base64 = dataUrl.split(',')[1] || '';
+    let content = '';
+    const isText = /\.(txt|md|json|csv|js|ts|html|css|py|xml|yaml|yml|log|ini|env|sql|ps1)$/i.test(file.name) || (file.type && file.type.startsWith('text/'));
+    if (isText) {
+      content = await file.text();
+    } else {
+      try {
+        const res = await fetch('/api/extract-file', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: file.name, base64 })
+        });
+        const r = await res.json();
+        content = r.text || ('[קובץ צורף: ' + file.name + ']');
+      } catch {
+        content = '[קובץ צורף: ' + file.name + ']';
+      }
+    }
+    const inp = targetType === 'side' ? document.getElementById('sideDocInput') : document.getElementById('taskInput');
+    if (inp) {
+      const prev = inp.value.trim();
+      inp.value = (prev ? prev + ' | ' : '') + '[מסמך: ' + file.name + '] ' + content.slice(0, 6000);
+      inp.focus();
+    }
+    const fileInp = document.getElementById('sideHiddenFileInp');
+    if (fileInp) fileInp.value = '';
+    if (window.notifySystem) window.notifySystem('success', '📄 הקובץ נטען: ' + file.name);
+  };
+  reader.readAsDataURL(file);
+};
