@@ -166,11 +166,11 @@ function assembleRollingContext(task, sysCtx) {
     let openTasksStr = '';
     let systemState = '';
     try {
-      productBible = store.readText('PRODUCT_BIBLE.md');
-      systemState = store.readText('SYSTEM_STATE.md');
+      productBible = store.readText('PRODUCT_BIBLE.md').slice(0, 2500);
+      systemState = store.readText('SYSTEM_STATE.md').slice(0, 1500);
       const allTasks = store.readJson('TASKS_DB.json', []);
       const openTasks = allTasks.filter(t => t.status !== 'הושלם' && t.status !== 'completed').slice(0, 15);
-      openTasksStr = JSON.stringify(openTasks, null, 2);
+      openTasksStr = JSON.stringify(openTasks.slice(0, 6).map(t => ({id:t.id, title:t.title, status:t.status})));
     } catch {}
     return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### PRODUCT BIBLE (SSOT)\n${productBible}\n\n### SYSTEM STATE\n${systemState}\n\n### OPEN TASKS (TASKS_DB.json)\n${openTasksStr}\n\n--- PRODUCT MANAGER SYSTEM PROMPT ---\nYou are the built-in Product Manager (#PM) persona for AI Life OS. Evaluate all user requests, ideas, and features strictly against PRODUCT_BIBLE.md. Prioritize the roadmap and open tasks. Output ready-to-paste Cline prompts (Plan or Act) with zero fluff.\n\nCRITICAL ASSEMBLY LINE RULE: Whenever the user proposes or approves a new feature or idea in #PM mode, you must automatically break it into small atomic tasks and output a structured <QUEUE_TASK>{"title": "...", "priority": "גבוהה", "prompt": "..."}</QUEUE_TASK> block at the end of your response.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
   }

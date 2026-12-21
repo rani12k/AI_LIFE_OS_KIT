@@ -1,3 +1,18 @@
+
+window.sortBoardTasksChronological = function(list) {
+  const roots = list.filter(t => !String(t.id || '').includes('.'));
+  const subs = list.filter(t => String(t.id || '').includes('.'));
+  roots.sort((a, b) => String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || '')) || (parseInt(String(b.id).replace(/\D/g,''))||0) - (parseInt(String(a.id).replace(/\D/g,''))||0));
+  const out = [];
+  roots.forEach(r => {
+    out.push(r);
+    const children = subs.filter(s => String(s.id).startsWith(String(r.id) + '.')).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true }));
+    out.push(...children);
+  });
+  const orphanSubs = subs.filter(s => !out.includes(s));
+  return [...out, ...orphanSubs];
+};
+
 ﻿function toggleDevMode(btn) {
   const active = btn.dataset.active === '1' ? '0' : '1';
   btn.dataset.active = active;
@@ -83,7 +98,7 @@ async function toggleBoard() { const p = document.getElementById('boardPanel'); 
 function toggleCardSection(panelId, headerEl) { const p = document.getElementById(panelId); if (!p) return; p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
 function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
 async function cycleStatus(id) { boardData.tasks = await (await apiPost('/api/tasks/toggle', { id })).json(); applyFilters(); }
-function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = (boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st)); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>תאריך פתיחה</th><th>תאריך השלמה</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;font-size:0.82rem;color:#94a3b8;">${(t.createdAt || t.date || '-').replace('T', ' ').slice(0, 16)}</td><td style="padding:6px;font-size:0.82rem;color:#6ee7b7;">${t.status === 'הושלם' ? (t.completedAt || t.date || '-').replace('T', ' ').slice(0, 16) : '-'}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
+function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = window.sortBoardTasksChronological((boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st))); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>תאריך פתיחה</th><th>תאריך השלמה</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;font-size:0.82rem;color:#94a3b8;">${(t.createdAt || t.date || '-').replace('T', ' ').slice(0, 16)}</td><td style="padding:6px;font-size:0.82rem;color:#6ee7b7;">${t.status === 'הושלם' ? (t.completedAt || t.date || '-').replace('T', ' ').slice(0, 16) : '-'}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
 
 function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
 async function loadRuns() {
