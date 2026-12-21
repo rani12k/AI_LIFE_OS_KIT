@@ -1199,9 +1199,12 @@ setTimeout(() => {
 
 
 
-// --- Global Tool & Vault Connector Wizard (Focused & System-Wide) ---
+
+
+// --- Global Tool & Vault Connector Wizard ---
 window.openFocusedToolWizard = function(isAdd, targetName = '') {
-  document.getElementById('globalToolWizard')?.remove();
+  const old = document.getElementById('globalToolWizard');
+  if (old) old.remove();
   const presets = [
     { key: 'OPENAI_API_KEY', name: 'OpenAI / ChatGPT API', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9wbGF0Zm9ybS5vcGVuYWkuY29tL2FwaS1rZXlz', 'base64').toString('utf8') },
     { key: 'ANTHROPIC_API_KEY', name: 'Anthropic / Claude API', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9jb25zb2xlLmFudGhyb3BpYy5jb20vc2V0dGluZ3Mva2V5cw==', 'base64').toString('utf8') },
@@ -1219,7 +1222,7 @@ window.openFocusedToolWizard = function(isAdd, targetName = '') {
   m.id = 'globalToolWizard';
   m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
   m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:94vw;max-width:580px;padding:22px;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#34d399;">🔌 ' + (mObj ? mObj.name : 'חיבור כלי חדש') + '</h3><button onclick="this.closest('#globalToolWizard').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#34d399;">🔌 ' + (mObj ? mObj.name : 'חיבור כלי חדש') + '</h3><button type="button" id="gtwCloseBtn" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
     selHtml +
     '<div id="gtwOllamaInfo" style="display:none;background:#0f172a;border:1px solid #3b82f6;border-radius:8px;padding:10px;font-size:0.85rem;color:#cbd5e1;">💻 התקן והפעל את Ollama על המחשב (פורט 11434) ולחץ על "אמת וחבר".</div>' +
     '<button type="button" id="gtwPortalBtn" onclick="window.openGtwPortal()" class="btn btn-primary" style="background:#1d4ed8;padding:9px;">🌐 פתח דף הפקת מפתח / הורדה</button>' +
@@ -1227,6 +1230,7 @@ window.openFocusedToolWizard = function(isAdd, targetName = '') {
     '<div id="gtwSecretRow" style="display:flex;gap:6px;"><button type="button" onclick="window.pasteGtwSecret()" class="btn btn-secondary" style="width:auto;padding:0 14px;">📋 הדבק</button><input id="gtwSecret" type="password" placeholder="הדבק API Key / Token..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;"></div>' +
     '<button type="button" onclick="window.saveGtwTool()" class="btn btn-success">✔ אמת וחבר למערכת</button></div>';
   document.body.appendChild(m);
+  document.getElementById('gtwCloseBtn').onclick = () => m.remove();
   window.onGtwChange();
 };
 window.onGtwChange = function() {
