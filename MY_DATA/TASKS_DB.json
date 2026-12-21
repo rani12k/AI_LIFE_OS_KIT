@@ -1682,5 +1682,17 @@
     "status": "in_progress",
     "createdAt": "2026-12-18T22:49:17.588Z",
     "completedAt": null
+  },
+  {
+    "id": "SYS-211",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "תפקיד: מהנדס פיתוח ראשי (#DEV / #PM).\nהוסף ללוח המשימות (TASKS_DB.json) וטפל לפי סדר עדיפות במשימות המערכת הפת",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "",
+    "status": "בביצוע",
+    "tool": "Dev Agent"
   }
 ]

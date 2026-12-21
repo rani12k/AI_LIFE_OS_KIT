@@ -13,7 +13,7 @@ async function resolveDynamicGeminiModels(key) {
       .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/i.test(m.name) && !/embedding|vision|audio|tts|image/i.test(m.name))
       .map(m => m.name.replace('models/', ''))
       .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-    const proModel = list.find(n => /pro/i.test(n)) || list.find(n => /flash/i.test(n) && !/lite/i.test(n)) || 'gemini-2.5-flash';
+    const proModel = list.find(n => /flash/i.test(n) && !/lite/i.test(n)) || list.find(n => /lite/i.test(n)) || 'gemini-flash-latest';
     const liteModel = list.find(n => /lite/i.test(n)) || list.find(n => /flash/i.test(n)) || 'gemini-2.5-flash-lite';
     _cachedModels = { lite: liteModel, pro: proModel, preview: proModel };
     _cacheTs = Date.now();
@@ -35,7 +35,7 @@ async function callGemini(key, prompt, sys, mKey, cb, useSearch = true, partsExt
       try {
         const j = JSON.parse(d);
         if (j.candidates?.[0]?.content?.parts) { const text = j.candidates[0].content.parts.map(p => p.text || '').join('').trim(); if (text) return cb({ text, model, tokens: j.usageMetadata?.totalTokenCount || 0 }, null); }
-        if (j.error && mKey === 'pro') return callGemini(key, prompt, sys, 'lite', cb, false, partsExtra);
+        if (j.error && (mKey === 'pro' || /limit: 0|Quota exceeded/i.test(String(j.error.message)))) return callGemini(key, prompt, sys, 'lite', cb, false, partsExtra);
         if (j.error && mKey === 'lite') return callGemini(key, prompt, sys, 'preview', cb, false, partsExtra);
         if (j.error && useSearch) return callGemini(key, prompt, sys, mKey, cb, false, partsExtra); if (j.error && String(j.error.message).includes('demand') && mKey !== 'preview') return setTimeout(() => callGemini(key, prompt, sys, 'preview', cb, false), 1500);
         if (j.error && String(j.error.message).includes('demand')) return callOpenAICompatFallback(prompt, sys, cb); cb(null, j.error?.message || `HTTP ${res.statusCode}`);
