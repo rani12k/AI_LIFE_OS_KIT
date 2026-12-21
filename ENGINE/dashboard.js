@@ -2501,7 +2501,7 @@ window.startAutonomousLoop = async function() {
     // 1. Fetch open tasks from TASKS_DB
     let tasks = [];
     try { tasks = await (await fetch('/api/tasks')).json(); } catch {}
-    const nextTask = (Array.isArray(tasks) ? tasks : []).filter(t => t.status !== 'הושלם' && t.status !== 'completed' && String(t.id || '').startsWith('SYS-') && (parseInt(String(t.id).replace(/\D/g, ''), 10) || 0) >= 159).sort((a,b) => (parseInt(a.id.replace(/\D/g,''))||0) - (parseInt(b.id.replace(/\D/g,''))||0))[0];
+    const nextTask = (Array.isArray(tasks) ? tasks : []).filter(t => t.status !== 'הושלם' && t.status !== 'completed' && !(window._skippedTaskIds && window._skippedTaskIds[t.id]) && String(t.id || '').startsWith('SYS-') && (parseInt(String(t.id).replace(/\D/g, ''), 10) || 0) >= 159).sort((a,b) => (parseInt(a.id.replace(/\D/g,''))||0) - (parseInt(b.id.replace(/\D/g,''))||0))[0];
 
     if (!nextTask) {
       if (out) out.textContent += '\n✅ כל המשימות הושלמו! המערכת ממתינה להנחיות חדשות.';
@@ -2532,7 +2532,7 @@ window.startAutonomousLoop = async function() {
       })).json();
 
       if (!execRes.success) {
-        if (out) out.innerHTML += '\n<div style="margin-top:6px;padding:8px;background:#450a0a;border:1px solid #ef4444;border-radius:8px;color:#fecaca;">❌ <b>נעצר עקב שגיאה ב-[' + nextTask.id + '] וממתין לאישורך:</b> ' + (execRes.error || 'שגיאת ביצוע') + '<div style="margin-top:6px;display:flex;gap:8px;"><button type="button" onclick="window.startAutonomousLoop()" style="background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:bold;">🔄 נסה שוב</button><button type="button" onclick="window.skipAndCancelTask(\'' + nextTask.id + '\')" style="background:#475569;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">⏭️ דלג וסמן כבוטלה</button></div></div>';
+        if (out) out.innerHTML += '\n<div style="margin-top:6px;padding:8px;background:#450a0a;border:1px solid #ef4444;border-radius:8px;color:#fecaca;">❌ <b>נעצר עקב שגיאה ב-[' + nextTask.id + '] וממתין לאישורך:</b> ' + (execRes.error || 'שגיאת ביצוע') + '<div style="margin-top:6px;display:flex;gap:8px;"><button type="button" onclick="window.startAutonomousLoop()" style="background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:bold;">🔄 נסה שוב</button><button type="button" onclick="window.skipTaskTemporarily(\'' + nextTask.id + '\')" style="background:#334155;color:#e2e8f0;border:1px solid #64748b;border-radius:6px;padding:4px 10px;cursor:pointer;">⏭️ דלג זמנית</button><button type="button" onclick="window.rollbackLastAutoPilotRun(\'' + nextTask.id + '\')" style="background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:6px;padding:4px 10px;cursor:pointer;">⏪ חזור למצב לפני הרצה</button></div></div>';
         break;
       }
 
@@ -2828,3 +2828,21 @@ document.addEventListener('click', (e) => {
     };
   }
 })();
+
+setTimeout(() => {
+  const boardCard = document.getElementById('boardPanel')?.parentElement;
+  if (boardCard && !document.getElementById('govKpiStrip')) {
+    const strip = document.createElement('div');
+    strip.id = 'govKpiStrip';
+    strip.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;padding:6px 10px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;font-size:0.78rem;color:#94a3b8;';
+    strip.innerHTML = '<span>🛡️ <b>Data Passport:</b> SHA-256 פעיל</span><span>📊 <b>משילות:</b> רוחבי + Code Review מופעל</span><span id="govSlaRate">⏳ מחשב SLA...</span>';
+    boardCard.insertBefore(strip, document.getElementById('boardPanel'));
+    fetch('/api/tasks').then(r => r.json()).then(list => {
+      const sys = list.filter(x => String(x.id||'').startsWith('SYS-'));
+      const done = sys.filter(x => x.status === 'הושלם').length;
+      const pct = sys.length ? Math.round((done / sys.length) * 100) : 100;
+      const el = document.getElementById('govSlaRate');
+      if (el) el.innerHTML = '✅ <b>השלמת מפת דרכים:</b> ' + done + '/' + sys.length + ' (' + pct + '%)';
+    }).catch(()=>{});
+  }
+}, 1800);

@@ -475,6 +475,17 @@ http.createServer((req, res) => {
     return jRes(200, { success: true });
   }
 
+    if (req.method === 'GET' && u.pathname === '/api/data-passport') {
+    const crypto = require('crypto');
+    const filesToHash = ['MY_DATA/TASKS_DB.json', '.clinerules', 'PRODUCT_BIBLE.md', 'ENGINE/server.js'];
+    const stamps = {};
+    filesToHash.forEach(rel => {
+      const fp = path.join(ROOT_DIR, rel);
+      stamps[rel] = fs.existsSync(fp) ? crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex').slice(0, 16) : 'missing';
+    });
+    return jRes(200, { success: true, verifiedAt: new Date().toISOString(), stamps });
+  }
+
   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
     let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {
