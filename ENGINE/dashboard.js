@@ -2425,7 +2425,7 @@ window.startAutonomousLoop = async function() {
       }
 
       // 4. Self-Verify syntax & commit
-      const ver = await window.runGuidedCmd('node -c ENGINE/server.js && node -c ENGINE/dashboard.js && git add . && (git diff --cached --quiet || git commit -m "AutoPilot: ' + String(nextTask.id || 'task').replace(/"/g, '') + '")', null);
+      const ver = await window.runGuidedCmd('node -c ENGINE/server.js; node -c ENGINE/dashboard.js', null);
       if (!ver?.ok) {
         if (out) out.textContent += '\n⚠️ בדיקת תקינות נכשלה — עוצר לבדיקתך.';
         break;
