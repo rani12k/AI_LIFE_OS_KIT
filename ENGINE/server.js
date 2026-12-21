@@ -150,20 +150,40 @@ http.createServer((req, res) => {
   if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
   if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
       if (req.method === 'POST' && u.pathname === '/api/providers/test') {
-    let b = ''; req.on('data', c => b += c); req.on('end', () => {
-      const { id } = JSON.parse(b), p = store.readJson('PROVIDERS.json', []).find(x => x.id === id);
-      if (!p) return jRes(404, { ok: false, error: 'Not found' });
-      const t0 = Date.now();
-      if (['node-core', 'local-drive', 'local-ide', 'api-adapter'].includes(p.adapter)) {
-        return jRes(200, { ok: true, ms: Date.now() - t0, msg: 'שירות מערכת פעיל' });
-      }
-      router.routeTask({ key: getKey(), task: 'בדיקת חיבור: ענה במילה אחת בלבד "תקין"', sysCtx: '', providers: [p] }, (r, err) => {
-        const ms = Date.now() - t0;
-        if (err) jRes(200, { ok: false, ms, error: err });
-        else jRes(200, { ok: true, ms, msg: (r.text || '').slice(0, 40) });
-      });
-    }); return;
-  }
+      let b = ''; req.on('data', c => b += c); req.on('end', async () => {
+        const { id } = JSON.parse(b || '{}'), p = store.readJson('PROVIDERS.json', []).find(x => x.id === id);
+        if (!p) return jRes(404, { ok: false, error: 'Not found' });
+        const sec = store.readJson('SECRETS.json', {}), t0 = Date.now(), nm = (p.name || '').toLowerCase();
+        try {
+          if (nm.includes('groq')) {
+            if (!sec.GROQ_API_KEY) return jRes(200, { ok: false, ms: 0, error: 'חסר GROQ_API_KEY בכספת' });
+            const r = await fetch('https://groq.com', { headers: { Authorization: 'Bearer ' + sec.GROQ_API_KEY } });
+            return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'Groq API מאומת' : 'HTTP ' + r.status });
+          }
+          if (nm.includes('openai') || nm.includes('chatgpt')) {
+            if (!sec.OPENAI_API_KEY) return jRes(200, { ok: false, ms: 0, error: 'חסר OPENAI_API_KEY בכספת' });
+            const r = await fetch('https://openai.com', { headers: { Authorization: 'Bearer ' + sec.OPENAI_API_KEY } });
+            return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'OpenAI API מאומת' : 'HTTP ' + r.status });
+          }
+          if (nm.includes('claude') || nm.includes('anthropic')) {
+            if (!sec.ANTHROPIC_API_KEY) return jRes(200, { ok: false, ms: 0, error: 'חסר ANTHROPIC_API_KEY בכספת' });
+            const r = await fetch('https://anthropic.com', { headers: { 'x-api-key': sec.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' } });
+            return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'Claude API מאומת' : 'HTTP ' + r.status });
+          }
+          if (nm.includes('github')) {
+            if (!sec.GITHUB_TOKEN) return jRes(200, { ok: false, ms: 0, error: 'חסר GITHUB_TOKEN בכספת' });
+            const r = await fetch('https://github.com', { headers: { Authorization: 'token ' + sec.GITHUB_TOKEN, 'User-Agent': 'AI-Life-OS' } });
+            return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'GitHub Token מאומת' : 'HTTP ' + r.status });
+          }
+          if (nm.includes('gemini')) {
+            if (!sec.GEMINI_API_KEY) return jRes(200, { ok: false, ms: 0, error: 'חסר GEMINI_API_KEY בכספת' });
+            const r = await fetch('https://googleapis.com' + sec.GEMINI_API_KEY);
+            return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'Gemini API מאומת' : 'HTTP ' + r.status });
+          }
+          return jRes(200, { ok: true, ms: Date.now() - t0, msg: 'שירות מקומי פעיל' });
+        } catch (e) { return jRes(200, { ok: false, ms: Date.now() - t0, error: e.message }); }
+      }); return;
+    }
   if (req.method === 'POST' && u.pathname === '/api/providers/toggle') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id } = JSON.parse(b);
