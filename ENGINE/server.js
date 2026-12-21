@@ -409,6 +409,11 @@ http.createServer((req, res) => {
                 }
               }
             }
+            if (applied.length > 0 && body.taskId) {
+              const tList = store.readJson('TASKS_DB.json', []);
+              const tItem = tList.find(x => x.id === body.taskId);
+              if (tItem) { tItem.status = 'הושלם'; tItem.completedAt = new Date().toISOString(); store.writeJson('TASKS_DB.json', tList); }
+            }
             return jRes(200, { success: true, model: r.model, summary: parsed.summary || r.text.slice(0, 300), appliedFiles: applied });
           } catch {
             return jRes(200, { success: true, model: r.model, summary: r.text, appliedFiles: [] });
