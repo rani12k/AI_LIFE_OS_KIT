@@ -389,25 +389,26 @@ http.createServer((req, res) => {
           if (p.attachedBinary && p.attachedBinary.base64) {
             const sec = store.readJson('SECRETS.json', {});
             if (sec.GEMINI_API_KEY) {
-              const gEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + sec.GEMINI_API_KEY;
-              const mime = p.attachedBinary.mimeType && p.attachedBinary.mimeType !== 'application/octet-stream'
-                ? p.attachedBinary.mimeType
-                : (/\.pdf$/i.test(p.attachedBinary.name) ? 'application/pdf' : 'text/plain');
-              const gRes = await fetch(gEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{
-                    parts: [
-                      { text: 'ענה בעברית טבעית, ברורה, מרווחת וישירה לשאלת המשתמש בהתבסס על הקובץ המצורף (' + p.attachedBinary.name + ').\nשאלה: ' + task },
-                      { inlineData: { mimeType: mime, data: p.attachedBinary.base64 } }
-                    ]
-                  }]
-                })
-              });
-              const gJson = await gRes.json();
-              const ans = gJson?.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (ans) return jRes(200, { success: true, tool: 'Gemini 2.5 Flash (Multimodal)', result: ans });
+                            const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+              let ans = '';
+              for (const mdl of modelsToTry) {
+                const gEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + mdl + ':generateContent?key=' + sec.GEMINI_API_KEY;
+                const gRes = await fetch(gEndpoint, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    contents: [{
+                      parts: [
+                        { text: 'ענה בעברית טבעית, ברורה, מרווחת וישירה לשאלת המשתמש בהתבסס על הקובץ המצורף (' + p.attachedBinary.name + ').\nשאלה: ' + task },
+                        { inlineData: { mimeType: mime, data: p.attachedBinary.base64 } }
+                      ]
+                    }]
+                  })
+                });
+                const gJson = await gRes.json();
+                ans = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (ans) return jRes(200, { success: true, tool: 'Gemini (' + mdl + ' Multimodal)', result: ans });
+              }
             }
           }
           if (p.localOnlyMode) {
