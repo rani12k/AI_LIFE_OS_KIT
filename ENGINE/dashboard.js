@@ -2551,7 +2551,48 @@ setTimeout(() => {
     outBox.parentNode.insertBefore(bar, outBox);
     document.getElementById('btnCopyAutoPilotLog').onclick = () => {
       navigator.clipboard?.writeText(outBox.innerText || outBox.textContent || '');
-      if (window.notifySystem) window.notifySystem('success', '📋 לוג הטייס הועתק ללוח!');
+      const b = document.getElementById('btnCopyAutoPilotLog'); if (b) { b.textContent = '✅ הועתק!'; b.style.color = '#6ee7b7'; setTimeout(() => { b.textContent = '📋 העתק לוג'; b.style.color = '#38bdf8'; }, 2000); } if (window.notifySystem) window.notifySystem('success', '📋 לוג הטייס הועתק ללוח!');
     };
   }
 }, 2800);
+
+
+// --- [SYS-163] One-Click Action Items Extraction from Summaries/Docs to Task Board ---
+window.extractSummaryToBoardTasks = async function(btnEl) {
+  const bubble = btnEl?.closest('[data-raw]') || btnEl?.parentElement?.parentElement;
+  const rawTxt = bubble?.dataset?.raw ? decodeURIComponent(bubble.dataset.raw) : (bubble?.innerText || '');
+  const bullets = rawTxt.split('\n')
+    .map(l => l.trim())
+    .filter(l => /^([•*\-]|\d+[.)])\s+/.test(l))
+    .map(l => l.replace(/^([•*\-]|\d+[.)])\s+/, '').replace(/\*\*/g, '').trim())
+    .filter(l => l.length >= 8 && l.length <= 140)
+    .slice(0, 6);
+
+  if (!bullets.length) {
+    if (window.notifySystem) window.notifySystem('error', 'לא נמצאו סעיפי פעולה לחילוץ בתשובה זו.');
+    return;
+  }
+  btnEl.disabled = true;
+  btnEl.textContent = '⏳ מייצר ' + bullets.length + ' משימות...';
+  for (const title of bullets) {
+    try { await apiPost('/api/tasks', { title, domain: 'כללי', priority: 'בינונית', type: 'life' }); } catch {}
+  }
+  btnEl.textContent = '✅ נוצרו ' + bullets.length + ' משימות בלוח!';
+  if (window.notifySystem) window.notifySystem('success', '📌 ' + bullets.length + ' משימות חדשות נוספו ללוח הניהול!');
+};
+
+setInterval(() => {
+  document.querySelectorAll('#chatThread [data-raw]').forEach(el => {
+    if (el.dataset.taskBtnAdded) return;
+    el.dataset.taskBtnAdded = '1';
+    const raw = decodeURIComponent(el.dataset.raw || '');
+    if ((raw.match(/^([•*\-]|\d+[.)])\s+/gm) || []).length >= 2) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '📌 צור משימות בלוח';
+      b.style.cssText = 'margin-top:8px;background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:7px;padding:4px 10px;font-size:0.78rem;cursor:pointer;font-weight:bold;';
+      b.onclick = () => window.extractSummaryToBoardTasks(b);
+      el.appendChild(b);
+    }
+  });
+}, 1500);
