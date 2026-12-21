@@ -470,6 +470,11 @@ http.createServer((req, res) => {
     }); return;
   }
 
+    if (req.method === 'POST' && u.pathname === '/api/clear-chat') {
+    store.writeJson('CHAT_MEMORY.json', []);
+    return jRes(200, { success: true });
+  }
+
   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
     let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {
