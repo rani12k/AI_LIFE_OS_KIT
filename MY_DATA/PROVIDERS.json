@@ -33,7 +33,7 @@
     "adapter": "web-agent",
     "connectionMethod": "Web",
     "connectedAt": "2026-12-20",
-    "priority": 3
+    "priority": 4
   },
   {
     "id": "TOOL-05",
@@ -93,7 +93,7 @@
     "adapter": "openai-api",
     "connectionMethod": "API",
     "connectedAt": "2026-12-20",
-    "priority": 8
+    "priority": 3
   },
   {
     "id": "TOOL-02",
@@ -105,7 +105,7 @@
     "adapter": "gemini-api",
     "connectionMethod": "API",
     "connectedAt": "2026-12-20",
-    "priority": 9
+    "priority": 1
   },
   {
     "id": "TOOL-01",
@@ -117,6 +117,6 @@
     "adapter": "groq-api",
     "connectionMethod": "API",
     "connectedAt": "2026-12-20",
-    "priority": 10
+    "priority": 2
   }
 ]

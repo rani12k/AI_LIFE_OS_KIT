@@ -315,7 +315,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     const name = p.name || '';
 
     // 0. מוצר צרכני ברקע (Gemini Web / ChatGPT Web - חיפוש חי ומכסה צרכנית מלאה)
-    if (adapter === 'web-agent') {
+    if (adapter === 'web-agent' && !(partsExtra && partsExtra.length)) {
       try {
         const target = /chatgpt|gpt/i.test(name) ? 'chatgpt' : 'gemini';
         const fullPrompt = (enrichedSysCtx && enrichedSysCtx.length > 180) ? `${enrichedSysCtx}\n\n--- שאלת המשתמש ---\n${task}` : task;
@@ -356,10 +356,10 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       const oaiKey = process.env.OPENAI_API_KEY || secrets.OPENAI_API_KEY;
       if (!oaiKey) continue;
       const res = await new Promise(r => callOpenAICompatible({
-        hostname: 'api.' + 'openai.com',
+        hostname: 'https://openai.com',
         path: '/v1/chat/completions',
         apiKey: oaiKey,
-        model: 'llama-3.1-8b-instant',
+        model: 'gpt-4o-mini',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
@@ -374,7 +374,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       if (!antKey) continue;
       const res = await new Promise(r => callAnthropic({
         apiKey: antKey,
-        model: 'llama-3.1-8b-instant',
+        model: 'claude-3-5-sonnet-latest',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
