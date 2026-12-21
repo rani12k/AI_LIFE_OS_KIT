@@ -1,5 +1,36 @@
 [
   {
+    "id": "SYS-175.2",
+    "parentId": "SYS-175",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "[Home Assistant - ממשק] הוספת כרטיס שליטה מהירה לבית החכם בדאשבורד וחיבור פקודות עברית בצ׳אט",
+    "prompt": "הוסף ב-ENGINE/dashboard.js פאנל הגדרות ושליטה מהירה עבור Home Assistant (הזנת HA_URL ו-HA_TOKEN, בדיקת חיבור והפעלת ישויות/תרחישים) עם חיווי מיידי לכל פקד.",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T19:08:59.664Z"
+  },
+  {
+    "id": "SYS-175.1",
+    "parentId": "SYS-175",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "[Home Assistant - תשתית] בניית מתאם home_assistant.js + ניהול HA_URL/HA_TOKEN ב-SECRETS.json ונקודות קצה /api/ha/*",
+    "prompt": "צור מתאם ENGINE/adapters/home_assistant.js ונקודות קצה GET /api/ha/states ו-POST /api/ha/service ב-ENGINE/server.js הקוראות את HA_URL ו-HA_TOKEN מתוך SECRETS.json, עם חסימת אישור מפורש לפעולות אבטחה רגישות (lock, alarm_control_panel, cover/garage).",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T19:08:59.664Z"
+  },
+  {
+    "id": "SYS-175",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "אינטגרציה מלאה ומאובטחת עם Home Assistant המקומי (שליטה, חיישנים ואוטומציות)",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T19:08:59.664Z"
+  },
+  {
     "id": "SYS-152.1",
     "parentId": "SYS-152",
     "type": "admin",
