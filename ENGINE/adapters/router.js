@@ -169,10 +169,10 @@ function assembleRollingContext(task, sysCtx) {
       productBible = store.readText('PRODUCT_BIBLE.md').split('\n').slice(0, 45).join('\n');
       systemState = store.readText('SYSTEM_STATE.md').split('\n').slice(0, 25).join('\n');
       const allTasks = store.readJson('TASKS_DB.json', []);
-      const openTasks = allTasks.slice(0, 12);
-      openTasksStr = JSON.stringify(openTasks.slice(0, 6).map(t => ({id:t.id, title:t.title, status:t.status})));
+      const sysRoadmap = allTasks.filter(t => String(t.id || '').startsWith('SYS-')).map(t => `${t.id} [${t.status}] (${t.priority || 'רגילה'}): ${t.title}`).join('\n');
+      openTasksStr = sysRoadmap || 'אין משימות מערכת רשומות';
     } catch {}
-    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### RECENT SYSTEM TASKS (TASKS_DB.json)\n${openTasksStr}\n\nהנחיה קריטית ל-PM: ענה בעברית ברורה ומדויקת אך ורק על שאלת המשתמש בהתבסס על רשימת המשימות שלמעלה. אל תתלונן על אורך מסמכים.\n\n--- PRODUCT MANAGER SYSTEM PROMPT ---\nYou are the built-in Product Manager (#PM) persona for AI Life OS. Evaluate all user requests, ideas, and features strictly against PRODUCT_BIBLE.md. Prioritize the roadmap and open tasks. Output ready-to-paste Cline prompts (Plan or Act) with zero fluff.\n\nCRITICAL ASSEMBLY LINE RULE: Whenever the user proposes or approves a new feature or idea in #PM mode, you must automatically break it into small atomic tasks and output a structured <QUEUE_TASK>{"title": "...", "priority": "גבוהה", "prompt": "..."}</QUEUE_TASK> block at the end of your response.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### FULL SYSTEM ROADMAP (TASKS_DB.json - SSOT)\n${openTasksStr}\n\nהנחיה רוחבית ל-PM: ענה בעברית ברורה ומדויקת על שאלת המשתמש בהתבסס על נתוני האמת שלמעלה. בסיום התשובה בלבד הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות.
   }
 
   if (intent === 'architect') {

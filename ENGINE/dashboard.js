@@ -1286,13 +1286,23 @@ window.initUnifiedWorkspace = async function() {
         const elapsed = ((Date.now() - tStartRole) / 1000).toFixed(2);
         const headerMeta = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + elapsed + 's | 💰 0.00 ₪\n\n';
         const rawAns = String(d.result || ('✅ ' + (d.summary || 'בוצע בהצלחה')));
-        const oT = ['<', 'FOLLOWUPS', '>'].join(''), cT = ['</', 'FOLLOWUPS', '>'].join('');
-        const mFu = rawAns.match(new RegExp(oT + '([\\s\\S]*?)' + cT, 'i'));
-        const cleanBody = rawAns.replace(new RegExp(oT + '[\\s\\S]*?' + cT, 'gi'), '').trim();
-        const fuList = mFu ? mFu[1].split('\n').map(x => x.replace(/^[\s*•\-\d.]+/, '').replace(/\*\*/g, '').trim()).filter(Boolean) : [];
-        const showFu = document.getElementById('followUpMode')?.value === 'show' && fuList.length > 0;
-        const fuBoxHtml = showFu ? ('\n\n💡 הצעות המשך:\n' + fuList.map(x => '• ' + x).join('\n')) : '';
-        window.appendRoleMsg(rId, 'assistant', headerMeta + cleanBody + fuBoxHtml);
+        if (typeof appendChatBubble === 'function' && typeof renderBubbleContent === 'function' && typeof ensureFollowUps === 'function') {
+          const cleanR = ensureFollowUps(rawAns);
+          const bEl = appendChatBubble('ai', cleanR, '🤖 ' + (d.tool || 'AI'));
+          if (bEl) {
+            bEl.dataset.raw = encodeURIComponent(cleanR);
+            bEl.dataset.q = encodeURIComponent(txt);
+            const rawSel = document.getElementById('followUpMode')?.value;
+            const defMode = (typeof isFuHiddenValue === 'function' && isFuHiddenValue(rawSel)) ? 'hide' : 'show';
+            bEl.dataset.fuMode = defMode;
+            const fuLbl = defMode === 'hide' ? '💬 כלול הצעת המשך' : '🚫 הסתר הצעת המשך';
+            const fuBtn = '<button type="button" onclick="toggleBubbleFollowUp(this)" style="background:rgba(59,130,246,0.18);border:1px solid rgba(96,165,250,0.45);color:#93c5fd;border-radius:6px;padding:1px 7px;font-size:0.73rem;cursor:pointer;margin-right:6px;">' + fuLbl + '</button>';
+            bEl.querySelector('div').innerHTML = '🤖 ' + (d.tool || 'AI') + ' | ⏱️ ' + elapsed + 's | 💰 0.00 ₪ ' + fuBtn;
+            renderBubbleContent(bEl);
+          }
+        } else {
+          window.appendRoleMsg(rId, 'assistant', headerMeta + rawAns);
+        }
       } catch (e) { clearInterval(roleIv); liveTimerDiv.remove(); window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message); }
       return;
     }
