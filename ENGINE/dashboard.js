@@ -1667,3 +1667,28 @@ window.setPrivacyRoutingMode = function(mode) {
 };
 
 setTimeout(() => window.setPrivacyRoutingMode(localStorage.getItem('lifeos_privacy_routing') || 'hybrid'), 1500);
+
+
+// --- Enforce 3-Tier Privacy Mode Bar (Local | Hybrid Isolated | Full Network) ---
+setTimeout(() => {
+  const badge = document.getElementById('localPrivacyBadge');
+  if (!badge) return;
+  window.applyThreeTierBar = function(mode) {
+    localStorage.setItem('lifeos_privacy_routing', mode);
+    const mkBtn = (id, label, active) => '<button type="button" onclick="window.applyThreeTierBar(\'' + id + '\')" style="padding:4px 11px;border-radius:7px;font-size:0.82rem;cursor:pointer;border:1px solid ' + (active ? '#38bdf8' : '#475569') + ';background:' + (active ? '#0284c7' : '#1e293b') + ';color:#fff;font-weight:' + (active ? 'bold' : 'normal') + ';">' + label + '</button>';
+    const infoBtn = '<button type="button" onclick="window.showPrivacyGuideModal()" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid #38bdf8;border-radius:99px;padding:3px 10px;font-size:0.78rem;cursor:pointer;">ℹ️ מה ההבדל?</button>';
+    const desc = mode === 'local'
+      ? '🛡️ <b>מצב מקומי בלבד (100% אופליין):</b> גישה לרשת חסומה.'
+      : (mode === 'hybrid'
+        ? '⚖️ <b>מצב היברידי ממודר:</b> פרטים אישיים מוסתרים לפני יציאה לרשת.'
+        : '☁️ <b>מצב רשת מלא:</b> חיבור ישיר למודלי ענן לביצועים מרביים.');
+    badge.style.cssText = 'width:100%;margin-top:6px;padding:8px 14px;border-radius:8px;font-size:0.84rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:rgba(15,23,42,0.92);border:1px solid #334155;color:#e2e8f0;';
+    badge.innerHTML = '<span>' + desc + '</span>' +
+      mkBtn('local', '🛡️ מקומי', mode === 'local') +
+      mkBtn('hybrid', '⚖️ היברידי ממודר', mode === 'hybrid') +
+      mkBtn('network', '☁️ רשת מלא', mode === 'network') + infoBtn;
+    if (typeof window.syncProvHeaderBtn === 'function') window.syncProvHeaderBtn();
+    if (typeof loadProviders === 'function') loadProviders();
+  };
+  window.applyThreeTierBar(localStorage.getItem('lifeos_privacy_routing') || 'hybrid');
+}, 1850);

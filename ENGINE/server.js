@@ -316,14 +316,14 @@ http.createServer((req, res) => {
     }); return;
   }
   if (req.method === 'POST' && (u.pathname === '/api/key' || u.pathname === '/api/validate-key')) {
-    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+    let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       const { apiKey = '' } = JSON.parse(b);
       if (u.pathname === '/api/key') { const { keyName = 'GEMINI_API_KEY', providerName, category, role, adapter } = JSON.parse(b); const sec = store.readJson('SECRETS.json', {}); if (apiKey) sec[keyName] = apiKey; store.writeJson('SECRETS.json', sec); if (providerName) { const list = store.readJson('PROVIDERS.json', []); const ex = list.find(x => x.name === providerName); if (ex) { ex.status = '🟢 מחובר'; } else { list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: providerName, category: category || '🧠 מודל AI', role: role || 'חיבור API מאומת', cost: '0.00 ₪', status: '🟢 מחובר', adapter: adapter || 'api-adapter' }); } store.writeJson('PROVIDERS.json', list); } if (keyName === 'GITHUB_TOKEN' && apiKey) { gh.syncRepoAndCICD(apiKey).then(url => jRes(200, {success:true, repoUrl:url})).catch(e => jRes(400, {success:false, error:e.message})); return; } return jRes(200, {success:true}); }
       ai.callGemini(apiKey, "hi", null, "lite", (_, e) => jRes(e?400:200, e?{success:false,error:e}:{success:true}));
     }); return;
   }
   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
-    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+    let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {
         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
         let providers = store.readJson('PROVIDERS.json', []);
