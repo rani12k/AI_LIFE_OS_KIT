@@ -158,6 +158,14 @@ async function disconnectProvider(id, name) { if (!confirm('לנתק ולהסי�
 async function testProvider(id, btn) { const badge = document.getElementById('badge-' + id); if (btn) { btn.innerText = '⏳'; btn.disabled = true; } if (badge) { badge.innerText = '⏳'; badge.style.color = '#93c5fd'; } try { const d = await (await apiPost('/api/providers/test', { id })).json(); if (badge) { badge.innerText = d.ok ? `✅ ${(d.ms/1000).toFixed(1)}s` : '❌ נכשל'; badge.style.color = d.ok ? '#10b981' : '#f87171'; badge.title = d.ok ? (d.msg || 'חיבור תקין') : (d.error || 'שגיאת חיבור'); } } catch { if (badge) { badge.innerText = '❌'; badge.style.color = '#f87171'; } } if (btn) { btn.innerText = '🔍'; btn.disabled = false; } }
 async function testAllProviders(btn) { if (btn) { btn.innerText = '⏳ בודק...'; btn.disabled = true; } await Promise.all([...document.querySelectorAll('.btn-test-single')].map(b => testProvider(b.dataset.id, b))); if (btn) { btn.innerText = '🔍 בדוק הכל במקביל'; btn.disabled = false; } }
 
+function isToolEffectivelyDisabled(t) {
+  if (t.status && (t.status.includes('מושבת') || t.status.includes('מושהה'))) return true;
+  if (localStorage.getItem('lifeos_privacy_routing') === 'local') {
+    const nm = (t.name || '').toLowerCase();
+    if (!nm.includes('ollama') && !nm.includes('local node') && !nm.includes('vs code')) return true;
+  }
+  return false;
+}
 function renderProviderRow(t, priIdx, totalLen, allowReorder) {
   const isCore = t.adapter === 'node-core' || t.id === 'TOOL-10' || (t.name || '').toLowerCase().includes('local node.js');
   const isOff = !isCore && isToolEffectivelyDisabled(t);
