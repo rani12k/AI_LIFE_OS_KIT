@@ -95,6 +95,7 @@ async function loadRuns() {
 
 let chatHistory = [];
 let sideChatAttachments = [];
+window.sideChatAttachments = sideChatAttachments;
 function handleSideFiles(files) {
   const p = document.getElementById('sideAttachmentsPreview');
   if (!p) return;

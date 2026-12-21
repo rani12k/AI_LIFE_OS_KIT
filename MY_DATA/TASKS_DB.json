@@ -1791,5 +1791,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-171",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא והתאמת קוד הטיפול בקבצים המצורפים בערוץ העזר המקביל (sideHiddenFileInp / sideChatAttachments) כך שיעבירו",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
