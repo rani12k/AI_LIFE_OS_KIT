@@ -1208,10 +1208,10 @@ window.openAddToolModal = function(ev) {
     '<div style="display:flex;flex-direction:column;gap:10px;">' +
     '<label style="font-size:0.82rem;color:#94a3b8;">1. בחר ספק או כלי:</label>' +
     '<select id="wizPreset" onchange="window.onWizPresetChange()" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT API|api-adapter|https://platform.https://openai.com">🧠 OpenAI / ChatGPT API</option>' +
-    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude API|api-adapter|https://console.https://anthropic.com">🧠 Anthropic / Claude API</option>' +
-    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter|https://console.https://groq.com">⚡ Groq Fast AI</option>' +
-    '<option value="GITHUB_TOKEN|GitHub + Cloud CI/CD|github-sync|https://github.com?scopes=repo&description=AI_LIFE_OS_KIT">🐙 GitHub Auto-Sync & CI/CD</option>' +
+    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT API|api-adapter|https://openai.com">🧠 OpenAI / ChatGPT API</option>' +
+    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude API|api-adapter|https://anthropic.com">🧠 Anthropic / Claude API</option>' +
+    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter|https://groq.com">⚡ Groq Fast AI</option>' +
+    '<option value="GITHUB_TOKEN|GitHub + Cloud CI/CD|github-sync|https://github.com">🐙 GitHub Auto-Sync & CI/CD</option>' +
     '<option value="HOME_ASSISTANT_TOKEN|Home Assistant (בית חכם)|mcp-home|http://homeassistant.local:8123/profile/security">🏠 Home Assistant (בית חכם)</option>' +
     '<option value="CUSTOM|כלי מותאם אישית (Web / MCP)|web-agent|">🌐 כלי מותאם אישית (Web / MCP)</option></select>' +
     '<button type="button" id="wizOpenPortalBtn" onclick="window.openWizPortal()" class="btn btn-primary" style="background:#1d4ed8;border:1px solid #3b82f6;padding:8px;font-size:0.88rem;">🌐 2. פתח את דף הפקת המפתח / Token הרשמי</button>' +
