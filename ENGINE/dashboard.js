@@ -1189,51 +1189,61 @@ setTimeout(() => {
 }, 500);
 
 
+
+
 // --- Working Add Tool Modal & Handler ---
 window.openAddToolModal = function(ev) {
   if (ev) { ev.stopPropagation(); ev.preventDefault(); }
   let m = document.getElementById('addToolModal');
-  if (!m) {
-    m = document.createElement('div');
-    m.id = 'addToolModal';
-    m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
-    m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:92vw;max-width:460px;padding:22px;color:#f8fafc;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
-      '<h3 style="margin:0;color:#34d399;font-size:1.1rem;">🔌 חיבור כלי / ספק חדש</h3>' +
-      '<button type="button" onclick="document.getElementById(\'addToolModal\').style.display=\'none\'" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
-      '<div style="display:flex;flex-direction:column;gap:10px;">' +
-      '<input id="newToolName" placeholder="שם הכלי (למשל: Claude API, Notion, Telegram)" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-      '<select id="newToolCat" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-      '<option value="🧠 מנועי AI פעילים (API / Local)">🧠 מנוע AI (API / Local)</option>' +
-      '<option value="🗂️ מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)">🗂️ מקור מידע / כלי מותאם</option>' +
-      '<option value="🌐 קיצורי דרך חיצוניים (Web) & תשתית מערכת פנימית">🌐 קיצור דרך חיצוני (Web)</option></select>' +
-      '<input id="newToolRole" placeholder="תפקיד במערכת (למשל: ניהול מסמכים ומשימות)" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-      '<button type="button" onclick="window.submitNewTool()" class="btn btn-success" style="margin-top:6px;">✔ שמור וחבר כלי</button></div></div>';
-    document.body.appendChild(m);
-  }
-  m.style.display = 'flex';
+  if (m) m.remove();
+  m = document.createElement('div');
+  m.id = 'addToolModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
+  m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:94vw;max-width:480px;padding:22px;color:#f8fafc;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+    '<h3 style="margin:0;color:#34d399;font-size:1.15rem;">🔌 אשף חיבור כלי / ספק / כספת</h3>' +
+    '<button type="button" onclick="document.getElementById(\'addToolModal\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;flex-direction:column;gap:10px;">' +
+    '<label style="font-size:0.82rem;color:#94a3b8;">בחר סוג חיבור (נשמר ב-SECRETS.json):</label>' +
+    '<select id="wizPreset" onchange="window.onWizPresetChange()" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
+    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT API|api-adapter">🧠 OpenAI / ChatGPT API</option>' +
+    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude API|api-adapter">🧠 Anthropic / Claude API</option>' +
+    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter">⚡ Groq Fast AI</option>' +
+    '<option value="GITHUB_TOKEN|GitHub + Cloud CI/CD|github-sync">🐙 GitHub Auto-Sync & CI/CD</option>' +
+    '<option value="HOME_ASSISTANT_TOKEN|Home Assistant (בית חכם)|mcp-home">🏠 Home Assistant (בית חכם)</option>' +
+    '<option value="CUSTOM|כלי מותאם אישית (Web / MCP)|web-agent">🌐 כלי מותאם אישית (Web / MCP)</option></select>' +
+    '<input id="wizName" value="OpenAI / ChatGPT API" placeholder="שם הכלי בטבלה" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
+    '<input id="wizRole" placeholder="תפקיד במערכת (למשל: סיעור מוחות / שליטה בתאורה)" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
+    '<input id="wizSecret" type="password" placeholder="הדבק API Key / Token (נשמר בכספת)" style="padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;">' +
+    '<button type="button" onclick="window.submitModernTool()" class="btn btn-success" style="margin-top:6px;">✔ אמת וחבר למערכת</button></div></div>';
+  document.body.appendChild(m);
 };
 
-window.submitNewTool = async function() {
-  const name = (document.getElementById('newToolName')?.value || '').trim();
-  const category = document.getElementById('newToolCat')?.value || '';
-  const role = (document.getElementById('newToolRole')?.value || '').trim();
-  if (!name) return alert('נא להזין שם כלי');
-  await fetch('/api/providers', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, category, role, status: '🟢 מחובר' })
-  });
-  document.getElementById('addToolModal').style.display = 'none';
-  document.getElementById('newToolName').value = '';
-  document.getElementById('newToolRole').value = '';
+window.onWizPresetChange = function() {
+  const val = document.getElementById('wizPreset')?.value || '';
+  const [keyName, label] = val.split('|');
+  const nameInp = document.getElementById('wizName');
+  const secInp = document.getElementById('wizSecret');
+  if (nameInp && label) nameInp.value = label;
+  if (secInp) secInp.style.display = keyName === 'CUSTOM' ? 'none' : 'block';
+};
+
+window.submitModernTool = async function() {
+  const [keyName, , adapter] = (document.getElementById('wizPreset')?.value || '').split('|');
+  const providerName = (document.getElementById('wizName')?.value || '').trim();
+  const role = (document.getElementById('wizRole')?.value || '').trim();
+  const apiKey = (document.getElementById('wizSecret')?.value || '').trim();
+  if (!providerName) return;
+  const endpoint = (keyName && keyName !== 'CUSTOM' && apiKey) ? '/api/key' : '/api/providers';
+  const payload = endpoint === '/api/key'
+    ? { keyName, apiKey, providerName, role, adapter }
+    : { name: providerName, role, adapter: adapter || 'web-agent', status: '🟢 מחובר' };
+  await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  document.getElementById('addToolModal')?.remove();
   if (typeof loadProviders === 'function') loadProviders();
 };
 
 setTimeout(() => {
   const btn = document.querySelector('.moved-add-tool');
-  if (btn) {
-    btn.removeAttribute('onclick');
-    btn.onclick = window.openAddToolModal;
-  }
+  if (btn) { btn.removeAttribute('onclick'); btn.onclick = window.openAddToolModal; }
 }, 700);
