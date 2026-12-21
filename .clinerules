@@ -13,3 +13,5 @@
 6. **UNIFIED NOTIFICATION STANDARD**: For all system status alerts, progress updates, and completion toasts, strictly use `window.notifySystem(stage, message)` (`start` | `progress` | `success` | `error`) anchored at top-center (`top: 22px; left: 50%; transform: translateX(-50%)`) with dismiss & re-popup on stage change.
 
 7. **UNIFIED CHAT LOOK & FEEL**: Every chat panel (Main Chat, Side Channel, or Modal Chat) must share the exact same visual structure: right-aligned green file attachment chip above a single non-wrapping 42px input bar (`[📎]` + flexible input + `[✨ שלח]`).
+
+8. **STRICT SEQUENTIAL TASK IDS**: System tasks in TASKS_DB.json must always use strictly consecutive unique IDs (`MAX(SYS-ID) + 1`) with zero gaps or jumps.
