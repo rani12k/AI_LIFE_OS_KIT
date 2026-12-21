@@ -1224,7 +1224,7 @@ window.openFocusedToolWizard = function(isAdd, targetName = '') {
   m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:94vw;max-width:580px;padding:22px;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#34d399;">🔌 ' + (mObj ? mObj.name : 'חיבור כלי חדש') + '</h3><button type="button" id="gtwCloseBtn" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
     selHtml +
-    '<div id="gtwOllamaInfo" style="display:none;background:#0f172a;border:1px solid #3b82f6;border-radius:8px;padding:10px;font-size:0.85rem;color:#cbd5e1;">💻 התקן והפעל את Ollama על המחשב (פורט 11434) ולחץ על "אמת וחבר".</div>' +
+    '<div id="gtwOllamaInfo" style="display:none;padding:4px 2px;font-size:0.92rem;line-height:1.5;color:#e2e8f0;">💻 התקן והפעל את Ollama על המחשב (פורט 11434) ולחץ על "אמת וחבר".</div>' +
     '<button type="button" id="gtwPortalBtn" onclick="window.handleGtwAction()" class="btn btn-primary" style="background:#1d4ed8;padding:9px;">🌐 פתח דף הפקת מפתח / הורדה</button>' +
     '<input id="gtwCustomName" value="' + (mObj && mObj.key === 'CUSTOM' ? mObj.name : '') + '" placeholder="שם הכלי..." style="display:none;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
     '<div id="gtwSecretRow" style="display:flex;gap:6px;"><button type="button" onclick="window.pasteGtwSecret()" class="btn btn-secondary" style="width:auto;padding:0 14px;">📋 הדבק</button><input id="gtwSecret" type="password" placeholder="הדבק API Key / Token..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;"></div>' +
@@ -1365,3 +1365,35 @@ setTimeout(() => {
     st.parentNode.appendChild(b);
   }
 }, 900);
+
+2
+
+// --- Immediate Auto-Detection of Installed Ollama in Wizard ---
+window.checkOllamaInWizard = async function() {
+  const m = document.getElementById('globalToolWizard');
+  const k = (document.getElementById('gtwPreset')?.value || '').split('|')[0];
+  if (!m || k !== 'OLLAMA_LOCAL') return;
+  try {
+    const r = await (await fetch('/api/providers/test', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: 'TOOL-04' })
+    })).json();
+    if (r.ok) {
+      const pb = document.getElementById('gtwPortalBtn');
+      if (pb) pb.style.display = 'none';
+      const inf = document.getElementById('gtwOllamaInfo');
+      if (inf) {
+        inf.style.color = '#6ee7b7';
+        inf.innerHTML = '✅ <b>מנוע Ollama כבר מותקן ופועל במחשב שלך!</b> לחץ כעת לחיבור ואימות מול המערכת:';
+      }
+    }
+  } catch {}
+};
+
+const origOnGtw = window.onGtwChange;
+window.onGtwChange = function() {
+  if (typeof origOnGtw === 'function') origOnGtw();
+  window.checkOllamaInWizard();
+};
+setInterval(window.checkOllamaInWizard, 2000);
