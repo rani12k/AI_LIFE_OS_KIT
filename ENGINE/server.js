@@ -350,7 +350,7 @@ http.createServer((req, res) => {
                 body: JSON.stringify({
                   model: modelName,
                   stream: false,
-                  prompt: 'הזמן הנוכחי במחשב המשתמש הוא: ' + nowHe + '. ענה בעברית קצרה, ברורה וישירה. שאלה: ' + task
+                  prompt: 'הזמן הנוכחי: ' + nowHe + '. הכלים המחוברים במערכת המשתמש הם: ' + store.readJson('PROVIDERS.json', []).map(x => x.name + ' (' + x.status + ')').join(', ') + '. ענה בעברית קצרה, ברורה וישירה בהתבסס על נתונים אלו.\nשאלה: ' + task
                 })
               });
               const genData = await genRes.json();

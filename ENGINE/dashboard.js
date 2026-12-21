@@ -1856,3 +1856,80 @@ setInterval(() => {
     el.parentNode.insertBefore(btn, el.nextSibling);
   });
 }, 1000);
+
+
+// --- Clean Hierarchical UI & Role-Aware Action Center ---
+window.rebuildActionCenterUI = async function() {
+  const panel = document.getElementById('dockedActionRunner');
+  if (!panel) return;
+
+  const roleId = document.getElementById('activeRoleSelector')?.value || '';
+  const roleObj = (window._orgData?.roles || []).find(r => r.id === roleId);
+  const roleName = (roleObj?.roleName || '').toLowerCase();
+  const isDevRole = /dev|cto|פיתוח|קוד|ארכיטקט|מערכת/.test(roleName);
+  const isSystemView = localStorage.getItem('lifeos_view_mode') !== 'personal';
+
+  let hasLocalModel = false;
+  try {
+    const r = await (await fetch('/api/exec-guided', {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ cmd: 'ollama list' })
+    })).json();
+    if (r.ok && /gemma|llama|mistral|qwen/i.test(r.output || '')) hasLocalModel = true;
+  } catch {}
+
+  const actionsHtml = isDevRole
+    ? (hasLocalModel
+        ? '<div style="background:rgba(6,95,70,0.35);border:1px solid #10b981;color:#6ee7b7;padding:8px 12px;border-radius:8px;font-size:0.83rem;font-weight:bold;">✅ מודל פרטי פעיל: gemma2:2b</div>'
+        : '<button type="button" onclick="window.runGuidedCmd(\'ollama pull gemma2:2b\', \'dockedOutBox\')" class="btn btn-success" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">🛡️ התקן מודל פרטי (gemma2:2b)</button>') +
+      '<button type="button" onclick="window.runGuidedCmd(\'git status -s\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">🔍 בדוק שינויי קוד (Git)</button>' +
+      '<button type="button" onclick="window.runGuidedCmd(\'node -c ENGINE/server.js && node -c ENGINE/dashboard.js\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">✔ אמת תקינות קוד מערכת</button>'
+    : '<button type="button" onclick="const i=document.getElementById(\'taskInput\');if(i){i.value=\'תן לי סיכום מצב ומשימות דחופות להיום\';window.runTask();}" class="btn btn-primary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">📋 סיכום מצב ומשימות להיום</button>' +
+      '<button type="button" onclick="window.showPrivacyGuideModal()" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">🛡️ בדיקת פרטיות ומידור נתונים</button>' +
+      '<button type="button" onclick="window.runGuidedCmd(\'git add . && git commit -m "Manual Backup Snapshot"\', \'dockedOutBox\')" class="btn btn-secondary" style="width:100%;padding:8px 12px;font-size:0.84rem;text-align:right;">💾 שמור גיבוי מיידי לנתונים</button>';
+
+  const cliRow = isSystemView
+    ? '<div style="display:flex;gap:6px;align-items:center;"><input id="dockedCmdInp" placeholder="פקודת מערכת ישירה..." style="flex:1;height:34px;padding:0 10px;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-size:0.82rem;direction:ltr;"><button type="button" onclick="window.runGuidedCmd(document.getElementById(\'dockedCmdInp\').value, \'dockedOutBox\')" class="btn btn-primary" style="width:38px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;">▶️</button></div>'
+    : '';
+
+  panel.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:10px;gap:6px;">' +
+      '<h3 style="margin:0;color:#38bdf8;font-size:0.98rem;">' + (isDevRole ? '⚡ כלי פיתוח ובקרה' : '✨ פעולות מהירות לתפקיד') + '</h3>' +
+      '<div style="display:flex;gap:4px;">' +
+        '<button type="button" id="btnWidenRunner" title="הרחב/כווץ" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">◧ הרחב</button>' +
+        '<button type="button" id="btnCollapseRunner" title="צמצם" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">↔️</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="dockedRunnerBody" style="display:flex;flex-direction:column;gap:8px;flex:1;">' +
+      actionsHtml +
+      cliRow +
+      '<div style="display:flex;flex-direction:column;flex:1;background:#020617;border:1px solid #1e293b;border-radius:10px;overflow:hidden;margin-top:2px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#0f172a;border-bottom:1px solid #1e293b;">' +
+          '<span style="font-size:0.76rem;color:#64748b;">פלט מערכת</span>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" onclick="navigator.clipboard?.writeText(document.getElementById(\'dockedOutBox\').textContent||\'\');if(window.notifySystem)window.notifySystem(\'success\',\'📋 הועתק!\');" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">📋 העתק</button>' +
+            '<button type="button" onclick="const i=document.getElementById(\'taskInput\');if(i){i.value=\'נתח את הפלט הבא:\\n\'+(document.getElementById(\'dockedOutBox\').textContent||\'\');i.focus();}" style="background:#1e3a8a;color:#93c5fd;border:1px solid #3b82f6;border-radius:5px;padding:2px 8px;font-size:0.75rem;cursor:pointer;">💬 לשיחה</button>' +
+          '</div>' +
+        '</div>' +
+        '<pre id="dockedOutBox" style="flex:1;min-height:110px;max-height:240px;overflow-y:auto;padding:10px;color:#6ee7b7;font-size:0.88rem;line-height:1.55;direction:rtl;text-align:right;white-space:pre-wrap;user-select:text;margin:0;">מוכן לפעולה...</pre>' +
+      '</div>' +
+    '</div>';
+
+  let wide = false;
+  document.getElementById('btnWidenRunner').onclick = function() {
+    wide = !wide;
+    panel.style.flex = wide ? '0 0 54%' : '0 0 340px';
+    panel.style.maxWidth = wide ? '56%' : '360px';
+    this.textContent = wide ? '◨ כווץ' : '◧ הרחב';
+  };
+  document.getElementById('btnCollapseRunner').onclick = function() {
+    const b = document.getElementById('dockedRunnerBody');
+    const hide = b.style.display !== 'none';
+    b.style.display = hide ? 'none' : 'flex';
+    panel.style.flex = hide ? '0 0 48px' : '0 0 340px';
+  };
+};
+
+setTimeout(() => {
+  window.rebuildActionCenterUI();
+  document.getElementById('activeRoleSelector')?.addEventListener('change', window.rebuildActionCenterUI);
+}, 2100);
