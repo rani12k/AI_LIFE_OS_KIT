@@ -386,6 +386,30 @@ http.createServer((req, res) => {
                        .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[אימייל מוסתר]')
                        .replace(/רני גולד|משפחת גולד/g, '[משתמש]');
           }
+          if (p.attachedBinary && p.attachedBinary.base64) {
+            const sec = store.readJson('SECRETS.json', {});
+            if (sec.GEMINI_API_KEY) {
+              const gEndpoint = ['https://', 'https://googleapis.com', '/v1beta/models/gemini-2.5-flash:generateContent?key='].join('') + sec.GEMINI_API_KEY;
+              const mime = p.attachedBinary.mimeType && p.attachedBinary.mimeType !== 'application/octet-stream'
+                ? p.attachedBinary.mimeType
+                : (/\.pdf$/i.test(p.attachedBinary.name) ? 'application/pdf' : 'text/plain');
+              const gRes = await fetch(gEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [
+                      { text: 'ענה בעברית טבעית, ברורה, מרווחת וישירה לשאלת המשתמש בהתבסס על הקובץ המצורף (' + p.attachedBinary.name + ').\nשאלה: ' + task },
+                      { inlineData: { mimeType: mime, data: p.attachedBinary.base64 } }
+                    ]
+                  }]
+                })
+              });
+              const gJson = await gRes.json();
+              const ans = gJson?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (ans) return jRes(200, { success: true, tool: 'Gemini 2.5 Flash (Multimodal)', result: ans });
+            }
+          }
           if (p.localOnlyMode) {
             const nowHe = new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
             const ollamaBase = ['http://', '127.0.0.1', ':11434'].join('');
