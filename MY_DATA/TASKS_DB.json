@@ -1731,5 +1731,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-166",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "עדכון לוגיקת מצב משתמש ומצב מנהל (.admin-only) כך שיתמכו בהסתרת סוכן הפיתוח וכפתורי הניהול בהתאם לבחירת המשתמש",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]

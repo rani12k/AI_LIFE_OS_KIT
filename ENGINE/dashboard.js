@@ -1,6 +1,7 @@
 ﻿function toggleDevMode(btn) {
   const active = btn.dataset.active === '1' ? '0' : '1';
   btn.dataset.active = active;
+  document.body.classList.toggle('user-mode', active !== '1');
   btn.innerText = active === '1' ? '🛠️ מצב פיתוח: פעיל' : '🛠️ מצב פיתוח: כבוי';
   btn.style.background = active === '1' ? '#065f46' : '#1e293b';
   btn.style.borderColor = active === '1' ? '#10b981' : '#475569';
@@ -529,7 +530,7 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
         else { a.replaceWith(btn); }
       }
     }, 350);
-  })();
+  })();
   /* instantCompactFollowUps */
   (function() {
     var st = document.createElement('style');
