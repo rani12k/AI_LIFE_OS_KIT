@@ -65,24 +65,42 @@ http.createServer((req, res) => {
 
   
   if (req.method === 'POST' && cleanUrl === '/api/extract-file') {
-    let b = ''; req.on('data', c => b += c); req.on('end', async () => {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
+        const os = require('os'), path = require('path'), zlib = require('zlib');
         const { name, base64 } = JSON.parse(b || '{}');
         const buf = Buffer.from(base64 || '', 'base64');
         let txt = '';
-        if (/\.pdf$/i.test(name)) {
-          const mod = require('pdf-parse');
-          if (typeof mod === 'function') {
-            const p = await mod(buf);
-            txt = p.text || '';
-          } else if (mod && mod.PDFParse) {
-            const parser = new mod.PDFParse({ data: buf });
-            const p = await parser.getText();
-            txt = p.text || '';
+        if (/\.docx$/i.test(name)) {
+          const tmpZip = path.join(os.tmpdir(), 'lifeos_' + Date.now() + '.zip');
+          const tmpDir = tmpZip + '_out';
+          fs.writeFileSync(tmpZip, buf);
+          require('child_process').execFileSync('powershell.exe', ['-NoProfile', '-Command', 'Expand-Archive -Path "' + tmpZip + '" -DestinationPath "' + tmpDir + '" -Force']);
+          const xmlPath = path.join(tmpDir, 'word', 'document.xml');
+          if (fs.existsSync(xmlPath)) {
+            txt = fs.readFileSync(xmlPath, 'utf8').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '');
           }
-        } else if (/\.docx$/i.test(name)) {
-          const matches = buf.toString('utf8').match(/<w:t[^>]*>([^<]+)<\/w:t>/g) || [];
-          txt = matches.map(m => m.replace(/<[^>]+>/g, '')).join(' ');
+          try { fs.rmSync(tmpZip, { force: true }); fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+        } else if (/\.pdf$/i.test(name)) {
+          const raw = buf.toString('latin1');
+          const re = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+          let m, parts = [];
+          while ((m = re.exec(raw)) !== null) {
+            try {
+              const inf = zlib.inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1');
+              const ops = inf.match(/\(([^()]{1,300})\)\s*Tj|<([0-9A-Fa-f]{4,})>\s*Tj|\[([\s\S]*?)\]\s*TJ/g) || [];
+              ops.forEach(op => {
+                if (op.startsWith('<')) {
+                  const hex = op.slice(1, op.indexOf('>'));
+                  let u = ''; for (let i = 0; i < hex.length; i += 4) u += String.fromCharCode(parseInt(hex.slice(i, i + 4), 16));
+                  parts.push(u);
+                } else {
+                  const inner = op.replace(/\(([^()]*)\)/g, (_, s) => { parts.push(Buffer.from(s, 'latin1').toString('utf8')); return ''; });
+                }
+              });
+            } catch {}
+          }
+          txt = parts.join(' ').replace(/\s+/g, ' ');
         } else {
           txt = buf.toString('utf8');
         }
@@ -90,7 +108,6 @@ http.createServer((req, res) => {
         res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
         res.end(JSON.stringify({ ok: true, text: txt }));
       } catch (e) {
-        console.error('Extract error:', e.message);
         res.writeHead(200, {'Content-Type':'application/json'});
         res.end(JSON.stringify({ ok: false, error: e.message, text: '' }));
       }

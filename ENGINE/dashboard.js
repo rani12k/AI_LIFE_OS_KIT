@@ -123,7 +123,7 @@ function appendChatBubble(role, text, meta = '') {
   return wrap;
 }
 async function runTask() {
-  const inp = document.getElementById('taskInput'), prompt = inp.value.trim();
+  const inp = document.getElementById('taskInput'); const attDocs = (window.chatAttachments || []).filter(a => a.textContent).map(a => '\n\n--- תוכן מסמך מצורף (' + a.name + ') ---\n' + a.textContent + '\n--- סוף מסמך ---').join(''); const rawUserTxt = (inp?.value || '').trim(); const prompt = (rawUserTxt || (attDocs ? 'סכם ונתח את המסמך המצורף:' : '')) + attDocs;
   if (!prompt) return;
   inp.value = ''; inp.focus();
   appendChatBubble('user', prompt, '👤 אתה');
@@ -665,7 +665,7 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
   })();
 
   /* chatAttachmentsLogic */
-  var chatAttachments = [];
+  var chatAttachments = window.chatAttachments = [];
   window.renderChatAttachments = function() {
     var b = document.getElementById('chatAttachmentsPreview');
     if (!b) return;
