@@ -1,5 +1,37 @@
 [
   {
+    "id": "SYS-152.1",
+    "parentId": "SYS-152",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "[Enterprise Dashboard] הוספת פאנל בריאות ומדדי משילות (Governance & SLA KPIs) בראש הדאשבורד",
+    "prompt": "הוסף ב-ENGINE/dashboard.js סרגל מדדי משילות (Governance KPIs) המציג בזמן אמת אחוז השלמת משימות, סטטוס חתימת Data Passport, ומספר פעולות שאומתו על ידי סוכן הביקורת.",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T18:59:22.356Z"
+  },
+  {
+    "id": "SYS-151.1",
+    "parentId": "SYS-151",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "[Data Passport] הטמעת מנגנון חתימה דיגיטלית SHA-256 ושובל ביקורת (Audit Trail) בקובצי ליבה ב-server.js",
+    "prompt": "הוסף ב-ENGINE/server.js פונקציית חישוב חתימת SHA-256 (Data Passport) ונקודת קצה GET /api/data-passport המחזירה את חתימות האבטחה של קובצי התצורה והנתונים (TASKS_DB.json, .clinerules, PRODUCT_BIBLE.md) לאימות שלמות הנתונים.",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T18:59:22.356Z"
+  },
+  {
+    "id": "SYS-174",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "קיצור ומיטוב תבנית ההנחיה של #PM ב-router.js למניעת קטיעת שאילתות ב-Gemini Web",
+    "status": "הושלם",
+    "priority": "גבוהה",
+    "createdAt": "2026-12-21T18:59:22.356Z",
+    "completedAt": "2026-12-21T18:59:22.356Z"
+  },
+  {
     "id": "SYS-173",
     "type": "admin",
     "domain": "מערכת",

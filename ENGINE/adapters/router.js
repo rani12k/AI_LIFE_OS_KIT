@@ -172,12 +172,10 @@ function assembleRollingContext(task, sysCtx) {
       const allSys = allTasks.filter(t => String(t.id || '').startsWith('SYS-'));
       const openSys = allSys.filter(t => t.status !== 'הושלם' && t.status !== 'בוטלה');
       const recentDone = allSys.filter(t => t.status === 'הושלם').slice(0, 10);
-      const sysRoadmap = 'סטטיסטיקה: ' + allSys.length + ' משימות מערכת (פתוחות: ' + openSys.length + ').\n' +
-        'פתוחות: ' + (openSys.map(t => t.id + ': ' + t.title).join(' | ') || 'אין') + '\n' +
-        'אחרונות שהושלמו: ' + recentDone.map(t => t.id + ' (' + t.title.slice(0, 45) + ')').join(' | ');
+      const sysRoadmap = 'סה"כ ' + allSys.length + ' משימות | פתוחות: ' + (openSys.map(t => t.id + ' (' + t.title.slice(0, 32) + ')').join(', ') || 'אין');
       openTasksStr = sysRoadmap || 'אין משימות מערכת רשומות';
     } catch {}
-    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### FULL SYSTEM ROADMAP (TASKS_DB.json - SSOT)\n${openTasksStr}\n\nהנחיה רוחבית ל-PM: ענה בעברית ברורה ומדויקת על שאלת המשתמש בהתבסס על נתוני האמת שלמעלה. בסיום התשובה בלבד הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### FULL SYSTEM ROADMAP (TASKS_DB.json - SSOT)\n${openTasksStr}\n\nענה בעברית קצרה ומדויקת על שאלת המשתמש. אם התבקשת לפתוח משימות, החזר רשימה ממוספרת ברורה.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
   }
 
   if (intent === 'architect') {
