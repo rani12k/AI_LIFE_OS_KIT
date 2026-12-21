@@ -2265,3 +2265,33 @@ window.sendSideChat = async function() {
   }
   if (typeof origSendSide === 'function') return origSendSide.apply(this, arguments);
 };
+
+
+// --- Enforce Identical Look & Feel Across All Chat Windows (Main + Side Channel) ---
+setTimeout(() => {
+  const sideInp = document.getElementById('sideDocInput');
+  if (!sideInp) return;
+  const inputRow = sideInp.parentNode;
+  inputRow.style.cssText = 'display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;align-items:center;width:100%;margin-top:4px;flex-shrink:0;';
+
+  const attachBtn = inputRow.querySelector('button[onclick*="sideHiddenFileInp"]');
+  const sendBtn = inputRow.querySelector('button[onclick*="sendSideChat"]');
+  if (attachBtn) {
+    attachBtn.style.cssText = 'flex:0 0 42px;width:42px;height:42px;padding:0;margin:0;border-radius:10px;background:#1e293b;color:#93c5fd;border:1px solid #334155;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.05rem;';
+  }
+  sideInp.style.cssText = 'flex:1 1 auto;min-width:0;width:100%;height:42px;padding:0 12px;margin:0;border-radius:10px;background:#0f172a;color:#f8fafc;border:1px solid #334155;font-size:0.88rem;box-sizing:border-box;';
+  if (sendBtn) {
+    sendBtn.style.cssText = 'flex:0 0 auto;width:auto;height:42px;padding:0 14px;margin:0;border-radius:10px;background:#10b981;color:#022c22;font-weight:bold;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:0.88rem;white-space:nowrap;';
+  }
+
+  // Ensure attachment chip bar aligns cleanly to the right just like main chat
+  const origChipRender = window.renderSideAttachmentChip;
+  window.renderSideAttachmentChip = function() {
+    if (typeof origChipRender === 'function') origChipRender();
+    const bar = document.getElementById('sideAttachmentChipBar');
+    if (bar && bar.style.display !== 'none') {
+      bar.style.cssText = 'display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:6px;width:100%;';
+    }
+  };
+  window.renderSideAttachmentChip();
+}, 2800);
