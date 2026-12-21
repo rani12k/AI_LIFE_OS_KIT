@@ -23,7 +23,7 @@
       "התאמת",
       "פונקציית"
     ],
-    "summary": "וידוא ושדרוג פונקציית handleSideHiddenFile בקובץ dashboard.js כך שתטפל באופן מלא בצירוף קבצים ותדאג להעברתם למערך window.chatAttachments הבינארי בדיוק כמו הצ'אט הראשי, עם תצוגה מקדימה מסודרת. [קבצים: dashboard.js]",
+    "summary": "וידוא ושדרוג פונקציית handleSideHiddenFile בקובץ dashboard.js כך שתטפל באופן מלא בצירוף קבצים ותדאג להעברתם למערך window.chatAttachments הבי | עדכון: עדכון פונקציית handleSideHiddenFile בקובץ dashboard.js כך שתדאג להוסיף את האובייקט גם למערך attachments המקומי של הצ'אט הראשי (או לשמור אותו כמשתנה גלובלי נגיש שמועבר ל-/api/run בדיוק כמו בצ'אט הראשי). [קבצים: dashboard.js]",
     "updatedAt": "21.12.2026",
     "status": "פעיל"
   },
