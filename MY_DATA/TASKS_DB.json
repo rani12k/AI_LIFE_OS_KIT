@@ -1995,5 +1995,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-188",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא ושדרוג פונקציית handleSideHiddenFile ב-dashboard.js כך שתשמור את הקובץ הבינארי המלא (dataUrl) במערך chat",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
