@@ -389,7 +389,7 @@ http.createServer((req, res) => {
           if (p.attachedBinary && p.attachedBinary.base64) {
             const sec = store.readJson('SECRETS.json', {});
             if (sec.GEMINI_API_KEY) {
-              const gEndpoint = ['https://', 'https://googleapis.com', '/v1beta/models/gemini-2.5-flash:generateContent?key='].join('') + sec.GEMINI_API_KEY;
+              const gEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + sec.GEMINI_API_KEY;
               const mime = p.attachedBinary.mimeType && p.attachedBinary.mimeType !== 'application/octet-stream'
                 ? p.attachedBinary.mimeType
                 : (/\.pdf$/i.test(p.attachedBinary.name) ? 'application/pdf' : 'text/plain');
