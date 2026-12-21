@@ -98,25 +98,26 @@
   {
     "id": "SYS-160",
     "title": "הפעלת תוכנות וקבצים מקומיים ב-Windows מתוך הצ׳אט (Excel, Word, תיקיות)",
-    "status": "ממתין",
+    "status": "הושלם",
     "priority": "גבוהה",
     "category": "מערכת",
     "prompt": "הוסף ב-ENGINE/adapters/mcp_tools.js וב-router.js זיהוי פקודות פתיחת תוכנה או קובץ מקומי ב-Windows והפעל אותן בבטחה.",
     "createdAt": "2026-12-21T16:48:53.926Z",
     "type": "admin",
-    "domain": "מערכת"
+    "domain": "מערכת",
+    "completedAt": "2026-12-21T19:00:00.000Z"
   },
   {
     "id": "SYS-159",
     "title": "השוואת צינור קבצים מולטימודאלי מלא בערוץ העזר המקביל (תגית ירוקה + attachments)",
-    "status": "בביצוע",
+    "status": "הושלם",
     "priority": "גבוהה",
     "category": "מערכת",
     "prompt": "וודא שצירוף קבצים בערוץ העזר המקביל (sideHiddenFileInp) מעביר את הקובץ הבינארי (dataUrl) במערך attachments ל-/api/run בדיוק כמו הצ׳אט הראשי.",
     "createdAt": "2026-12-21T16:48:53.926Z",
     "type": "admin",
     "domain": "מערכת",
-    "completedAt": ""
+    "completedAt": "2026-12-21T19:00:00.000Z"
   },
   {
     "id": "SYS-158",
@@ -264,8 +265,8 @@
     "title": "ניקוי ממשק דשבורד: הסרת כפילויות, ארגון Sidebar-Rail, ושיפור רינדור Chips",
     "priority": "גבוהה",
     "date": "2026-12-21",
-    "createdAt": "2026-12-21",
-    "completedAt": "2026-12-21",
+    "createdAt": "2026-12-21T09:00:00.000Z",
+    "completedAt": "2026-12-21T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -276,8 +277,8 @@
     "title": "שדרוג פריסת דשבורד: Side-Rail בתוך ה-Chat, חלון צ'אט מוגדל ואיחוד כפתורי כלים",
     "priority": "גבוהה",
     "date": "2026-12-21",
-    "createdAt": "2026-12-21",
-    "completedAt": "2026-12-21",
+    "createdAt": "2026-12-21T09:00:00.000Z",
+    "completedAt": "2026-12-21T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -288,7 +289,7 @@
     "title": "השלמת ניקוי מצב משתמש (הסתרת סוכן פיתוח וכפתורי ניהול .admin-only), הוספת חיווי שלבים בזמן אמת בצ'אט, ושינוי נתיב גיבוי לדיסק המערכת החיצוני (AI_LIFE_OS_BACKUPS)",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
     "completedAt": "",
     "status": "בביצוע",
     "tool": "Auto-Pilot"
@@ -300,8 +301,8 @@
     "title": "הגדרת הגדרות סביבה ב-.vscode/settings.json עבור autoCompactThreshold ו-autoApproveSettings ועדכון .clinerules בהנחיית New Task",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -312,8 +313,8 @@
     "title": "הוספת בורר מצבים עליון (👤 מצב משתמש לעומת 🛠️ מצב יזם וניהול), מצב משתמש נקי מוסתר admin-only, ומצב #PM לניהול מוצר בדשבורד",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -324,8 +325,8 @@
     "title": "יצירת PRODUCT_BIBLE.md, עדכון .clinerules ושדרוג router.js לתמיכה במצב #PM ואסטרטגיית מוצר",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -336,8 +337,8 @@
     "title": "ניקוי ואיחוד ספקי PROVIDERS.json, יישום Smart Upsert בשרת, שדרוג טבלת הדשבורד עם מקטעים ובאדג'ים ואשף 1-Click מורחב ל-6 כלים",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -348,8 +349,8 @@
     "title": "הטמעת גיבוי מקומי אוטומטי עם רוטציה (backup.js) בשרת, חסימת אבטחה קשיחה ב-github.js ועדכון .gitignore",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -360,8 +361,8 @@
     "title": "תיקון הזיות תאריך/שעה ב-router.js באמצעות הזרקת תאריך מדויק והנחיית זמן קשיחה בראש כל הקשר מערכת",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -372,8 +373,8 @@
     "title": "שדרוג Smart Router מודולרי: פירוק משימות אטומיות, חלון הקשר מתגלגל (4 הודעות אחרונות + סיכום) וגיבוי אוטומטי בין ספקים",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -384,8 +385,8 @@
     "title": "הוספת Smart Router מודולרי (פירוק משימה, הקשר מתגלגל וגיבוי אוטומטי) ויצירת קובצי .clineignore ו-.clinerules",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -396,8 +397,8 @@
     "title": "ניקוי פונקציות showWizard כפולות וישנות ב-ENGINE/dashboard.js כך שתישאר רק פונקציית 1-Click אחת פעילה",
     "priority": "גבוהה",
     "date": "2026-12-20",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20",
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -408,8 +409,8 @@
     "title": "יצירת חוקת פיתוח מרכזית (SYSTEM_RULES.md) וכפתור העתקה מהיר לשיחות חדשות בדשבורד",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -420,8 +421,8 @@
     "title": "חילוץ הצעות ההמשך האמיתיות מסוף תשובת המודל והמרתן לכפתורים לחיצים במקום הצעות גנריות",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -432,8 +433,8 @@
     "title": "הפרדה נקייה בין מסנן ההצעות הראשי לכפתור ההצעות בתשובה ספציפית (ללא דריסת לולאה)",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -444,8 +445,8 @@
     "title": "מניעת חיתוך רשימות ממוספרות במצב תמצית (extractDirectSummary) ב-dashboard.js",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -456,8 +457,8 @@
     "title": "הסתרה וחשיפה דינמית של בלוק הצעות המשך לפי מסנן (ללא הצעות / עם הצעות) תוך שמירת תאימות Gatekeeper",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -468,8 +469,8 @@
     "title": "הזרקת הקשר המערכת (LIFE OS + זיכרון + מצב פרויקט) גם למסלול Gemini Web ב-router.js וב-server.js",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -480,8 +481,8 @@
     "title": "הטמעת שליפת הקשר ממוקדת לפי מילות מפתח ב-dev_agent.js למניעת Timeout וקטיעת קבצים",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -492,8 +493,8 @@
     "title": "תיקון הדבקת צילומי מסך (Ctrl+V) בחלון שיחת AI חיה",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -504,8 +505,8 @@
     "title": "תיקון מסנן ההצעות (ללא הצעות / עם הצעות) וכפתור חשיפת ההצעה ב-dashboard.js",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -516,8 +517,8 @@
     "title": "חיבור עיבוד קבצים ותמונות מצורפות (attachments) בתוך /api/run ו-router.js",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -528,8 +529,8 @@
     "title": "ייעול הקשר הקבצים ב-dev_agent.js ו-Fallback מהיר למניעת חריגות Timeout",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -540,8 +541,8 @@
     "title": "הוספת צירוף קבצים (📎) והדבקת צילומי מסך (Ctrl+V) לחלון שיחת AI חיה",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -552,8 +553,8 @@
     "title": "איחוד תצוגת הארכיון (🔍 ארכיון) כך שתציג גם נושאים שהועברו לארכיון מניהול הזיכרון",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -564,8 +565,8 @@
     "title": "הוספת עמודות תאריך פתיחה ותאריך השלמה לטבלת המשימות ועדכון אוטומטי בשינוי סטטוס",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18",
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -578,8 +579,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-093",
@@ -590,8 +591,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-092",
@@ -602,8 +603,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-091",
@@ -614,8 +615,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-090",
@@ -626,8 +627,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-089",
@@ -638,8 +639,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-088",
@@ -650,8 +651,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-087",
@@ -662,8 +663,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-086",
@@ -674,8 +675,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-085",
@@ -686,8 +687,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-084",
@@ -698,8 +699,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-083",
@@ -710,8 +711,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-082",
@@ -722,8 +723,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-081",
@@ -734,8 +735,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-080",
@@ -746,8 +747,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-079",
@@ -758,8 +759,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-078",
@@ -770,8 +771,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-077",
@@ -782,8 +783,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-076",
@@ -794,8 +795,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-075",
@@ -806,8 +807,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-074",
@@ -818,8 +819,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-073",
@@ -830,8 +831,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-072",
@@ -842,8 +843,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-071",
@@ -854,8 +855,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-070",
@@ -866,8 +867,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-069",
@@ -878,8 +879,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-068",
@@ -890,8 +891,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-067",
@@ -902,8 +903,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-066",
@@ -914,8 +915,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-065",
@@ -926,8 +927,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-064",
@@ -938,8 +939,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-063",
@@ -950,8 +951,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-062",
@@ -962,8 +963,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-061",
@@ -974,8 +975,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-060",
@@ -986,8 +987,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-059",
@@ -998,8 +999,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-058",
@@ -1010,8 +1011,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-057",
@@ -1022,8 +1023,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-056",
@@ -1034,8 +1035,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-055",
@@ -1046,8 +1047,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-054",
@@ -1058,8 +1059,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-053",
@@ -1070,8 +1071,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-052",
@@ -1082,8 +1083,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-051",
@@ -1094,8 +1095,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-050",
@@ -1106,8 +1107,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-049",
@@ -1118,8 +1119,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-048",
@@ -1130,8 +1131,8 @@
     "date": "2026-12-18",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-18",
-    "completedAt": "2026-12-18"
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "completedAt": "2026-12-18T19:00:00.000Z"
   },
   {
     "id": "SYS-047",
@@ -1142,8 +1143,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-046",
@@ -1154,8 +1155,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-045",
@@ -1166,8 +1167,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-044",
@@ -1178,8 +1179,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-043",
@@ -1190,8 +1191,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-042",
@@ -1202,8 +1203,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-041",
@@ -1214,8 +1215,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-040",
@@ -1226,8 +1227,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-039",
@@ -1238,8 +1239,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-038",
@@ -1250,8 +1251,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-037",
@@ -1262,8 +1263,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-036",
@@ -1274,8 +1275,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-035",
@@ -1286,8 +1287,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-034",
@@ -1298,8 +1299,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-033",
@@ -1310,8 +1311,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-032",
@@ -1322,8 +1323,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-031",
@@ -1334,8 +1335,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-030",
@@ -1346,8 +1347,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-029",
@@ -1358,8 +1359,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-028",
@@ -1370,8 +1371,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-027",
@@ -1382,8 +1383,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-026",
@@ -1394,8 +1395,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-024",
@@ -1406,8 +1407,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-023",
@@ -1418,8 +1419,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-021",
@@ -1430,8 +1431,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-020",
@@ -1442,8 +1443,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-019",
@@ -1454,8 +1455,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-018",
@@ -1466,8 +1467,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-017",
@@ -1478,8 +1479,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-016",
@@ -1490,8 +1491,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-015",
@@ -1502,8 +1503,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-014",
@@ -1514,8 +1515,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-012",
@@ -1526,8 +1527,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-011",
@@ -1538,8 +1539,8 @@
     "date": "2026-12-20",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20"
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z"
   },
   {
     "id": "SYS-011",
@@ -1550,8 +1551,8 @@
     "date": "2026-12-20",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20"
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z"
   },
   {
     "id": "SYS-011",
@@ -1562,8 +1563,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-010",
@@ -1574,8 +1575,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-009",
@@ -1586,8 +1587,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-008",
@@ -1598,8 +1599,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-007",
@@ -1610,8 +1611,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-006",
@@ -1622,8 +1623,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-005",
@@ -1634,8 +1635,8 @@
     "date": "2026-12-20",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-20",
-    "completedAt": "2026-12-20"
+    "createdAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T19:00:00.000Z"
   },
   {
     "id": "SYS-004",
@@ -1646,8 +1647,8 @@
     "date": "2026-12-17",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-17",
-    "completedAt": "2026-12-17"
+    "createdAt": "2026-12-17T09:00:00.000Z",
+    "completedAt": "2026-12-17T19:00:00.000Z"
   },
   {
     "id": "SYS-003",
@@ -1658,8 +1659,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "SYS-002",
@@ -1670,8 +1671,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "LIFE-002",
@@ -1682,7 +1683,7 @@
     "date": "2026-12-16",
     "status": "ממתין",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
+    "createdAt": "2026-12-16T09:00:00.000Z",
     "completedAt": ""
   },
   {
@@ -1694,8 +1695,8 @@
     "date": "2026-12-16",
     "status": "הושלם",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
-    "completedAt": "2026-12-16"
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "completedAt": "2026-12-16T19:00:00.000Z"
   },
   {
     "id": "LIFE-001",
@@ -1706,31 +1707,7 @@
     "date": "2026-12-16",
     "status": "ממתין",
     "tool": "Auto-Pilot",
-    "createdAt": "2026-12-16",
+    "createdAt": "2026-12-16T09:00:00.000Z",
     "completedAt": ""
-  },
-  {
-    "id": "SYS-164",
-    "type": "admin",
-    "domain": "מערכת",
-    "title": "וידוא שצירוף קבצים דרך ערוץ העזר המקביל (sideHiddenFileInp / handleSideHiddenFile) מוסיף את הקובץ ל-window.cha",
-    "priority": "גבוהה",
-    "date": "2026-12-21",
-    "createdAt": "2026-12-21",
-    "completedAt": "2026-12-21",
-    "status": "הושלם",
-    "tool": "Dev Agent"
-  },
-  {
-    "id": "SYS-165",
-    "type": "admin",
-    "domain": "מערכת",
-    "title": "עדכון פונקציית handleSideHiddenFile כך שתדחוף את אובייקט הקובץ המצורף (כולל dataUrl ו-textContent) גם למערך wi",
-    "priority": "גבוהה",
-    "date": "2026-12-21",
-    "createdAt": "2026-12-21",
-    "completedAt": "2026-12-21",
-    "status": "הושלם",
-    "tool": "Dev Agent"
   }
 ]

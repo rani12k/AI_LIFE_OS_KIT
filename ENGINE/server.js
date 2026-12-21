@@ -424,6 +424,16 @@ http.createServer((req, res) => {
     return;
   }
 
+    if (req.method === 'POST' && u.pathname === '/api/tasks/complete') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const { id } = JSON.parse(b || '{}');
+      const list = store.readJson('TASKS_DB.json', []);
+      const item = list.find(x => x.id === id);
+      if (item) { item.status = 'הושלם'; item.completedAt = new Date().toISOString(); store.writeJson('TASKS_DB.json', list); }
+      jRes(200, list);
+    }); return;
+  }
+
   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
     let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {
