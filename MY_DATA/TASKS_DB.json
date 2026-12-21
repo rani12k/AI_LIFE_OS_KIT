@@ -1947,5 +1947,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-184",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "עדכון פונקציית handleSideHiddenFile בקובץ dashboard.js כך שתתמוך באיסוף ושמירת הקובץ הבינארי (dataUrl) במערך a",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
