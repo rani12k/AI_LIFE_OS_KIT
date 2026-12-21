@@ -2043,96 +2043,111 @@ setTimeout(() => {
 })();
 
 
-// --- Fix Overflow & Upgrade Side Drawer to Full Parallel Side-Chat + System Runner ---
+
+
+// --- Fix Overflow & Upgrade Side Drawer to Full Parallel Side-Chat ---
+window.processPickedOrDroppedFile = async function(file, targetType) {
+  if (!file) return;
+  const isText = /\.(txt|md|json|csv|js|ts|html|css|py|xml|yaml|yml|log|ini|env|sql|ps1)$/i.test(file.name) || (file.type && file.type.startsWith('text/'));
+  let content = '';
+  if (isText) { content = await file.text(); }
+  else {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let bin = ''; for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+    const r = await (await fetch('/api/extract-file', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: file.name, base64: btoa(bin) }) })).json();
+    content = r.text || ('[קובץ: ' + file.name + ']');
+  }
+  const inp = targetType === 'side' ? document.getElementById('sideDocInput') : document.getElementById('taskInput');
+  if (inp) { inp.value = (inp.value.trim() ? inp.value.trim() + '\n\n' : '') + '[תוכן מסמך: ' + file.name + ']\n' + content.slice(0, 8000); inp.focus(); }
+  if (window.notifySystem) window.notifySystem('success', '📄 המסמך נקרא: ' + file.name);
+};
+
+window.sendSideChat = async function() {
+  const inp = document.getElementById('sideDocInput');
+  const hist = document.getElementById('sideChatHistory');
+  const txt = (inp?.value || '').trim();
+  if (!txt || !hist) return;
+  inp.value = '';
+  if (hist.children.length === 1 && hist.firstElementChild.style.textAlign === 'center') hist.innerHTML = '';
+
+  const uDiv = document.createElement('div');
+  uDiv.style.cssText = 'align-self:flex-start;background:#1e3a8a;color:#eff6ff;padding:8px 12px;border-radius:10px;max-width:90%;word-break:break-word;direction:rtl;text-align:right;';
+  uDiv.textContent = txt.length > 260 ? (txt.slice(0, 260) + '... [מסמך נשלח]') : txt;
+  hist.appendChild(uDiv);
+
+  const aDiv = document.createElement('div');
+  aDiv.style.cssText = 'align-self:flex-end;background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:10px 14px;border-radius:10px;max-width:94%;direction:rtl;text-align:right;';
+  aDiv.textContent = '⏳ מעבד...';
+  hist.appendChild(aDiv);
+  hist.scrollTop = hist.scrollHeight;
+
+  const pMode = localStorage.getItem('lifeos_privacy_routing') || 'hybrid';
+  try {
+    const res = await fetch('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: txt, localOnlyMode: pMode === 'local', privacyMode: pMode }) });
+    const d = await res.json();
+    const ans = d.result || d.output || 'אין תשובה';
+    const bodyBox = document.createElement('div');
+    bodyBox.style.cssText = 'direction:rtl;text-align:right;';
+    bodyBox.innerHTML = (typeof window.renderRichMarkdown === 'function') ? window.renderRichMarkdown(ans, 'hide') : ans.replace(/\n/g, '<br>');
+    const actionsBar = document.createElement('div');
+    actionsBar.style.cssText = 'margin-top:6px;padding-top:4px;border-top:1px solid rgba(148,163,184,0.15);display:flex;gap:12px;font-size:0.75rem;';
+    const cpBtn = document.createElement('button'); cpBtn.type = 'button'; cpBtn.textContent = '📋 העתק'; cpBtn.style.cssText = 'background:none;border:none;color:#93c5fd;cursor:pointer;padding:0;';
+    cpBtn.onclick = () => { navigator.clipboard?.writeText(bodyBox.innerText); if (window.notifySystem) window.notifySystem('success', '📋 הועתק!'); };
+    const mvBtn = document.createElement('button'); mvBtn.type = 'button'; mvBtn.textContent = '➡️ העבר לשיחה הראשית'; mvBtn.style.cssText = 'background:none;border:none;color:#34d399;cursor:pointer;padding:0;';
+    mvBtn.onclick = () => { const i = document.getElementById('taskInput'); if (i) { i.value = bodyBox.innerText; i.focus(); } };
+    actionsBar.append(cpBtn, mvBtn);
+    aDiv.innerHTML = ''; aDiv.append(bodyBox, actionsBar);
+  } catch (e) { aDiv.textContent = '❌ ' + e.message; }
+  hist.scrollTop = hist.scrollHeight;
+};
+
+
 setTimeout(() => {
+  document.getElementById('sideFilePickBtn')?.remove();
   const splitRow = document.getElementById('workspaceSplitRow');
   const chatCard = document.getElementById('chatThread')?.closest('.card');
   const panel = document.getElementById('dockedActionRunner');
   if (!splitRow || !chatCard || !panel) return;
-
-  // Prevent any vertical overflow onto cards below
   splitRow.style.cssText = 'display:flex;gap:14px;align-items:stretch;width:100%;margin-bottom:14px;position:relative;overflow:hidden;';
-  chatCard.style.minWidth = '0';
-  panel.style.boxSizing = 'border-box';
-  panel.style.overflow = 'hidden';
+  chatCard.style.minWidth = '0'; panel.style.boxSizing = 'border-box'; panel.style.overflow = 'hidden';
 
   window.rebuildActionCenterUI = function() {
     panel.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;flex-shrink:0;">' +
-        '<h3 style="margin:0;color:#38bdf8;font-size:0.98rem;">💬 ערוץ עזר מקביל</h3>' +
-        '<div style="display:flex;gap:4px;">' +
-          '<button type="button" onclick="document.getElementById(\'sideChatHistory\').innerHTML=\'\';" title="נקה שיחת צד" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:3px 7px;cursor:pointer;font-size:0.76rem;">🧹</button>' +
-          '<button type="button" id="btnWidenRunner" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">◧ הרחב</button>' +
+        '<h3 style="margin:0;color:#38bdf8;font-size:0.96rem;">💬 ערוץ עזר מקביל</h3>' +
+        '<div style="display:flex;gap:5px;">' +
+          '<button type="button" onclick="document.getElementById(\'sideChatHistory\').innerHTML=\'\';" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">🧹</button>' +
+          '<button type="button" id="btnWidenRunner" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:0.78rem;">◧ הרחב</button>' +
           '<button type="button" onclick="document.getElementById(\'btnToggleSideActions\')?.click()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.78rem;">✕</button>' +
         '</div>' +
       '</div>' +
       '<div style="display:flex;gap:6px;flex-shrink:0;">' +
-        '<button type="button" id="tabSideScratch" onclick="window.switchSideTab(\'scratch\')" style="flex:1;padding:6px;border-radius:7px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:0.82rem;font-weight:bold;cursor:pointer;">💬 שיחה וקבצים בצד</button>' +
+        '<button type="button" id="tabSideScratch" onclick="window.switchSideTab(\'scratch\')" style="flex:1;padding:6px;border-radius:7px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:0.82rem;font-weight:bold;cursor:pointer;">💬 שיחה ומסמכים</button>' +
         '<button type="button" id="tabSideSys" onclick="window.switchSideTab(\'sys\')" style="flex:1;padding:6px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-size:0.82rem;cursor:pointer;">⚙️ פקודות מערכת</button>' +
       '</div>' +
       '<div id="sideTabScratchBody" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden;">' +
-        '<div id="sideChatHistory" style="flex:1;min-height:180px;max-height:360px;overflow-y:auto;background:#020617;border:1px solid #1e293b;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;line-height:1.6;">' +
-          '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.82rem;">כאן ניתן לנהל שיחה צדדית, לצרף קבצים ולסכם מבלי לקטוע את השיחה הראשית.</div>' +
+        '<div id="sideChatHistory" style="flex:1;min-height:200px;max-height:380px;overflow-y:auto;background:#020617;border:1px solid #1e293b;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:0.9rem;line-height:1.65;direction:rtl;text-align:right;">' +
+          '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.83rem;">כאן ניתן לנהל שיחה צדדית, לצרף מסמכים (📎) ולסכם מבלי לקטוע את השיחה הראשית.</div>' +
         '</div>' +
-        '<div style="display:flex;gap:6px;align-items:flex-end;flex-shrink:0;">' +
+        '<div style="display:flex;gap:6px;align-items:center;flex-shrink:0;width:100%;">' +
           '<input type="file" id="sideHiddenFileInp" style="display:none;" onchange="if(this.files?.[0])window.processPickedOrDroppedFile(this.files[0],\'side\');">' +
-          '<button type="button" onclick="document.getElementById(\'sideHiddenFileInp\').click()" title="צרף קובץ" style="height:38px;padding:0 10px;border-radius:8px;background:#1e293b;color:#93c5fd;border:1px solid #334155;cursor:pointer;">📎</button>' +
-          '<textarea id="sideDocInput" rows="2" placeholder="כתוב הודעה או הדבק טקסט..." onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();window.sendSideChat();}" style="flex:1;padding:7px 9px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;font-size:0.84rem;resize:none;"></textarea>' +
-          '<button type="button" onclick="window.sendSideChat()" class="btn btn-success" style="height:38px;width:auto;padding:0 12px;font-size:0.84rem;">✨ שלח</button>' +
+          '<button type="button" onclick="document.getElementById(\'sideHiddenFileInp\').click()" style="flex:0 0 38px;height:40px;padding:0;border-radius:8px;background:#1e293b;color:#93c5fd;border:1px solid #334155;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;">📎</button>' +
+          '<input id="sideDocInput" type="text" placeholder="שאל שאלה או הדבק טקסט..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.sendSideChat();}" style="flex:1;min-width:0;height:40px;padding:0 12px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;font-size:0.86rem;box-sizing:border-box;">' +
+          '<button type="button" onclick="window.sendSideChat()" class="btn btn-success" style="flex:0 0 auto;height:40px;width:auto;padding:0 14px;font-size:0.86rem;margin:0;white-space:nowrap;">✨ שלח</button>' +
         '</div>' +
       '</div>' +
       '<div id="sideTabSysBody" style="display:none;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden;">' +
-        '<div style="display:flex;gap:6px;flex-shrink:0;"><input id="dockedCmdInp" placeholder="פקודת מערכת..." style="flex:1;height:34px;padding:0 10px;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-size:0.82rem;direction:ltr;"><button type="button" onclick="window.runGuidedCmd(document.getElementById(\'dockedCmdInp\').value, \'dockedOutBox\')" class="btn btn-primary" style="width:38px;height:34px;padding:0;">▶️</button></div>' +
+        '<div style="display:flex;gap:6px;flex-shrink:0;width:100%;"><input id="dockedCmdInp" placeholder="פקודת מערכת..." style="flex:1;min-width:0;height:36px;padding:0 10px;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-size:0.82rem;direction:ltr;"><button type="button" onclick="window.runGuidedCmd(document.getElementById(\'dockedCmdInp\').value, \'dockedOutBox\')" class="btn btn-primary" style="flex:0 0 38px;height:36px;padding:0;margin:0;">▶️</button></div>' +
         '<pre id="dockedOutBox" style="flex:1;min-height:140px;max-height:320px;overflow-y:auto;background:#020617;border:1px solid #1e293b;border-radius:8px;padding:10px;color:#6ee7b7;font-size:0.85rem;line-height:1.5;direction:rtl;text-align:right;white-space:pre-wrap;margin:0;">מוכן...</pre>' +
       '</div>';
 
     let wide = false;
     document.getElementById('btnWidenRunner').onclick = function() {
       wide = !wide;
-      panel.style.flex = wide ? '0 0 50%' : '0 0 380px';
-      panel.style.maxWidth = wide ? '52%' : '400px';
+      panel.style.flex = wide ? '0 0 52%' : '0 0 390px';
+      panel.style.maxWidth = wide ? '54%' : '410px';
       this.textContent = wide ? '◨ כווץ' : '◧ הרחב';
     };
   };
-
-  window.sendSideChat = async function() {
-    const inp = document.getElementById('sideDocInput');
-    const hist = document.getElementById('sideChatHistory');
-    const txt = (inp?.value || '').trim();
-    if (!txt || !hist) return;
-    inp.value = '';
-    if (hist.children.length === 1 && hist.firstElementChild.style.textAlign === 'center') hist.innerHTML = '';
-
-    const uDiv = document.createElement('div');
-    uDiv.style.cssText = 'align-self:flex-start;background:#1e3a8a;color:#eff6ff;padding:8px 12px;border-radius:10px;max-width:90%;word-break:break-word;';
-    uDiv.textContent = txt;
-    hist.appendChild(uDiv);
-
-    const aDiv = document.createElement('div');
-    aDiv.style.cssText = 'align-self:flex-end;background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:9px 12px;border-radius:10px;max-width:94%;';
-    aDiv.textContent = '⏳ מעבד...';
-    hist.appendChild(aDiv);
-    hist.scrollTop = hist.scrollHeight;
-
-    const isLocal = localStorage.getItem('lifeos_privacy_routing') === 'local';
-    try {
-      const res = await fetch('/api/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: txt, localOnlyMode: isLocal })
-      });
-      const d = await res.json();
-      const ans = d.result || d.output || 'אין תשובה';
-      const rendered = (typeof window.renderRichMarkdown === 'function') ? window.renderRichMarkdown(ans, 'hide') : ans.replace(/\n/g, '<br>');
-      aDiv.innerHTML = '<div>' + rendered + '</div>' +
-        '<div style="margin-top:6px;padding-top:4px;border-top:1px solid rgba(148,163,184,0.15);display:flex;gap:8px;font-size:0.75rem;">' +
-        '<a href="#" onclick="event.preventDefault();navigator.clipboard?.writeText(this.closest(\'div\').parentElement.firstElementChild.innerText);if(window.notifySystem)window.notifySystem(\'success\',\'📋 הועתק!\');" style="color:#93c5fd;">📋 העתק</a>' +
-        '<a href="#" onclick="event.preventDefault();const i=document.getElementById(\'taskInput\');if(i){i.value=this.closest(\'div\').parentElement.firstElementChild.innerText;i.focus();}" style="color:#34d399;">➡️ העבר לשיחה הראשית</a></div>';
-    } catch (e) {
-      aDiv.textContent = '❌ ' + e.message;
-    }
-    hist.scrollTop = hist.scrollHeight;
-  };
-
   window.rebuildActionCenterUI();
-}, 2500);
+}, 2600);

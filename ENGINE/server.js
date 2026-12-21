@@ -63,6 +63,25 @@ http.createServer((req, res) => {
     return;
   }
 
+  
+  if (req.method === 'POST' && cleanUrl === '/api/extract-file') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      try {
+        const { name, base64 } = JSON.parse(b || '{}');
+        const buf = Buffer.from(base64 || '', 'base64');
+        let txt = /\.docx$/i.test(name)
+          ? (buf.toString('latin1').match(/<w:t[^>]*>([^<]+)<\/w:t>/g) || []).map(m => m.replace(/<[^>]+>/g, '')).join(' ')
+          : (/\.pdf$/i.test(name)
+            ? (buf.toString('latin1').match(/\(([^()]{3,})\)/g) || []).map(s => s.slice(1, -1)).filter(s => /[a-zA-Z0-9\u0590-\u05FF]/.test(s)).join(' ')
+            : buf.toString('utf8'));
+        txt = (txt || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').trim().slice(0, 12000);
+        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: true, text: txt || ('[קובץ צורף: ' + name + ']') }));
+      } catch { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ ok: false, text: '' })); }
+    });
+    return;
+  }
+
   if (req.method === 'POST' && cleanUrl === '/api/restart') {
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify({ok:true}));
@@ -350,7 +369,7 @@ http.createServer((req, res) => {
                 body: JSON.stringify({
                   model: modelName,
                   stream: false,
-                  prompt: 'הזמן הנוכחי: ' + nowHe + '. הכלים המחוברים במערכת המשתמש הם: ' + store.readJson('PROVIDERS.json', []).map(x => x.name + ' (' + x.status + ')').join(', ') + '. ענה בעברית קצרה, ברורה וישירה בהתבסס על נתונים אלו.\nשאלה: ' + task
+                  prompt: 'הזמן הנוכחי: ' + nowHe + '. ' + (/כלים|ספקים|מודל|עלות|מערכת/i.test(task) ? ('הכלים המחוברים: ' + store.readJson('PROVIDERS.json', []).map(x => x.name + ' (' + x.status + ')').join(', ') + '. ') : '') + 'ענה בעברית טבעית, קצרה וישירה לשאלת המשתמש.\nשאלה: ' + task
                 })
               });
               const genData = await genRes.json();
