@@ -300,9 +300,9 @@ async function executeSideDevTask() {
   }
 }
 
-let devAttachments=[],devChatHistory=[];function renderDevAttachments(){const b=document.getElementById('devAttachmentsPreview');if(!b)return;if(!devAttachments.length){b.style.display='none';b.innerHTML='';return;}b.style.display='flex';b.innerHTML='';devAttachments.forEach((a,i)=>{const c=document.createElement('div');c.style.cssText='display:flex;align-items:center;gap:6px;background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:4px 8px;font-size:0.8rem;color:#e2e8f0;';if(a.dataUrl){const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='width:24px;height:24px;object-fit:cover;border-radius:4px;';c.appendChild(m);}const s=document.createElement('span');s.textContent=(a.dataUrl?'':'📄 ')+a.name;c.appendChild(s);const d=document.createElement('button');d.textContent='✕';d.style.cssText='background:none;border:none;color:#f87171;cursor:pointer;';d.onclick=()=>{devAttachments.splice(i,1);renderDevAttachments();};c.appendChild(d);b.appendChild(c);});}function handleDevFiles(fl){for(const f of Array.from(fl||[])){const r=new FileReader();if(f.type.startsWith('image/')){r.onload=e=>{devAttachments.push({name:f.name,dataUrl:e.target.result});renderDevAttachments();};r.readAsDataURL(f);}else{r.onload=e=>{devAttachments.push({name:f.name,textContent:e.target.result});renderDevAttachments();};r.readAsText(f);}}}function handleDevPaste(e){const items=(e.clipboardData||e.originalEvent?.clipboardData)?.items||[];for(const it of items){if(it.type&&it.type.startsWith('image/')){e.preventDefault();const f=it.getAsFile();if(!f)continue;const r=new FileReader();r.onload=ev=>{devAttachments.push({name:'shot-'+Date.now()+'.png',dataUrl:ev.target.result});renderDevAttachments();};r.readAsDataURL(f);}}}function appendDevBubble(role,text,atts=[]){const feed=document.getElementById('devChatThread');if(!feed)return;if(feed.children.length===1&&feed.firstElementChild.style.textAlign==='center')feed.innerHTML='';const u=role==='user',d=document.createElement('div');d.style.cssText='align-self:'+(u?'flex-start':'flex-end')+';max-width:88%;padding:8px 12px;border-radius:10px;font-size:0.9rem;white-space:pre-wrap;'+(u?'background:#1e3a8a;color:#eff6ff;':'background:#1e293b;color:#f8fafc;border:1px solid #334155;');d.textContent=text;(atts||[]).filter(a=>a.dataUrl).forEach(a=>{const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='max-width:160px;max-height:110px;border-radius:6px;margin-top:6px;display:block;';d.appendChild(m);});feed.appendChild(d);feed.scrollTop=feed.scrollHeight;}function clearDevChat(){devChatHistory=[];devAttachments=[];renderDevAttachments();const f=document.getElementById('devChatThread');if(f)f.innerHTML='';}async function sendDevChat(){const inp=document.getElementById('devPromptInput'),btn=document.getElementById('btnDevSend'),prompt=(inp?.value||'').trim();if(!prompt&&!devAttachments.length)return;const atts=[...devAttachments];inp.value='';devAttachments=[];renderDevAttachments();appendDevBubble('user',prompt||'קובץ מצורף',atts);devChatHistory.push({role:'user',text:prompt});if(btn){btn.disabled=true;btn.innerText='⏳';}try{const res=await fetch('/api/dev-task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,attachments:atts,history:devChatHistory,roleId:localStorage.getItem("lifeos_active_role")||""})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||'שגיאה');const rep='✅ '+data.summary+(data.appliedFiles?.length?'\nעודכנו: '+data.appliedFiles.join(', '):'');appendDevBubble('assistant',rep);devChatHistory.push({role:'assistant',text:rep});}catch(err){appendDevBubble('assistant','❌ '+err.message);}finally{if(btn){btn.disabled=false;btn.innerText='⚡ בצע';}}}window.handleDevFiles=handleDevFiles;window.handleDevPaste=handleDevPaste;window.clearDevChat=clearDevChat;window.sendDevChat=sendDevChat;
+let devAttachments=[],devChatHistory=[];function renderDevAttachments(){const b=document.getElementById('devAttachmentsPreview');if(!b)return;if(!devAttachments.length){b.style.display='none';b.innerHTML='';return;}b.style.display='flex';b.innerHTML='';devAttachments.forEach((a,i)=>{const c=document.createElement('div');c.style.cssText='display:flex;align-items:center;gap:6px;background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:4px 8px;font-size:0.8rem;color:#e2e8f0;';if(a.dataUrl){const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='width:24px;height:24px;object-fit:cover;border-radius:4px;';c.appendChild(m);}const s=document.createElement('span');s.textContent=(a.dataUrl?'':'📄 ')+a.name;c.appendChild(s);const d=document.createElement('button');d.textContent='✕';d.style.cssText='background:none;border:none;color:#f87171;cursor:pointer;';d.onclick=()=>{devAttachments.splice(i,1);renderDevAttachments();};c.appendChild(d);b.appendChild(c);});}function handleDevFiles(fl){for(const f of Array.from(fl||[])){const r=new FileReader();if(f.type.startsWith('image/')){r.onload=e=>{devAttachments.push({name:f.name,dataUrl:e.target.result});renderDevAttachments();};r.readAsDataURL(f);}else{r.onload=e=>{devAttachments.push({name:f.name,textContent:e.target.result});renderDevAttachments();};r.readAsText(f);}}}function handleDevPaste(e){const items=(e.clipboardData||e.originalEvent?.clipboardData)?.items||[];for(const it of items){if(it.type&&it.type.startsWith('image/')){e.preventDefault();const f=it.getAsFile();if(!f)continue;const r=new FileReader();r.onload=ev=>{devAttachments.push({name:'shot-'+Date.now()+'.png',dataUrl:ev.target.result});renderDevAttachments();};r.readAsDataURL(f);}}}function appendDevBubble(role,text,atts=[]){const feed=document.getElementById('devChatThread');if(!feed)return;if(feed.children.length===1&&feed.firstElementChild.style.textAlign==='center')feed.innerHTML='';const u=role==='user',d=document.createElement('div');d.style.cssText='align-self:'+(u?'flex-start':'flex-end')+';max-width:88%;padding:8px 12px;border-radius:10px;font-size:0.9rem;white-space:pre-wrap;'+(u?'background:#1e3a8a;color:#eff6ff;':'background:#1e293b;color:#f8fafc;border:1px solid #334155;');d.textContent=text;(atts||[]).filter(a=>a.dataUrl).forEach(a=>{const m=document.createElement('img');m.src=a.dataUrl;m.style.cssText='max-width:160px;max-height:110px;border-radius:6px;margin-top:6px;display:block;';d.appendChild(m);});feed.appendChild(d);feed.scrollTop=feed.scrollHeight;}function clearDevChat(){devChatHistory=[];devAttachments=[];renderDevAttachments();const f=document.getElementById('devChatThread');if(f)f.innerHTML='';}async function sendDevChat(){const inp=document.getElementById('devPromptInput'),btn=document.getElementById('btnDevSend'),prompt=(inp?.value||'').trim();if(!prompt&&!devAttachments.length)return;const atts=[...devAttachments];inp.value='';devAttachments=[];renderDevAttachments();appendDevBubble('user',prompt||'קובץ מצורף',atts);devChatHistory.push({role:'user',text:prompt});if(btn){btn.disabled=true;btn.innerText='⏳';}try{const res=await fetch('/api/dev-task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,attachments:atts,history:devChatHistory,roleId:localStorage.getItem("lifeos_active_role")||"",teamId:localStorage.getItem("lifeos_active_team")||"",orgId:localStorage.getItem("lifeos_active_org")||""})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||'שגיאה');const rep='✅ '+data.summary+(data.appliedFiles?.length?'\nעודכנו: '+data.appliedFiles.join(', '):'');appendDevBubble('assistant',rep);devChatHistory.push({role:'assistant',text:rep});}catch(err){appendDevBubble('assistant','❌ '+err.message);}finally{if(btn){btn.disabled=false;btn.innerText='⚡ בצע';}}}window.handleDevFiles=handleDevFiles;window.handleDevPaste=handleDevPaste;window.clearDevChat=clearDevChat;window.sendDevChat=sendDevChat;
 
-document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('restartSystemBtn')){const b=document.createElement('button');b.id='restartSystemBtn';b.textContent='🔄 אתחל מערכת';b.style.cssText='background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:8px;';b.onclick=()=>{b.textContent='⏳ מאתחל...';fetch('/api/restart',{method:'POST'}).catch(()=>{});setTimeout(()=>location.reload(),3500);};st.parentNode.appendChild(b);}});
+document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('restartSystemBtn')){const b=document.createElement('button');b.id='restartSystemBtn';b.textContent='🔄 אתחל מערכת';b.style.cssText='background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:8px;';b.onclick=()=>{b.disabled=true;b.textContent='⏳ מאתחל...';fetch('/api/restart',{method:'POST'}).catch(()=>{});setTimeout(()=>{const t=setInterval(async()=>{try{const r=await fetch('/api/org-structure');if(r.ok){clearInterval(t);location.reload();}}catch{}},500);},800);};st.parentNode.appendChild(b);}});
 
 document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('connStatus');if(st&&!document.getElementById('btnToggleApLog')){const b=document.createElement('button');b.id='btnToggleApLog';b.textContent='📜 לוג טייס';b.style.cssText='background:#1e293b;color:#cbd5e1;border:1px solid #475569;border-radius:99px;padding:3px 12px;font-size:0.75rem;cursor:pointer;margin-right:6px;';const box=document.createElement('pre');box.id='autopilotLogBox';box.style.cssText='display:none;max-width:900px;margin:8px auto 0;background:#0b1120;border:1px solid #334155;border-radius:8px;padding:8px 12px;font-size:0.78rem;color:#94a3b8;text-align:left;direction:ltr;max-height:110px;overflow-y:auto;white-space:pre-wrap;';b.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';};st.parentNode.appendChild(b);st.parentNode.appendChild(box);setInterval(async()=>{try{const r=await fetch('/api/autopilot-log');const d=await r.json();if(d.log){box.textContent=d.log;const hasErr=d.log.includes('ERROR')||d.log.includes('FAILED');b.style.borderColor=hasErr?'#ef4444':'#10b981';b.style.color=hasErr?'#fca5a5':'#6ee7b7';if(hasErr)box.style.display='block';}}catch{}},4000);}});
 
@@ -781,29 +781,275 @@ window.toggleBubbleFollowUp=function(b){var el=b.closest('[data-raw]')||b.parent
   })();
 
 
+
+
 // --- Enterprise Dynamic Role Selector & Policy Gate UI ---
 document.addEventListener('DOMContentLoaded', async () => {
-  const st = document.getElementById('connStatus');
-  if (!st || document.getElementById('activeRoleSelector')) return;
-  const sel = document.createElement('select');
-  sel.id = 'activeRoleSelector';
-  sel.title = '??? ????? ???? (????? ?????? ?????)';
-  sel.style.cssText = 'background:#0f172a;color:#fbbf24;border:1px solid #f59e0b;border-radius:99px;padding:3px 12px;font-size:0.78rem;cursor:pointer;margin-right:8px;font-weight:bold;';
-  sel.innerHTML = '<option value="">?? ??? ????? (??? ?????)</option>';
+  const header = document.querySelector('header');
+  if (!header || document.getElementById('enterpriseControlBar')) return;
+
+  let orgData = { orgs: [], teams: [], roles: [], entities: [] };
   try {
     const res = await fetch('/api/org-structure');
-    const data = await res.json();
-    (data.roles || []).forEach(r => {
-      const opt = document.createElement('option');
-      opt.value = r.id;
-      opt.textContent = '?? ' + r.roleName;
-      sel.appendChild(opt);
-    });
+    orgData = await res.json();
   } catch (e) {}
-  const saved = localStorage.getItem('lifeos_active_role') || '';
-  sel.value = saved;
-  sel.onchange = () => {
-    localStorage.setItem('lifeos_active_role', sel.value);
-  };
-  st.parentNode.appendChild(sel);
+
+  // Create Enterprise Hierarchy Bar inside header
+  const bar = document.createElement('div');
+  bar.id = 'enterpriseControlBar';
+  bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:10px;padding:8px 14px;background:#0f172a;border:1px solid #334155;border-radius:12px;';
+
+  const selStyle = 'background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:5px 10px;font-size:0.84rem;cursor:pointer;';
+
+  const orgSel = document.createElement('select');
+  orgSel.id = 'entOrgSelect';
+  orgSel.style.cssText = selStyle + 'border-color:#3b82f6;color:#93c5fd;font-weight:bold;';
+
+  const teamSel = document.createElement('select');
+  teamSel.id = 'entTeamSelect';
+  teamSel.style.cssText = selStyle + 'border-color:#10b981;color:#6ee7b7;';
+
+  const roleSel = document.createElement('select');
+  roleSel.id = 'activeRoleSelector';
+  roleSel.style.cssText = selStyle + 'border-color:#f59e0b;color:#fbbf24;font-weight:bold;';
+
+  // Live Context Banner (Named Connection + Mandate + Allowed Tools)
+  const banner = document.createElement('div');
+  banner.id = 'activeRoleBanner';
+  banner.style.cssText = 'margin-top:8px;padding:6px 14px;background:rgba(30,41,59,0.85);border:1px solid #334155;border-radius:8px;font-size:0.82rem;color:#cbd5e1;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;';
+
+  bar.appendChild(orgSel);
+  bar.appendChild(teamSel);
+  bar.appendChild(roleSel);
+  header.appendChild(bar);
+  header.appendChild(banner);
+
+  function renderOrgs() {
+    orgSel.innerHTML = '<option value="">🏛️ כל הארגונים (מצב מייסד)</option>' +
+      (orgData.orgs || []).map(o => '<option value="' + o.id + '">🏢 ' + o.name + '</option>').join('');
+    const savedOrg = localStorage.getItem('lifeos_active_org') || '';
+    if (savedOrg && orgData.orgs.some(o => o.id === savedOrg)) orgSel.value = savedOrg;
+    renderTeams();
+  }
+
+  function renderTeams() {
+    const selectedOrg = orgSel.value;
+    localStorage.setItem('lifeos_active_org', selectedOrg);
+    const filteredTeams = (orgData.teams || []).filter(t => !selectedOrg || t.orgId === selectedOrg);
+    teamSel.innerHTML = '<option value="">👥 כל הצוותים</option>' +
+      filteredTeams.map(t => '<option value="' + t.id + '">🧩 ' + t.name + '</option>').join('');
+    const savedTeam = localStorage.getItem('lifeos_active_team') || '';
+    if (savedTeam && filteredTeams.some(t => t.id === savedTeam)) teamSel.value = savedTeam;
+    renderRoles();
+  }
+
+  function renderRoles() {
+    const selectedTeam = teamSel.value;
+    const selectedOrg = orgSel.value;
+    localStorage.setItem('lifeos_active_team', selectedTeam);
+
+    let allowedTeamIds = null;
+    if (selectedTeam) {
+      allowedTeamIds = [selectedTeam];
+    } else if (selectedOrg) {
+      allowedTeamIds = (orgData.teams || []).filter(t => t.orgId === selectedOrg).map(t => t.id);
+    }
+
+    const filteredRoles = (orgData.roles || []).filter(r => !allowedTeamIds || allowedTeamIds.includes(r.teamId));
+    roleSel.innerHTML = '<option value="">👑 מצב מייסד (ללא הגבלה)</option>' +
+      filteredRoles.map(r => '<option value="' + r.id + '">🎭 ' + r.roleName + '</option>').join('');
+
+    const savedRole = localStorage.getItem('lifeos_active_role') || '';
+    if (savedRole && filteredRoles.some(r => r.id === savedRole)) {
+      roleSel.value = savedRole;
+    } else {
+      roleSel.value = '';
+    }
+    updateActiveDisplay();
+  }
+
+  function updateActiveDisplay() {
+    const roleId = roleSel.value;
+    localStorage.setItem('lifeos_active_role', roleId);
+
+    const orgObj = (orgData.orgs || []).find(o => o.id === orgSel.value);
+    const teamObj = (orgData.teams || []).find(t => t.id === teamSel.value);
+    const roleObj = (orgData.roles || []).find(r => r.id === roleId);
+
+    const userLabel = '👤 מחובר: <b>רני גולד</b>';
+    const orgLabel = orgObj ? ' | 🏢 ' + orgObj.name : '';
+    const teamLabel = teamObj ? ' | 🧩 ' + teamObj.name : '';
+
+    if (roleObj) {
+      const toolsStr = (roleObj.allowedTools && roleObj.allowedTools.length) ? roleObj.allowedTools.join(', ') : 'כל הכלים';
+      const pathsStr = (roleObj.allowedPaths && roleObj.allowedPaths.length) ? roleObj.allowedPaths.join(', ') : 'ללא הגבלת נתיב';
+      banner.innerHTML = userLabel + orgLabel + teamLabel +
+        ' | 🎭 <b style="color:#fbbf24;">' + roleObj.roleName + '</b>' +
+        ' <span style="color:#94a3b8;">(' + (roleObj.description || '') + ')</span>' +
+        ' | 🔒 כלים מותרים: <code style="color:#34d399;">' + toolsStr + '</code>' +
+        ' | 📂 נתיבים: <code style="color:#93c5fd;">' + pathsStr + '</code>';
+    } else {
+      banner.innerHTML = userLabel + orgLabel + teamLabel +
+        ' | 👑 <b style="color:#fbbf24;">מצב מייסד (שליטה מלאה)</b>';
+    }
+
+    // Update live chat placeholder to reflect active named persona
+    const chatInp = document.getElementById('taskInput');
+    if (chatInp) {
+      chatInp.placeholder = roleObj
+        ? 'היי רני, כתוב הודעה אל ' + roleObj.roleName + '...'
+        : 'היי רני, כתוב הודעה ל-AI...';
+    }
+    const devInp = document.getElementById('devPromptInput');
+    if (devInp) {
+      devInp.placeholder = roleObj
+        ? '[' + roleObj.roleName + '] הוראת פיתוח/תכנון...'
+        : 'הוראת פיתוח/עיצוב או צילום מסך (Ctrl+V)...';
+    }
+  }
+
+  orgSel.onchange = renderTeams;
+  teamSel.onchange = renderRoles;
+  roleSel.onchange = updateActiveDisplay;
+
+  renderOrgs();
 });
+
+
+// --- System/Personal Mode & Quick Chips UI ---
+document.addEventListener('DOMContentLoaded', async () => {
+  const taskInput = document.getElementById('taskInput');
+  const mainDiv = document.getElementById('main');
+  if (!taskInput || !mainDiv || document.getElementById('quickChipsBar')) return;
+
+  // 1. Add System / Personal Mode Switcher to Enterprise Control Bar
+  const controlBar = document.getElementById('enterpriseControlBar');
+  if (controlBar && !document.getElementById('modeSwitchWrap')) {
+    const wrap = document.createElement('div');
+    wrap.id = 'modeSwitchWrap';
+    wrap.style.cssText = 'display:inline-flex;gap:4px;background:#1e293b;padding:3px;border-radius:8px;border:1px solid #475569;';
+
+    const btnSys = document.createElement('button');
+    btnSys.id = 'btnModeSys';
+    btnSys.textContent = '🛠️ מערכת';
+    btnSys.style.cssText = 'border:none;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;font-weight:bold;';
+
+    const btnPers = document.createElement('button');
+    btnPers.id = 'btnModePers';
+    btnPers.textContent = '👤 אישי';
+    btnPers.style.cssText = 'border:none;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;font-weight:bold;';
+
+    function applyUiMode(mode) {
+      localStorage.setItem('lifeos_view_mode', mode);
+      const grid = mainDiv.firstElementChild;
+      const devCard = grid ? grid.children[1] : null;
+      if (mode === 'personal') {
+        btnPers.style.background = '#10b981'; btnPers.style.color = '#fff';
+        btnSys.style.background = 'transparent'; btnSys.style.color = '#94a3b8';
+        if (devCard) devCard.style.display = 'none';
+        if (grid) grid.style.gridTemplateColumns = '1fr';
+      } else {
+        btnSys.style.background = '#3b82f6'; btnSys.style.color = '#fff';
+        btnPers.style.background = 'transparent'; btnPers.style.color = '#94a3b8';
+        if (devCard) devCard.style.display = 'flex';
+        if (grid) grid.style.gridTemplateColumns = '1.25fr 1fr';
+      }
+    }
+
+    btnSys.onclick = () => applyUiMode('system');
+    btnPers.onclick = () => applyUiMode('personal');
+    wrap.appendChild(btnSys);
+    wrap.appendChild(btnPers);
+    controlBar.insertBefore(wrap, controlBar.firstChild);
+    applyUiMode(localStorage.getItem('lifeos_view_mode') || 'system');
+  }
+
+  // 2. Render Quick Action Chips Bar right above Chat Input
+  const chatInputRow = taskInput.parentNode;
+  const chipsBar = document.createElement('div');
+  chipsBar.id = 'quickChipsBar';
+  chipsBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;padding:4px 0;';
+  chatInputRow.parentNode.insertBefore(chipsBar, chatInputRow);
+
+  async function renderChips() {
+    let chips = [];
+    try {
+      const r = await fetch('/api/chips');
+      chips = await r.json();
+    } catch {}
+    chipsBar.innerHTML = '<span style="font-size:0.78rem;color:#94a3b8;">⚡ הפעלה מהירה:</span>';
+    (chips || []).forEach(ch => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = ch.label;
+      b.title = ch.prompt;
+      b.style.cssText = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:99px;padding:3px 10px;font-size:0.78rem;cursor:pointer;transition:0.15s;';
+      b.onmouseenter = () => { b.style.borderColor = '#38bdf8'; b.style.color = '#38bdf8'; };
+      b.onmouseleave = () => { b.style.borderColor = '#475569'; b.style.color = '#e2e8f0'; };
+      b.onclick = () => {
+        taskInput.value = ch.prompt;
+        if (typeof runTask === 'function') runTask();
+      };
+      chipsBar.appendChild(b);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.textContent = '+';
+    addBtn.title = 'הוסף כפתור הפעלה מהירה';
+    addBtn.style.cssText = 'background:#0f172a;color:#34d399;border:1px dashed #10b981;border-radius:99px;padding:2px 9px;font-size:0.82rem;cursor:pointer;font-weight:bold;';
+    addBtn.onclick = async () => {
+      const label = prompt('שם הכפתור (למשל: סיכום יומי):');
+      if (!label) return;
+      const pText = prompt('הפקודה שתישלח ל-AI:');
+      if (!pText) return;
+      await fetch('/api/chips', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ action: 'add', label, prompt: pText })
+      });
+      renderChips();
+    };
+    chipsBar.appendChild(addBtn);
+  }
+
+  renderChips();
+});
+
+// --- Ensure System/Personal Mode Toggle is mounted ---
+setTimeout(() => {
+  const bar = document.getElementById('enterpriseControlBar');
+  const mainDiv = document.getElementById('main');
+  if (!bar || !mainDiv || document.getElementById('modeSwitchWrap')) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'modeSwitchWrap';
+  wrap.style.cssText = 'display:inline-flex;gap:4px;background:#1e293b;padding:3px;border-radius:8px;border:1px solid #475569;';
+  const btnSys = document.createElement('button');
+  btnSys.textContent = '🛠️ מערכת';
+  btnSys.style.cssText = 'border:none;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;font-weight:bold;';
+  const btnPers = document.createElement('button');
+  btnPers.textContent = '👤 אישי';
+  btnPers.style.cssText = 'border:none;border-radius:6px;padding:4px 10px;font-size:0.8rem;cursor:pointer;font-weight:bold;';
+  function applyMode(m) {
+    localStorage.setItem('lifeos_view_mode', m);
+    const grid = mainDiv.firstElementChild;
+    const devCard = grid ? grid.children[1] : null;
+    if (m === 'personal') {
+      btnPers.style.background = '#10b981'; btnPers.style.color = '#fff';
+      btnSys.style.background = 'transparent'; btnSys.style.color = '#94a3b8';
+      if (devCard) devCard.style.display = 'none';
+      if (grid) grid.style.gridTemplateColumns = '1fr';
+    } else {
+      btnSys.style.background = '#3b82f6'; btnSys.style.color = '#fff';
+      btnPers.style.background = 'transparent'; btnPers.style.color = '#94a3b8';
+      if (devCard) devCard.style.display = 'flex';
+      if (grid) grid.style.gridTemplateColumns = '1.25fr 1fr';
+    }
+  }
+  btnSys.onclick = () => applyMode('system');
+  btnPers.onclick = () => applyMode('personal');
+  wrap.appendChild(btnSys);
+  wrap.appendChild(btnPers);
+  bar.insertBefore(wrap, bar.firstChild);
+  applyMode(localStorage.getItem('lifeos_view_mode') || 'system');
+}, 300);

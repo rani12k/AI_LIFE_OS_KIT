@@ -32,8 +32,45 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 http.createServer((req, res) => {
 
   const cleanUrl = (req.url || '').split('?')[0];
-  if (req.method === 'POST' && cleanUrl === '/api/restart') { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); setTimeout(() => { require('child_process').spawn('powershell.exe', ['-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File', 'G:\\האחסון שלי\\AI_LIFE_OS_KIT\\START_LIFE_OS.ps1'], {detached:true, stdio:'ignore'}).unref(); process.exit(0); }, 300); return; }
+  if (req.method === 'POST' && cleanUrl === '/api/restart') {
+    res.writeHead(200, {'Content-Type':'application/json'});
+    res.end(JSON.stringify({ok:true}));
+    setTimeout(() => {
+      const child = require('child_process').spawn(process.execPath, [__filename], {
+        cwd: ROOT_DIR,
+        detached: true,
+        stdio: 'ignore'
+      });
+      child.unref();
+      process.exit(0);
+    }, 250);
+    return;
+  }
   
+  
+  if (req.method === 'GET' && cleanUrl === '/api/chips') {
+    res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
+    res.end(JSON.stringify(store.readJson('USER_CHIPS.json', [])));
+    return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/chips') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      try {
+        const { action, label, prompt } = JSON.parse(b || '{}');
+        let chips = store.readJson('USER_CHIPS.json', []);
+        if (action === 'add' && label && prompt) {
+          if (!chips.find(c => c.label === label)) chips.push({ label, prompt });
+        } else if (action === 'remove') {
+          chips = chips.filter(c => c.label !== label);
+        }
+        store.writeJson('USER_CHIPS.json', chips);
+        res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: true, chips }));
+      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ error: e.message })); }
+    });
+    return;
+  }
+
   if (req.method === 'GET' && cleanUrl === '/api/org-structure') {
     res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
     res.end(JSON.stringify(enterprise.getOrgStructure()));
