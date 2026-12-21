@@ -206,7 +206,7 @@ async function runTask() {
       d.result += '\n\n<div style="margin-top:10px;padding:8px 12px;background:rgba(239,68,68,0.15);border:1px solid #ef4444;border-radius:8px;display:flex;justify-content:space-between;align-items:center;"><span style="color:#fca5a5;font-size:0.85rem;">🔒 השאלה דורשת גישה חיצונית אך אתה במצב מקומי מלא.</span><button onclick="localStorage.setItem(\'lifeos_privacy_routing\', \'hybrid\'); location.reload();" class="btn btn-primary" style="padding:4px 10px;font-size:0.8rem;width:auto;margin:0;">⚡ עבור למצב היברידי והרץ שוב</button></div>';
     }
     const sec = ((d.run?.durationMs || (performance.now() - t0)) / 1000).toFixed(2);
-    const baseText = formatErgonomicText(d.result || d.error || 'אין תשובה'); const rawClean = ensureFollowUps(baseText); const cleanOut = rawClean;
+    const baseText = d.error ? ('❌ ' + d.error) : formatErgonomicText(d.result || 'אין תשובה'); const rawClean = ensureFollowUps(baseText); const cleanOut = rawClean;
     document.getElementById('taskStatus').innerText = cleanOut;
     if (aiBubble) {
       aiBubble.dataset.raw = encodeURIComponent(rawClean); aiBubble.dataset.q = encodeURIComponent(prompt);

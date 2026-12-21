@@ -5,9 +5,10 @@
     "domain": "מערכת",
     "title": "ניקוי והסתרת תגי מערכת גולמיים (<UPDATE>, <MEM>, JSON) מתצוגת בועות הצ׳אט",
     "prompt": "הוסף בסוף ENGINE/dashboard.js פונקציית ניקוי אוטומטית על #chatThread שמסירה מתצוגת הבועות כל תגית מערכת פנימית (<UPDATE>, <MEM>, <QUEUE_TASK>, <FOLLOWUPS> ובלוקי JSON גולמיים עם edits/evidence) כך שיוצג רק טקסט נקי בעברית.",
-    "status": "בביצוע",
+    "status": "הושלם",
     "priority": "גבוהה",
-    "createdAt": "2026-12-21T17:40:38.545Z"
+    "createdAt": "2026-12-21T17:40:38.545Z",
+    "completedAt": "2026-12-21T17:57:08.716Z"
   },
   {
     "id": "SYS-167",
