@@ -1933,3 +1933,30 @@ setTimeout(() => {
   window.rebuildActionCenterUI();
   document.getElementById('activeRoleSelector')?.addEventListener('change', window.rebuildActionCenterUI);
 }, 2100);
+
+
+// --- Enforce Single Focal Point (Chat 100% Width; Action Drawer Collapsed by Default) ---
+setTimeout(() => {
+  const panel = document.getElementById('dockedActionRunner');
+  const chatCard = document.getElementById('chatThread')?.closest('.card');
+  const chatHeader = chatCard?.firstElementChild;
+  if (!panel || !chatHeader) return;
+
+  // Collapse side panel completely by default so Chat is the sole focal point
+  panel.style.display = 'none';
+
+  if (!document.getElementById('btnToggleSideActions')) {
+    const toggleBtn = document.createElement('button');
+    toggleBtn.id = 'btnToggleSideActions';
+    toggleBtn.type = 'button';
+    toggleBtn.textContent = '✨ פעולות מהירות';
+    toggleBtn.style.cssText = 'background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;font-weight:bold;';
+    toggleBtn.onclick = () => {
+      const isHidden = panel.style.display === 'none';
+      panel.style.display = isHidden ? 'flex' : 'none';
+      toggleBtn.style.background = isHidden ? '#0284c7' : '#1e293b';
+      toggleBtn.style.color = isHidden ? '#fff' : '#38bdf8';
+    };
+    chatHeader.insertBefore(toggleBtn, chatHeader.firstElementChild.nextSibling);
+  }
+}, 2200);
