@@ -1,0 +1,47 @@
+[
+    {
+        "id": "team-001",
+        "orgId": "org-001",
+        "name": "צוות ניהול בית ורובוטיקה",
+        "domain": "Personal / Household",
+        "status": "active",
+        "description": "אחראי על תחזוקת הבית, משימות יומיומיות והפעלת רובוטיקה",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "team-002",
+        "orgId": "org-002",
+        "name": "צוות פיתוח תוכנה E2E SDLC",
+        "domain": "Engineering",
+        "status": "active",
+        "description": "פיתוח, בדיקות, ארכיטקטורה ופרסום גרסאות מערכת",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "team-003",
+        "orgId": "org-002",
+        "name": "צוות פיננסים ורכש",
+        "domain": "Finance & Procurement",
+        "status": "active",
+        "description": "ניהול תזרימי מזומנים, חשבוניות, רכש וקשר מול ספקים",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "team-004",
+        "orgId": "org-002",
+        "name": "צוות שיפור מתמיד ו-Kaizen",
+        "domain": "Organizational Improvement",
+        "status": "active",
+        "description": "ניתוח תהליכים אוטונומי, הצעות ייעול ומעקב מדדי ROI",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "team-005",
+        "orgId": "org-003",
+        "name": "צוות ייעוץ קריירה ובריאות",
+        "domain": "On-Demand Advisory",
+        "status": "active",
+        "description": "מתן מענה רפואי, משפטי וקריירה בזמן אמת עם תמיכת מומחים",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    }
+]

@@ -1,0 +1,7 @@
+{
+  "cline.autoCompactThreshold": 80000,
+  "cline.autoApproveSettings": {
+    "enabled": true,
+    "maxRequests": 25
+  }
+}

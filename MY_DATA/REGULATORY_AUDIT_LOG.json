@@ -1,0 +1,12 @@
+[
+    {
+        "id": "audit-001",
+        "timestamp": "2026-12-21T08:00:00.000Z",
+        "action": "GENESIS_POLICY_REGISTER",
+        "actorId": "ent-human-001",
+        "targetId": "SYSTEM_CONFIG",
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "currentHash": "8a4f9b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a",
+        "details": "אתחול מדיניות אבטחה וחוקת העסק הווירטואלי (Sovereign Virtual Enterprise)"
+    }
+]

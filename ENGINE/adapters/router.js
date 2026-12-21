@@ -1,8 +1,31 @@
 ﻿const webAgent = require('./web_agent');
+const mcpTools = require('./mcp_tools');
 const https = require('https');
 const { spawn } = require('child_process');
 const ai = require('./ai');
 const store = require('./storage');
+const fs = require('fs');
+const path = require('path');
+
+const providerStats = {}; 
+
+function updateProviderStats(name, error, latencyMs = 0) {
+  if (!providerStats[name]) providerStats[name] = { costTier: 4, latencyMs: 0, cooldownUntil: 0, consecutiveErrors: 0 };
+  if (error) {
+    providerStats[name].consecutiveErrors++;
+    if (error.includes('429')) {
+      const match = error.match(/Retry-After: (\d+)/);
+      const seconds = match ? parseInt(match[1]) : 10;
+      providerStats[name].cooldownUntil = Date.now() + (seconds * 1000);
+    }
+  } else {
+  const startTime = Date.now();
+
+    providerStats[name].consecutiveErrors = 0;
+    providerStats[name].latencyMs = latencyMs;
+  }
+}
+
 
 // קריאה אוניברסלית לספקים תואמי OpenAI (OpenAI, Groq, OpenRouter)
 function callOpenAICompatible({ hostname, path, apiKey, model, task, sysCtx, providerName }, cb) {
@@ -16,6 +39,7 @@ function callOpenAICompatible({ hostname, path, apiKey, model, task, sysCtx, pro
     temperature: 0.7
   });
 
+  const startTime = Date.now();
   const req = https.request({
     hostname,
     path,
@@ -30,12 +54,20 @@ function callOpenAICompatible({ hostname, path, apiKey, model, task, sysCtx, pro
   }, res => {
     let d = ''; res.on('data', c => d += c);
     res.on('end', () => {
+      const latency = Date.now() - startTime;
       try {
         const j = JSON.parse(d);
+        if (res.statusCode === 429) {
+          const retryAfter = res.headers['retry-after'] || 10;
+          updateProviderStats(providerName, `429 Retry-After: ${retryAfter}`, latency);
+          return cb(null, `429 Resource Exhausted, Retry-After: ${retryAfter}`);
+        }
         const text = j.choices?.[0]?.message?.content;
         if (text) {
+          updateProviderStats(providerName, null, latency);
           cb({ text: text.trim(), model: providerName, tokens: j.usage?.total_tokens || 0 }, null);
         } else {
+          updateProviderStats(providerName, `Error: ${j.error?.message}`, latency);
           cb(null, j.error?.message || `HTTP ${res.statusCode}`);
         }
       } catch (e) { cb(null, e.message); }
@@ -111,22 +143,176 @@ function callGeminiCliHeadless(task, sysCtx, providerName) {
   });
 }
 
-// מנתב דינמי אוניברסלי: מריץ רק כלים שהמשתמש חיבר דרך האשף, לפי סדר הופעתם
+// --- SMART ROUTER: Task Decomposition & Rolling Context & Auto-Fallback ---
+function decomposeTask(task) {
+  const t = (task || '').toLowerCase();
+  if (/^#pm\b|\bpm\b|מוצר|אסטרטגיה|עדיפויות|roadmap|backlog/i.test(t)) return 'product_manager';
+  if (/^#arch\b|\barch\b|ארכיטקט|ארכיטקטורה|אבטחה|security/i.test(t)) return 'architect';
+  if (/^#qa\b|\bqa\b|בודק|בדיקות|לוגים|audit|logs/i.test(t)) return 'qa';
+  if (/^#dev\b|\bdev\b|פיתוח|cline|prompt|code|script|server|js|html|function/i.test(t)) return 'code_dev';
+  if (/מזג אוויר|חפש|חדשות|עדכן|web|search|current|weather/i.test(t)) return 'web_search';
+  if (/תכנן|ניתוח|ארכיטקטורה|plan|analyze|roadmap/i.test(t)) return 'deep_analysis';
+  return 'general_chat';
+}
+
+function assembleRollingContext(task, sysCtx) {
+  const intent = decomposeTask(task);
+  const exactDateTime = new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'full', timeStyle: 'medium' });
+  let recentMessagesStr = '';
+  let summaryStr = '';
+
+  if (intent === 'product_manager') {
+    let productBible = '';
+    let openTasksStr = '';
+    let systemState = '';
+    try {
+      productBible = store.readText('PRODUCT_BIBLE.md');
+      systemState = store.readText('SYSTEM_STATE.md');
+      const allTasks = store.readJson('TASKS_DB.json', []);
+      const openTasks = allTasks.filter(t => t.status !== 'הושלם' && t.status !== 'completed').slice(0, 15);
+      openTasksStr = JSON.stringify(openTasks, null, 2);
+    } catch {}
+    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### PRODUCT BIBLE (SSOT)\n${productBible}\n\n### SYSTEM STATE\n${systemState}\n\n### OPEN TASKS (TASKS_DB.json)\n${openTasksStr}\n\n--- PRODUCT MANAGER SYSTEM PROMPT ---\nYou are the built-in Product Manager (#PM) persona for AI Life OS. Evaluate all user requests, ideas, and features strictly against PRODUCT_BIBLE.md. Prioritize the roadmap and open tasks. Output ready-to-paste Cline prompts (Plan or Act) with zero fluff.\n\nCRITICAL ASSEMBLY LINE RULE: Whenever the user proposes or approves a new feature or idea in #PM mode, you must automatically break it into small atomic tasks and output a structured <QUEUE_TASK>{"title": "...", "priority": "גבוהה", "prompt": "..."}</QUEUE_TASK> block at the end of your response.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+  }
+
+  if (intent === 'architect') {
+    let systemState = '';
+    try { systemState = store.readText('SYSTEM_STATE.md'); } catch {}
+    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: ARCHITECT (#ARCH) ---\n\n### SYSTEM STATE\n${systemState}\n\n--- ARCHITECT & SECURITY SYSTEM PROMPT ---\nYou are the built-in Infrastructure Architect & Security expert (#ARCH) for AI Life OS. Evaluate system architecture, modularity, performance, and security rules (Zero-Knowledge Local-First Privacy, zero data leakage, secure secrets). Output precise architectural decisions and clean code patterns.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+  }
+
+  if (intent === 'qa') {
+    let systemState = '';
+    let recentRuns = '';
+    try {
+      systemState = store.readText('SYSTEM_STATE.md');
+      const runs = store.readJson('RUN_LOG.json', []).slice(-5);
+      recentRuns = JSON.stringify(runs, null, 2);
+    } catch {}
+    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: QA AUDIT (#QA) ---\n\n### SYSTEM STATE\n${systemState}\n\n### RECENT RUNS & LOGS (RUN_LOG.json)\n${recentRuns}\n\n--- QA & LOGS AUDIT SYSTEM PROMPT ---\nYou are the built-in QA & Logs Audit expert (#QA) for AI Life OS. Audit test results, run logs, errors, and system stability. Enforce evidence-based verification and strict bug reporting.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+  }
+
+  if (intent === 'code_dev') {
+    let systemState = '';
+    try { systemState = store.readText('SYSTEM_STATE.md'); } catch {}
+    return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: DEVELOPER (#DEV) ---\n\n### SYSTEM STATE\n${systemState}\n\n--- CLINE PROMPT ENGINEERING & DEV SYSTEM PROMPT ---\nYou are the built-in Cline Prompt Engineering & Development expert (#DEV) for AI Life OS. Write clean, complete, functional code without placeholders, adhering to existing code conventions and formatting rules.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+  }
+
+  try {
+    const chatMemPath = path.join(__dirname, '..', 'CHAT_MEMORY.json');
+    if (fs.existsSync(chatMemPath)) {
+      const history = store.readJson('CHAT_MEMORY.json', []);
+      const last4 = history.slice(-4);
+      recentMessagesStr = last4.map(m => `${m.role || 'user'}: ${m.text || m.content || ''}`).join('\n');
+    }
+    const userMem = store.readText('USER_MEMORY.md');
+    const systemState = store.readText('SYSTEM_STATE.md');
+    summaryStr = `SYSTEM_STATE: ${systemState.slice(0, 800)}\nUSER_MEMORY: ${userMem.slice(0, 600)}`;
+  } catch {}
+  return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time; never guess or calculate the time from older memory files.\n\n--- INTENT: ${intent} ---\n--- SUMMARY & MEMORY ---\n${summaryStr}\n--- RECENT CHAT (Last 4) ---\n${recentMessagesStr}\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+}
+
+
+// סורק תיקיית Google Drive מקומית ותיקיות משתמש באמצעות mcp_tools
+function scanLocalDrive() {
+  return mcpTools.os_files_and_apps();
+}
+
+// מנתב דינמי אוניברסלי עם פירוק משימה, הקשר מתגלגל וגיבוי אוטומטי (Smart Router)
 function applyLifeOsPromptStyle(prompt) { return prompt; }
+// helper to detect natural language requests for chip management
+function detectChipAction(task) {
+  const t = task.toLowerCase();
+  if ((t.includes('הוסף') || t.includes('שמור')) && t.includes('קיצור')) {
+    // Basic extraction
+    const labelMatch = t.match(/קיצור\s+['"]?([^'"]+)['"]?/);
+    const label = labelMatch ? labelMatch[1] : "חדש";
+    return { action: 'add', label: label, prompt: task };
+  }
+  if ((t.includes('מחק') || t.includes('הסר')) && t.includes('קיצור')) {
+     const labelMatch = t.match(/קיצור\s+['"]?([^'"]+)['"]?/);
+     return { action: 'remove', label: labelMatch ? labelMatch[1] : "" };
+  }
+  return null;
+}
+
 async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) {
   const secrets = store.readJson('SECRETS.json', {});
-  const activeProviders = (providers || []).filter(p => p.status && p.status.includes('מחובר'));
+  const rawProviders = providers || store.readJson('PROVIDERS.json', []);
+  // Injection for Quick Chips
+  const chipAction = detectChipAction(task);
+  if (chipAction) {
+    // We modify the prompt to ask the AI to acknowledge and issue the XML tag, 
+    // but the system already handles stripping it in server.js.
+    // For now, let's just allow the AI to handle it by instructing it.
+    enrichedSysCtx += `\n\n[INSTRUCTION]: The user is asking to ${chipAction.action === 'add' ? 'add a' : 'remove a'} quick chip shortcut with label "${chipAction.label}". Please respond normally and output the following XML exactly: <MANAGE_CHIP>{"action":"${chipAction.action}","label":"${chipAction.label}","prompt":"${chipAction.prompt || ''}"}</MANAGE_CHIP>`;
+  }
+
+  const intent = decomposeTask(task);
+  let enrichedSysCtx = assembleRollingContext(task, sysCtx);
+  // Sort providers based on costTier and health
+  const sortedProviders = [...rawProviders].sort((a, b) => {
+    const sA = providerStats[a.name] || { costTier: 4, latencyMs: 9999, cooldownUntil: 0, consecutiveErrors: 0 };
+    const sB = providerStats[b.name] || { costTier: 4, latencyMs: 9999, cooldownUntil: 0, consecutiveErrors: 0 };
+    
+    // Cooldown check
+    if (sA.cooldownUntil > Date.now()) return 1;
+    if (sB.cooldownUntil > Date.now()) return -1;
+    
+    // Cost tier then latency
+    return sA.costTier - sB.costTier || sA.latencyMs - sB.latencyMs;
+  });
+
+
+  let extraToolsContext = '';
+  if (/דרייב|drive|קובץ|קבצים|תיקייה|file/i.test(task)) {
+    const driveScan = scanLocalDrive();
+    if (driveScan) extraToolsContext += '\n\n' + driveScan;
+  }
+  if (/סכם|קרא|פתח את קובץ|סכם לי את הקובץ/i.test(task)) {
+    const fileName = task.replace(/סכם|קרא|פתח את קובץ|סכם לי את הקובץ|הקובץ/gi, '').trim();
+    if (fileName) {
+       const docContent = mcpTools.read_document_zero_knowledge(fileName);
+       if (docContent) extraToolsContext += '\n\n' + docContent;
+    }
+  }
+
+  if (/מזג אוויר|תחזית|חדשות|שער הדולר|weather|news/i.test(task)) {
+    try {
+      const liveSearch = await webAgent.askConsumerWeb('gemini', task);
+      if (liveSearch) {
+        extraToolsContext += `\n\n--- LIVE WEB SEARCH RESULTS (web_agent.js) ---\n${liveSearch}`;
+      }
+    } catch {}
+  }
+  if (extraToolsContext) {
+    enrichedSysCtx += extraToolsContext;
+  }
+
+  const activeProviders = rawProviders.filter(p => p.status && p.status.includes('מחובר')).sort((a, b) => {
+    const adA = (a.adapter || '').toLowerCase();
+    const adB = (b.adapter || '').toLowerCase();
+    if (intent === 'web_search') {
+      if (adA === 'web-agent') return -1;
+      if (adB === 'web-agent') return 1;
+    } else if (intent === 'code_dev') {
+      if (adA.includes('gemini') || adA.includes('groq')) return -1;
+      if (adB.includes('gemini') || adB.includes('groq')) return 1;
+    }
+    return 0;
+  });
+
   const errors = [];
 
   for (const p of activeProviders) {
     const adapter = (p.adapter || '').toLowerCase();
     const name = p.name || '';
 
-    // 0. מוצר צרכני ברקע (Gemini Web / ChatGPT Web - מכסה צרכנית מלאה + חיפוש חי)
+    // 0. מוצר צרכני ברקע (Gemini Web / ChatGPT Web - חיפוש חי ומכסה צרכנית מלאה)
     if (adapter === 'web-agent' && !(partsExtra && partsExtra.length)) {
       try {
         const target = /chatgpt|gpt/i.test(name) ? 'chatgpt' : 'gemini';
-        const fullPrompt = (sysCtx && sysCtx.length > 180) ? `${sysCtx}\n\n--- שאלת המשתמש ---\n${task}` : task;
+        const fullPrompt = (enrichedSysCtx && enrichedSysCtx.length > 180) ? `${enrichedSysCtx}\n\n--- שאלת המשתמש ---\n${task}` : task;
         const text = await webAgent.askConsumerWeb(target, fullPrompt);
         if (text) return cb({ text, model: name, tokens: 0 }, null);
       } catch (e) {
@@ -136,15 +322,30 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     }
     // 1. Google AI (Gemini API)
     if (adapter === 'gemini-api' || /gemini/i.test(name) && adapter !== 'cli-runner') {
+      const stats = providerStats[name];
+      if (stats && stats.cooldownUntil > Date.now()) continue;
+
       const gemKey = process.env.GEMINI_API_KEY || secrets.GEMINI_API_KEY || key;
       if (!gemKey) continue;
-      const pref = (task.length > 350 || /תכנן|נתח|קוד|מסלול|plan|analyze|code/i.test(task)) ? 'preview' : 'lite';
-      const res = await new Promise(r => ai.callGemini(gemKey, task, sysCtx, pref, (ok, err) => r({ ok, err }), false, partsExtra));
-      if (res.ok) return cb(res.ok, null);
+      
+      const startTime = Date.now();
+      const pref = (task.length > 350 || intent === 'code_dev' || intent === 'deep_analysis') ? 'preview' : 'pro';
+      const res = await new Promise(r => ai.callGemini(gemKey, task, enrichedSysCtx, pref, (ok, err) => r({ ok, err }), false, partsExtra));
+      
+      const latency = Date.now() - startTime;
+      if (res.ok) {
+        updateProviderStats(name, null, latency);
+        return cb(res.ok, null);
+      }
+      
+      if (res.err && res.err.includes('429')) {
+        updateProviderStats(name, `429 Retry-After: 10`, latency);
+      } else {
+        updateProviderStats(name, res.err, latency);
+      }
       errors.push(`${name}: ${res.err}`);
     }
-
-    // 2. OpenAI (ChatGPT API - בתשלום / קרדיט)
+    // 2. OpenAI (ChatGPT API)
     else if (adapter === 'openai-api' || (/openai|chatgpt/i.test(name) && adapter !== 'web-bridge')) {
       const oaiKey = process.env.OPENAI_API_KEY || secrets.OPENAI_API_KEY;
       if (!oaiKey) continue;
@@ -154,7 +355,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         apiKey: oaiKey,
         model: 'llama-3.3-70b-versatile',
         task,
-        sysCtx,
+        sysCtx: enrichedSysCtx,
         providerName: name
       }, (ok, err) => r({ ok, err })));
       if (res.ok) return cb(res.ok, null);
@@ -169,7 +370,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         apiKey: antKey,
         model: 'llama-3.3-70b-versatile',
         task,
-        sysCtx,
+        sysCtx: enrichedSysCtx,
         providerName: name
       }, (ok, err) => r({ ok, err })));
       if (res.ok) return cb(res.ok, null);
@@ -186,7 +387,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         apiKey: grqKey,
         model: 'llama-3.3-70b-versatile',
         task,
-        sysCtx,
+        sysCtx: enrichedSysCtx,
         providerName: name
       }, (ok, err) => r({ ok, err })));
       if (res.ok) return cb(res.ok, null);
@@ -203,7 +404,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         apiKey: orKey,
         model: 'llama-3.3-70b-versatile',
         task,
-        sysCtx,
+        sysCtx: enrichedSysCtx,
         providerName: name
       }, (ok, err) => r({ ok, err })));
       if (res.ok) return cb(res.ok, null);
@@ -212,10 +413,18 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
 
     // 6. Google Gemini CLI (מקומי ברקע)
     else if (adapter === 'cli-runner') {
-      const cliRes = await callGeminiCliHeadless(task, sysCtx, name);
+      const cliRes = await callGeminiCliHeadless(task, enrichedSysCtx, name);
       if (cliRes) return cb(cliRes, null);
       errors.push(`${name}: CLI unavailable`);
     }
+  }
+
+  // Auto-Fallback to default Gemini key if all else fails
+  const defaultKey = process.env.GEMINI_API_KEY || secrets.GEMINI_API_KEY || key;
+  if (defaultKey) {
+    const fallbackRes = await new Promise(r => ai.callGemini(defaultKey, task, enrichedSysCtx, 'lite', (ok, err) => r({ ok, err }), false, partsExtra));
+    if (fallbackRes.ok) return cb(fallbackRes.ok, null);
+    if (fallbackRes.err) errors.push(`Default Gemini Fallback: ${fallbackRes.err}`);
   }
 
   const msg = errors.length
@@ -224,7 +433,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
   return cb(null, msg);
 }
 
-module.exports = { routeTask };
+module.exports = { routeTask, decomposeTask, assembleRollingContext };
 
 
 

@@ -1,0 +1,15 @@
+[
+    {
+        "id": "imp-001",
+        "title": "אוטומציה מלאה למעקב ואישור חשבוניות רכש חודשיות",
+        "category": "process_efficiency",
+        "orgId": "org-002",
+        "proposedByEntityId": "ent-ai-002",
+        "status": "בביצוע",
+        "priority": "גבוהה",
+        "impactScore": 9,
+        "estimatedSavingsHoursPerMonth": 14,
+        "description": "הזרקת OCR אוטומטית לחשבוניות נכנסות והשוואה מול Data Lineage Ledger",
+        "createdAt": "2026-12-21T08:56:01.433Z"
+    }
+]

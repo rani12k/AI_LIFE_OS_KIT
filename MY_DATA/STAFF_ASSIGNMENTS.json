@@ -1,0 +1,52 @@
+[
+    {
+        "id": "assign-001",
+        "roleId": "role-001",
+        "humanEntityId": "ent-human-001",
+        "aiCoPilotEntityId": "ent-ai-002",
+        "roboticExecutorEntityId": null,
+        "seatType": "Tri-Modal Seat",
+        "status": "active",
+        "assignedAt": "2026-12-21T08:56:01.308Z"
+    },
+    {
+        "id": "assign-002",
+        "roleId": "role-002",
+        "humanEntityId": "ent-human-002",
+        "aiCoPilotEntityId": "ent-ai-002",
+        "roboticExecutorEntityId": "ent-robot-001",
+        "seatType": "Tri-Modal Seat",
+        "status": "active",
+        "assignedAt": "2026-12-21T08:56:01.308Z"
+    },
+    {
+        "id": "assign-003",
+        "roleId": "role-003",
+        "humanEntityId": "ent-human-001",
+        "aiCoPilotEntityId": "ent-ai-001",
+        "roboticExecutorEntityId": null,
+        "seatType": "Tri-Modal Seat",
+        "status": "active",
+        "assignedAt": "2026-12-21T08:56:01.308Z"
+    },
+    {
+        "id": "assign-004",
+        "roleId": "role-004",
+        "humanEntityId": "ent-human-001",
+        "aiCoPilotEntityId": "ent-ai-002",
+        "roboticExecutorEntityId": null,
+        "seatType": "Tri-Modal Seat",
+        "status": "active",
+        "assignedAt": "2026-12-21T08:56:01.308Z"
+    },
+    {
+        "id": "assign-005",
+        "roleId": "role-005",
+        "humanEntityId": null,
+        "aiCoPilotEntityId": "ent-ai-001",
+        "roboticExecutorEntityId": null,
+        "seatType": "Autonomous AI Seat",
+        "status": "active",
+        "assignedAt": "2026-12-21T08:56:01.308Z"
+    }
+]

@@ -1,0 +1,50 @@
+[
+    {
+        "id": "role-001",
+        "teamId": "team-001",
+        "roleName": "Co-CEO / מנהל בית",
+        "type": "strategic",
+        "seatCapacity": "Tri-Modal",
+        "description": "קבלת החלטות אסטרטגיות וניהול משימות ביתיות"
+    },
+    {
+        "id": "role-002",
+        "teamId": "team-001",
+        "roleName": "מפעיל רובוטיקה ותחזוקה",
+        "type": "operational",
+        "seatCapacity": "Tri-Modal",
+        "description": "תפעול רובוטים, חיישנים וקריאות שירות"
+    },
+    {
+        "id": "role-003",
+        "teamId": "team-002",
+        "roleName": "Lead Full-Stack & Systems Engineer",
+        "type": "technical",
+        "seatCapacity": "Tri-Modal",
+        "description": "כתיבת קוד, ארכיטקטורת תוכנה וניהול משימות פיתוח"
+    },
+    {
+        "id": "role-004",
+        "teamId": "team-003",
+        "roleName": "CFO & Head of Procurement",
+        "type": "financial",
+        "seatCapacity": "Tri-Modal",
+        "description": "אישור הוצאות, בקרה תקציבית וניהול חוזים"
+    },
+    {
+        "id": "role-005",
+        "teamId": "team-004",
+        "roleName": "Kaizen Improvement Facilitator",
+        "type": "optimization",
+        "seatCapacity": "Tri-Modal",
+        "description": "זיהוי צווארי בקבוק ומיטוב תהליכים בארגון"
+    },
+    {
+        "id": "role-006",
+        "teamId": "team-005",
+        "roleName": "Senior Life Advisor",
+        "type": "advisory",
+        "seatCapacity": "Tri-Modal",
+        "description": "ייעוץ מקיף בנושאי בריאות, קריירה ומשפט"
+    }
+]

@@ -1,0 +1,41 @@
+[
+    {
+        "id": "org-001",
+        "name": "משק בית משפחת גולד",
+        "type": "household",
+        "status": "active",
+        "governance": {
+            "structure": "Co-CEOs",
+            "leaders": [
+                "ent-human-001",
+                "ent-human-002"
+            ]
+        },
+        "description": "ניהול משק בית, תקציב משפחתי, רובוטיקה ותחזוקת הבית",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "org-002",
+        "name": "נקסט-ג'ן פתרונות תוכנה בע\"מ",
+        "type": "business",
+        "status": "active",
+        "governance": {
+            "structure": "Single CEO + AI Advisory Board",
+            "leader": "ent-human-001"
+        },
+        "description": "חברת תוכנה אוטונומית - E2E SDLC, פיננסים, משאבי אנוש ומשפטים",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "org-003",
+        "name": "רשת יועצים ומומחים לפי דרישה",
+        "type": "advisory_network",
+        "status": "active",
+        "governance": {
+            "structure": "Marketplace Hub",
+            "leader": "ent-human-001"
+        },
+        "description": "יועצי AI אישיים לפי דרישה וחיבור ישיר למומחים אנושיים",
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    }
+]

@@ -1,0 +1,22 @@
+[
+    {
+        "id": "kpi-001",
+        "orgId": "org-002",
+        "metricName": "זמן תגובה ממוצע לפניות ופיתוח משימות (SLA)",
+        "category": "Velocity",
+        "targetValue": "< 15 min",
+        "currentValue": "8 min",
+        "status": "on_track",
+        "updatedAt": "2026-12-21T08:56:01.433Z"
+    },
+    {
+        "id": "kpi-002",
+        "orgId": "org-002",
+        "metricName": "חיסכון חודשי בעלויות AI ספקים באמצעות Smart Router",
+        "category": "Financial ROI",
+        "targetValue": "50%",
+        "currentValue": "62%",
+        "status": "exceeded",
+        "updatedAt": "2026-12-21T08:56:01.433Z"
+    }
+]

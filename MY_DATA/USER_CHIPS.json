@@ -1,0 +1,7 @@
+[
+  {"label": "Check System", "prompt": "מה מצב המערכת כרגע?"},
+  {"label": "Summarize", "prompt": "סכם את השיחה האחרונה ב-3 נקודות."},
+  {"label": "New Task", "prompt": "פתח משימה חדשה למערכת."},
+  {"label": "Clean Cache", "prompt": "נקה קבצים זמניים ורענן זיכרון."},
+  {"label": "Check Logs", "prompt": "הצג יומן הרצות אחרון."}
+]

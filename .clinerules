@@ -1,2 +1,4 @@
-﻿Always read MY_DATA/SYSTEM_STATE.md and MY_DATA/TASKS_DB.json before acting.
+﻿Always read MY_DATA/SYSTEM_STATE.md, MY_DATA/PRODUCT_BIBLE.md, and MY_DATA/TASKS_DB.json before designing or modifying features.
 Bug/Fix Workflow: Before fixing any issue, log it first as a task in MY_DATA/TASKS_DB.json (status: בביצוע), apply the fix, then update its status to הושלם and update SYSTEM_STATE.md.
+Dynamic Sequential IDs: Never hardcode or guess SYS-XXX IDs. Always inspect the highest existing `SYS-` ID at the end of `MY_DATA/TASKS_DB.json` and increment by +1.
+Always suggest starting a New Task (+) when switching from Plan mode to Act mode so token count resets to 0.

@@ -1,6 +1,13 @@
 const https = require('https'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 
+function assertSafePath(filePath) {
+  const norm = String(filePath || '').replace(/\\/g, '/');
+  if (/SECRETS\.json|BACKUPS\/|\.env|API_KEY|key/i.test(norm)) {
+    throw new Error(`[SECURITY VIOLATION] GitHub sync strictly blocked for sensitive path: ${filePath}`);
+  }
+}
+
 function ghReq(token, method, apiPath, body) {
   return new Promise((resolve, reject) => {
     const data = body ? JSON.stringify(body) : '';
@@ -22,6 +29,7 @@ async function syncRepoAndCICD(token) {
   await ghReq(token, 'POST', '/user/repos', { name: repo, private: true, description: 'AI Life OS Orchestrator (0 ILS)' });
   const files = ['INSTALL_KIT.ps1', '.gitignore', 'ENGINE/server.js', 'ENGINE/DASHBOARD.html', 'ENGINE/adapters/storage.js', 'ENGINE/adapters/ai.js', 'ENGINE/adapters/github.js', 'MY_DATA/SECRETS.example.json', 'MY_DATA/USER_PROFILE.example.json', 'MY_DATA/USER_MEMORY.example.md', 'MY_DATA/PROVIDERS.json'];
   for (const f of files) {
+    assertSafePath(f);
     const fp = path.join(ROOT, f);
     if (!fs.existsSync(fp)) continue;
     const content = fs.readFileSync(fp).toString('base64');
@@ -31,6 +39,6 @@ async function syncRepoAndCICD(token) {
   const cicd = Buffer.from("name: AI Life OS CI/CD\non:\n  push:\n    branches: [ main, dev ]\njobs:\n  verify:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n      - run: node -c ENGINE/server.js && node -c ENGINE/adapters/ai.js\n").toString('base64');
   const exWf = await ghReq(token, 'GET', `/repos/${owner}/${repo}/contents/.github/workflows/cicd.yml`);
   await ghReq(token, 'PUT', `/repos/${owner}/${repo}/contents/.github/workflows/cicd.yml`, { message: 'Setup DEV/PROD CI/CD', content: cicd, sha: exWf.data?.sha });
-  return `https://github.com${owner}/${repo}`;
+  return `https://github.com/${owner}/${repo}`;
 }
-module.exports = { syncRepoAndCICD };
+module.exports = { syncRepoAndCICD, assertSafePath };

@@ -1,0 +1,162 @@
+[
+    {
+        "id": "ent-human-001",
+        "name": "דן גולד",
+        "type": "Human",
+        "category": "CEO",
+        "trustLevel": "Owner",
+        "status": "active",
+        "metadata": {
+            "role": "מייסד ו-Co-CEO",
+            "email": "dan@lifeos.local"
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-human-002",
+        "name": "שרה גולד",
+        "type": "Human",
+        "category": "Co-CEO",
+        "trustLevel": "Owner",
+        "status": "active",
+        "metadata": {
+            "role": "Co-CEO מנהלת משק בית",
+            "email": "sara@lifeos.local"
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-ai-001",
+        "name": "Auto-Pilot Dev Agent",
+        "type": "AI Agent",
+        "category": "Software Engineer",
+        "trustLevel": "High",
+        "status": "active",
+        "metadata": {
+            "model": "claude-3-5-sonnet",
+            "capabilities": [
+                "code_gen",
+                "mcp_execute"
+            ]
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-ai-002",
+        "name": "Finance & Procurement AI Co-Pilot",
+        "type": "AI Agent",
+        "category": "Financial Advisor",
+        "trustLevel": "Medium",
+        "status": "active",
+        "metadata": {
+            "model": "llama-3.3-70b-versatile",
+            "limits": "Max approval: $1000"
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-model-001",
+        "name": "Llama-3.3-70B-Versatile",
+        "type": "LLM Model",
+        "category": "Inference Engine",
+        "trustLevel": "High",
+        "status": "active",
+        "metadata": {
+            "provider": "Groq",
+            "contextWindow": 128000
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-robot-001",
+        "name": "RoboClean Pool Robot v2",
+        "type": "Robot/IoT",
+        "category": "Maintenance Robot",
+        "trustLevel": "Constrained",
+        "status": "active",
+        "metadata": {
+            "protocol": "Home Assistant Webhook",
+            "batteryLevel": 95
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-sensor-001",
+        "name": "Home Energy Meter Telemetry",
+        "type": "Sensor/Telemetry",
+        "category": "IoT Sensor",
+        "trustLevel": "Read-Only",
+        "status": "active",
+        "metadata": {
+            "location": "Main Electrical Board",
+            "intervalSec": 60
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-storage-001",
+        "name": "Local NVMe Vault",
+        "type": "Storage",
+        "category": "Encrypted Storage",
+        "trustLevel": "Owner",
+        "status": "active",
+        "metadata": {
+            "encryption": "AES-256-GCM",
+            "path": "MY_DATA/"
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-vendor-001",
+        "name": "AWS Cloud Infrastructure",
+        "type": "Standing Vendor",
+        "category": "Cloud Provider",
+        "trustLevel": "Medium",
+        "status": "active",
+        "metadata": {
+            "accountId": "123456789012",
+            "billingCycle": "Monthly"
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-vendor-002",
+        "name": "QuickFix Electricians & Plumbing",
+        "type": "Ephemeral/Time-Bound Vendor",
+        "category": "Maintenance Vendor",
+        "trustLevel": "Temporary",
+        "status": "active",
+        "ttlExpiresAt": "2026-12-31T23:59:59.000Z",
+        "autoRevokeOnExpiry": true,
+        "metadata": {
+            "scope": "Electrical board repair only",
+            "accessDurationDays": 7
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-workflow-001",
+        "name": "File Operations & OS Tools MCP",
+        "type": "Workflow/MCP",
+        "category": "System Integration",
+        "trustLevel": "High",
+        "status": "active",
+        "metadata": {
+            "module": "ENGINE/adapters/mcp_tools.js"
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    },
+    {
+        "id": "ent-regulator-001",
+        "name": "Israel Tax Authority & Regulatory Compliance",
+        "type": "Regulator/Institution",
+        "category": "Compliance Body",
+        "trustLevel": "Auditor",
+        "status": "active",
+        "metadata": {
+            "reportingStandard": "ITA-2026",
+            "hashAudited": true
+        },
+        "createdAt": "2026-12-21T08:56:01.100Z"
+    }
+]

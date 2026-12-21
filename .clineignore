@@ -1,0 +1,7 @@
+node_modules/
+_TMP/
+*.log
+MY_DATA/SECRETS.json
+RUN_LOG.json
+DEV_AUDIT_LOG.json
+.git/

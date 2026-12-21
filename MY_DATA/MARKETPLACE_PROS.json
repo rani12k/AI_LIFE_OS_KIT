@@ -1,0 +1,41 @@
+[
+    {
+        "id": "pro-001",
+        "name": "עו\"ד דוד לוי",
+        "specialty": "משפט מסחרי, מיסוי וחוזי טכנולוגיה",
+        "rating": 4.9,
+        "reviewsCount": 38,
+        "hourlyRate": 450,
+        "currency": "ILS",
+        "availability": "On-Demand",
+        "contactEmail": "dovid@levy-law.co.il",
+        "vettedStatus": "Verified Specialist",
+        "createdAt": "2026-12-21T08:56:01.308Z"
+    },
+    {
+        "id": "pro-002",
+        "name": "יוסי כהן - חשמלאי מוסמך",
+        "specialty": "מערכות חשמל ביתיות, בית חכם ולוחות פיקוד",
+        "rating": 4.85,
+        "reviewsCount": 62,
+        "hourlyRate": 300,
+        "currency": "ILS",
+        "availability": "Same-Day Service",
+        "contactEmail": "yossi@cohen-electric.co.il",
+        "vettedStatus": "Verified Specialist",
+        "createdAt": "2026-12-21T08:56:01.308Z"
+    },
+    {
+        "id": "pro-003",
+        "name": "ד\"ר מיכל אהרוני",
+        "specialty": "רפואה מונעת, בריאות תעסוקתית ואורח חיים",
+        "rating": 5,
+        "reviewsCount": 19,
+        "hourlyRate": 600,
+        "currency": "ILS",
+        "availability": "By Appointment",
+        "contactEmail": "michal@aharoni-med.co.il",
+        "vettedStatus": "Verified Specialist",
+        "createdAt": "2026-12-21T08:56:01.308Z"
+    }
+]

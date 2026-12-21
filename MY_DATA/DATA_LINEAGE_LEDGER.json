@@ -1,0 +1,39 @@
+[
+    {
+        "id": "pass-001",
+        "targetEntityId": "ent-vendor-002",
+        "itemId": "doc-home-address-details",
+        "itemTitle": "כתובת מגורים וקוד כניסה לבניין",
+        "pastExposureHistory": [
+            {
+                "timestamp": "2026-12-15T09:00:00.000Z",
+                "purpose": "הגעת טכנאי חשמל"
+            }
+        ],
+        "futureAccessAllowed": false,
+        "revokeStatus": "revoked",
+        "revokedAt": "2026-12-16T00:00:00.000Z",
+        "ttlExpiresAt": "2026-12-16T00:00:00.000Z",
+        "permissions": []
+    },
+    {
+        "id": "pass-002",
+        "targetEntityId": "ent-ai-002",
+        "itemId": "fin-bank-statement-2026",
+        "itemTitle": "תנועות בנק ודוחות כספיים 2026",
+        "pastExposureHistory": [
+            {
+                "timestamp": "2026-12-20T14:30:00.000Z",
+                "purpose": "ניתוח תזרים מזומנים חודשי"
+            }
+        ],
+        "futureAccessAllowed": true,
+        "revokeStatus": "active",
+        "revokedAt": null,
+        "ttlExpiresAt": null,
+        "permissions": [
+            "read_only",
+            "aggregate_analysis"
+        ]
+    }
+]

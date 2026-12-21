@@ -1,122 +1,122 @@
 [
   {
-    "id": "TOOL-12",
-    "name": "Gemini Web (צרכני ללא הגבלה)",
-    "category": "🌐 צ׳אט צרכני (חינם)",
-    "role": "מכסה צרכנית מלאה + חיפוש חי ברקע",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "web-agent",
-    "priority": 1
-  },
-  {
     "id": "TOOL-01",
-    "name": "Google AI (Gemini 3.5 Flash-Lite)",
-    "category": "🧠 מודל AI (מהיר)",
-    "role": "משימות שוטפות, סיכומים וניהול טבלאות",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "gemini-api",
-    "priority": 2
-  },
-  {
-    "id": "TOOL-02",
-    "name": "Google AI (Gemini 3 Flash-Preview)",
-    "category": "🧠 מודל AI (עומק)",
-    "role": "ניתוח מורכב, תכנון אסטרטגי וכתיבת קוד",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "gemini-api",
-    "priority": 3
-  },
-  {
-    "id": "TOOL-03",
-    "name": "Groq API (מהירות שיא / חינם)",
-    "category": "🧠 מודל AI (מהיר)",
+    "name": "🧠 Groq",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
     "role": "מענה מיידי ברקע (0 ₪)",
     "cost": "0.00 ₪",
     "status": "🟢 מחובר",
     "adapter": "groq-api",
-    "priority": 4
+    "connectionMethod": "API",
+    "connectedAt": "2026-12-20",
+    "priority": 1
+  },
+  {
+    "id": "TOOL-02",
+    "name": "Google AI (Gemini 3.5 Flash-Lite)",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
+    "role": "משימות שוטפות, סיכומים וניהול טבלאות",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "gemini-api",
+    "connectionMethod": "API",
+    "connectedAt": "2026-12-20",
+    "priority": 2
+  },
+  {
+    "id": "TOOL-03",
+    "name": "OpenAI / ChatGPT API",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
+    "role": "סיעור מוחות מקביל וניתוח GPT-4o",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "openai-api",
+    "connectionMethod": "API",
+    "connectedAt": "2026-12-20",
+    "priority": 3
   },
   {
     "id": "TOOL-04",
-    "name": "GitHub + Cloud CI/CD",
-    "category": "🚀 ענן ו-CI/CD",
-    "role": "גיבוי קוד, שיתוף לחברים וסביבות DEV/PROD",
+    "name": "Ollama Local (100% מקומי)",
+    "category": "🧠 מנועי AI פעילים (API / Local)",
+    "role": "הרצת מודלים מקומיים בדפדפן ובשרת",
     "cost": "0.00 ₪",
     "status": "🟢 מחובר",
-    "adapter": "api-adapter",
-    "priority": 5
+    "adapter": "ollama-local",
+    "connectionMethod": "Local",
+    "connectedAt": "2026-12-20",
+    "priority": 4
   },
   {
     "id": "TOOL-05",
-    "name": "ChatGPT (OpenAI GPT Free)",
-    "category": "🌐 כלי AI חיצוני",
-    "role": "סיעור מוחות מקביל, אימות תשובות וכתיבה",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "web-bridge",
-    "priority": 6
-  },
-  {
-    "id": "TOOL-06",
-    "name": "Google AI Studio / Web",
-    "category": "🌐 כלי AI חיצוני",
-    "role": "בדיקת פרומפטים, חלון הקשר רחב וניסויים",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "web-bridge",
-    "priority": 7
-  },
-  {
-    "id": "TOOL-07",
-    "name": "Google Gemini CLI",
-    "category": "⌨️ ממשק שורת פקודה",
-    "role": "אוטומציה מקומית בטרמינל והרצת סקריפטים",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "cli-runner",
-    "priority": 8
-  },
-  {
-    "id": "TOOL-08",
-    "name": "VS Code + Cline",
-    "category": "🛠️ סביבת פיתוח",
-    "role": "פיתוח קוד אוטונומי וניהול קבצי מערכת",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "local-ide",
-    "priority": 9
-  },
-  {
-    "id": "TOOL-09",
-    "name": "Google Drive (AI_LIFE_OS_KIT)",
-    "category": "💾 אחסון וסנכרון",
+    "name": "Google Drive / Gmail (אפס-ידע מקומי)",
+    "category": "📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)",
     "role": "שמירת MY_DATA, משימות, יומנים וגיבוי ענן",
     "cost": "0.00 ₪",
     "status": "🟢 מחובר",
     "adapter": "local-drive",
-    "priority": 10
+    "connectionMethod": "OAuth",
+    "connectedAt": "2026-12-20",
+    "priority": 5
+  },
+  {
+    "id": "TOOL-06",
+    "name": "כלי מותאם אישית (Custom Tool)",
+    "category": "📂 מקורות מידע אישיים וכלים מחוברים (Gmail, Drive, Custom)",
+    "role": "חיבור כלי צד-שלישי מותאם אישית",
+    "cost": "0.00 ₪",
+    "status": "⏸️ מושבת",
+    "adapter": "custom",
+    "connectionMethod": "API",
+    "connectedAt": "2026-12-20",
+    "priority": 6
+  },
+  {
+    "id": "TOOL-07",
+    "name": "Gemini Web & AI Studio",
+    "category": "🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית",
+    "role": "מכסה צרכנית מלאה + חיפוש חי ברקע",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "web-agent",
+    "connectionMethod": "Web",
+    "connectedAt": "2026-12-20",
+    "priority": 7
+  },
+  {
+    "id": "TOOL-08",
+    "name": "GitHub + Cloud CI/CD",
+    "category": "🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית",
+    "role": "גיבוי קוד, שיתוף לחברים וסביבות DEV/PROD",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "api-adapter",
+    "connectionMethod": "API",
+    "connectedAt": "2026-12-20",
+    "priority": 8
+  },
+  {
+    "id": "TOOL-09",
+    "name": "VS Code + Cline",
+    "category": "🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית",
+    "role": "פיתוח קוד אוטונומי וניהול קבצי מערכת",
+    "cost": "0.00 ₪",
+    "status": "🟢 מחובר",
+    "adapter": "local-ide",
+    "connectionMethod": "System",
+    "connectedAt": "2026-12-20",
+    "priority": 9
   },
   {
     "id": "TOOL-10",
     "name": "Local Node.js Engine (:3456)",
-    "category": "⚙️ מנוע / שרת",
+    "category": "🌐 קיצורי דרך חיצוניים (Web) & ⚙️ תשתית מערכת פנימית",
     "role": "ניתוב חכם, טעינת הקשר מקבצים ומדידת עלויות",
     "cost": "0.00 ₪",
     "status": "🟢 פעיל",
     "adapter": "node-core",
-    "priority": 11
-  },
-  {
-    "id": "TOOL-11",
-    "name": "ChatGPT Web (חינמי ללא טוקן)",
-    "category": "🌐 כלי AI חיצוני",
-    "role": "שיחות ועבודה חינמית בדפדפן",
-    "cost": "0.00 ₪",
-    "status": "🟢 מחובר",
-    "adapter": "web-bridge",
-    "priority": 12
+    "connectionMethod": "System",
+    "connectedAt": "2026-12-20",
+    "priority": 10
   }
 ]

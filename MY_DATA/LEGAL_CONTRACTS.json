@@ -1,0 +1,15 @@
+[
+    {
+        "id": "contract-001",
+        "title": "הסכם מתן שירותי פיתוח תוכנה ואספקת AI OS",
+        "orgId": "org-002",
+        "partyA": "נקסט-ג'ן פתרונות תוכנה בע\"מ",
+        "partyB": "לקוח אסטרטגי בע\"מ",
+        "status": "signed",
+        "validFrom": "2026-01-01",
+        "validUntil": "2027-12-31",
+        "sha256Hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "documentPath": "MY_DATA/DOCS/contracts/contract-001.pdf",
+        "createdDate": "2026-12-21T08:56:01.433Z"
+    }
+]
