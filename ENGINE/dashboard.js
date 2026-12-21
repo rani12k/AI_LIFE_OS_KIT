@@ -2359,3 +2359,19 @@ setTimeout(() => {
     if (typeof prevRunTask === 'function') return prevRunTask.apply(this, arguments);
   };
 })();
+
+
+// --- Standardize Attachments Payload in /api/run ---
+(function() {
+  const prevFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    if (typeof url === 'string' && url.includes('/api/run') && opts && opts.body && Array.isArray(window.chatAttachments) && window.chatAttachments.length) {
+      try {
+        const b = JSON.parse(opts.body);
+        b.attachments = window.chatAttachments.map(a => ({ name: a.name, dataUrl: a.dataUrl || '', textContent: a.textContent || '' }));
+        opts = Object.assign({}, opts, { body: JSON.stringify(b) });
+      } catch {}
+    }
+    return prevFetch.call(this, url, opts);
+  };
+})();

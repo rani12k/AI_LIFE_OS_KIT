@@ -143,4 +143,4 @@ async function executeTool(toolName, args) {
   return { success: false, error: `Unknown tool: ${toolName}` };
 }
 
-module.exports = { os_files_and_apps, smart_home_webhook, web_search, executeTool };
+module.exports = { os_files_and_apps, smart_home_webhook, web_search, executeTool , read_document_zero_knowledge };
