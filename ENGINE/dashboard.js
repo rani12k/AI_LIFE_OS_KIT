@@ -1272,8 +1272,8 @@ window.initUnifiedWorkspace = async function() {
           body: JSON.stringify({ prompt: txt, roleId: rId, history: [] })
         });
         const d = await res.json();
-        if (!res.ok || !d.success) throw new Error(d.error || 'Error');
-        window.appendRoleMsg(rId, 'assistant', '✅ ' + d.summary);
+        if (!res.ok || !d.success) throw new Error(d.error || d.result || 'שגיאת שרת לא ידועה');
+        window.appendRoleMsg(rId, 'assistant', d.result || ('✅ ' + (d.summary || 'בוצע בהצלחה')));
       } catch (e) { window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message); }
       return;
     }
