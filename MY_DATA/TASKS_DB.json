@@ -1722,7 +1722,19 @@
     "date": "2026-12-21",
     "createdAt": "2026-12-21",
     "completedAt": "",
-    "status": "ממתין",
+    "status": "בביצוע",
+    "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-165",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוספת פונקציונליות מלאה לכפתור 'צור משימות בלוח' (createTasksFromBubble) המנתח את סעיפי הפעולה והמשימות מתוך ט",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
     "tool": "Dev Agent"
   }
 ]
