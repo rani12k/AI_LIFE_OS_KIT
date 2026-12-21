@@ -1952,36 +1952,25 @@ setTimeout(() => {
 }, 1800);
 
 
-// --- Global & Targeted Drag-and-Drop File Support (Main Chat + Side Utility Drawer) ---
-(function() {
-  if (window._dragDropFilesInstalled) return;
-  window._dragDropFilesInstalled = true;
 
-  // Prevent browser default behavior (opening/blocking file) across the entire window
+
+// --- Global & Targeted Drag-and-Drop + Direct File Picker (Chat & Side Drawer) ---
+(function() {
+  if (window._dragDropV2Installed) return;
+  window._dragDropV2Installed = true;
+
+  // Prevent browser from opening dropped files WITHOUT blocking event propagation to drop zones
   ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evtName => {
-    window.addEventListener(evtName, e => {
-      e.preventDefault();
-      e.stopPropagation();
+    document.addEventListener(evtName, e => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        e.preventDefault();
+      }
     }, false);
   });
 
-  function highlightZone(el, active) {
-    if (!el) return;
-    if (active) {
-      if (!el.dataset.origOutline) el.dataset.origOutline = el.style.outline || '';
-      el.style.outline = '2px dashed #38bdf8';
-      el.style.outlineOffset = '-4px';
-    } else {
-      el.style.outline = el.dataset.origOutline || '';
-      delete el.dataset.origOutline;
-    }
-  }
-
-  async function handleDroppedFiles(files, targetType) {
-    if (!files || !files.length) return;
-    const file = files[0];
+  window.processPickedOrDroppedFile = async function(file, targetType) {
+    if (!file) return;
     const isTextLike = /.(txt|md|json|csv|js|ts|jsx|tsx|html|css|py|xml|yaml|yml|log|ini|env|sql|sh|ps1)$/i.test(file.name) || (file.type && file.type.startsWith('text/'));
-
     if (isTextLike) {
       const text = await file.text();
       if (targetType === 'side') {
@@ -1998,16 +1987,15 @@ setTimeout(() => {
           chatInp.focus();
         }
       }
-      if (window.notifySystem) window.notifySystem('success', '📄 הקובץ נטען בהצלחה: ' + file.name);
+      if (window.notifySystem) window.notifySystem('success', '📄 הקובץ נטען: ' + file.name);
       return;
     }
 
-    // For images / binary files: forward to existing file input if available, or attach metadata
     const fileInp = document.querySelector('input[type="file"]');
     if (fileInp) {
       try {
         const dt = new DataTransfer();
-        Array.from(files).forEach(f => dt.items.add(f));
+        dt.items.add(file);
         fileInp.files = dt.files;
         fileInp.dispatchEvent(new Event('change', { bubbles: true }));
         if (window.notifySystem) window.notifySystem('success', '📎 צורף קובץ: ' + file.name);
@@ -2019,25 +2007,37 @@ setTimeout(() => {
     if (targetInp) {
       targetInp.value += (targetInp.value ? '\n' : '') + '[קובץ: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB)]';
       targetInp.focus();
-      if (window.notifySystem) window.notifySystem('success', '📎 הקובץ זוהה: ' + file.name);
+      if (window.notifySystem) window.notifySystem('success', '📎 הקובץ נטען: ' + file.name);
     }
-  }
+  };
 
-  function bindDropZone(el, targetType) {
-    if (!el || el.dataset.dropBound) return;
-    el.dataset.dropBound = '1';
-    el.addEventListener('dragover', () => highlightZone(el, true));
-    el.addEventListener('dragleave', () => highlightZone(el, false));
-    el.addEventListener('drop', e => {
-      highlightZone(el, false);
-      handleDroppedFiles(e.dataTransfer?.files, targetType);
-    });
-  }
+  // Document-level drop catch so dropping ANYWHERE on the page works
+  document.addEventListener('drop', e => {
+    const files = e.dataTransfer?.files;
+    if (!files || !files.length) return;
+    const inSide = e.target && e.target.closest && e.target.closest('#dockedActionRunner');
+    window.processPickedOrDroppedFile(files[0], inSide ? 'side' : 'chat');
+  }, false);
 
+  // Also inject a direct "📎 בחר קובץ" button inside the Side Utility Drawer
   setInterval(() => {
-    const chatCard = document.getElementById('chatThread')?.closest('.card');
-    const sidePanel = document.getElementById('dockedActionRunner');
-    bindDropZone(chatCard, 'chat');
-    bindDropZone(sidePanel, 'side');
-  }, 1000);
+    const sideBody = document.getElementById('sideTabScratchBody');
+    if (sideBody && !document.getElementById('sideFilePickBtn')) {
+      const hiddenInp = document.createElement('input');
+      hiddenInp.type = 'file';
+      hiddenInp.id = 'sideHiddenFileInp';
+      hiddenInp.style.display = 'none';
+      hiddenInp.onchange = () => { if (hiddenInp.files?.[0]) window.processPickedOrDroppedFile(hiddenInp.files[0], 'side'); };
+
+      const pickBtn = document.createElement('button');
+      pickBtn.id = 'sideFilePickBtn';
+      pickBtn.type = 'button';
+      pickBtn.textContent = '📎 בחר קובץ מהמחשב לסיכום';
+      pickBtn.style.cssText = 'background:#1e293b;color:#93c5fd;border:1px dashed #3b82f6;border-radius:8px;padding:6px 10px;font-size:0.82rem;cursor:pointer;width:100%;';
+      pickBtn.onclick = () => hiddenInp.click();
+
+      sideBody.insertBefore(hiddenInp, sideBody.firstChild);
+      sideBody.insertBefore(pickBtn, sideBody.firstChild);
+    }
+  }, 900);
 })();
