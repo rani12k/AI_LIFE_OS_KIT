@@ -1191,6 +1191,8 @@ setTimeout(() => {
 
 
 
+
+
 // --- Working Add Tool Modal & Handler ---
 window.openAddToolModal = function(ev) {
   if (ev) { ev.stopPropagation(); ev.preventDefault(); }
@@ -1204,28 +1206,46 @@ window.openAddToolModal = function(ev) {
     '<h3 style="margin:0;color:#34d399;font-size:1.15rem;">🔌 אשף חיבור כלי / ספק / כספת</h3>' +
     '<button type="button" onclick="document.getElementById(\'addToolModal\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
     '<div style="display:flex;flex-direction:column;gap:10px;">' +
-    '<label style="font-size:0.82rem;color:#94a3b8;">בחר סוג חיבור (נשמר ב-SECRETS.json):</label>' +
+    '<label style="font-size:0.82rem;color:#94a3b8;">1. בחר ספק או כלי:</label>' +
     '<select id="wizPreset" onchange="window.onWizPresetChange()" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT API|api-adapter">🧠 OpenAI / ChatGPT API</option>' +
-    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude API|api-adapter">🧠 Anthropic / Claude API</option>' +
-    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter">⚡ Groq Fast AI</option>' +
-    '<option value="GITHUB_TOKEN|GitHub + Cloud CI/CD|github-sync">🐙 GitHub Auto-Sync & CI/CD</option>' +
-    '<option value="HOME_ASSISTANT_TOKEN|Home Assistant (בית חכם)|mcp-home">🏠 Home Assistant (בית חכם)</option>' +
-    '<option value="CUSTOM|כלי מותאם אישית (Web / MCP)|web-agent">🌐 כלי מותאם אישית (Web / MCP)</option></select>' +
+    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT API|api-adapter|https://openai.com">🧠 OpenAI / ChatGPT API</option>' +
+    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude API|api-adapter|https://anthropic.com">🧠 Anthropic / Claude API</option>' +
+    '<option value="GROQ_API_KEY|Groq Fast AI|api-adapter|https://groq.com">⚡ Groq Fast AI</option>' +
+    '<option value="GITHUB_TOKEN|GitHub + Cloud CI/CD|github-sync|https://github.com">🐙 GitHub Auto-Sync & CI/CD</option>' +
+    '<option value="HOME_ASSISTANT_TOKEN|Home Assistant (בית חכם)|mcp-home|http://homeassistant.local">🏠 Home Assistant (בית חכם)</option>' +
+    '<option value="CUSTOM|כלי מותאם אישית (Web / MCP)|web-agent|">🌐 כלי מותאם אישית (Web / MCP)</option></select>' +
+    '<button type="button" id="wizOpenPortalBtn" onclick="window.openWizPortal()" class="btn btn-primary" style="background:#1d4ed8;border:1px solid #3b82f6;padding:8px;font-size:0.88rem;">🌐 2. פתח את דף הפקת המפתח / Token הרשמי</button>' +
     '<input id="wizName" value="OpenAI / ChatGPT API" placeholder="שם הכלי בטבלה" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
     '<input id="wizRole" placeholder="תפקיד במערכת (למשל: סיעור מוחות / שליטה בתאורה)" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-    '<input id="wizSecret" type="password" placeholder="הדבק API Key / Token (נשמר בכספת)" style="padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;">' +
+    '<div id="wizSecretRow" style="display:flex;gap:6px;">' +
+    '<button type="button" onclick="window.pasteWizSecret()" class="btn btn-secondary" style="width:auto;padding:0 12px;">📋 הדבק</button>' +
+    '<input id="wizSecret" type="password" placeholder="3. הדבק API Key / Token..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;"></div>' +
     '<button type="button" onclick="window.submitModernTool()" class="btn btn-success" style="margin-top:6px;">✔ אמת וחבר למערכת</button></div></div>';
   document.body.appendChild(m);
 };
 
 window.onWizPresetChange = function() {
   const val = document.getElementById('wizPreset')?.value || '';
-  const [keyName, label] = val.split('|');
+  const [keyName, label, , url] = val.split('|');
   const nameInp = document.getElementById('wizName');
-  const secInp = document.getElementById('wizSecret');
+  const secRow = document.getElementById('wizSecretRow');
+  const openBtn = document.getElementById('wizOpenPortalBtn');
   if (nameInp && label) nameInp.value = label;
-  if (secInp) secInp.style.display = keyName === 'CUSTOM' ? 'none' : 'block';
+  if (secRow) secRow.style.display = keyName === 'CUSTOM' ? 'none' : 'flex';
+  if (openBtn) openBtn.style.display = url ? 'block' : 'none';
+};
+
+window.openWizPortal = function() {
+  const val = document.getElementById('wizPreset')?.value || '';
+  const url = val.split('|')[3];
+  if (url) window.open(url, '_blank', 'noopener,noreferrer');
+};
+
+window.pasteWizSecret = async function() {
+  try {
+    const txt = await navigator.clipboard.readText();
+    if (txt) document.getElementById('wizSecret').value = txt.trim();
+  } catch { document.getElementById('wizSecret')?.focus(); }
 };
 
 window.submitModernTool = async function() {
