@@ -1,12 +1,77 @@
 [
   {
+    "id": "TASK_1797634157588",
+    "title": "תיקון שגיאת Invalid or unexpected token בסוכן הפיתוח (Dev Agent)",
+    "status": "in_progress",
+    "createdAt": "2026-12-18T22:49:17.588Z",
+    "completedAt": null
+  },
+  {
+    "id": "TASK_1797633774164",
+    "title": "תיקון חילוץ הצעות לפני מקורות מידע וסנכרון כפתור הבועה",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:42:54.164Z",
+    "completedAt": "2026-12-18T22:43:15.597Z"
+  },
+  {
+    "id": "TASK_1797633556067",
+    "title": "אימות חיבור splitFollowUps ו-runTask ב-dashboard.js",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:39:16.067Z",
+    "completedAt": "2026-12-18T22:39:35.198Z"
+  },
+  {
+    "id": "TASK_1797633442955",
+    "title": "פרסור הצעות AI כלחצנים וחיבור למסנן",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:37:22.955Z",
+    "completedAt": "2026-12-18T22:38:25.979Z"
+  },
+  {
+    "id": "TASK_1797633160923",
+    "title": "בדיקת שורות 1-35 ו-190-230 ב-server.js להזרקת פרומפט הצעות",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:32:40.923Z",
+    "completedAt": "2026-12-18T22:33:10.165Z"
+  },
+  {
+    "id": "TASK_1797633076518",
+    "title": "הוספת הנחיית הצעות המשך ל-AI בשרת",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:31:16.518Z",
+    "completedAt": "2026-12-18T22:31:46.140Z"
+  },
+  {
+    "id": "TASK_1797632928065",
+    "title": "בדיקת מקור הכפילות וההצעות הגנריות בשרת ובקליינט",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:28:48.065Z",
+    "completedAt": "2026-12-18T22:29:59.528Z"
+  },
+  {
+    "id": "TASK_1797632714323",
+    "title": "הוספת חוק איסור פיצול בלוק קוד למתודולוגיית הפיתוח",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:25:14.323Z",
+    "completedAt": "2026-12-18T22:27:27.361Z"
+  },
+  {
+    "id": "TASK_1797632565966",
+    "title": "תיקון הצעות המשך כפולות וגנריות",
+    "status": "completed",
+    "createdAt": "2026-12-18T22:22:45.966Z",
+    "completedAt": "2026-12-18T22:23:35.822Z"
+  },
+  {
     "id": "SYS-163",
     "title": "כפתור הפיכת סעיפים מתוך סיכום/מסמך למשימות בלוח הניהול בלחיצה אחת",
     "status": "ממתין",
     "priority": "נמוכה",
     "category": "מערכת",
     "prompt": "הוסף בתחתית בועות תשובה של סיכום מסמך כפתור צור משימות בלוח השולח את סעיפי הפעולה אל POST /api/tasks.",
-    "createdAt": "2026-12-21T16:48:53.926Z"
+    "createdAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-162",
@@ -15,7 +80,9 @@
     "priority": "בינונית",
     "category": "מערכת",
     "prompt": "כאשר המשתמש במצב מקומי (local) ושואל שאלת אקטואליה, הצג כפתור מעבר מהיר למצב היברידי ממודר והרץ מחדש את השאלה.",
-    "createdAt": "2026-12-21T16:48:53.926Z"
+    "createdAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-161",
@@ -24,7 +91,9 @@
     "priority": "בינונית",
     "category": "מערכת",
     "prompt": "חבר את כפתור שיוך כלים לתפקיד ב-dashboard.js כך שישמור לכל תפקיד את רשימת ה-IDs של הכלים המותרים ויסנן לפיהם את הניתוב ב-router.js.",
-    "createdAt": "2026-12-21T16:48:53.926Z"
+    "createdAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-160",
@@ -33,7 +102,9 @@
     "priority": "גבוהה",
     "category": "מערכת",
     "prompt": "הוסף ב-ENGINE/adapters/mcp_tools.js וב-router.js זיהוי פקודות פתיחת תוכנה או קובץ מקומי ב-Windows והפעל אותן בבטחה.",
-    "createdAt": "2026-12-21T16:48:53.926Z"
+    "createdAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-159",
@@ -42,7 +113,9 @@
     "priority": "גבוהה",
     "category": "מערכת",
     "prompt": "וודא שצירוף קבצים בערוץ העזר המקביל (sideHiddenFileInp) מעביר את הקובץ הבינארי (dataUrl) במערך attachments ל-/api/run בדיוק כמו הצ׳אט הראשי.",
-    "createdAt": "2026-12-21T16:48:53.926Z"
+    "createdAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-158",
@@ -51,7 +124,9 @@
     "priority": "גבוהה",
     "category": "מערכת",
     "createdAt": "2026-12-21T16:48:53.926Z",
-    "completedAt": "2026-12-21T16:48:53.926Z"
+    "completedAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-157",
@@ -60,7 +135,9 @@
     "priority": "קריטית",
     "category": "מערכת",
     "createdAt": "2026-12-21T16:48:53.926Z",
-    "completedAt": "2026-12-21T16:48:53.926Z"
+    "completedAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-156",
@@ -69,7 +146,9 @@
     "priority": "גבוהה",
     "category": "מערכת",
     "createdAt": "2026-12-21T16:48:53.926Z",
-    "completedAt": "2026-12-21T16:48:53.926Z"
+    "completedAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-155",
@@ -78,7 +157,9 @@
     "priority": "בינונית",
     "category": "מערכת",
     "createdAt": "2026-12-21T16:48:53.926Z",
-    "completedAt": "2026-12-21T16:48:53.926Z"
+    "completedAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-154",
@@ -87,7 +168,9 @@
     "priority": "גבוהה",
     "category": "מערכת",
     "createdAt": "2026-12-21T16:48:53.926Z",
-    "completedAt": "2026-12-21T16:48:53.926Z"
+    "completedAt": "2026-12-21T16:48:53.926Z",
+    "type": "admin",
+    "domain": "מערכת"
   },
   {
     "id": "SYS-153",
@@ -102,14 +185,38 @@
     "tool": "Auto-Pilot"
   },
   {
-    "id": "SYS-148",
+    "id": "SYS-152",
     "type": "admin",
     "domain": "מערכת",
-    "title": "תכנון ארכיטקטוני מקיף ל-Sovereign Virtual Enterprise & Life OS Doctrine",
+    "title": "שלב 4: בילד ממשק דשבורד מורחב ל-Sovereign Life OS & Enterprise בדשבורד",
     "priority": "גבוהה",
     "date": "2026-12-21",
     "createdAt": "2026-12-21T08:54:54.367Z",
-    "completedAt": "2026-12-21T08:54:54.367Z",
+    "completedAt": "",
+    "status": "ממתין",
+    "tool": "Auto-Pilot"
+  },
+  {
+    "id": "SYS-151",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "שלב 3: הטמעת בקרת גישה, Data Passport ושובל אבטחה SHA-256",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21T08:54:54.367Z",
+    "completedAt": "",
+    "status": "ממתין",
+    "tool": "Auto-Pilot"
+  },
+  {
+    "id": "SYS-150",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "שלב 2: פיתוח מנוע ניהול ישויות וארגונים ב-ENGINE/adapters/enterprise.js",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21T08:54:54.367Z",
+    "completedAt": "2026-12-21T12:00:00.000Z",
     "status": "הושלם",
     "tool": "Auto-Pilot"
   },
@@ -126,39 +233,15 @@
     "tool": "Auto-Pilot"
   },
   {
-    "id": "SYS-150",
+    "id": "SYS-148",
     "type": "admin",
     "domain": "מערכת",
-    "title": "שלב 2: פיתוח מנוע ניהול ישויות וארגונים ב-ENGINE/adapters/enterprise.js",
+    "title": "תכנון ארכיטקטוני מקיף ל-Sovereign Virtual Enterprise & Life OS Doctrine",
     "priority": "גבוהה",
     "date": "2026-12-21",
     "createdAt": "2026-12-21T08:54:54.367Z",
-    "completedAt": "2026-12-21T12:00:00.000Z",
+    "completedAt": "2026-12-21T08:54:54.367Z",
     "status": "הושלם",
-    "tool": "Auto-Pilot"
-  },
-  {
-    "id": "SYS-151",
-    "type": "admin",
-    "domain": "מערכת",
-    "title": "שלב 3: הטמעת בקרת גישה, Data Passport ושובל אבטחה SHA-256",
-    "priority": "גבוהה",
-    "date": "2026-12-21",
-    "createdAt": "2026-12-21T08:54:54.367Z",
-    "completedAt": "",
-    "status": "ממתין",
-    "tool": "Auto-Pilot"
-  },
-  {
-    "id": "SYS-152",
-    "type": "admin",
-    "domain": "מערכת",
-    "title": "שלב 4: בילד ממשק דשבורד מורחב ל-Sovereign Life OS & Enterprise בדשבורד",
-    "priority": "גבוהה",
-    "date": "2026-12-21",
-    "createdAt": "2026-12-21T08:54:54.367Z",
-    "completedAt": "",
-    "status": "ממתין",
     "tool": "Auto-Pilot"
   },
   {
@@ -1624,68 +1707,5 @@
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-16",
     "completedAt": ""
-  },
-  {
-    "id": "TASK_1797632565966",
-    "title": "תיקון הצעות המשך כפולות וגנריות",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:22:45.966Z",
-    "completedAt": "2026-12-18T22:23:35.822Z"
-  },
-  {
-    "id": "TASK_1797632714323",
-    "title": "הוספת חוק איסור פיצול בלוק קוד למתודולוגיית הפיתוח",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:25:14.323Z",
-    "completedAt": "2026-12-18T22:27:27.361Z"
-  },
-  {
-    "id": "TASK_1797632928065",
-    "title": "בדיקת מקור הכפילות וההצעות הגנריות בשרת ובקליינט",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:28:48.065Z",
-    "completedAt": "2026-12-18T22:29:59.528Z"
-  },
-  {
-    "id": "TASK_1797633076518",
-    "title": "הוספת הנחיית הצעות המשך ל-AI בשרת",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:31:16.518Z",
-    "completedAt": "2026-12-18T22:31:46.140Z"
-  },
-  {
-    "id": "TASK_1797633160923",
-    "title": "בדיקת שורות 1-35 ו-190-230 ב-server.js להזרקת פרומפט הצעות",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:32:40.923Z",
-    "completedAt": "2026-12-18T22:33:10.165Z"
-  },
-  {
-    "id": "TASK_1797633442955",
-    "title": "פרסור הצעות AI כלחצנים וחיבור למסנן",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:37:22.955Z",
-    "completedAt": "2026-12-18T22:38:25.979Z"
-  },
-  {
-    "id": "TASK_1797633556067",
-    "title": "אימות חיבור splitFollowUps ו-runTask ב-dashboard.js",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:39:16.067Z",
-    "completedAt": "2026-12-18T22:39:35.198Z"
-  },
-  {
-    "id": "TASK_1797633774164",
-    "title": "תיקון חילוץ הצעות לפני מקורות מידע וסנכרון כפתור הבועה",
-    "status": "completed",
-    "createdAt": "2026-12-18T22:42:54.164Z",
-    "completedAt": "2026-12-18T22:43:15.597Z"
-  },
-  {
-    "id": "TASK_1797634157588",
-    "title": "תיקון שגיאת Invalid or unexpected token בסוכן הפיתוח (Dev Agent)",
-    "status": "in_progress",
-    "createdAt": "2026-12-18T22:49:17.588Z",
-    "completedAt": null
   }
 ]
