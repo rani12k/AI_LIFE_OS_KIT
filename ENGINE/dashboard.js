@@ -2497,9 +2497,12 @@ window.startAutonomousLoop = async function() {
 
     // 3. Execute task autonomously via /api/dev-task
     try {
+      const isArchNeeded = /#arch|server\.js|router\.js|reviewer|אבטחה|תשתית|ארכיטקט/i.test((nextTask.title||'') + ' ' + (nextTask.prompt||''));
+      const archSpec = isArchNeeded ? await window.delegateToArchitectSubTask(nextTask, out) : '';
+      const finalPrompt = archSpec ? ((nextTask.prompt || nextTask.title) + '\n\n--- מפרט ארכיטקט מאושר ---\n' + archSpec.slice(0, 2500)) : (nextTask.prompt || nextTask.title);
       const execRes = await (await fetch('/api/dev-task', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taskId: nextTask.id, prompt: nextTask.prompt || nextTask.title, roleId: /#arch|server\.js|router\.js|reviewer|אבטחה|תשתית|ארכיטקט/i.test((nextTask.title||'') + ' ' + (nextTask.prompt||'')) ? 'ROLE-ARCH' : 'ROLE-DEV' })
+        body: JSON.stringify({ taskId: nextTask.id, prompt: finalPrompt, roleId: /#arch|server\.js|router\.js|reviewer|אבטחה|תשתית|ארכיטקט/i.test((nextTask.title||'') + ' ' + (nextTask.prompt||'')) ? 'ROLE-ARCH' : 'ROLE-DEV' })
       })).json();
 
       if (!execRes.success) {
@@ -2629,4 +2632,29 @@ window.approveAndResumeTask = async function(taskId) {
   const out = document.getElementById('dockedOutBox');
   if (out) out.textContent += '\n✅ המשימה [' + taskId + '] אושרה על ידך — ממשיך בריצה...';
   window.startAutonomousLoop();
+};
+
+// --- Hierarchical ARCH -> DEV Sub-Task Delegation & PM-Only Escalation ---
+window.delegateToArchitectSubTask = async function(parentTask, outBox) {
+  const subId = 'SYS-' + (Math.max(168, ...(boardData.tasks || []).map(t => parseInt(String(t.id||'').replace(/\D/g,''))||0)) + 1);
+  if (outBox) outBox.textContent += '\n🏛️ נפתחה משימת בן לארכיטקט [' + subId + '] (עבור ' + parentTask.id + ') — מתכנן מפרט ביצוע...';
+  try {
+    await apiPost('/api/tasks', {
+      id: subId,
+      parentId: parentTask.id,
+      type: 'admin',
+      domain: 'מערכת',
+      title: '[ארכיטקט -> ' + parentTask.id + '] תכנון מפרט ביצוע ובדיקת תשתית',
+      priority: 'גבוהה',
+      status: 'בביצוע'
+    });
+    const archRes = await (await fetch('/api/run', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: '#ARCH תכנן מפרט ביצוע מדויק למפתח עבור המשימה: ' + (parentTask.prompt || parentTask.title) })
+    })).json();
+    await apiPost('/api/tasks/complete', { id: subId });
+    if (typeof applyFilters === 'function') applyFilters();
+    if (outBox) outBox.textContent += '\n✅ הארכיטקט [' + subId + '] השלים מפרט והעביר ל-DEV...';
+    return archRes.result || '';
+  } catch { return ''; }
 };
