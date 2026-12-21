@@ -2532,7 +2532,7 @@ window.startAutonomousLoop = async function() {
       })).json();
 
       if (!execRes.success) {
-        if (out) out.textContent += '\n❌ נעצר עקב שגיאה וממתין לאישורך: ' + (execRes.error || '');
+        if (out) out.innerHTML += '\n<div style="margin-top:6px;padding:8px;background:#450a0a;border:1px solid #ef4444;border-radius:8px;color:#fecaca;">❌ <b>נעצר עקב שגיאה ב-[' + nextTask.id + '] ומתמתין לאישורך:</b> ' + (execRes.error || 'שגיאת ביצוע') + '<div style="margin-top:6px;display:flex;gap:8px;"><button type="button" onclick="window.startAutonomousLoop()" style="background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:bold;">🔄 נסה שוב</button><button type="button" onclick="window.skipAndCancelTask(\'' + nextTask.id + '\')" style="background:#475569;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">⏭️ דלג וסמן כבוטלה</button></div></div>';
         break;
       }
 
@@ -2748,3 +2748,28 @@ setTimeout(() => {
     }
   });
 }, 1200);
+
+
+// --- Generic Live Board Refresh (without full page reload) & Error Gate Action Buttons ---
+window.refreshBoard = async function(btn) {
+  const p = document.getElementById('boardPanel');
+  if (p && p.style.display === 'none') p.style.display = 'block';
+  try {
+    boardData.tasks = await (await fetch('/api/tasks')).json();
+    const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))];
+    const fDom = document.getElementById('fDomain');
+    if (fDom) fDom.innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => '<option value="' + d + '">' + d + '</option>').join('');
+    if (typeof applyFilters === 'function') applyFilters();
+    if (window.notifySystem) window.notifySystem('success', '🔄 לוח המשימות רוענן בזמן אמת!');
+  } catch {}
+};
+
+window.skipAndCancelTask = async function(taskId) {
+  try {
+    await apiPost('/api/tasks/set-status', { id: taskId, status: 'בוטלה' });
+    await window.refreshBoard();
+    const out = document.getElementById('dockedOutBox');
+    if (out) out.textContent += '\n⏭️ המשימה [' + taskId + '] סומנה כבוטלה — ממשיך למשימה הבאה...';
+    window.startAutonomousLoop();
+  } catch {}
+};
