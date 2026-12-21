@@ -1719,5 +1719,17 @@
     "completedAt": "",
     "status": "ממתין",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-165",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוספת תמיכה במחלקת .admin-only לקובצי ה-HTML וה-JS כדי לאפשר הסתרה אוטומטית של כפתורי ניהול וסוכן הפיתוח כאשר ",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
