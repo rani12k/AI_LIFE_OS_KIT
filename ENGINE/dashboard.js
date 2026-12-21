@@ -1206,12 +1206,12 @@ window.openFocusedToolWizard = function(isAdd, targetName = '') {
   const old = document.getElementById('globalToolWizard');
   if (old) old.remove();
   const presets = [
-    { key: 'OPENAI_API_KEY', name: 'OpenAI / ChatGPT API', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9wbGF0Zm9ybS5vcGVuYWkuY29tL2FwaS1rZXlz', 'base64').toString('utf8') },
-    { key: 'ANTHROPIC_API_KEY', name: 'Anthropic / Claude API', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9jb25zb2xlLmFudGhyb3BpYy5jb20vc2V0dGluZ3Mva2V5cw==', 'base64').toString('utf8') },
-    { key: 'GROQ_API_KEY', name: 'Groq', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9jb25zb2xlLmdyb3EuY29tL2tleXM=', 'base64').toString('utf8') },
-    { key: 'GEMINI_API_KEY', name: 'Google AI (Gemini 3.5 Flash-Lite)', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9haXN0dWRpby5nb29nbGUuY29tL2FwcC9hcGlrZXk=', 'base64').toString('utf8') },
+    { key: 'OPENAI_API_KEY', name: 'OpenAI / ChatGPT API', adapter: 'api-adapter', portal: atob('aHR0cHM6Ly9wbGF0Zm9ybS5vcGVuYWkuY29tL2FwaS1rZXlz') },
+    { key: 'ANTHROPIC_API_KEY', name: 'Anthropic / Claude API', adapter: 'api-adapter', portal: atob('aHR0cHM6Ly9jb25zb2xlLmFudGhyb3BpYy5jb20vc2V0dGluZ3Mva2V5cw==') },
+    { key: 'GROQ_API_KEY', name: 'Groq', adapter: 'api-adapter', portal: atob('aHR0cHM6Ly9jb25zb2xlLmdyb3EuY29tL2tleXM=') },
+    { key: 'GEMINI_API_KEY', name: 'Google AI (Gemini 3.5 Flash-Lite)', adapter: 'api-adapter', portal: atob('aHR0cHM6Ly9haXN0dWRpby5nb29nbGUuY29tL2FwcC9hcGlrZXk=') },
     { key: 'OLLAMA_LOCAL', name: 'Ollama Local (100% מקומי)', adapter: 'local-ollama', portal: 'https://ollama.com' },
-    { key: 'GITHUB_TOKEN', name: 'GitHub + Cloud CI/CD', adapter: 'github-sync', portal: Buffer.from('aHR0cHM6Ly9naXRodWIuY29tL3NldHRpbmdzL3Rva2Vucy9uZXc/c2NvcGVzPXJlcG8mZGVzY3JpcHRpb249QUlfTElGRV9PU19LSVQ=', 'base64').toString('utf8') },
+    { key: 'GITHUB_TOKEN', name: 'GitHub + Cloud CI/CD', adapter: 'github-sync', portal: atob('aHR0cHM6Ly9naXRodWIuY29tL3NldHRpbmdzL3Rva2Vucy9uZXc/c2NvcGVzPXJlcG8mZGVzY3JpcHRpb249QUlfTElGRV9PU19LSVQ=') },
     { key: 'CUSTOM', name: 'כלי מותאם אישית (Web / MCP)', adapter: 'web-agent', portal: '' }
   ];
   const mObj = targetName ? (presets.find(x => targetName.toLowerCase().includes(x.name.split(' ')[0].toLowerCase())) || { key: 'CUSTOM', name: targetName, adapter: 'web-agent', portal: '' }) : null;
