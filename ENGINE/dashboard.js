@@ -1197,252 +1197,72 @@ setTimeout(() => {
 
 
 
-// --- Global Tool & Vault Connector Wizard (System-Wide) ---
-window.showWizard = function(isAddToolMode) {
-  let m = document.getElementById('globalToolWizard');
-  if (m) m.remove();
-  m = document.createElement('div');
+
+
+// --- Global Tool & Vault Connector Wizard (Focused & System-Wide) ---
+window.showWizard = function(isAdd, targetName = '') {
+  document.getElementById('globalToolWizard')?.remove();
+  const presets = [
+    { key: 'OPENAI_API_KEY', name: 'OpenAI / ChatGPT API', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9wbGF0Zm9ybS5vcGVuYWkuY29tL2FwaS1rZXlz', 'base64').toString('utf8') },
+    { key: 'ANTHROPIC_API_KEY', name: 'Anthropic / Claude API', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9jb25zb2xlLmFudGhyb3BpYy5jb20vc2V0dGluZ3Mva2V5cw==', 'base64').toString('utf8') },
+    { key: 'GROQ_API_KEY', name: 'Groq', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9jb25zb2xlLmdyb3EuY29tL2tleXM=', 'base64').toString('utf8') },
+    { key: 'GEMINI_API_KEY', name: 'Google AI (Gemini 3.5 Flash-Lite)', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9haXN0dWRpby5nb29nbGUuY29tL2FwcC9hcGlrZXk=', 'base64').toString('utf8') },
+    { key: 'OLLAMA_LOCAL', name: 'Ollama Local (100% מקומי)', adapter: 'local-ollama', portal: 'https://ollama.com' },
+    { key: 'GITHUB_TOKEN', name: 'GitHub + Cloud CI/CD', adapter: 'github-sync', portal: Buffer.from('aHR0cHM6Ly9naXRodWIuY29tL3NldHRpbmdzL3Rva2Vucy9uZXc/c2NvcGVzPXJlcG8mZGVzY3JpcHRpb249QUlfTElGRV9PU19LSVQ=', 'base64').toString('utf8') },
+    { key: 'CUSTOM', name: 'כלי מותאם אישית (Web / MCP)', adapter: 'web-agent', portal: '' }
+  ];
+  const mObj = targetName ? (presets.find(x => targetName.toLowerCase().includes(x.name.split(' ')[0].toLowerCase())) || { key: 'CUSTOM', name: targetName, adapter: 'web-agent', portal: '' }) : null;
+  const selHtml = mObj
+    ? '<input type="hidden" id="gtwPreset" value="' + mObj.key + '|' + mObj.name + '|' + mObj.adapter + '|' + mObj.portal + '">'
+    : '<select id="gtwPreset" onchange="window.onGtwChange()" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' + presets.map(x => '<option value="' + x.key + '|' + x.name + '|' + x.adapter + '|' + x.portal + '">' + x.name + '</option>').join('') + '</select>';
+  const m = document.createElement('div');
   m.id = 'globalToolWizard';
   m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
-  m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:94vw;max-width:580px;padding:22px;color:#f8fafc;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
-    '<h3 style="margin:0;color:#34d399;font-size:1.15rem;">🔌 חיבור כלי / ספק למערכת</h3>' +
-    '<button type="button" onclick="document.getElementById(\'globalToolWizard\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
-    '<div style="display:flex;flex-direction:column;gap:11px;">' +
-    '<label style="font-size:0.84rem;color:#94a3b8;">1. בחר ספק או כלי לחיבור:</label>' +
-    '<select id="gtwPreset" onchange="window.onGtwChange()" style="padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-    '<option value="OPENAI_API_KEY|OpenAI / ChatGPT|api-adapter|https://openai.com">OpenAI / ChatGPT</option>' +
-    '<option value="ANTHROPIC_API_KEY|Anthropic / Claude|api-adapter|https://anthropic.com">Anthropic / Claude</option>' +
-    '<option value="GROQ_API_KEY|Groq|api-adapter|https://groq.com">Groq Fast AI</option>' +
-    '<option value="GEMINI_API_KEY|Google AI (Gemini 3.5 Flash-Lite)|api-adapter|https://google.com">Google Gemini</option>' +
-    '<option value="GITHUB_TOKEN|GitHub Auto-Sync|github-sync|https://github.com">GitHub Auto-Sync</option>' +
-    '<option value="HOME_ASSISTANT_TOKEN|Home Assistant|mcp-home|http://homeassistant.local:8123/profile/security">Home Assistant (בית חכם)</option>' +
-    '<option value="CUSTOM|כלי מותאם אישית (Web / MCP)|web-agent|">כלי מותאם אישית (Web / MCP)</option></select>' +
-    '<button type="button" id="gtwPortalBtn" onclick="window.openGtwPortal()" class="btn btn-primary" style="background:#1d4ed8;border:1px solid #3b82f6;padding:8px;font-size:0.88rem;">🌐 2. פתח דף הפקת מפתח / Token ישיר</button>' +
-    '<input id="gtwCustomName" placeholder="שם הכלי (למשל: Notion, Telegram)" style="display:none;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
-    '<div id="gtwSecretRow" style="display:flex;gap:6px;">' +
-    '<button type="button" onclick="window.pasteGtwSecret()" class="btn btn-secondary" style="width:auto;padding:0 12px;">📋 הדבק</button>' +
-    '<input id="gtwSecret" type="password" placeholder="3. הדבק API Key / Token..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;"></div>' +
-    '<button type="button" onclick="window.saveGtwTool()" class="btn btn-success" style="margin-top:6px;">✔ שמור וחבר למערכת</button></div></div>';
+  m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:94vw;max-width:580px;padding:22px;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#34d399;">🔌 ' + (mObj ? mObj.name : 'חיבור כלי חדש') + '</h3><button onclick="document.getElementById(\'globalToolWizard\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    selHtml +
+    '<div id="gtwOllamaInfo" style="display:none;background:#0f172a;border:1px solid #3b82f6;border-radius:8px;padding:10px;font-size:0.85rem;color:#cbd5e1;">💻 התקן והפעל את Ollama על המחשב (פורט 11434) ולחץ על "אמת וחבר".</div>' +
+    '<button type="button" id="gtwPortalBtn" onclick="window.openGtwPortal()" class="btn btn-primary" style="background:#1d4ed8;padding:9px;">🌐 פתח דף הפקת מפתח / הורדה</button>' +
+    '<input id="gtwCustomName" value="' + (mObj && mObj.key === 'CUSTOM' ? mObj.name : '') + '" placeholder="שם הכלי..." style="display:none;padding:9px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;">' +
+    '<div id="gtwSecretRow" style="display:flex;gap:6px;"><button type="button" onclick="window.pasteGtwSecret()" class="btn btn-secondary" style="width:auto;padding:0 14px;">📋 הדבק</button><input id="gtwSecret" type="password" placeholder="הדבק API Key / Token..." style="flex:1;padding:9px;border-radius:8px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;"></div>' +
+    '<button type="button" onclick="window.saveGtwTool()" class="btn btn-success">✔ אמת וחבר למערכת</button></div>';
   document.body.appendChild(m);
+  window.onGtwChange();
 };
-
 window.onGtwChange = function() {
-  const [keyName, , , url] = (document.getElementById('gtwPreset')?.value || '').split('|');
-  const customInp = document.getElementById('gtwCustomName');
-  const secRow = document.getElementById('gtwSecretRow');
-  const portalBtn = document.getElementById('gtwPortalBtn');
-  if (customInp) customInp.style.display = keyName === 'CUSTOM' ? 'block' : 'none';
-  if (secRow) secRow.style.display = keyName === 'CUSTOM' ? 'none' : 'flex';
-  if (portalBtn) portalBtn.style.display = url ? 'block' : 'none';
+  const [k, , , u] = (document.getElementById('gtwPreset')?.value || '').split('|');
+  document.getElementById('gtwCustomName').style.display = k === 'CUSTOM' ? 'block' : 'none';
+  document.getElementById('gtwSecretRow').style.display = (k === 'CUSTOM' || k === 'OLLAMA_LOCAL') ? 'none' : 'flex';
+  document.getElementById('gtwOllamaInfo').style.display = k === 'OLLAMA_LOCAL' ? 'block' : 'none';
+  const pb = document.getElementById('gtwPortalBtn');
+  pb.style.display = u ? 'block' : 'none';
+  pb.textContent = k === 'OLLAMA_LOCAL' ? '📥 הורד Ollama למחשב' : '🌐 פתח דף הפקת מפתח / Token';
 };
-
-window.openGtwPortal = function() {
-  const keyName = (document.getElementById('gtwPreset')?.value || '').split('|')[0];
-  const map = {
-    OPENAI_API_KEY: 'https://platform.openai.com/api-keys',
-    ANTHROPIC_API_KEY: 'https://console.anthropic.com/settings/keys',
-    GROQ_API_KEY: 'https://console.groq.com/keys',
-    GEMINI_API_KEY: 'https://aistudio.google.com/app/apikey',
-    GITHUB_TOKEN: 'https://github.com/settings/tokens/new?scopes=repo&description=AI_LIFE_OS_KIT',
-    HOME_ASSISTANT_TOKEN: 'http://homeassistant.local'
-  };
-  if (map[keyName]) window.open(map[keyName], '_blank', 'noopener,noreferrer');
-};
-
-window.pasteGtwSecret = async function() {
-  const inp = document.getElementById('gtwSecret');
-  try {
-    const txt = await navigator.clipboard.readText();
-    if (txt && inp) { inp.value = txt.trim(); return; }
-  } catch {}
-  try {
-    const d = await (await fetch('/api/clipboard')).json();
-    if (d.text && inp) { inp.value = d.text.trim(); return; }
-  } catch {}
-  if (inp) inp.focus();
-};
-
-window.saveGtwTool = async function() {
-  const [keyName, presetName, adapter] = (document.getElementById('gtwPreset')?.value || '').split('|');
-  const providerName = keyName === 'CUSTOM'
-    ? (document.getElementById('gtwCustomName')?.value || '').trim()
-    : presetName;
+window.openGtwPortal = () => { const u = (document.getElementById('gtwPreset')?.value || '').split('|')[3]; if (u) window.open(u, '_blank', 'noopener,noreferrer'); };
+window.pasteGtwSecret = async () => { const i = document.getElementById('gtwSecret'); try { const t = await navigator.clipboard.readText(); if (t && i) { i.value = t.trim(); return; } } catch {} try { const d = await (await fetch('/api/clipboard')).json(); if (d.text && i) i.value = d.text.trim(); } catch {} };
+window.saveGtwTool = async () => {
+  const [k, pName, adp] = (document.getElementById('gtwPreset')?.value || '').split('|');
+  const name = k === 'CUSTOM' ? (document.getElementById('gtwCustomName')?.value || '').trim() : pName;
   const apiKey = (document.getElementById('gtwSecret')?.value || '').trim();
-  if (!providerName) return;
-  const endpoint = (keyName !== 'CUSTOM' && apiKey) ? '/api/key' : '/api/providers';
-  const payload = endpoint === '/api/key'
-    ? { keyName, apiKey, providerName, role: 'כלי מערכת מחובר', adapter }
-    : { name: providerName, role: 'כלי מערכת מחובר', adapter: adapter || 'web-agent', status: '🟢 מחובר' };
-  await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  if (!name) return;
+  const ep = (k !== 'CUSTOM' && k !== 'OLLAMA_LOCAL' && apiKey) ? '/api/key' : '/api/providers';
+  const body = ep === '/api/key' ? { keyName: k, apiKey, providerName: name, role: 'כלי מערכת', adapter: adp } : { name, role: 'כלי מערכת', adapter: adp || 'web-agent', status: '🟢 מחובר' };
+  await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   document.getElementById('globalToolWizard')?.remove();
-  if (typeof loadProviders === 'function') loadProviders();
+  if (typeof loadProviders === 'function') { await loadProviders(); if (typeof window.testAllProviders === 'function') window.testAllProviders(); }
 };
-
-setTimeout(() => {
-  const btn = document.querySelector('.moved-add-tool');
-  if (btn) {
-    btn.removeAttribute('onclick');
-    btn.onclick = (ev) => {
-      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-      window.showWizard(true);
-    };
-  }
-}, 700);
-
-
-// --- Assign System Tools to Specific Roles UI ---
-window.openAssignRoleTools = async function() {
-  const roleId = document.getElementById('activeRoleSelector')?.value;
-  if (!roleId) return alert('בחר תפקיד ספציפי בתפריט כדי לשייך לו כלים');
-  const orgRes = await (await fetch('/api/org-structure')).json();
-  const provs = await (await fetch('/api/providers')).json();
-  const roleObj = (orgRes.roles || []).find(r => r.id === roleId);
-  if (!roleObj) return;
-
-  const sysCaps = [
-    { id: 'planner', name: 'Planner & Roadmap (תכנון ומשימות)' },
-    { id: 'tasks_db', name: 'Tasks DB (עריכת משימות)' },
-    { id: 'analyzer', name: 'Schema & Architecture Analyzer (ניתוח קוד)' },
-    { id: 'code_editor', name: 'Code Editor (כתיבת ועריכת קוד)' },
-    { id: 'terminal', name: 'Terminal Execution (הרצת פקודות)' },
-    { id: 'test_runner', name: 'QA Test Runner (בדיקות תקינות)' }
-  ];
-  const allOptions = [
-    ...sysCaps,
-    ...(provs || []).map(p => ({ id: p.id, name: p.name + ' (' + p.id + ')' }))
-  ];
-  const current = new Set(roleObj.allowedTools || []);
-
-  let m = document.getElementById('assignRoleToolsModal');
-  if (m) m.remove();
-  m = document.createElement('div');
-  m.id = 'assignRoleToolsModal';
-  m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
-  const checksHtml = allOptions.map(opt =>
-    '<label style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:#0f172a;border:1px solid #334155;border-radius:6px;cursor:pointer;">' +
-    '<input type="checkbox" class="role-tool-chk" value="' + opt.id + '" ' + (current.has(opt.id) ? 'checked' : '') + '>' +
-    '<span style="font-size:0.86rem;color:#e2e8f0;">' + opt.name + '</span></label>'
-  ).join('');
-
-  m.innerHTML = '<div style="background:#1e293b;border:2px solid #f59e0b;border-radius:14px;width:94vw;max-width:500px;padding:22px;color:#f8fafc;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
-    '<h3 style="margin:0;color:#fbbf24;font-size:1.1rem;">🔧 שיוך כלים לתפקיד: ' + roleObj.roleName + '</h3>' +
-    '<button type="button" onclick="document.getElementById(\'assignRoleToolsModal\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
-    '<div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">' + checksHtml + '</div>' +
-    '<button type="button" onclick="window.saveAssignRoleTools(\'' + roleId + '\')" class="btn btn-success">✔ שמור הרשאות תפקיד</button></div>';
-  document.body.appendChild(m);
-};
-
-window.saveAssignRoleTools = async function(roleId) {
-  const checked = Array.from(document.querySelectorAll('.role-tool-chk:checked')).map(c => c.value);
-  await fetch('/api/roles/tools', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ roleId, allowedTools: checked })
-  });
-  document.getElementById('assignRoleToolsModal')?.remove();
-  location.reload();
-};
-
-setTimeout(() => {
-  const bar = document.getElementById('enterpriseControlBar');
-  if (bar && !document.getElementById('btnAssignRoleTools')) {
-    const b = document.createElement('button');
-    b.id = 'btnAssignRoleTools';
-    b.type = 'button';
-    b.textContent = '🔧 שייך כלים לתפקיד';
-    b.style.cssText = 'background:#1e293b;color:#fbbf24;border:1px solid #f59e0b;border-radius:8px;padding:5px 10px;font-size:0.8rem;cursor:pointer;';
-    b.onclick = window.openAssignRoleTools;
-    bar.appendChild(b);
-  }
-}, 800);
-
-
-
-
-
-
-// --- Global System Notification Standard (Top-Center Prominent + Dismiss & Re-popup on State Change) ---
-window.notifySystem = function(stage, msg) {
-  let box = document.getElementById('globalSystemToast');
-  if (!box) {
-    box = document.createElement('div');
-    box.id = 'globalSystemToast';
-    document.body.appendChild(box);
-  }
-  clearTimeout(box._hideTimer);
-
-  const styles = {
-    start: 'background:#1e3a8a;color:#dbeafe;border:2px solid #3b82f6;',
-    progress: 'background:#0f172a;color:#93c5fd;border:2px solid #60a5fa;',
-    success: 'background:#065f46;color:#d1fae5;border:2px solid #10b981;',
-    error: 'background:#7f1d1d;color:#fecaca;border:2px solid #ef4444;'
-  };
-
-  box.style.cssText = 'position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:999999;padding:12px 20px;border-radius:12px;font-weight:bold;font-size:1rem;box-shadow:0 12px 32px rgba(0,0,0,0.65);direction:rtl;display:flex;align-items:center;gap:14px;opacity:1;transition:opacity 0.25s ease;min-width:280px;justify-content:space-between;' + (styles[stage] || styles.progress);
-  box.innerHTML = '<span>' + msg + '</span>' +
-    '<button type="button" onclick="this.parentElement.style.display=\'none\'" title="הסתר זמנית" style="background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:0.85rem;">✕</button>';
-
-  if (stage === 'success' || stage === 'error') {
-    box._hideTimer = setTimeout(() => {
-      box.style.opacity = '0';
-      setTimeout(() => { if (box) box.style.display = 'none'; }, 300);
-    }, 5000);
-  }
-};
-
-setTimeout(() => {
-  if (typeof window.testAllProviders === 'function' && !window.testAllProviders._wrappedStd) {
-    const origTestAll = window.testAllProviders;
-    window.testAllProviders = async function(btn) {
-      const total = document.querySelectorAll('.btn-test-single').length;
-      window.notifySystem('start', '🚀 הבדיקה מתחילה...');
-      setTimeout(() => {
-        if (btn && btn.disabled) window.notifySystem('progress', '⏳ בביצוע: בודק ' + total + ' כלים במקביל...');
-      }, 250);
-      await origTestAll(btn);
-      const badges = Array.from(document.querySelectorAll('[id^="badge-"]'));
-      const failedCount = badges.filter(b => (b.textContent || '').includes('❌')).length;
-      if (failedCount > 0) {
-        window.notifySystem('error', '⚠️ הבדיקה הסתיימה: ' + failedCount + ' כלים נכשלו');
-      } else {
-        window.notifySystem('success', '✅ הבדיקה הסתיימה: כל ' + total + ' הכלים תקינים!');
-      }
-    };
-    window.testAllProviders._wrappedStd = true;
-  }
-}, 900);
-
-
-// --- Auto-Inject "Connect Tool" Button Next to Failed Provider Checks ---
+setTimeout(() => { const b = document.querySelector('.moved-add-tool'); if (b) { b.removeAttribute('onclick'); b.onclick = e => { e?.stopPropagation(); e?.preventDefault(); window.showWizard(true, ''); }; } }, 700);
 setInterval(() => {
   document.querySelectorAll('[id^="badge-"]').forEach(badge => {
-    const row = badge.closest('tr');
-    if (!row) return;
-    const isFailed = (badge.textContent || '').includes('❌');
-    let fixBtn = row.querySelector('.btn-quick-connect');
-    if (isFailed && !fixBtn) {
-      const toolName = (row.children[1]?.textContent || '').replace('↗', '').trim();
-      fixBtn = document.createElement('button');
-      fixBtn.type = 'button';
-      fixBtn.className = 'btn-quick-connect';
-      fixBtn.textContent = '🔌 חבר כלי';
-      fixBtn.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:6px;padding:2px 8px;font-size:0.74rem;cursor:pointer;margin-right:6px;font-weight:bold;';
-      fixBtn.onclick = (e) => {
-        e.stopPropagation();
-        if (typeof window.showWizard === 'function') {
-          window.showWizard(true);
-          const sel = document.getElementById('gtwPreset');
-          if (sel) {
-            const match = Array.from(sel.options).find(o => toolName.toLowerCase().includes(o.text.toLowerCase().split('/')[0].trim()));
-            if (match) { sel.value = match.value; if (window.onGtwChange) window.onGtwChange(); }
-          }
-        }
-      };
-      badge.parentNode.appendChild(fixBtn);
-    } else if (!isFailed && fixBtn) {
-      fixBtn.remove();
-    }
+    const row = badge.closest('tr'); if (!row) return;
+    const isErr = (badge.textContent || '').includes('❌');
+    let fb = row.querySelector('.btn-quick-connect');
+    if (isErr && !fb) {
+      const tName = (row.children[1]?.textContent || '').replace('↗', '').trim();
+      fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn-quick-connect'; fb.textContent = '🔌 חבר כלי';
+      fb.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:6px;padding:2px 8px;font-size:0.74rem;cursor:pointer;margin-right:6px;font-weight:bold;';
+      fb.onclick = e => { e.stopPropagation(); window.showWizard(true, tName); };
+      badge.parentNode.appendChild(fb);
+    } else if (!isErr && fb) fb.remove();
   });
 }, 600);
