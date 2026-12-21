@@ -1712,3 +1712,46 @@ setTimeout(() => {
   }
   b.style.cssText = 'position:fixed;top:18px;left:22px;z-index:99990;background:#0f172a;color:#38bdf8;border:1px solid #0284c7;border-radius:10px;padding:7px 14px;font-size:0.84rem;cursor:pointer;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,0.45);display:inline-flex;align-items:center;gap:6px;';
 }, 1500);
+
+
+// --- Docked Left-Side Friendly Action Runner Panel Next to Chat ---
+setTimeout(() => {
+  // Remove old floating button if present
+  document.getElementById('btnFriendlyRunner')?.remove();
+
+  const chatThread = document.getElementById('chatThread');
+  const chatCard = chatThread ? chatThread.closest('.card') : null;
+  if (!chatCard || document.getElementById('dockedActionRunner')) return;
+
+  // Wrap chatCard in a 2-column flex row (Right: Chat 70%, Left: Action Runner 30%)
+  const rowWrap = document.createElement('div');
+  rowWrap.id = 'workspaceSplitRow';
+  rowWrap.style.cssText = 'display:flex;gap:14px;align-items:stretch;width:100%;margin-bottom:14px;';
+  chatCard.parentNode.insertBefore(rowWrap, chatCard);
+  chatCard.style.flex = '1 1 70%';
+  chatCard.style.margin = '0';
+  rowWrap.appendChild(chatCard);
+
+  const runnerPanel = document.createElement('div');
+  runnerPanel.id = 'dockedActionRunner';
+  runnerPanel.className = 'card';
+  runnerPanel.style.cssText = 'flex:0 0 340px;max-width:360px;margin:0;display:flex;flex-direction:column;gap:10px;background:#0f172a;border:1px solid #1e293b;padding:16px;';
+  runnerPanel.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;">' +
+      '<h3 style="margin:0;color:#38bdf8;font-size:1rem;">⚡ מריץ פעולות מהיר</h3>' +
+      '<button type="button" onclick="const b=document.getElementById(\'dockedRunnerBody\');const p=document.getElementById(\'dockedActionRunner\');const hide=b.style.display!==\'none\';b.style.display=hide?\'none\':\'flex\';p.style.flex=hide?\'0 0 46px\':\'0 0 340px\';" title="צמצם/הרחב" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:0.8rem;">↔️</button>' +
+    '</div>' +
+    '<div id="dockedRunnerBody" style="display:flex;flex-direction:column;gap:9px;flex:1;">' +
+      '<div style="font-size:0.8rem;color:#94a3b8;">פעולות מערכת בלחיצת כפתור (ללא צורך ב-VS Code):</div>' +
+      '<button type="button" onclick="window.runGuidedCmd(\'ollama pull gemma2:2b\', \'dockedOutBox\')" class="btn btn-success" style="padding:8px 12px;font-size:0.84rem;text-align:right;">🛡️ התקן מודל פרטי (gemma2:2b)</button>' +
+      '<button type="button" onclick="window.runGuidedCmd(\'ollama list\', \'dockedOutBox\')" class="btn btn-secondary" style="padding:7px 12px;font-size:0.84rem;text-align:right;">📋 הצג מודלים מותקנים</button>' +
+      '<button type="button" onclick="window.runGuidedCmd(\'git status -s\', \'dockedOutBox\')" class="btn btn-secondary" style="padding:7px 12px;font-size:0.84rem;text-align:right;">🔍 בדוק סטטוס קבצים</button>' +
+      '<div style="display:flex;gap:6px;margin-top:4px;">' +
+        '<input id="dockedCmdInp" placeholder="הדבק פקודה..." style="flex:1;padding:7px 9px;border-radius:8px;background:#1e293b;color:#38bdf8;border:1px solid #334155;font-size:0.82rem;direction:ltr;">' +
+        '<button type="button" onclick="window.runGuidedCmd(document.getElementById(\'dockedCmdInp\').value, \'dockedOutBox\')" class="btn btn-primary" style="width:auto;padding:0 12px;font-size:0.82rem;">▶️</button>' +
+      '</div>' +
+      '<pre id="dockedOutBox" style="flex:1;min-height:110px;max-height:240px;overflow-y:auto;background:#020617;border:1px solid #1e293b;border-radius:8px;padding:10px;color:#6ee7b7;font-size:0.78rem;direction:ltr;text-align:left;white-space:pre-wrap;margin:0;">Ready...</pre>' +
+    '</div>';
+
+  rowWrap.appendChild(runnerPanel);
+}, 1600);
