@@ -1887,5 +1887,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-179",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "התאמת פונקציית טיפול בקבצים בערוץ העזר כך שתתמוך באינפוט devFileInput ותשמור את ה-dataUrl במערך attachments בד",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
