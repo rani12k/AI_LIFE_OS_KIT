@@ -176,13 +176,22 @@ function renderProviderRow(t, priIdx, totalLen, allowReorder) {
     `<button onclick="disconnectProvider('${t.id}','${t.name.replace(/'/g,"")}')" title="נתק והסר כלי" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid #ef4444;border-radius:4px;padding:3px 7px;cursor:pointer;">🗑️</button></td></tr>`;
 }
 
+function isToolEffectivelyDisabled(t) {
+  if (t.status && (t.status.includes('מושבת') || t.status.includes('מושהה'))) return true;
+  if (localStorage.getItem('lifeos_privacy_routing') === 'local') {
+    const nm = (t.name || '').toLowerCase();
+    const isLocal = nm.includes('ollama') || nm.includes('local node') || nm.includes('vs code');
+    if (!isLocal) return true;
+  }
+  return false;
+}
 async function loadProviders() {
   try {
     const raw = await (await fetch('/api/providers')).json();
     const byPriority = [...raw].sort((a, b) => (a.status?.includes('מושבת') ? 1 : 0) - (b.status?.includes('מושבת') ? 1 : 0) || (a.priority || 99) - (b.priority || 99));
     const priMap = new Map(byPriority.map((item, idx) => [item.id, idx]));
     const mode = document.getElementById('provViewMode')?.value || 'group', stFilter = document.getElementById('provFilterStatus')?.value || 'all', q = (document.getElementById('provSearch')?.value || '').toLowerCase();
-    const filtered = byPriority.filter(t => { const isOff = t.status && t.status.includes('מושבת'); if (stFilter === 'active' && isOff) return false; if (stFilter === 'disabled' && !isOff) return false; if (q && !t.name.toLowerCase().includes(q) && !(t.role || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false; return true; });
+    const filtered = byPriority.filter(t => { const isOff = isToolEffectivelyDisabled(t); if (stFilter === 'active' && isOff) return false; if (stFilter === 'disabled' && !isOff) return false; if (q && !t.name.toLowerCase().includes(q) && !(t.role || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false; return true; });
     const tbody = document.getElementById('providersBody');
     if (mode === 'group') {
       const groups = {}; filtered.forEach(t => { const cat = t.category || 'אחר'; (groups[cat] = groups[cat] || []).push(t); });
@@ -1440,7 +1449,7 @@ setTimeout(() => {
   const origSetMode = window.setPrivacyRoutingMode;
   window.setPrivacyRoutingMode = function(mode) {
     if (typeof origSetMode === 'function') origSetMode(mode);
-    applyPrivacyTableState(mode);
+    if (typeof loadProviders === "function") loadProviders(); else applyPrivacyTableState(mode);
   };
 
   window.applyPrivacyTableState = function(mode) {
