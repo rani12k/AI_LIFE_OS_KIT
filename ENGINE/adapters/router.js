@@ -169,7 +169,12 @@ function assembleRollingContext(task, sysCtx) {
       productBible = store.readText('PRODUCT_BIBLE.md').split('\n').slice(0, 45).join('\n');
       systemState = store.readText('SYSTEM_STATE.md').split('\n').slice(0, 25).join('\n');
       const allTasks = store.readJson('TASKS_DB.json', []);
-      const sysRoadmap = allTasks.filter(t => String(t.id || '').startsWith('SYS-')).map(t => `${t.id} [${t.status}] (${t.priority || 'רגילה'}): ${t.title}`).join('\n');
+      const allSys = allTasks.filter(t => String(t.id || '').startsWith('SYS-'));
+      const openSys = allSys.filter(t => t.status !== 'הושלם' && t.status !== 'בוטלה');
+      const recentDone = allSys.filter(t => t.status === 'הושלם').slice(0, 10);
+      const sysRoadmap = 'סטטיסטיקה: ' + allSys.length + ' משימות מערכת (פתוחות: ' + openSys.length + ').\n' +
+        'פתוחות: ' + (openSys.map(t => t.id + ': ' + t.title).join(' | ') || 'אין') + '\n' +
+        'אחרונות שהושלמו: ' + recentDone.map(t => t.id + ' (' + t.title.slice(0, 45) + ')').join(' | ');
       openTasksStr = sysRoadmap || 'אין משימות מערכת רשומות';
     } catch {}
     return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time.\n\n--- INTENT: PRODUCT_MANAGER (#PM) ---\n\n### FULL SYSTEM ROADMAP (TASKS_DB.json - SSOT)\n${openTasksStr}\n\nהנחיה רוחבית ל-PM: ענה בעברית ברורה ומדויקת על שאלת המשתמש בהתבסס על נתוני האמת שלמעלה. בסיום התשובה בלבד הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות.\n\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
