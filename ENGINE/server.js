@@ -194,7 +194,7 @@ http.createServer((req, res) => {
             const ctrl = new AbortController();
             const timer = setTimeout(() => ctrl.abort(), 1500);
             try {
-              const r = await fetch('http://127.0.0', { signal: ctrl.signal });
+              const r = await fetch('http://127.0.0.1:11434/api/tags', { signal: ctrl.signal });
               clearTimeout(timer);
               return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'Ollama פעיל' : 'HTTP ' + r.status });
             } catch {
