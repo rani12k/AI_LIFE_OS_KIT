@@ -122,6 +122,7 @@ function handleSideHiddenFile(files) {
       if (!window.chatAttachments) window.chatAttachments = [];
       window.chatAttachments.push(attObj);
       if (window.devChatAttachments) window.devChatAttachments.push(attObj);
+      if (window.chatAttachments) window.chatAttachments.push(attObj);
       if (/\.(txt|md|json|js|html|css|csv)$/i.test(f.name)) {
         const txtReader = new FileReader();
         txtReader.onload = ev => {

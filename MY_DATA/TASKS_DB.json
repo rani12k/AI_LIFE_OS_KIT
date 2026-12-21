@@ -109,13 +109,14 @@
   {
     "id": "SYS-159",
     "title": "השוואת צינור קבצים מולטימודאלי מלא בערוץ העזר המקביל (תגית ירוקה + attachments)",
-    "status": "ממתין",
+    "status": "בביצוע",
     "priority": "גבוהה",
     "category": "מערכת",
     "prompt": "וודא שצירוף קבצים בערוץ העזר המקביל (sideHiddenFileInp) מעביר את הקובץ הבינארי (dataUrl) במערך attachments ל-/api/run בדיוק כמו הצ׳אט הראשי.",
     "createdAt": "2026-12-21T16:48:53.926Z",
     "type": "admin",
-    "domain": "מערכת"
+    "domain": "מערכת",
+    "completedAt": ""
   },
   {
     "id": "SYS-158",
@@ -1713,6 +1714,18 @@
     "type": "admin",
     "domain": "מערכת",
     "title": "וידוא שצירוף קבצים דרך ערוץ העזר המקביל (sideHiddenFileInp / handleSideHiddenFile) מוסיף את הקובץ ל-window.cha",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-165",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "עדכון פונקציית handleSideHiddenFile כך שתדחוף את אובייקט הקובץ המצורף (כולל dataUrl ו-textContent) גם למערך wi",
     "priority": "גבוהה",
     "date": "2026-12-21",
     "createdAt": "2026-12-21",

@@ -23,7 +23,7 @@
       "התאמת",
       "פונקציית"
     ],
-    "summary": "וידוא שצירוף קבצים דרך ערוץ העזר המקביל (sideHiddenFileInp / handleSideHiddenFile) מוסיף את הקובץ ל-window.chatAttachments וגם למערך window.devChatAttachments ומעביר אותו בצורה אחידה ומלאה בדיוק כמו הצ'אט הראשי. [קבצים: dashboard.js]",
+    "summary": "וידוא שצירוף קבצים דרך ערוץ העזר המקביל (sideHiddenFileInp / handleSideHiddenFile) מוסיף את הקובץ ל-window.chatAttachments וגם למערך window. | עדכון: עדכון פונקציית handleSideHiddenFile כך שתדחוף את אובייקט הקובץ המצורף (כולל dataUrl ו-textContent) גם למערך window.chatAttachments המרכזי, בדיוק כמו הצ'אט הראשי, כדי שיישלח באופן תקין לשרת דרך `/api/run`. [קבצים: dashboard.js]",
     "updatedAt": "21.12.2026",
     "status": "פעיל"
   },
