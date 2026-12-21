@@ -327,6 +327,13 @@ http.createServer((req, res) => {
       try {
         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
         let providers = store.readJson('PROVIDERS.json', []);
+          const pMode = p.privacyMode || (p.localOnlyMode ? 'local' : 'hybrid');
+          if (pMode === 'hybrid') {
+            task = task.replace(/\b\d{9}\b/g, '[ת.ז מוסתרת]')
+                       .replace(/05\d[- ]?\d{7}/g, '[טלפון מוסתר]')
+                       .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[אימייל מוסתר]')
+                       .replace(/רני גולד|משפחת גולד/g, '[משתמש]');
+          }
           if (p.localOnlyMode) {
             const nowHe = new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
             const ollamaBase = ['http://', '127.0.0.1', ':11434'].join('');
@@ -343,7 +350,7 @@ http.createServer((req, res) => {
                 body: JSON.stringify({
                   model: modelName,
                   stream: false,
-                  prompt: 'הזמן הנוכחי במחשב המשתמש הוא: ' + nowHe + '. ענה בעברית קצרה, ברורה וישירה.\nשאלה: ' + task
+                  prompt: 'הזמן הנוכחי במחשב המשתמש הוא: ' + nowHe + '. ענה בעברית קצרה, ברורה וישירה. שאלה: ' + task
                 })
               });
               const genData = await genRes.json();
@@ -352,7 +359,7 @@ http.createServer((req, res) => {
               return jRes(200, { success: true, tool: 'Ollama Local', result: '⚠️ שרת Ollama המקומי אינו זמין כרגע (' + e.message + ').' });
             }
           }
-        router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + getRelevantContexts(task, [], 'chat')), providers }, (r, err) => {
+        router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + (pMode === 'hybrid' ? '\n[הנחיית מידור היברידי: ענה על השאלה הכללית בלבד ללא חשיפת מידע אישי]' : getRelevantContexts(task, [], 'chat'))), providers }, (r, err) => {
           const ms = Date.now() - t0;
           if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(500, {success:false, run:runEntry, tool:'Router-Fallback', error:err}); }
           else { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }

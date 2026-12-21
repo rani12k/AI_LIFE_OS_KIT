@@ -1626,3 +1626,44 @@ setTimeout(() => {
     if (typeof prevRun === 'function') return prevRun.apply(this, arguments);
   };
 })();
+
+
+// --- 3-Tier Privacy & Routing Architecture (Local | Hybrid Isolated | Network) ---
+window.showPrivacyGuideModal = function() {
+  document.getElementById('privacyGuideModal')?.remove();
+  const m = document.createElement('div');
+  m.id = 'privacyGuideModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
+  m.innerHTML = '<div style="background:#1e293b;border:2px solid #38bdf8;border-radius:16px;width:94vw;max-width:680px;padding:24px;color:#f8fafc;line-height:1.6;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+    '<h3 style="margin:0;color:#38bdf8;font-size:1.2rem;">🛡️ מדריך מצבי פרטיות וניתוב במערכת</h3>' +
+    '<button onclick="this.closest(\'#privacyGuideModal\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;">' +
+    '<div style="background:#064e3b;border:1px solid #10b981;padding:12px;border-radius:10px;"><b>🛡️ 1. מצב מקומי בלבד (100% אופליין):</b><br>• <b>איך זה עובד:</b> הכל רץ על Ollama במחשב שלך. גישה לרשת חסומה לחלוטין.<br>• <b>תועלת:</b> פרטיות מוחלטת למסמכים רפואיים, בנקאיים ומשפטיים. (ללא חיפוש באינטרנט).</div>' +
+    '<div style="background:#1e3a8a;border:1px solid #3b82f6;padding:12px;border-radius:10px;"><b>⚖️ 2. מצב היברידי ממודר (מומלץ — פרטיות + רשת):</b><br>• <b>איך זה עובד:</b> המערכת מסירה אוטומטית פרטים מזהים (שמות, ת.ז, טלפונים, קבצי MY_DATA) לפני יציאה לרשת, ושולחת רק שאלה אנונימית למודל פתוח.<br>• <b>תועלת:</b> מקבלים מידע עדכני מהרשת בלי לחשוף את המידע האישי שלך!</div>' +
+    '<div style="background:#0f172a;border:1px solid #475569;padding:12px;border-radius:10px;"><b>☁️ 3. מצב רשת מלא (מהיר):</b><br>• <b>איך זה עובד:</b> חיבור ישיר למודלי ענן עם הקשר מלא.<br>• <b>תועלת:</b> מהירות ויכולות ניתוח מרביות למשימות כלליות ופיתוח.</div></div></div>';
+  document.body.appendChild(m);
+};
+
+window.setPrivacyRoutingMode = function(mode) {
+  localStorage.setItem('lifeos_privacy_routing', mode);
+  const badge = document.getElementById('localPrivacyBadge');
+  if (badge) {
+    const mkBtn = (id, label, active) => '<button type="button" onclick="window.setPrivacyRoutingMode(\'' + id + '\')" style="padding:3px 10px;border-radius:6px;font-size:0.8rem;cursor:pointer;border:1px solid ' + (active ? '#38bdf8' : '#475569') + ';background:' + (active ? '#0284c7' : '#1e293b') + ';color:#fff;font-weight:' + (active ? 'bold' : 'normal') + ';">' + label + '</button>';
+    const infoBtn = '<button type="button" onclick="window.showPrivacyGuideModal()" title="מה ההבדל בין המצבים?" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid #38bdf8;border-radius:99px;padding:2px 9px;font-size:0.78rem;cursor:pointer;">ℹ️ מה ההבדל?</button>';
+    const desc = mode === 'local'
+      ? '🛡️ <b>מצב מקומי בלבד (100% אופליין):</b> גישה לרשת חסומה.'
+      : (mode === 'hybrid'
+        ? '⚖️ <b>מצב היברידי ממודר:</b> פרטים אישיים מוסתרים לפני יציאה לרשת.'
+        : '☁️ <b>מצב רשת מלא:</b> חיבור ישיר למודלי ענן לביצועים מרביים.');
+    badge.style.cssText = 'width:100%;margin-top:6px;padding:7px 14px;border-radius:8px;font-size:0.84rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:rgba(15,23,42,0.9);border:1px solid #334155;color:#e2e8f0;';
+    badge.innerHTML = '<span>' + desc + '</span>' +
+      mkBtn('local', '🛡️ מקומי', mode === 'local') +
+      mkBtn('hybrid', '⚖️ היברידי ממודר', mode === 'hybrid') +
+      mkBtn('network', '☁️ רשת מלא', mode === 'network') + infoBtn;
+  }
+  if (typeof window.syncProvHeaderBtn === 'function') window.syncProvHeaderBtn();
+  if (typeof loadProviders === 'function') loadProviders();
+};
+
+setTimeout(() => window.setPrivacyRoutingMode(localStorage.getItem('lifeos_privacy_routing') || 'hybrid'), 1500);
