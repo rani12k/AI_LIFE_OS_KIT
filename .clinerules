@@ -15,3 +15,5 @@
 7. **UNIFIED CHAT LOOK & FEEL**: Every chat panel (Main Chat, Side Channel, or Modal Chat) must share the exact same visual structure: right-aligned green file attachment chip above a single non-wrapping 42px input bar (`[📎]` + flexible input + `[✨ שלח]`).
 
 8. **STRICT SEQUENTIAL TASK IDS**: System tasks in TASKS_DB.json must always use strictly consecutive unique IDs (`MAX(SYS-ID) + 1`) with zero gaps or jumps.
+
+9. **HIERARCHICAL SUB-TASK IDS (WBS)**: Sub-tasks must strictly use dot-notation derived from their parent ID (`SYS-167` -> `SYS-167.1` -> `SYS-167.1.1`) and never jump to unrelated root numbers.
