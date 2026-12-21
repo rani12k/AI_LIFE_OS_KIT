@@ -1361,27 +1361,34 @@ setTimeout(() => {
 
 
 
-// --- Global System Notification Standard (Top-Left Fixed + 3-Stage Lifecycle) ---
+
+
+// --- Global System Notification Standard (Top-Center Prominent + Dismiss & Re-popup on State Change) ---
 window.notifySystem = function(stage, msg) {
   let box = document.getElementById('globalSystemToast');
   if (!box) {
     box = document.createElement('div');
     box.id = 'globalSystemToast';
-    box.style.cssText = 'position:fixed;top:18px;left:20px;z-index:999999;padding:11px 18px;border-radius:10px;font-weight:bold;font-size:0.9rem;box-shadow:0 8px 24px rgba(0,0,0,0.5);direction:rtl;transition:all 0.25s ease;max-width:360px;';
     document.body.appendChild(box);
   }
   clearTimeout(box._hideTimer);
-  box.style.opacity = '1';
+
   const styles = {
-    start: 'background:#1e3a8a;color:#dbeafe;border:1px solid #3b82f6;',
-    progress: 'background:#1e293b;color:#93c5fd;border:1px solid #60a5fa;',
-    success: 'background:#065f46;color:#d1fae5;border:1px solid #10b981;',
-    error: 'background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;'
+    start: 'background:#1e3a8a;color:#dbeafe;border:2px solid #3b82f6;',
+    progress: 'background:#0f172a;color:#93c5fd;border:2px solid #60a5fa;',
+    success: 'background:#065f46;color:#d1fae5;border:2px solid #10b981;',
+    error: 'background:#7f1d1d;color:#fecaca;border:2px solid #ef4444;'
   };
-  box.style.cssText = 'position:fixed;top:18px;left:20px;z-index:999999;padding:11px 18px;border-radius:10px;font-weight:bold;font-size:0.9rem;box-shadow:0 8px 24px rgba(0,0,0,0.5);direction:rtl;transition:all 0.25s ease;max-width:360px;' + (styles[stage] || styles.progress);
-  box.textContent = msg;
+
+  box.style.cssText = 'position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:999999;padding:12px 20px;border-radius:12px;font-weight:bold;font-size:1rem;box-shadow:0 12px 32px rgba(0,0,0,0.65);direction:rtl;display:flex;align-items:center;gap:14px;opacity:1;transition:opacity 0.25s ease;min-width:280px;justify-content:space-between;' + (styles[stage] || styles.progress);
+  box.innerHTML = '<span>' + msg + '</span>' +
+    '<button type="button" onclick="this.parentElement.style.display=\'none\'" title="הסתר זמנית" style="background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:0.85rem;">✕</button>';
+
   if (stage === 'success' || stage === 'error') {
-    box._hideTimer = setTimeout(() => { box.style.opacity = '0'; setTimeout(() => box.remove(), 300); }, 4500);
+    box._hideTimer = setTimeout(() => {
+      box.style.opacity = '0';
+      setTimeout(() => { if (box) box.style.display = 'none'; }, 300);
+    }, 5000);
   }
 };
 
