@@ -1983,5 +1983,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-187",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא והתאמה של פונקציית handleSideHiddenFile כך שתשמור באופן מלא את הקובץ הבינארי (dataUrl) במערך window.chat",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
