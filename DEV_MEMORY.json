@@ -23,7 +23,7 @@
       "התאמת",
       "פונקציית"
     ],
-    "summary": "הוספת תמיכה בצירוף קבצים בערוץ העזר המקביל כך שיעביר את ה-dataUrl הבינארי במערך attachments ל-/api/run בדומה לצ'אט הראשי. [קבצים: dashboard. | עדכון: עדכון פונקציית handleSideHiddenFile כך שתעביר את הקבצים המצורפים בדומה לצ'אט הראשי (דרך window.chatAttachments או איסוף dataUrl ושליחתם בהפעלה). [קבצים: dashboard.js]",
+    "summary": "הוספת תמיכה בצירוף קבצים בערוץ העזר המקביל כך שיעביר את ה-dataUrl הבינארי במערך attachments ל-/api/run בדומה לצ'אט הראשי. [קבצים: dashboard. | עדכון: עדכון פונקציית handleSideHiddenFile בקובץ dashboard.js כך שתטפל בצירוף הקבצים בדומה לצ'אט הראשי (איסוף dataUrl ושמירתו במערך window.chatAttachments לצורך שליחה ב-/api/run). [קבצים: dashboard.js]",
     "updatedAt": "21.12.2026",
     "status": "פעיל"
   },
