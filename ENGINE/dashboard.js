@@ -1695,3 +1695,20 @@ setTimeout(() => {
   };
   window.applyThreeTierBar(localStorage.getItem('lifeos_privacy_routing') || 'hybrid');
 }, 1850);
+
+
+// --- Pin Friendly Action Runner Button Permanently at Top-Left ---
+setTimeout(() => {
+  let b = document.getElementById('btnFriendlyRunner');
+  if (!b) {
+    b = document.createElement('button');
+    b.id = 'btnFriendlyRunner';
+    b.type = 'button';
+    b.textContent = '⚡ מריץ פעולות';
+    b.onclick = () => { if (typeof window.openFriendlyRunner === 'function') window.openFriendlyRunner(); };
+    document.body.appendChild(b);
+  } else if (b.parentNode !== document.body) {
+    document.body.appendChild(b);
+  }
+  b.style.cssText = 'position:fixed;top:18px;left:22px;z-index:99990;background:#0f172a;color:#38bdf8;border:1px solid #0284c7;border-radius:10px;padding:7px 14px;font-size:0.84rem;cursor:pointer;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,0.45);display:inline-flex;align-items:center;gap:6px;';
+}, 1500);
