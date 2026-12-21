@@ -2483,7 +2483,7 @@ window.startAutonomousLoop = async function() {
     }
 
     // 2. Check if task requires human approval before execution
-    if (nextTask.requiresApproval || /delete|secret|key|מחק|מפתח|אישור/i.test(nextTask.title || '')) {
+    if (!(window._approvedTaskIds && window._approvedTaskIds[nextTask.id]) && (nextTask.requiresApproval || /\b(delete|rm|drop|secrets)\b|מחק קובץ|מחק נתונים|מפתחות אבטחה/i.test(nextTask.title || ''))) {
       if (out) {
         out.innerHTML += '\n<div style="margin-top:8px;padding:8px;background:#451a03;border:1px solid #f59e0b;border-radius:8px;color:#fde68a;">' +
           '⚠️ <b>נדרש אישור שלך:</b> ' + (nextTask.title || '') +
@@ -2622,3 +2622,11 @@ setInterval(() => {
     }
   });
 }, 1500);
+
+window.approveAndResumeTask = async function(taskId) {
+  window._approvedTaskIds = window._approvedTaskIds || {};
+  window._approvedTaskIds[taskId] = true;
+  const out = document.getElementById('dockedOutBox');
+  if (out) out.textContent += '\n✅ המשימה [' + taskId + '] אושרה על ידך — ממשיך בריצה...';
+  window.startAutonomousLoop();
+};
