@@ -376,6 +376,47 @@ http.createServer((req, res) => {
       ai.callGemini(apiKey, "hi", null, "lite", (_, e) => jRes(e?400:200, e?{success:false,error:e}:{success:true}));
     }); return;
   }
+  // DEV_CONSTITUTION_INJECTED
+  if (req.method === 'POST' && u.pathname === '/api/dev-task') {
+    let rawB = ''; req.on('data', c => rawB += c); req.on('end', async () => {
+      try {
+        const body = JSON.parse(rawB || '{}');
+        const rules = fs.existsSync(path.join(ROOT_DIR, '.clinerules')) ? fs.readFileSync(path.join(ROOT_DIR, '.clinerules'), 'utf8') : '';
+        const bible = fs.existsSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md')) ? fs.readFileSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md'), 'utf8').slice(0, 6000) : '';
+        const devSys = 'אתה מהנדס פיתוח וארכיטקט ראשי של AI Life OS. חובה עליך לפעול לפי חוקת הפיתוח הבאה:\n' + rules + '\n\nאפיון המערכת:\n' + bible + '\n\nהנחיות קריטיות: 1) אל תנחש — תחקור את המבנה הקיים לפני עריכה. 2) שמור על RTL, Look & Feel אחיד, ותחביר JavaScript תקין לחלוטין (בלי שורות חדשות לא מוברחות בתוך מחרוזות). 3) החזר JSON תקני בלבד עם מפתחות: summary (תיאור בעברית מה בוצע) ו-files (מערך של {path, content} או פקודות).';
+        const provs = store.readJson('PROVIDERS.json', []);
+        router.routeTask({ key: getKey(), task: '[משימת פיתוח אוטונומית - מודל דגל]\n' + (body.prompt || ''), sysCtx: devSys, providers: provs }, (r, err) => {
+          if (err) return jRes(200, { success: false, error: err });
+          try {
+            const cleanJson = r.text.replace(/^```json|```$/g, '').trim();
+            const parsed = JSON.parse(cleanJson);
+            const applied = [];
+            if (Array.isArray(parsed.files)) {
+              for (const f of parsed.files) {
+                if (f.path && typeof f.content === 'string') {
+                  const targetP = path.join(ROOT_DIR, f.path);
+                  const backup = fs.existsSync(targetP) ? fs.readFileSync(targetP, 'utf8') : null;
+                  fs.writeFileSync(targetP, f.content, 'utf8');
+                  try {
+                    if (/.js$/i.test(f.path)) require('child_process').execFileSync('node', ['-c', targetP]);
+                    applied.push(f.path);
+                  } catch (syntaxErr) {
+                    if (backup !== null) fs.writeFileSync(targetP, backup, 'utf8');
+                    return jRes(200, { success: false, error: 'נחסמה שגיאת תחביר בקובץ ' + f.path + ' (שוחזר אוטומטית): ' + syntaxErr.message });
+                  }
+                }
+              }
+            }
+            return jRes(200, { success: true, model: r.model, summary: parsed.summary || r.text.slice(0, 300), appliedFiles: applied });
+          } catch {
+            return jRes(200, { success: true, model: r.model, summary: r.text, appliedFiles: [] });
+          }
+        });
+      } catch (e) { jRes(200, { success: false, error: e.message }); }
+    });
+    return;
+  }
+
   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
     let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {

@@ -2038,27 +2038,7 @@ setTimeout(() => {
     window.processPickedOrDroppedFile(files[0], inSide ? 'side' : 'chat');
   }, false);
 
-  // Also inject a direct "📎 בחר קובץ" button inside the Side Utility Drawer
-  setInterval(() => {
-    const sideBody = document.getElementById('sideTabScratchBody');
-    if (sideBody && !document.getElementById('sideFilePickBtn')) {
-      const hiddenInp = document.createElement('input');
-      hiddenInp.type = 'file';
-      hiddenInp.id = 'sideHiddenFileInp';
-      hiddenInp.style.display = 'none';
-      hiddenInp.onchange = () => { if (hiddenInp.files?.[0]) window.processPickedOrDroppedFile(hiddenInp.files[0], 'side'); };
-
-      const pickBtn = document.createElement('button');
-      pickBtn.id = 'sideFilePickBtn';
-      pickBtn.type = 'button';
-      pickBtn.textContent = '📎 בחר קובץ מהמחשב לסיכום';
-      pickBtn.style.cssText = 'background:#1e293b;color:#93c5fd;border:1px dashed #3b82f6;border-radius:8px;padding:6px 10px;font-size:0.82rem;cursor:pointer;width:100%;';
-      pickBtn.onclick = () => hiddenInp.click();
-
-      sideBody.insertBefore(hiddenInp, sideBody.firstChild);
-      sideBody.insertBefore(pickBtn, sideBody.firstChild);
-    }
-  }, 900);
+  // Duplicate side file button removed permanently
 })();
 
 
