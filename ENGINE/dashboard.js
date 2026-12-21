@@ -1539,3 +1539,43 @@ setTimeout(() => {
   }
   setTimeout(() => window.applyPrivacyTableState(), 1600);
 })();
+
+
+// --- Align Providers Toolbar Controls to Uniform Height & Intuitive Layout ---
+setTimeout(() => {
+  const provPanel = document.getElementById('provPanel');
+  const viewSel = document.getElementById('provViewMode');
+  const stSel = document.getElementById('provFilterStatus');
+  const searchInp = document.getElementById('provSearch');
+  const addBtn = document.querySelector('.moved-add-tool');
+  if (!provPanel || !viewSel) return;
+
+  const toolbar = viewSel.parentElement;
+  toolbar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;background:rgba(15,23,42,0.6);padding:8px 10px;border-radius:10px;border:1px solid #334155;';
+
+  // Set default filter to active if not manually changed
+  if (stSel && !stSel.dataset.initActive) {
+    stSel.value = 'active';
+    stSel.dataset.initActive = '1';
+    if (typeof loadProviders === 'function') loadProviders();
+  }
+
+  const ctrlStyle = 'height:36px;box-sizing:border-box;padding:0 12px;border-radius:8px;font-size:0.85rem;margin:0;display:inline-flex;align-items:center;';
+  [viewSel, stSel, searchInp].forEach(el => {
+    if (!el) return;
+    el.style.height = '36px';
+    el.style.margin = '0';
+    el.style.boxSizing = 'border-box';
+    el.style.borderRadius = '8px';
+  });
+
+  // Style all buttons inside toolbar uniformly and move "+ חבר כלי חדש" into the toolbar's left side
+  Array.from(toolbar.querySelectorAll('button')).forEach(b => {
+    b.style.cssText += ctrlStyle;
+  });
+
+  if (addBtn) {
+    addBtn.style.cssText = ctrlStyle + 'background:#059669;color:#fff;border:1px solid #10b981;font-weight:bold;cursor:pointer;margin-right:auto;';
+    toolbar.appendChild(addBtn);
+  }
+}, 850);
