@@ -192,7 +192,7 @@ http.createServer((req, res) => {
           }
           if (nm.includes('gemini')) {
             if (!sec.GEMINI_API_KEY) return jRes(200, { ok: false, ms: 0, error: 'חסר GEMINI_API_KEY בכספת' });
-            const r = await fetch('https://googleapis.com' + sec.GEMINI_API_KEY);
+            const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + sec.GEMINI_API_KEY);
             return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'Gemini API מאומת' : 'HTTP ' + r.status });
           }
           return jRes(200, { ok: true, ms: Date.now() - t0, msg: 'שירות מקומי פעיל' });
