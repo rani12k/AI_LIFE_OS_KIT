@@ -1707,5 +1707,17 @@
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-16",
     "completedAt": ""
+  },
+  {
+    "id": "SYS-164",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "וידוא שצירוף קבצים דרך ערוץ העזר המקביל (sideHiddenFileInp / handleSideHiddenFile) מוסיף את הקובץ ל-window.cha",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]
