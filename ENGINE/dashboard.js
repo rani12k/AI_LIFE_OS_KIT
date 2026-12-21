@@ -1833,3 +1833,26 @@ setTimeout(() => {
     };
   }, 1800);
 })();
+
+
+// --- Auto-Attach One-Click "Run Action" Button to Any Code/Command Block Inside Chat ---
+setInterval(() => {
+  document.querySelectorAll('#chatThread pre, #chatThread code').forEach(el => {
+    const txt = (el.textContent || '').trim();
+    if (txt.length < 6 || txt.length > 1500 || el.dataset.hasRunBtn) return;
+    if (!/^(node|git|ollama|npm|powershell|Start-Process)/i.test(txt)) return;
+    el.dataset.hasRunBtn = '1';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '▶️ בצע פעולה זו עכשיו';
+    btn.style.cssText = 'display:block;margin-top:8px;background:#059669;color:#fff;border:1px solid #10b981;border-radius:8px;padding:6px 14px;font-size:0.84rem;font-weight:bold;cursor:pointer;';
+    btn.onclick = async () => {
+      btn.disabled = true;
+      btn.textContent = '⏳ מבצע...';
+      const d = await window.runGuidedCmd(txt, 'dockedOutBox');
+      btn.textContent = d?.ok ? '✅ בוצע בהצלחה!' : '⚠️ הסתיים עם הערה';
+      btn.disabled = false;
+    };
+    el.parentNode.insertBefore(btn, el.nextSibling);
+  });
+}, 1000);
