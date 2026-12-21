@@ -1555,7 +1555,7 @@ setTimeout(() => {
 
   // Set default filter to active if not manually changed
   if (stSel && !stSel.dataset.initActive) {
-    stSel.value = 'active';
+    stSel.value = 'all';
     stSel.dataset.initActive = '1';
     if (typeof loadProviders === 'function') loadProviders();
   }
@@ -1575,7 +1575,39 @@ setTimeout(() => {
   });
 
   if (addBtn) {
-    addBtn.style.cssText = ctrlStyle + 'background:#059669;color:#fff;border:1px solid #10b981;font-weight:bold;cursor:pointer;margin-right:auto;';
+    addBtn.style.cssText = ctrlStyle + 'background:#059669;color:#fff;border:1px solid #10b981;font-weight:bold;cursor:pointer;';
     toolbar.appendChild(addBtn);
   }
 }, 850);
+
+
+// --- Strict Local-Only Interception in Unified Chat ---
+(function() {
+  const prevRun = window.runTask;
+  window.runTask = async function() {
+    const isLocal = localStorage.getItem('lifeos_privacy_routing') === 'local';
+    if (isLocal) {
+      const inp = document.getElementById('taskInput');
+      const txt = (inp?.value || '').trim();
+      if (!txt) return;
+      const rId = document.getElementById('activeRoleSelector')?.value || '';
+      inp.value = '';
+      if (window.appendRoleMsg) window.appendRoleMsg(rId, 'user', txt);
+      try {
+        const res = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: txt, localOnlyMode: true })
+        });
+        const d = await res.json();
+        const ans = d.result || d.output || d.error || 'אין תשובה מקומית';
+        if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', '🛡️ [Ollama Local]
+' + ans);
+      } catch (e) {
+        if (window.appendRoleMsg) window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message);
+      }
+      return;
+    }
+    if (typeof prevRun === 'function') return prevRun.apply(this, arguments);
+  };
+})();
