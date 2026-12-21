@@ -167,7 +167,7 @@ function isToolEffectivelyDisabled(t) {
   return false;
 }
 function renderProviderRow(t, priIdx, totalLen, allowReorder) {
-  const isCore = t.adapter === 'node-core' || t.id === 'TOOL-10' || (t.name || '').toLowerCase().includes('local node.js');
+  const isCore = t.adapter === 'node-core' || t.id === 'TOOL-10' || (t.name || '').toLowerCase().includes('local node.js') || t.id === 'TOOL-04' || (t.name || '').toLowerCase().includes('ollama');
   const isOff = !isCore && isToolEffectivelyDisabled(t);
   const url = getToolUrl(t);
   const nameHtml = url ? '<a href="' + url + '" target="_blank" style="color:#60a5fa;text-decoration:none;border-bottom:1px dashed #60a5fa;">' + t.name + ' ↗</a>' : t.name;
@@ -181,7 +181,7 @@ function renderProviderRow(t, priIdx, totalLen, allowReorder) {
       ? '<button onclick="moveProvider(' + priIdx + ',\'up\')" ' + (priIdx <= 1 ? 'disabled' : '') + ' title="העלה עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:2px;">⬆️</button>' +
         '<button onclick="moveProvider(' + priIdx + ',\'down\')" ' + (priIdx >= totalLen - 1 ? 'disabled' : '') + ' title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>'
       : '');
-  const idxBadge = isCore ? '📌 #1' : ((canDrag ? '⋮⋮ ' : '') + '#' + (priIdx + 1));
+  const idxBadge = isCore ? ('📌 #' + (priIdx + 1)) : ((canDrag ? '⋮⋮ ' : '') + '#' + (priIdx + 1));
   return '<tr data-pri="' + priIdx + '" ' + dragAttrs + ' style="border-bottom:1px solid #334155;transition:background 0.15s;cursor:' + (canDrag ? 'grab' : 'default') + ';opacity:' + (isOff ? '0.55' : '1') + ';' + (isCore ? 'background:rgba(30,58,138,0.22);' : '') + '">' +
     '<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">' + idxBadge + ' <span style="color:#64748b;font-size:0.75rem;">(' + t.id + ')</span></td>' +
     '<td style="font-weight:bold;">' + nameHtml + '</td>' +
@@ -200,9 +200,11 @@ async function loadProviders() {
   try {
     const raw = await (await fetch('/api/providers')).json();
     const isCoreFn = t => t.adapter === 'node-core' || t.id === 'TOOL-10' || (t.name || '').toLowerCase().includes('local node.js');
+    const isOllamaFn = t => t.id === 'TOOL-04' || (t.name || '').toLowerCase().includes('ollama');
     const coreTool = raw.find(isCoreFn);
-    const others = raw.filter(t => !isCoreFn(t)).sort((a, b) => (isToolEffectivelyDisabled(a) ? 1 : 0) - (isToolEffectivelyDisabled(b) ? 1 : 0) || (a.priority || 99) - (b.priority || 99));
-    const byPriority = coreTool ? [coreTool, ...others] : others;
+    const ollamaTool = raw.find(isOllamaFn);
+    const others = raw.filter(t => !isCoreFn(t) && !isOllamaFn(t)).sort((a, b) => (isToolEffectivelyDisabled(a) ? 1 : 0) - (isToolEffectivelyDisabled(b) ? 1 : 0) || (a.priority || 99) - (b.priority || 99));
+    const byPriority = [coreTool, ollamaTool, ...others].filter(Boolean);
     const priMap = new Map(byPriority.map((item, idx) => [item.id, idx]));
 
     const mode = document.getElementById('provViewMode')?.value || 'group';
@@ -218,7 +220,7 @@ async function loadProviders() {
     });
 
     const tbody = document.getElementById('providersBody');
-    const coreRowHtml = coreTool ? renderProviderRow(coreTool, 0, byPriority.length, false) : '';
+    const coreRowHtml = (coreTool ? renderProviderRow(coreTool, 0, byPriority.length, false) : '') + (ollamaTool ? renderProviderRow(ollamaTool, 1, byPriority.length, false) : '');
 
     if (mode === 'group') {
       const groups = {};
@@ -1307,6 +1309,7 @@ window.saveGtwTool = async () => {
   const body = ep === '/api/key' ? { keyName: k, apiKey, providerName: name, role: 'כלי מערכת', adapter: adp } : { name, role: 'כלי מערכת', adapter: adp || 'web-agent', status: '🟢 מחובר' };
   await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   document.getElementById('globalToolWizard')?.remove();
+  if (k === 'OLLAMA_LOCAL') { fetch('/api/ollama/install', { method: 'POST' }); if (window.notifySystem) window.notifySystem('progress', '🛡️ מתחיל הורדה אוטומטית של המודל הפרטי (gemma2:2b) ברקע...'); }
   if (typeof loadProviders === 'function') { await loadProviders(); if (typeof window.testAllProviders === 'function') window.testAllProviders(); }
 };
 setTimeout(() => { const b = document.querySelector('.moved-add-tool'); if (b) { b.removeAttribute('onclick'); b.onclick = e => { e?.stopPropagation(); e?.preventDefault(); window.openFocusedToolWizard(true, ''); }; } }, 700);
