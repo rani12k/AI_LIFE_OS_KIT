@@ -1053,3 +1053,137 @@ setTimeout(() => {
   bar.insertBefore(wrap, bar.firstChild);
   applyMode(localStorage.getItem('lifeos_view_mode') || 'system');
 }, 300);
+
+
+// --- Unified Role Workspace Module ---
+window.initUnifiedWorkspace = async function() {
+  const mainDiv = document.getElementById('main');
+  const taskInput = document.getElementById('taskInput');
+  const chatThread = document.getElementById('chatThread');
+  if (!mainDiv || !taskInput || !chatThread) return;
+
+  const grid = mainDiv.firstElementChild;
+  if (grid && grid.children.length >= 2) {
+    grid.children[1].style.display = 'none';
+    grid.style.gridTemplateColumns = '1fr';
+  }
+
+  let orgData = { orgs: [], teams: [], roles: [] };
+  try { orgData = await (await fetch('/api/org-structure')).json(); } catch {}
+  window._orgData = orgData;
+
+  window.getRoleChatKey = rId => 'lifeos_role_chat_' + (rId || 'founder');
+
+  window.loadRoleHistory = function(rId) {
+    const roleObj = (window._orgData.roles || []).find(r => r.id === rId);
+    let msgs = [];
+    try { msgs = JSON.parse(localStorage.getItem(window.getRoleChatKey(rId)) || '[]'); } catch {}
+    chatThread.innerHTML = '';
+    if (!msgs.length) {
+      const title = roleObj ? roleObj.roleName : 'מצב מייסד';
+      chatThread.innerHTML = '<div style="color:#94a3b8;text-align:center;margin:auto;padding:20px;"><div style="font-size:1.2rem;font-weight:bold;color:#f8fafc;">היי רני, ' + title + ' מוכן לעבודה</div></div>';
+      return;
+    }
+    msgs.forEach(m => {
+      const u = m.role === 'user';
+      const d = document.createElement('div');
+      d.style.cssText = 'align-self:' + (u ? 'flex-start' : 'flex-end') + ';max-width:85%;padding:10px 14px;border-radius:10px;font-size:0.92rem;white-space:pre-wrap;' + (u ? 'background:#1e3a8a;color:#eff6ff;' : 'background:#1e293b;color:#f8fafc;border:1px solid #334155;');
+      d.textContent = m.text;
+      chatThread.appendChild(d);
+    });
+    chatThread.scrollTop = chatThread.scrollHeight;
+  };
+
+  window.appendRoleMsg = function(rId, role, text) {
+    let msgs = [];
+    try { msgs = JSON.parse(localStorage.getItem(window.getRoleChatKey(rId)) || '[]'); } catch {}
+    msgs.push({ role, text, ts: Date.now() });
+    localStorage.setItem(window.getRoleChatKey(rId), JSON.stringify(msgs.slice(-60)));
+    window.loadRoleHistory(rId);
+  };
+
+  window.clearChat = function() {
+    const rId = document.getElementById('activeRoleSelector')?.value || '';
+    localStorage.removeItem(window.getRoleChatKey(rId));
+    window.loadRoleHistory(rId);
+  };
+
+  const origRun = window.runTask;
+  window.runTask = async function() {
+    const rId = document.getElementById('activeRoleSelector')?.value || '';
+    const txt = (taskInput.value || '').trim();
+    if (!txt) return;
+    if (['role-pm', 'role-arch', 'role-dev', 'role-qa'].includes(rId)) {
+      taskInput.value = '';
+      window.appendRoleMsg(rId, 'user', txt);
+      try {
+        const res = await fetch('/api/dev-task', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: txt, roleId: rId, history: [] })
+        });
+        const d = await res.json();
+        if (!res.ok || !d.success) throw new Error(d.error || 'Error');
+        window.appendRoleMsg(rId, 'assistant', '✅ ' + d.summary);
+      } catch (e) { window.appendRoleMsg(rId, 'assistant', '❌ ' + e.message); }
+      return;
+    }
+    window.appendRoleMsg(rId, 'user', txt);
+    if (typeof origRun === 'function') {
+      await origRun();
+      const last = chatThread.lastElementChild;
+      if (last) {
+        let msgs = JSON.parse(localStorage.getItem(window.getRoleChatKey(rId)) || '[]');
+        if (!msgs.length || msgs[msgs.length - 1].role === 'user') {
+          msgs.push({ role: 'assistant', text: last.textContent, ts: Date.now() });
+          localStorage.setItem(window.getRoleChatKey(rId), JSON.stringify(msgs.slice(-60)));
+        }
+      }
+    }
+  };
+
+  const roleSel = document.getElementById('activeRoleSelector');
+  if (roleSel) {
+    const oldChange = roleSel.onchange;
+    roleSel.onchange = () => {
+      if (typeof oldChange === 'function') oldChange();
+      const rObj = (window._orgData.roles || []).find(r => r.id === roleSel.value);
+      const h3 = mainDiv.querySelector('h3');
+      if (h3) h3.textContent = rObj ? '🎭 ערוץ עבודה: ' + rObj.roleName : '💬 ערוץ עבודה אוניברסלי';
+      window.loadRoleHistory(roleSel.value);
+    };
+    roleSel.onchange();
+  }
+};
+setTimeout(window.initUnifiedWorkspace, 450);
+
+
+// --- Deduplicate Tools & Connection Buttons ---
+setTimeout(() => {
+  const mainDiv = document.getElementById('main');
+  if (!mainDiv) return;
+  const provPanel = document.getElementById('provPanel');
+  const provCard = provPanel ? provPanel.closest('.card') : null;
+  const provHeader = provCard ? provCard.firstElementChild : null;
+
+  // Move "+ חבר כלי חדש (WF)" into the Tools card header and remove bottom duplicate buttons
+  Array.from(mainDiv.querySelectorAll('button')).forEach(btn => {
+    const txt = (btn.textContent || '').trim();
+    if (txt.includes('חבר כלי חדש')) {
+      if (provHeader && !provHeader.querySelector('.moved-add-tool')) {
+        btn.classList.add('moved-add-tool');
+        btn.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:8px;padding:4px 12px;font-size:0.82rem;cursor:pointer;margin-right:8px;width:auto;';
+        provHeader.insertBefore(btn, provHeader.lastElementChild);
+      } else if (!btn.classList.contains('moved-add-tool')) {
+        btn.remove();
+      }
+    } else if (txt.includes('הגדרות חיבור')) {
+      const parentBox = btn.closest('.card') || btn.parentElement;
+      if (parentBox && parentBox !== provCard && parentBox.id !== 'main') {
+        parentBox.style.display = 'none';
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+  });
+}, 500);
