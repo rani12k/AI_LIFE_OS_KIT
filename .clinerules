@@ -9,3 +9,5 @@
    - **DEV (role-dev)**: Allowed to edit code in ENGINE/ strictly for a single approved task at a time.
    - **QA (role-qa)**: Allowed to run syntax checks (node -c) and verification scripts without rewriting features.
 5. **SYNTAX VERIFICATION**: Always run `node -c` on any modified .js file immediately after editing.
+
+6. **UNIFIED NOTIFICATION STANDARD**: For all system status alerts, progress updates, and completion toasts, strictly use `window.notifySystem(stage, message)` (`start` | `progress` | `success` | `error`) anchored at top-left (`top: 18px; left: 20px`). Never create ad-hoc bottom popups.

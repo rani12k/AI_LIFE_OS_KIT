@@ -1359,27 +1359,50 @@ setTimeout(() => {
 }, 800);
 
 
-// --- Floating Toast Notification After Bulk Provider Health Check ---
+
+
+// --- Global System Notification Standard (Top-Left Fixed + 3-Stage Lifecycle) ---
+window.notifySystem = function(stage, msg) {
+  let box = document.getElementById('globalSystemToast');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'globalSystemToast';
+    box.style.cssText = 'position:fixed;top:18px;left:20px;z-index:999999;padding:11px 18px;border-radius:10px;font-weight:bold;font-size:0.9rem;box-shadow:0 8px 24px rgba(0,0,0,0.5);direction:rtl;transition:all 0.25s ease;max-width:360px;';
+    document.body.appendChild(box);
+  }
+  clearTimeout(box._hideTimer);
+  box.style.opacity = '1';
+  const styles = {
+    start: 'background:#1e3a8a;color:#dbeafe;border:1px solid #3b82f6;',
+    progress: 'background:#1e293b;color:#93c5fd;border:1px solid #60a5fa;',
+    success: 'background:#065f46;color:#d1fae5;border:1px solid #10b981;',
+    error: 'background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;'
+  };
+  box.style.cssText = 'position:fixed;top:18px;left:20px;z-index:999999;padding:11px 18px;border-radius:10px;font-weight:bold;font-size:0.9rem;box-shadow:0 8px 24px rgba(0,0,0,0.5);direction:rtl;transition:all 0.25s ease;max-width:360px;' + (styles[stage] || styles.progress);
+  box.textContent = msg;
+  if (stage === 'success' || stage === 'error') {
+    box._hideTimer = setTimeout(() => { box.style.opacity = '0'; setTimeout(() => box.remove(), 300); }, 4500);
+  }
+};
+
 setTimeout(() => {
-  if (typeof window.testAllProviders === 'function' && !window.testAllProviders._wrappedToast) {
+  if (typeof window.testAllProviders === 'function' && !window.testAllProviders._wrappedStd) {
     const origTestAll = window.testAllProviders;
     window.testAllProviders = async function(btn) {
+      const total = document.querySelectorAll('.btn-test-single').length;
+      window.notifySystem('start', '🚀 הבדיקה מתחילה...');
+      setTimeout(() => {
+        if (btn && btn.disabled) window.notifySystem('progress', '⏳ בביצוע: בודק ' + total + ' כלים במקביל...');
+      }, 250);
       await origTestAll(btn);
       const badges = Array.from(document.querySelectorAll('[id^="badge-"]'));
       const failedCount = badges.filter(b => (b.textContent || '').includes('❌')).length;
-      let toast = document.getElementById('healthCheckToast');
-      if (toast) toast.remove();
-      toast = document.createElement('div');
-      toast.id = 'healthCheckToast';
-      const isErr = failedCount > 0;
-      toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99999;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:0.95rem;box-shadow:0 8px 24px rgba(0,0,0,0.45);direction:rtl;transition:opacity 0.4s;' +
-        (isErr ? 'background:#7f1d1d;color:#fecaca;border:2px solid #ef4444;' : 'background:#065f46;color:#d1fae5;border:2px solid #10b981;');
-      toast.textContent = isErr
-        ? ('⚠️ ' + failedCount + ' כלים נכשלו בבדיקת החיבור')
-        : '✅ כל הכלים נבדקו ונמצאו תקינים!';
-      document.body.appendChild(toast);
-      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 4500);
+      if (failedCount > 0) {
+        window.notifySystem('error', '⚠️ הבדיקה הסתיימה: ' + failedCount + ' כלים נכשלו');
+      } else {
+        window.notifySystem('success', '✅ הבדיקה הסתיימה: כל ' + total + ' הכלים תקינים!');
+      }
     };
-    window.testAllProviders._wrappedToast = true;
+    window.testAllProviders._wrappedStd = true;
   }
 }, 900);
