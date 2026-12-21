@@ -2336,9 +2336,7 @@ setTimeout(() => {
       window._mainAttachedFile = null;
       // Clear visual attachment pill & file input
       document.querySelectorAll('input[type="file"]').forEach(f => { try { f.value = ''; } catch {} });
-      document.querySelectorAll('[id*="attach"], [class*="attach"]').forEach(el => {
-        if (el.textContent && el.textContent.includes('.pdf')) el.style.display = 'none';
-      });
+      document.querySelectorAll('button').forEach(b => { if ((b.textContent || '').trim() === '✕' && b.parentElement?.textContent?.includes('📄')) b.click(); });
     }
     if (typeof prevRunTask === 'function') return prevRunTask.apply(this, arguments);
   };

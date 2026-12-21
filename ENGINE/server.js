@@ -65,43 +65,25 @@ http.createServer((req, res) => {
 
   
   if (req.method === 'POST' && cleanUrl === '/api/extract-file') {
-    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+    let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {
-        const zlib = require('zlib');
         const { name, base64 } = JSON.parse(b || '{}');
         const buf = Buffer.from(base64 || '', 'base64');
         let txt = '';
-        if (/\.docx$/i.test(name)) {
+        if (/\.pdf$/i.test(name)) {
+          const pdfParse = require('pdf-parse');
+          const parsed = await pdfParse(buf);
+          txt = parsed.text || '';
+        } else if (/\.docx$/i.test(name)) {
           const matches = buf.toString('utf8').match(/<w:t[^>]*>([^<]+)<\/w:t>/g) || [];
           txt = matches.map(m => m.replace(/<[^>]+>/g, '')).join(' ');
-        } else if (/\.pdf$/i.test(name)) {
-          const raw = buf.toString('latin1');
-          const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
-          let m, chunks = [];
-          while ((m = streamRegex.exec(raw)) !== null) {
-            try {
-              const inf = zlib.inflateSync(Buffer.from(m[1], 'latin1')).toString('utf8');
-              const tj = inf.match(/\(([^()]+)\)\s*Tj|<([0-9A-Fa-f]{4,})>\s*Tj/g) || [];
-              tj.forEach(item => {
-                if (item.startsWith('<')) {
-                  const hex = item.slice(1, item.indexOf('>'));
-                  let u = '';
-                  for (let i = 0; i < hex.length; i += 4) u += String.fromCharCode(parseInt(hex.slice(i, i + 4), 16));
-                  chunks.push(u);
-                } else {
-                  chunks.push(item.slice(1, item.lastIndexOf(')')));
-                }
-              });
-            } catch {}
-          }
-          txt = chunks.join(' ').replace(/\s+/g, ' ');
         } else {
           txt = buf.toString('utf8');
         }
-        txt = (txt || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').trim().slice(0, 12000);
+        txt = (txt || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').trim().slice(0, 14000);
         res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
         res.end(JSON.stringify({ ok: true, text: txt }));
-      } catch { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ ok: false, text: '' })); }
+      } catch (e) { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ ok: false, text: '' })); }
     });
     return;
   }
