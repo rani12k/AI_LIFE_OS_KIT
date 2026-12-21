@@ -97,20 +97,22 @@ let chatHistory = [];
 let devChatAttachments = [];
 window.devChatAttachments = devChatAttachments;
 function handleDevFiles(files) {
-  const p = document.getElementById('devAttachmentsPreview');
+  const p = document.getElementById('devAttachmentsPreview') || document.getElementById('sideAttachmentsPreview');
   if (!p) return;
   p.style.display = 'flex';
   for (const f of files) {
     const reader = new FileReader();
     reader.onload = e => {
-      devChatAttachments.push({ name: f.name, dataUrl: e.target.result, textContent: '' });
+      const attObj = { name: f.name, dataUrl: e.target.result, textContent: '' };
       if (!window.chatAttachments) window.chatAttachments = [];
-      window.chatAttachments.push({ name: f.name, dataUrl: e.target.result, textContent: '' });
+      window.chatAttachments.push(attObj);
+      if (window.devChatAttachments) window.devChatAttachments.push(attObj);
       p.innerHTML += `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:4px 8px;font-size:0.8rem;display:flex;align-items:center;gap:6px;">📎 ${f.name}</div>`;
     };
     reader.readAsDataURL(f);
   }
 }
+function handleSideHiddenFile(files) { handleDevFiles(files); }
 window.handleDevFiles = handleDevFiles;
 function runFollowUpSuggestion(q) {
   const inp = document.getElementById('taskInput');
