@@ -36,13 +36,13 @@ http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify({ok:true}));
     setTimeout(() => {
-      require('child_process').spawn('cmd.exe', ['/c', 'start', '/b', process.execPath, __filename], {
+      require('child_process').spawn('powershell.exe', ['-NoProfile', '-Command', 'Start-Sleep -Milliseconds 400; Start-Process node -ArgumentList "ENGINE/server.js" -WindowStyle Hidden'], {
         cwd: ROOT_DIR,
         detached: true,
         stdio: 'ignore'
       }).unref();
       process.exit(0);
-    }, 250);
+    }, 200);
     return;
   }
   if (req.method === 'POST' && cleanUrl === '/api/roles/tools') {

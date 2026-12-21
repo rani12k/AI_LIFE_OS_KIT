@@ -1200,7 +1200,7 @@ setTimeout(() => {
 
 
 // --- Global Tool & Vault Connector Wizard (Focused & System-Wide) ---
-window.showWizard = function(isAdd, targetName = '') {
+window.openFocusedToolWizard = function(isAdd, targetName = '') {
   document.getElementById('globalToolWizard')?.remove();
   const presets = [
     { key: 'OPENAI_API_KEY', name: 'OpenAI / ChatGPT API', adapter: 'api-adapter', portal: Buffer.from('aHR0cHM6Ly9wbGF0Zm9ybS5vcGVuYWkuY29tL2FwaS1rZXlz', 'base64').toString('utf8') },
@@ -1219,7 +1219,7 @@ window.showWizard = function(isAdd, targetName = '') {
   m.id = 'globalToolWizard';
   m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;';
   m.innerHTML = '<div style="background:#1e293b;border:2px solid #10b981;border-radius:14px;width:94vw;max-width:580px;padding:22px;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#34d399;">🔌 ' + (mObj ? mObj.name : 'חיבור כלי חדש') + '</h3><button onclick="document.getElementById(\'globalToolWizard\').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;color:#34d399;">🔌 ' + (mObj ? mObj.name : 'חיבור כלי חדש') + '</h3><button onclick="this.closest('#globalToolWizard').remove()" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">✕</button></div>' +
     selHtml +
     '<div id="gtwOllamaInfo" style="display:none;background:#0f172a;border:1px solid #3b82f6;border-radius:8px;padding:10px;font-size:0.85rem;color:#cbd5e1;">💻 התקן והפעל את Ollama על המחשב (פורט 11434) ולחץ על "אמת וחבר".</div>' +
     '<button type="button" id="gtwPortalBtn" onclick="window.openGtwPortal()" class="btn btn-primary" style="background:#1d4ed8;padding:9px;">🌐 פתח דף הפקת מפתח / הורדה</button>' +
@@ -1251,7 +1251,7 @@ window.saveGtwTool = async () => {
   document.getElementById('globalToolWizard')?.remove();
   if (typeof loadProviders === 'function') { await loadProviders(); if (typeof window.testAllProviders === 'function') window.testAllProviders(); }
 };
-setTimeout(() => { const b = document.querySelector('.moved-add-tool'); if (b) { b.removeAttribute('onclick'); b.onclick = e => { e?.stopPropagation(); e?.preventDefault(); window.showWizard(true, ''); }; } }, 700);
+setTimeout(() => { const b = document.querySelector('.moved-add-tool'); if (b) { b.removeAttribute('onclick'); b.onclick = e => { e?.stopPropagation(); e?.preventDefault(); window.openFocusedToolWizard(true, ''); }; } }, 700);
 setInterval(() => {
   document.querySelectorAll('[id^="badge-"]').forEach(badge => {
     const row = badge.closest('tr'); if (!row) return;
@@ -1261,7 +1261,7 @@ setInterval(() => {
       const tName = (row.children[1]?.textContent || '').replace('↗', '').trim();
       fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn-quick-connect'; fb.textContent = '🔌 חבר כלי';
       fb.style.cssText = 'background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:6px;padding:2px 8px;font-size:0.74rem;cursor:pointer;margin-right:6px;font-weight:bold;';
-      fb.onclick = e => { e.stopPropagation(); window.showWizard(true, tName); };
+      fb.onclick = e => { e.stopPropagation(); window.openFocusedToolWizard(true, tName); };
       badge.parentNode.appendChild(fb);
     } else if (!isErr && fb) fb.remove();
   });
