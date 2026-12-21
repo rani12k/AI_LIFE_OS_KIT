@@ -10,7 +10,7 @@ const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json'
 const ROOT_DIR = path.resolve(__dirname, '..');
 function getSysCtx(task = '') {
     if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
-      return "ענה בעברית טבעית, קצרה, מדויקת וישירה (השתמש בספרות רגילות לתאריכים ומספרים). אל תכתוב הקדמות, אל תאריך שלא לצורך, ואל תוסיף רשימות של הצעות המשך.";
+      return "ענה בעברית טבעית, ברורה, מובנית ומדויקת עם כותרות (###) ונקודות תבליט (*) מסודרות (השתמש בספרות רגילות). בסיום התשובה בלבד, הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות הרלוונטיות ישירות לנושא.";
     }
   return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md') + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>";
 }
