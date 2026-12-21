@@ -1950,3 +1950,94 @@ setTimeout(() => {
   }
   window.rebuildActionCenterUI();
 }, 1800);
+
+
+// --- Global & Targeted Drag-and-Drop File Support (Main Chat + Side Utility Drawer) ---
+(function() {
+  if (window._dragDropFilesInstalled) return;
+  window._dragDropFilesInstalled = true;
+
+  // Prevent browser default behavior (opening/blocking file) across the entire window
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evtName => {
+    window.addEventListener(evtName, e => {
+      e.preventDefault();
+      e.stopPropagation();
+    }, false);
+  });
+
+  function highlightZone(el, active) {
+    if (!el) return;
+    if (active) {
+      if (!el.dataset.origOutline) el.dataset.origOutline = el.style.outline || '';
+      el.style.outline = '2px dashed #38bdf8';
+      el.style.outlineOffset = '-4px';
+    } else {
+      el.style.outline = el.dataset.origOutline || '';
+      delete el.dataset.origOutline;
+    }
+  }
+
+  async function handleDroppedFiles(files, targetType) {
+    if (!files || !files.length) return;
+    const file = files[0];
+    const isTextLike = /.(txt|md|json|csv|js|ts|jsx|tsx|html|css|py|xml|yaml|yml|log|ini|env|sql|sh|ps1)$/i.test(file.name) || (file.type && file.type.startsWith('text/'));
+
+    if (isTextLike) {
+      const text = await file.text();
+      if (targetType === 'side') {
+        const sideArea = document.getElementById('sideDocInput');
+        if (sideArea) {
+          sideArea.value = '[קובץ: ' + file.name + ']\n' + text;
+          sideArea.focus();
+        }
+      } else {
+        const chatInp = document.getElementById('taskInput');
+        if (chatInp) {
+          const prefix = chatInp.value.trim() ? (chatInp.value.trim() + '\n\n') : '';
+          chatInp.value = prefix + '[קובץ מצורף: ' + file.name + ']\n' + text;
+          chatInp.focus();
+        }
+      }
+      if (window.notifySystem) window.notifySystem('success', '📄 הקובץ נטען בהצלחה: ' + file.name);
+      return;
+    }
+
+    // For images / binary files: forward to existing file input if available, or attach metadata
+    const fileInp = document.querySelector('input[type="file"]');
+    if (fileInp) {
+      try {
+        const dt = new DataTransfer();
+        Array.from(files).forEach(f => dt.items.add(f));
+        fileInp.files = dt.files;
+        fileInp.dispatchEvent(new Event('change', { bubbles: true }));
+        if (window.notifySystem) window.notifySystem('success', '📎 צורף קובץ: ' + file.name);
+        return;
+      } catch {}
+    }
+
+    const targetInp = targetType === 'side' ? document.getElementById('sideDocInput') : document.getElementById('taskInput');
+    if (targetInp) {
+      targetInp.value += (targetInp.value ? '\n' : '') + '[קובץ: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB)]';
+      targetInp.focus();
+      if (window.notifySystem) window.notifySystem('success', '📎 הקובץ זוהה: ' + file.name);
+    }
+  }
+
+  function bindDropZone(el, targetType) {
+    if (!el || el.dataset.dropBound) return;
+    el.dataset.dropBound = '1';
+    el.addEventListener('dragover', () => highlightZone(el, true));
+    el.addEventListener('dragleave', () => highlightZone(el, false));
+    el.addEventListener('drop', e => {
+      highlightZone(el, false);
+      handleDroppedFiles(e.dataTransfer?.files, targetType);
+    });
+  }
+
+  setInterval(() => {
+    const chatCard = document.getElementById('chatThread')?.closest('.card');
+    const sidePanel = document.getElementById('dockedActionRunner');
+    bindDropZone(chatCard, 'chat');
+    bindDropZone(sidePanel, 'side');
+  }, 1000);
+})();
