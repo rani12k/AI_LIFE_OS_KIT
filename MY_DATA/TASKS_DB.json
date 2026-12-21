@@ -1815,5 +1815,17 @@
     "completedAt": "2026-12-21",
     "status": "הושלם",
     "tool": "Dev Agent"
+  },
+  {
+    "id": "SYS-173",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "הוספת תמיכה בצירוף קבצים בערוץ העזר המקביל (sideChatAttachments) כך שיעביר את ה-dataUrl הבינארי במערך attachme",
+    "priority": "גבוהה",
+    "date": "2026-12-21",
+    "createdAt": "2026-12-21",
+    "completedAt": "2026-12-21",
+    "status": "הושלם",
+    "tool": "Dev Agent"
   }
 ]

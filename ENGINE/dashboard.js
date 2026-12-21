@@ -109,6 +109,7 @@ function handleSideFiles(files) {
     reader.readAsDataURL(f);
   }
 }
+window.handleSideFiles = handleSideFiles;
 function runFollowUpSuggestion(q) {
   const inp = document.getElementById('taskInput');
   if (inp) {
