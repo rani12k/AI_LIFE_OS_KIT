@@ -1664,6 +1664,8 @@ setTimeout(() => {
 }, 1700);
 
 
+
+
 // --- Clean Airy Chat Bubbles & Top-Left Subtle Metadata ---
 window.loadRoleHistory = function(rId) {
   const chatThread = document.getElementById('chatThread');
@@ -1686,30 +1688,20 @@ window.loadRoleHistory = function(rId) {
     if (isUser) {
       d.textContent = m.text;
     } else {
-      // Separate top-left subtle metadata from clean response body
       let metaStr = m.meta || '';
-      let bodyText = m.text || '';
-      const metaMatch = bodyText.match(/^([^
-]*?(?:gemini|groq|ollama|gpt|claude|d+.d+s)[^
-]*)
-([sS]*)$/i);
-      if (metaMatch && !metaStr) {
-        metaStr = metaMatch[1].replace(/הסתר הצעת המשך|כלול הצעת המשך/g, '').trim();
-        bodyText = metaMatch[2].trim();
+      let bodyText = String(m.text || '');
+      const lines = bodyText.split(/\r?\n/);
+      if (!metaStr && lines.length > 1 && /(gemini|groq|ollama|gpt|claude|\d+\.\d+s)/i.test(lines[0])) {
+        metaStr = lines[0].replace(/\u05D4\u05E1\u05EA\u05E8.*|\u05DB\u05DC\u05D5\u05DC.*/g, '').trim();
+        bodyText = lines.slice(1).join('\n').trim();
       }
-      // Ensure clear spacing before numbered items (1. 2. 3.)
-      bodyText = bodyText.replace(/([^
-])s+(d+.s)/g, '$1
-
-$2');
-
+      bodyText = bodyText.replace(/([^\n])\s+(\d+\.\s)/g, '$1\n\n$2');
       const metaHtml = metaStr
         ? '<div style="text-align:left;direction:ltr;font-size:0.73rem;color:#64748b;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid rgba(148,163,184,0.15);">' + metaStr + '</div>'
         : '';
       const renderedBody = (typeof window.renderRichMarkdown === 'function')
         ? window.renderRichMarkdown(bodyText, 'hide')
-        : bodyText.replace(/
-/g, '<br>');
+        : bodyText.replace(/\n/g, '<br>');
       d.innerHTML = metaHtml + '<div style="direction:rtl;text-align:right;">' + renderedBody + '</div>';
     }
     chatThread.appendChild(d);
