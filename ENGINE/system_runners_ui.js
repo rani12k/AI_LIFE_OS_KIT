@@ -24,7 +24,7 @@ window.openSystemRunners = function() {
         '<h4 style="margin:0;color:#c4b5fd;font-size:0.98rem;">📓 NotebookLM Context Bridge Runner (העברת קונטקסט חי)</h4>' +
         '<button type="button" id="btnRunNotebookLm" class="g-btn" style="background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:bold;">⚡ הפעל ראנר והעבר ל-NotebookLM</button>' +
       '</div>' +
-      '<p style="margin:0;font-size:0.82rem;color:#cbd5e1;">מושך בזמן אמת את כל הקונטקסט המעודכן מהשרת (ללא סודות), מעתיק ��לוח ופותח את NotebookLM להדבקה תחת <b>+ הוספת מקורות ← טקסט שהועתק</b>.</p>' +
+      '<p style="margin:0;font-size:0.82rem;color:#cbd5e1;">מושך בזמן אמת את כל הקונטקסט המעודכן מהשרת (ללא סודות), מעתיק ללוח ופותח את NotebookLM להדבקה תחת <b>+ הוספת מקורות ← טקסט שהועתק</b>.</p>' +
     '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">' +
       '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
@@ -35,8 +35,7 @@ window.openSystemRunners = function() {
       '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
         '<h4 style="margin:0;color:#fbbf24;font-size:0.95rem;">🔑 Google Cloud Key & Doc Runner</h4>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-          '<button type="button" id="btnCopyGcloud" class="g-btn" style="font-size:0.8rem;background:#334155;border-color:#475569;color:#fff;">📋 פקודת Cloud Shell</button>' +
-          '<a href="https://shell.cloud.google.com/?show=terminal" target="_blank" rel="noopener" class="g-btn" style="font-size:0.8rem;background:#334155;border-color:#475569;color:#38bdf8;text-decoration:none;">↗ פתח מסוף</a>' +
+          '<a id="btnCopyGcloud" href="https://shell.cloud.google.com/?show=terminal" target="_blank" rel="noopener" class="g-btn" style="font-size:0.8rem;background:#334155;border-color:#475569;color:#38bdf8;text-decoration:none;font-weight:bold;">⚡ העתק פקודה ופתח Cloud Shell</a>' +
           '<label class="g-btn" style="font-size:0.8rem;background:#2563eb;border-color:#2563eb;color:#fff;cursor:pointer;">📁 טען JSON<input id="runJsonInp" type="file" accept=".json" style="display:none;"></label>' +
         '</div>' +
       '</div>' +
