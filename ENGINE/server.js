@@ -1,8 +1,3 @@
-, () => {});
-}
-, () => {});
-  }, 30000);
-}
 /* FULL_CROSS_PLATFORM_SHIM */
 const _cp = require('child_process');
 const _fs = require('fs');
