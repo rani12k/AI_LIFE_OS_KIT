@@ -88,4 +88,4 @@ setInterval(() => {
     b.onclick = window.openKeyVaultModal;
     s.insertBefore(b, s.lastElementChild);
   }
-}, 600);
+}, 500);
