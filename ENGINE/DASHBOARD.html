@@ -1752,3 +1752,26 @@ setInterval(() => {
   setInterval(renderWsBadge, 800);
 })();
 </script>
+
+<script id="ws-fetch-interceptor">
+(function() {
+  const origFetch = window.fetch;
+  window.fetch = function(input, init = {}) {
+    const mode = (window.getActiveWorkspace && window.getActiveWorkspace()) || 'personal';
+    const headers = new Headers(init.headers || {});
+    headers.set('X-Workspace-Mode', mode);
+    return origFetch.call(this, input, { ...init, headers });
+  };
+  const origSet = window.setActiveWorkspace;
+  if (origSet) {
+    window.setActiveWorkspace = function(mode) {
+      origSet(mode);
+      if (document.getElementById('gMod')?.classList.contains('open')) {
+        const tit = document.getElementById('gMTit')?.textContent || '';
+        if (tit.includes('כספת') && window.openKeyVaultModal) window.openKeyVaultModal();
+      }
+      if (typeof window.loadTasks === 'function') window.loadTasks();
+    };
+  }
+})();
+</script>
