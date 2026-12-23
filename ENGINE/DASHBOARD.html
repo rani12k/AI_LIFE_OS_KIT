@@ -1512,31 +1512,7 @@ setInterval(() => {
   });
 }, 900);
 </script>
-<script>
-window.openKeyVaultModal = async function() {
-  document.getElementById("gSide")?.classList.remove("open");
-  if (window.closeGModal) window.closeGModal();
-  document.getElementById("gMTit").textContent = "🔐 כספת וניהול מפתחות (Key Vault)";
-  const b = document.getElementById("gMBody"); b.innerHTML = "<div style=\"padding:16px;color:#94a3b8;\">טוען כספת...</div>";
-  document.getElementById("gMod")?.classList.add("open");
-  const d = await (await fetch("/api/vault/ledger")).json();
-  const draw = (items) => {
-    b.innerHTML = `<div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px;">
-      <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="font-size:0.86rem;color:#cbd5e1;">מעקב תאריכי הפקה, ייעוד ומיקום הטמעה</span>
-        <a href="https://google.com" target="_blank" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;">🔑 הפק מפתח Gemini חדש</a>
-      </div>` + items.map(it => `
-      <div style="background:#1e293b;border:1px solid ${it.needsRotation?"#ef4444":"#334155"};border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-        <div><strong style="color:#f8fafc;">${it.keyName}</strong> <code style="background:#0f172a;padding:2px 8px;border-radius:6px;color:#38bdf8;">${it.fingerprint}</code> <span style="font-size:0.75rem;color:${it.needsRotation?"#fca5a5":"#6ee7b7"};">${it.needsRotation?"⚠️ דורש רענון":"✅ תקין ("+it.daysOld+" ימים)"}</span>
-        <div style="font-size:0.8rem;color:#cbd5e1;margin-top:4px;"><b>ייעוד:</b> ${it.purpose} | <b>מיקום:</b> ${it.whereUsed} | <b>תאריך:</b> ${it.rotatedAt}</div></div>
-        <button type="button" class="g-btn" style="background:#0f766e;border-color:#0f766e;color:#fff;" onclick="window.rotKv(\x27${it.keyName}\x27,\x27${it.purpose}\x27,\x27${it.whereUsed}\x27)">🔄 עדכן מפתח</button>
-      </div>`).join("") + `<div id="kvBox" style="display:none;background:#0b1120;border:1px solid #3b82f6;border-radius:12px;padding:12px;flex-direction:column;gap:8px;"><strong id="kvT" style="color:#60a5fa;"></strong><input id="kvV" type="password" placeholder="הדבק מפתח חדש..." style="padding:8px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;"><input id="kvW" style="padding:8px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;"><div style="display:flex;gap:8px;"><button type="button" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;" id="kvS">💾 שמור</button><button type="button" class="g-btn" onclick="document.getElementById(\x27kvBox\x27).style.display=\x27none\x27">ביטול</button></div></div></div>`;
-  };
-  window.rotKv = (k, p, w) => { document.getElementById("kvBox").style.display="flex"; document.getElementById("kvT").textContent="עדכון: "+k; document.getElementById("kvW").value=w; document.getElementById("kvS").onclick = async () => { const r = await (await fetch("/api/vault/rotate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({keyName:k,newValue:document.getElementById("kvV").value,purpose:p,whereUsed:document.getElementById("kvW").value})})).json(); if(r.ok){if(window.gToast)window.gToast("✅ נשמר בכספת!");draw(r.items);} }; };
-  if (d.ok) draw(d.items);
-};
-setInterval(() => { const s = document.getElementById("gSide"); if (s && !document.getElementById("gVaultBtn")) { const b = document.createElement("button"); b.id="gVaultBtn"; b.type="button"; b.className="g-nav"; b.textContent="🔐 כספת וניהול מפתחות"; b.onclick=window.openKeyVaultModal; s.insertBefore(b, s.lastElementChild); } }, 800);
-</script>
+
 <script id="fixClipboardFallback">
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest("button");
