@@ -11,7 +11,6 @@ window.openKeyVaultModal = async function() {
     if (/GITHUB/i.test(k)) return "https://github.com";
     if (/OPENAI/i.test(k)) return "https://openai.com";
     if (/GROQ/i.test(k)) return "https://groq.com";
-    if (/ANTHROPIC|CLAUDE/i.test(k)) return "https://anthropic.com";
     return "https://google.com";
   };
 
@@ -34,7 +33,7 @@ window.openKeyVaultModal = async function() {
               '<code style="background:#0f172a;padding:2px 8px;border-radius:6px;color:#38bdf8;font-size:0.82rem;direction:ltr;">' + it.fingerprint + '</code>' +
               badge +
             '</div>' +
-            '<div style="font-size:0.82rem;color:#cbd5e1;margin-top:6px;line-height:1.5;"><b>ייעוד:</b> ' + it.purpose + ' &nbsp;|&nbsp; <b>מיקום:</b> ' + it.whereUsed + ' &nbsp;|&nbsp; <b>תאריך הפקה:</b> ' + it.rotatedAt + '</div>' +
+            '<div style="font-size:0.82rem;color:#cbd5e1;margin-top:6px;"><b>ייעוד:</b> ' + it.purpose + ' | <b>מיקום:</b> ' + it.whereUsed + ' | <b>תאריך:</b> ' + it.rotatedAt + '</div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
             '<a href="' + getIssuerUrl(it.keyName) + '" target="_blank" rel="noopener" class="g-btn" style="background:#1d4ed8;border-color:#1d4ed8;color:#fff;">🔗 הפק אצל הספק</a>' +
@@ -45,9 +44,9 @@ window.openKeyVaultModal = async function() {
       '<div id="kvBox" style="display:none;background:#0b1120;border:1px solid #3b82f6;border-radius:12px;padding:14px;flex-direction:column;gap:8px;">' +
         '<strong id="kvT" style="color:#60a5fa;"></strong>' +
         '<input id="kvN" placeholder="שם משתנה (למשל: OPENAI_API_KEY)" style="padding:8px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;">' +
-        '<input id="kvV" type="password" placeholder="הדבק מפתח חדש (יישמר ממוסך)..." style="padding:8px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;">' +
+        '<input id="kvV" type="password" placeholder="הדבק מפתח חדש..." style="padding:8px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;">' +
         '<input id="kvP" placeholder="ייעוד המפתח" style="padding:8px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;">' +
-        '<input id="kvW" placeholder="מיקום הטמעה (למשל: מחשב מקומי + Render)" style="padding:8px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;">' +
+        '<input id="kvW" placeholder="מיקום הטמעה" style="padding:8px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;">' +
         '<div style="display:flex;gap:8px;">' +
           '<button type="button" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;" id="kvS">💾 שמור בכספת</button>' +
           '<button type="button" class="g-btn" onclick="document.getElementById(\'kvBox\').style.display=\'none\'">ביטול</button>' +
@@ -67,30 +66,17 @@ window.openKeyVaultModal = async function() {
     document.getElementById("kvW").value = w;
     document.getElementById("kvS").onclick = async () => {
       const res = await fetch("/api/vault/rotate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          keyName: inpN.value.trim(),
-          newValue: document.getElementById("kvV").value,
-          purpose: document.getElementById("kvP").value,
-          whereUsed: document.getElementById("kvW").value
-        })
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keyName: inpN.value.trim(), newValue: document.getElementById("kvV").value, purpose: document.getElementById("kvP").value, whereUsed: document.getElementById("kvW").value })
       });
       const r = await res.json();
-      if (r.ok) {
-        if (window.gToast) window.gToast("✅ המפתח נשמר ותועד בכספת!");
-        draw(r.items);
-      }
+      if (r.ok) { if (window.gToast) window.gToast("✅ נשמר בכספת!"); draw(r.items); }
     };
   };
 
-  try {
-    const r = await fetch("/api/vault/ledger");
-    const d = await r.json();
-    if (d.ok) draw(d.items);
-  } catch (e) {
-    b.innerHTML = '<div style="padding:16px;color:#fca5a5;">שגיאה בטעינת הכספת: ' + e.message + '</div>';
-  }
+  const r = await fetch("/api/vault/ledger");
+  const d = await r.json();
+  if (d.ok) draw(d.items);
 };
 
 setInterval(() => {
@@ -102,4 +88,4 @@ setInterval(() => {
     b.onclick = window.openKeyVaultModal;
     s.insertBefore(b, s.lastElementChild);
   }
-}, 800);
+}, 600);
