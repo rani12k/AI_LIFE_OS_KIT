@@ -1,3 +1,27 @@
+/* NBLM_DIRECT_SHIM */
+const _httpNb = require('http'), _origCsNb = _httpNb.createServer;
+_httpNb.createServer = function(o, c) {
+  const h = typeof o === 'function' ? o : c;
+  const w = (req, res) => {
+    const parsed = new URL(req.url || '/', 'http://localhost');
+    if (req.method === 'GET' && parsed.pathname === '/api/notebooklm/bundle.txt') {
+      const expected = process.env.KNOWLEDGE_READ_TOKEN || 'nblm_addc3e61010d94815e8f64440df9360b';
+      if (parsed.searchParams.get('key') !== expected) {
+        res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+        return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+      }
+      const { buildNotebookLmBundle } = require('./adapters/notebooklm_bridge');
+      const info = buildNotebookLmBundle(require('path').resolve(__dirname, '..'));
+      let txt = require('fs').readFileSync(require('path').join(require('path').resolve(__dirname, '..'), info.outPath), 'utf8');
+      txt = txt.replace(/(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/g, '[REDACTED]');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end('<!doctype html><html><head><meta charset="utf-8"><title>AI Life OS Knowledge</title></head><body><pre>' + txt.replace(/</g,'&lt;') + '</pre></body></html>');
+    }
+    return h(req, res);
+  };
+  return typeof o === 'function' ? _origCsNb.call(this, w) : _origCsNb.call(this, o, w);
+};
+
 /* FULL_CROSS_PLATFORM_SHIM */
 const _cp = require('child_process');
 const _fs = require('fs');
