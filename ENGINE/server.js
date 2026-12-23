@@ -1,3 +1,9 @@
+/* LOCAL_AUTO_PULL_SYNC */
+if (!process.env.RENDER && process.platform === 'win32') {
+  setInterval(() => {
+    require('child_process').exec('git pull --rebase origin stable-v2-org', { cwd: require('path').resolve(__dirname, '..') }, () => {});
+  }, 30000);
+}
 /* FULL_CROSS_PLATFORM_SHIM */
 const _cp = require('child_process');
 const _fs = require('fs');
