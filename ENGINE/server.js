@@ -1,7 +1,8 @@
 /* LOCAL_AUTO_PULL_SYNC */
 if (!process.env.RENDER && process.platform === 'win32') {
-  setInterval(() => {
-    require('child_process').exec('git pull --rebase origin stable-v2-org', { cwd: require('path').resolve(__dirname, '..') }, () => {});
+  require('child_process').exec('git pull --rebase origin stable-v2-org', { cwd: require('path').resolve(__dirname, '..'), windowsHide: true }, () => {});
+}
+, () => {});
   }, 30000);
 }
 /* FULL_CROSS_PLATFORM_SHIM */
@@ -33,7 +34,7 @@ const _origExec = _cp.exec;
 const _origExecFile = _cp.execFile;
 
 _cp.spawn = function(cmd, args, opts) {
-  if (process.platform !== 'win32' && /powershell/i.test(String(cmd))) {
+  if (/powershell/i.test(String(cmd))) {
     const raw = Array.isArray(args) ? args.join(' ') : String(args || '');
     const m = raw.match(/([^\s"']+\.ps1)/i);
     const tmpJs = _convertPsToNodeFile(m ? m[1] : '');
@@ -45,7 +46,7 @@ _cp.spawn = function(cmd, args, opts) {
 };
 
 _cp.execFile = function(file, args, opts, cb) {
-  if (process.platform !== 'win32' && /powershell/i.test(String(file))) {
+  if (/powershell/i.test(String(file))) {
     const raw = Array.isArray(args) ? args.join(' ') : String(args || '');
     const m = raw.match(/([^\s"']+\.ps1)/i);
     const tmpJs = _convertPsToNodeFile(m ? m[1] : '');
@@ -61,7 +62,7 @@ _cp.execFile = function(file, args, opts, cb) {
 };
 
 _cp.exec = function(cmd, opts, cb) {
-  if (process.platform !== 'win32' && /powershell/i.test(String(cmd))) {
+  if (/powershell/i.test(String(cmd))) {
     const m = String(cmd).match(/([^\s"']+\.ps1)/i);
     const tmpJs = _convertPsToNodeFile(m ? m[1] : '');
     const realCb = typeof opts === 'function' ? opts : cb;
