@@ -1,3 +1,5 @@
+const _hG = require('http'), _oG = _hG.createServer;
+_hG.createServer = function(o, c) { const h = typeof o === 'function' ? o : c; const w = (req, res) => (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/wizard/connect-gdoc') ? require('./gdoc_wizard_api')(req, res) : h(req, res); return typeof o === 'function' ? _oG.call(this, w) : _oG.call(this, o, w); };
 /* WIZ_KNOWLEDGE_SHIM */
 const _httpK = require('http'), _origCsK = _httpK.createServer;
 _httpK.createServer = function(o, c) {
