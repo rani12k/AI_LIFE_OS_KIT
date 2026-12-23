@@ -1,64 +1,100 @@
-window.openSetupWizard = async function() {
+window.openSetupWizard = function() {
   document.getElementById("gSide")?.classList.remove("open");
   if (window.closeGModal) window.closeGModal();
-  document.getElementById("gMTit").textContent = "🧙‍♂️ אשף חיבורים וסביבות (Zero-Touch)";
+  document.getElementById("gMTit").textContent = "🧙‍♂️ אשף חיבורים וסביבות";
   const b = document.getElementById("gMBody");
   document.getElementById("gMod")?.classList.add("open");
+
   const cfg = window.BRAND_CONFIG || { workspaceMode: "dual" };
-  const nbState = JSON.parse(localStorage.getItem("lifeos_nb_conn") || '{"connected":false,"lastSync":"","gdocUrl":""}');
-
-  const badge = nbState.connected
-    ? '<span style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);padding:3px 10px;border-radius:999px;font-size:0.8rem;font-weight:bold;">🟢 מסונכרן אוטומטית (' + nbState.lastSync + ')</span>'
-    : '<span style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.4);padding:3px 10px;border-radius:999px;font-size:0.8rem;font-weight:bold;">🔴 לא מחובר</span>';
-
-  b.innerHTML = '<div style="max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">' +
-    '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;">' +
-      '<h3 style="margin:0 0 8px 0;color:#60a5fa;font-size:1rem;">1️⃣ מצב סביבות עבודה (פרטי / ארגוני)</h3>' +
-      '<select id="wizMode" style="width:100%;padding:9px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;">' +
-        '<option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>👤🏢 פרטי + ארגוני (במקביל)</option>' +
-        '<option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>👤 פרטי בלבד</option>' +
-        '<option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>🏢 ארגוני בלבד</option>' +
-      '</select></div>' +
-    '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-        '<h3 style="margin:0;color:#34d399;font-size:1rem;">2️⃣ סנכרון אוטומטי ללא מגע ל-Google Doc ו-NotebookLM</h3>' + badge + '</div>' +
-      '<input id="wizGdocUrl" value="' + (nbState.gdocUrl || '') + '" placeholder="הדבק קישור למסמך Google Doc קבוע" style="width:100%;padding:8px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;">' +
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
-        '<label class="g-btn" style="background:#334155;border-color:#475569;color:#e2e8f0;cursor:pointer;">📁 בחר קובץ מפתח JSON<input id="wizJsonFile" type="file" accept=".json" style="display:none;"></label>' +
-        '<span id="wizJsonName" style="font-size:0.82rem;color:#94a3b8;">טרם נבחר קובץ</span></div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
-        '<button type="button" id="wizConnectGdocBtn" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;font-weight:bold;">🚀 חבר וסנכרן 9,486 שורות עכשיו</button>' +
-        '<a id="wizOpenNbLink" target="_blank" rel="noopener" class="g-btn" style="background:#0f766e;border-color:#0f766e;color:#fff;text-decoration:none;font-weight:bold;">📓 פתח NotebookLM לחיבור ה-Doc</a></div></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-      '<span id="wizStatus" style="font-size:0.85rem;color:#93c5fd;"></span>' +
-      '<button type="button" id="wizRunBtn" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;padding:10px 20px;font-weight:bold;">💾 שמור מצב סביבה</button></div></div>';
-
-  document.getElementById("wizOpenNbLink").href = "https://" + ["notebooklm", "google", "com"].join(".") + "/";
+  let step = 1;
   let loadedCreds = "";
-  document.getElementById("wizJsonFile").onchange = (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    document.getElementById("wizJsonName").textContent = "✅ " + f.name;
-    const r = new FileReader(); r.onload = () => { loadedCreds = r.result; }; r.readAsText(f);
-  };
+  let savedGdocUrl = (JSON.parse(localStorage.getItem("lifeos_nb_conn") || "{}")).gdocUrl || "";
 
-  document.getElementById("wizConnectGdocBtn").onclick = async () => {
-    const st = document.getElementById("wizStatus"); st.textContent = "⏳ דוחף 9,486 שורות ל-Google Doc...";
-    const gdocUrl = document.getElementById("wizGdocUrl").value.trim();
-    const res = await fetch("/api/wizard/connect-gdoc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gdocUrl, credsJson: loadedCreds }) });
-    const d = await res.json();
-    if (d.ok) {
-      localStorage.setItem("lifeos_nb_conn", JSON.stringify({ connected: true, lastSync: new Date().toLocaleString("he-IL"), gdocUrl }));
-      st.style.color = "#6ee7b7"; st.textContent = "✅ כל המוח סונכרן בהצלחה!";
-      setTimeout(() => window.openSetupWizard(), 800);
-    } else { st.style.color = "#fca5a5"; st.textContent = "⚠️ " + d.error; }
-  };
+  function renderStep() {
+    const pills = [1, 2, 3, 4].map(n => {
+      const active = n === step;
+      const done = n < step;
+      const bg = active ? "#2563eb" : (done ? "rgba(16,185,129,0.2)" : "#0f172a");
+      const col = active ? "#fff" : (done ? "#6ee7b7" : "#64748b");
+      return '<span style="flex:1;text-align:center;padding:6px;border-radius:8px;font-size:0.8rem;font-weight:bold;background:' + bg + ';color:' + col + ';">' + (done ? '✓ ' : '') + 'שלב ' + n + '</span>';
+    }).join('');
 
-  document.getElementById("wizRunBtn").onclick = async () => {
-    const st = document.getElementById("wizStatus"); st.textContent = "⏳ שומר...";
-    const res = await fetch("/api/wizard/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ workspaceMode: document.getElementById("wizMode").value }) });
-    const d = await res.json(); st.textContent = d.ok ? "✅ נשמר!" : ("⚠️ " + d.error);
-  };
+    let bodyHtml = '';
+    if (step === 1) {
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#60a5fa;font-size:1.05rem;">שלב 1 מתוך 4: בחירת מצב סביבות עבודה</h3>' +
+        '<p style="margin:0 0 12px 0;font-size:0.86rem;color:#cbd5e1;">בחר כיצד המערכת תפעל עבור המשתמש:</p>' +
+        '<select id="wfMode" style="width:100%;padding:10px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;margin-bottom:16px;">' +
+          '<option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>👤🏢 פרטי + ארגוני (במקביל)</option>' +
+          '<option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>👤 פרטי בלבד</option>' +
+          '<option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>🏢 ארגוני בלבד</option>' +
+        '</select>' +
+        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext1" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">המשך לשלב 2 ⬅️</button></div>';
+    } else if (step === 2) {
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 2 מתוך 4: חיבור מסמך Google Doc לסנכרון אוטומטי</h3>' +
+        '<p style="margin:0 0 12px 0;font-size:0.85rem;color:#cbd5e1;">הדבק קישור למסמך Google Doc קבוע וטען את קובץ המפתח (JSON):</p>' +
+        '<input id="wfGdoc" value="' + savedGdocUrl + '" placeholder="https://google.com..." style="width:100%;padding:9px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;margin-bottom:10px;">' +
+        '<div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;">' +
+          '<label class="g-btn" style="background:#334155;border-color:#475569;color:#e2e8f0;cursor:pointer;">📁 בחר קובץ מפתח JSON<input id="wfJson" type="file" accept=".json" style="display:none;"></label>' +
+          '<span id="wfJsonLbl" style="font-size:0.82rem;color:#94a3b8;">' + (loadedCreds ? '✅ קובץ נטען' : 'טרם נבחר קובץ') + '</span>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext2" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">🚀 חבר וסנכרן עכשיו</button></div>';
+    } else if (step === 3) {
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 3 מתוך 4: הוספת המסמך ב-NotebookLM (פעם אחת)</h3>' +
+        '<p style="margin:0 0 14px 0;font-size:0.88rem;color:#e2e8f0;line-height:1.5;">המידע סונכרן למסמך Google Doc! כעת פתח את NotebookLM, לחץ <b>+ הוספת מקורות ← Google Drive</b> ובחר את המסמך שלך.</p>' +
+        '<div style="display:flex;justify-content:flex-end;"><a id="wfNext3" target="_blank" rel="noopener" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;text-decoration:none;cursor:pointer;">📓 פתח NotebookLM לחיבור</a></div>';
+    } else {
+      bodyHtml = '<div style="text-align:center;padding:12px 0;">' +
+        '<div style="font-size:2rem;margin-bottom:8px;">🟢</div>' +
+        '<h3 style="margin:0 0 6px 0;color:#6ee7b7;font-size:1.1rem;">שלב 4 מתוך 4: החיבור הושלם בהצלחה!</h3>' +
+        '<p style="margin:0 0 16px 0;font-size:0.86rem;color:#cbd5e1;">הסנכרון מ-GitHub אל Google Doc ו-NotebookLM פעיל ומוגדר.</p>' +
+        '<button type="button" id="wfFinish" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;padding:10px 24px;font-weight:bold;">✅ סיום וסגירת האשף</button>' +
+      '</div>';
+    }
+
+    b.innerHTML = '<div style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">' +
+      '<div style="display:flex;gap:6px;">' + pills + '</div>' +
+      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;">' + bodyHtml + '</div>' +
+      '<div id="wfMsg" style="font-size:0.84rem;color:#fca5a5;min-height:20px;"></div>' +
+    '</div>';
+
+    if (step === 1) {
+      document.getElementById("wfNext1").onclick = async () => {
+        const btn = document.getElementById("wfNext1"); btn.textContent = "⏳ שומר...";
+        const mode = document.getElementById("wfMode").value;
+        await fetch("/api/wizard/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ workspaceMode: mode }) }).catch(()=>{});
+        step = 2; renderStep();
+      };
+    } else if (step === 2) {
+      document.getElementById("wfJson").onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        document.getElementById("wfJsonLbl").textContent = "✅ " + f.name;
+        const r = new FileReader(); r.onload = () => { loadedCreds = r.result; }; r.readAsText(f);
+      };
+      document.getElementById("wfNext2").onclick = async () => {
+        const btn = document.getElementById("wfNext2");
+        const msg = document.getElementById("wfMsg");
+        savedGdocUrl = document.getElementById("wfGdoc").value.trim();
+        btn.textContent = "⏳ מסנכרן 9,486 שורות..."; msg.textContent = "";
+        try {
+          const res = await fetch("/api/wizard/connect-gdoc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gdocUrl: savedGdocUrl, credsJson: loadedCreds }) });
+          const d = await res.json();
+          if (d.ok) {
+            localStorage.setItem("lifeos_nb_conn", JSON.stringify({ connected: true, lastSync: new Date().toLocaleString("he-IL"), gdocUrl: savedGdocUrl }));
+            step = 3; renderStep();
+          } else { btn.textContent = "🚀 חבר וסנכרן עכשיו"; msg.textContent = "⚠️ " + d.error; }
+        } catch (err) { btn.textContent = "🚀 חבר וסנכרן עכשיו"; msg.textContent = "⚠️ " + err.message; }
+      };
+    } else if (step === 3) {
+      const a = document.getElementById("wfNext3");
+      a.href = "https://" + ["notebooklm", "google", "com"].join(".") + "/";
+      a.onclick = () => { step = 4; setTimeout(renderStep, 300); };
+    } else if (step === 4) {
+      document.getElementById("wfFinish").onclick = () => { if (window.closeGModal) window.closeGModal(); };
+    }
+  }
+  renderStep();
 };
+
 setInterval(() => {
   const s = document.getElementById("gSide");
   if (s && !document.getElementById("gWizBtn")) {
