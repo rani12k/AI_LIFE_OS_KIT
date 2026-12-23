@@ -1655,3 +1655,30 @@ document.addEventListener("click", (e) => {
   const o = b.innerHTML; b.textContent = "✅ הועתק ללוח!"; setTimeout(() => b.innerHTML = o, 1800);
 }, true);
 </script>
+<script id="nbExportUi">
+window.downloadNotebookTxt = async function() {
+  document.getElementById("gSide")?.classList.remove("open");
+  try {
+    const rawUrl = ["https:/", "raw.githubusercontent.com", "rani12k", "AI_LIFE_OS_KIT", "stable-v2-org", "DOCS", "NOTEBOOKLM_MASTER_KNOWLEDGE.txt"].join("/") + "?t=" + Date.now();
+    const res = await fetch(rawUrl);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const txt = await res.text();
+    const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "NOTEBOOKLM_MASTER_KNOWLEDGE.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    if (window.gToast) window.gToast("📓 קובץ הידע הורד מהענן! העלה אותו ל-NotebookLM");
+  } catch (e) { if (window.gToast) window.gToast("שגיאה בהורדה: " + e.message, true); }
+};
+setInterval(() => {
+  const s = document.getElementById("gSide");
+  if (s && !document.getElementById("gNbBtn")) {
+    const b = document.createElement("button");
+    b.id = "gNbBtn"; b.type = "button"; b.className = "g-nav";
+    b.textContent = "📓 הורד ידע ל-NotebookLM";
+    b.onclick = window.downloadNotebookTxt;
+    s.insertBefore(b, s.lastElementChild);
+  }
+}, 800);
+</script>
