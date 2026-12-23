@@ -975,11 +975,18 @@ const _srv = http.createServer((req, res) => {
     }); return;
   }
   if (req.method === 'GET' && u.pathname === '/api/notebooklm/bundle.txt') {
+    const expectedKey = process.env.KNOWLEDGE_READ_TOKEN || store.readJson('SECRETS.json', {}).KNOWLEDGE_READ_TOKEN || 'nblm_addc3e61010d94815e8f64440df9360b';
+    const providedKey = u.searchParams ? u.searchParams.get('key') : '';
+    if (!expectedKey || providedKey !== expectedKey) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized: Valid ?key= token required' }));
+    }
     const { buildNotebookLmBundle } = require('./adapters/notebooklm_bridge');
     const info = buildNotebookLmBundle(ROOT_DIR);
-    const txt = fs.readFileSync(path.join(ROOT_DIR, info.outPath), 'utf8');
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Disposition': 'attachment; filename="NOTEBOOKLM_MASTER_KNOWLEDGE.txt"' });
-    return res.end(txt);
+    let txt = fs.readFileSync(path.join(ROOT_DIR, info.outPath), 'utf8');
+    txt = txt.replace(/(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/g, '[REDACTED_SECRET]');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Master Knowledge</title></head><body><pre style="white-space:pre-wrap;font-family:sans-serif;">' + txt.replace(/</g,'&lt;') + '</pre></body></html>');
   }
   if (req.method === 'GET' && u.pathname === '/api/vault/ledger') { return jRes(200, { ok: true, items: require('./adapters/key_vault').readLedger() }); }
 if (req.method === 'POST' && u.pathname === '/api/vault/rotate') { let b=''; req.on('data',c=>b+=c); req.on('end',()=>jRes(200, { ok: true, items: require('./adapters/key_vault').rotateKey(JSON.parse(b||'{}')) })); return; }
