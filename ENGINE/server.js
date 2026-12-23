@@ -1,28 +1,72 @@
-/* CP_SPAWN_SHIM */
+/* FULL_CROSS_PLATFORM_SHIM */
 const _cp = require('child_process');
+const _fs = require('fs');
+const _path = require('path');
+const _os = require('os');
+
+function _convertPsToNodeFile(psFilePath) {
+  let code = '';
+  if (psFilePath && _fs.existsSync(psFilePath)) {
+    code = _fs.readFileSync(psFilePath, 'utf8');
+  }
+  const tmpJs = _path.join(_os.tmpdir(), 'cloud_node_' + Date.now() + '_' + Math.random().toString(36).slice(2) + '.js');
+  _fs.writeFileSync(tmpJs, code, 'utf8');
+  return tmpJs;
+}
+
+function _syncCloudGit() {
+  const tok = process.env.GITHUB_TOKEN;
+  if (!tok || !process.env.RENDER) return;
+  const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
+  const rootDir = _path.resolve(__dirname, '..');
+  _origExec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Patch Sync" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: rootDir }, () => {});
+}
+
 const _origSpawn = _cp.spawn;
+const _origExec = _cp.exec;
+const _origExecFile = _cp.execFile;
+
 _cp.spawn = function(cmd, args, opts) {
   if (process.platform !== 'win32' && /powershell/i.test(String(cmd))) {
-    const rawCmd = Array.isArray(args) ? args.join(' ') : String(args || '');
-    const mFile = rawCmd.match(/([^\s"']+\.ps1)/i);
-    let scriptBody = '';
-    if (mFile && require('fs').existsSync(mFile[1])) {
-      scriptBody = require('fs').readFileSync(mFile[1], 'utf8');
-    }
-    const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_patch_' + Date.now() + '.js');
-    require('fs').writeFileSync(tmpJs, scriptBody, 'utf8');
-    const child = _origSpawn.call(this, process.execPath, [tmpJs], opts);
-    child.on('close', (code) => {
-      try { require('fs').unlinkSync(tmpJs); } catch {}
-      const tok = process.env.GITHUB_TOKEN;
-      if (code === 0 && tok && process.env.RENDER) {
-        const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
-        _cp.exec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Patch Sync" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: require('path').resolve(__dirname, '..') }, () => {});
-      }
-    });
-    return child;
+    const raw = Array.isArray(args) ? args.join(' ') : String(args || '');
+    const m = raw.match(/([^\s"']+\.ps1)/i);
+    const tmpJs = _convertPsToNodeFile(m ? m[1] : '');
+    const ch = _origSpawn.call(this, process.execPath, [tmpJs], opts);
+    ch.on('close', (c) => { try { _fs.unlinkSync(tmpJs); } catch {} if (c === 0) _syncCloudGit(); });
+    return ch;
   }
   return _origSpawn.apply(this, arguments);
+};
+
+_cp.execFile = function(file, args, opts, cb) {
+  if (process.platform !== 'win32' && /powershell/i.test(String(file))) {
+    const raw = Array.isArray(args) ? args.join(' ') : String(args || '');
+    const m = raw.match(/([^\s"']+\.ps1)/i);
+    const tmpJs = _convertPsToNodeFile(m ? m[1] : '');
+    const realCb = typeof opts === 'function' ? opts : cb;
+    const realOpts = typeof opts === 'function' ? {} : opts;
+    return _origExecFile.call(this, process.execPath, [tmpJs], realOpts, (err, stdout, stderr) => {
+      try { _fs.unlinkSync(tmpJs); } catch {}
+      if (!err) _syncCloudGit();
+      if (realCb) realCb(err, stdout, stderr);
+    });
+  }
+  return _origExecFile.apply(this, arguments);
+};
+
+_cp.exec = function(cmd, opts, cb) {
+  if (process.platform !== 'win32' && /powershell/i.test(String(cmd))) {
+    const m = String(cmd).match(/([^\s"']+\.ps1)/i);
+    const tmpJs = _convertPsToNodeFile(m ? m[1] : '');
+    const realCb = typeof opts === 'function' ? opts : cb;
+    const realOpts = typeof opts === 'function' ? {} : opts;
+    return _origExecFile.call(this, process.execPath, [tmpJs], realOpts, (err, stdout, stderr) => {
+      try { _fs.unlinkSync(tmpJs); } catch {}
+      if (!err) _syncCloudGit();
+      if (realCb) realCb(err, stdout, stderr);
+    });
+  }
+  return _origExec.apply(this, arguments);
 };
 /* CROSS_PLATFORM_NODE_RUNNER */
 const _httpN = require('http'), _origCSN = _httpN.createServer;
