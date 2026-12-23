@@ -1,3 +1,14 @@
+const _http=require('http'),_origCS=_http.createServer;
+_http.createServer=function(opts,cb){
+  const handler=typeof opts==='function'?opts:cb;
+  const wrap=(req,res)=>{
+    const u=(req.url||'').split('?')[0];
+    if(u==='/manifest.json'){res.writeHead(200,{'Content-Type':'application/manifest+json; charset=utf-8'});return require('fs').createReadStream(require('path').join(__dirname,'manifest.json')).pipe(res);}
+    if(u==='/icon-192.png'||u==='/icon-512.png'){res.writeHead(200,{'Content-Type':'image/png'});return require('fs').createReadStream(require('path').join(__dirname,u.slice(1))).pipe(res);}
+    return handler(req,res);
+  };
+  return typeof opts==='function'?_origCS.call(this,wrap):_origCS.call(this,opts,wrap);
+};
 const _net=require('net'),_origL=_net.Server.prototype.listen;_net.Server.prototype.listen=function(...a){if(a[1]==='127.0.0.1'||a[1]==='localhost')a[1]='0.0.0.0';else if(typeof a[0]==='object'&&a[0]&&(a[0].host==='127.0.0.1'||a[0].host==='localhost'))a[0].host='0.0.0.0';return _origL.apply(this,a)};
 /* GLOBAL_CRASH_SHIELD */
 process.on('uncaughtException', (err) => { console.error('[SHIELD] Prevented crash:', err.message); });
