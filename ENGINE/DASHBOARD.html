@@ -1715,3 +1715,40 @@ setInterval(() => {
   }
 }, 600);
 </script>
+
+<script id="dual-workspace-switcher">
+(function() {
+  window.getActiveWorkspace = () => localStorage.getItem('lifeos_active_workspace') || 'personal';
+  window.setActiveWorkspace = (mode) => {
+    localStorage.setItem('lifeos_active_workspace', mode);
+    document.documentElement.dataset.workspace = mode;
+    renderWsBadge();
+    if (window.gToast) window.gToast(mode === 'enterprise' ? '🏢 עברת לסביבה ארגונית (מבודדת)' : '👤 עברת לסביבה פרטית (מבודדת)');
+  };
+  function renderWsBadge() {
+    const head = document.querySelector('#gHead');
+    if (!head) return;
+    const cfgMode = (window.BRAND_CONFIG && window.BRAND_CONFIG.workspaceMode) || 'dual';
+    let btn = document.getElementById('gWsSwitcher');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'gWsSwitcher';
+      btn.type = 'button';
+      btn.style.cssText = 'padding:5px 12px;border-radius:999px;font-size:0.82rem;font-weight:bold;cursor:pointer;border:1px solid;margin-right:8px;transition:all 0.2s;';
+      head.appendChild(btn);
+    }
+    const cur = cfgMode === 'dual' ? window.getActiveWorkspace() : cfgMode;
+    const isEnt = cur === 'enterprise';
+    btn.textContent = isEnt ? '🏢 סביבה ארגונית' : '👤 סביבה פרטית';
+    btn.style.background = isEnt ? 'rgba(37,99,235,0.22)' : 'rgba(16,185,129,0.18)';
+    btn.style.color = isEnt ? '#93c5fd' : '#6ee7b7';
+    btn.style.borderColor = isEnt ? 'rgba(59,130,246,0.5)' : 'rgba(16,185,129,0.45)';
+    btn.title = cfgMode === 'dual' ? 'לחץ להחלפה מהירה בין סביבה פרטית לארגונית' : 'מצב סביבה נעול בהגדרות האשף';
+    btn.onclick = () => {
+      if (cfgMode !== 'dual') return;
+      window.setActiveWorkspace(isEnt ? 'personal' : 'enterprise');
+    };
+  }
+  setInterval(renderWsBadge, 800);
+})();
+</script>
