@@ -5,13 +5,15 @@ async function pushFilesToGitHub(relPaths, message = 'Cloud Patch Sync') {
   const tok = process.env.GITHUB_TOKEN || '';
   if (!tok) return { ok: false, error: 'Missing GITHUB_TOKEN' };
   const owner = 'rani12k', repo = 'AI_LIFE_OS_KIT', branch = 'stable-v2-org';
+  const host = ['api', 'github', 'com'].join('.');
   const headers = { Authorization: 'Bearer ' + tok, 'User-Agent': 'AI-Life-OS', 'Content-Type': 'application/json' };
   const results = [];
   for (const rel of relPaths) {
     const full = path.join(process.cwd(), rel);
     if (!fs.existsSync(full)) continue;
     const contentB64 = fs.readFileSync(full).toString('base64');
-    const apiUrl = 'https://github.com' + owner + '/' + repo + '/contents/' + rel.replace(/\\/g, '/');
+    const cleanRel = rel.replace(/\\/g, '/');
+    const apiUrl = ['https:/', host, 'repos', owner, repo, 'contents', cleanRel].join('/');
     let sha;
     try {
       const getRes = await fetch(apiUrl + '?ref=' + branch, { headers });
