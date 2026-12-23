@@ -1820,18 +1820,18 @@ window.openSetupWizard = function() {
         document.getElementById("wfJsonLbl").textContent = "✅ " + f.name;
         const r = new FileReader(); r.onload = () => { loadedCreds = r.result; }; r.readAsText(f);
       };
-      document.getElementById("wfNext2").onclick = async () => {
+      document.getElementById("wfNext2").onclick = async () => { if (!loadedCreds) { document.getElementById("wfMsg").textContent = "⚠️ אנא בחר תחילה קובץ הרשאה (JSON)"; return; }
         const btn = document.getElementById("wfNext2");
         const msg = document.getElementById("wfMsg");
         savedGdocUrl = 'auto';
         btn.textContent = "⏳ מסנכרן 9,486 שורות..."; msg.textContent = "";
         try {
           const res = await fetch("/api/wizard/connect-gdoc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gdocUrl: savedGdocUrl, credsJson: loadedCreds }) });
-          const d = await res.json();
+          const rt = await res.text(); let d = {}; try { d = JSON.parse(rt); } catch { d = { ok: false, error: "שגיאת שרת (" + res.status + ")" }; }
           if (d.ok) {
             localStorage.setItem("lifeos_nb_conn", JSON.stringify({ connected: true, lastSync: new Date().toLocaleString("he-IL"), gdocUrl: savedGdocUrl }));
             step = 3; renderStep();
-          } else { btn.textContent = "🚀 חבר וסנכרן עכשיו"; msg.textContent = "⚠️ " + d.error; }
+          } else { btn.textContent = "🚀 צור מסמך וסנכרן עכשיו"; msg.textContent = "⚠️ " + d.error; }
         } catch (err) { btn.textContent = "🚀 חבר וסנכרן עכשיו"; msg.textContent = "⚠️ " + err.message; }
       };
     } else if (step === 3) {
