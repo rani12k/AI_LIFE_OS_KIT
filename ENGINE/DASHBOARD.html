@@ -86,6 +86,33 @@
   #gStage { width: min(960px, 96vw) !important; max-width: 960px !important; margin: 0 auto !important; align-self: center !important;   
 }
 </style>
+<link id="lifeos-favicon" rel="icon" type="image/png" href="/icon-192.png?v=4">
+<script id="lifeos-env-brand">
+(function(){
+  const loc = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+  document.title = (loc ? '[LOCAL]' : '[CLOUD]') + ' AI Life OS';
+  setInterval(() => {
+    const t = document.querySelector('#gHead strong');
+    if (t && !t.dataset.b) { t.dataset.b = '1'; const c = loc ? '#f59e0b' : '#10b981';
+      t.innerHTML = 'AI Life OS <span style="font-size:11px;padding:2px 7px;border-radius:999px;background:'+c+'22;color:'+c+';border:1px solid '+c+'55;margin-right:6px;">'+(loc?'LOCAL':'CLOUD')+'</span>';
+    }
+    const vaultBox = document.querySelector('#gMBody');
+    if (vaultBox && document.getElementById('gMTit')?.textContent.includes('כספת') && !vaultBox.dataset.v2) {
+      vaultBox.dataset.v2 = '1';
+      vaultBox.querySelectorAll('strong').forEach(st => {
+        const k = st.textContent.trim();
+        const url = /GEMINI/i.test(k) ? 'https://google.com' : (/GITHUB/i.test(k) ? 'https://github.com' : '');
+        const btnWrap = st.closest('div[style*="border-radius:12px"]')?.querySelector('button')?.parentElement;
+        if (url && btnWrap && !btnWrap.querySelector('a')) {
+          const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.className = 'g-btn';
+          a.style.cssText = 'background:#1d4ed8;border-color:#1d4ed8;color:#fff;margin-left:6px;';
+          a.textContent = '🔗 הפק אצל הספק'; btnWrap.insertBefore(a, btnWrap.firstChild);
+        }
+      });
+    }
+  }, 600);
+})();
+</script>
 </head>
 <body>
     <header style="text-align: center; margin-bottom: 1rem;">
