@@ -1,0 +1,21 @@
+name: Sync Live Context to Google Doc
+on:
+  push:
+    branches: [ stable-v2-org ]
+    paths:
+      - 'DOCS/**'
+      - 'MY_DATA/PRODUCT_BIBLE.md'
+      - 'MY_DATA/SYSTEM_STATE.md'
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - env:
+          GDOC_ID: ${{ secrets.GDOC_ID }}
+          GDRIVE_CREDENTIALS_JSON: ${{ secrets.GDRIVE_CREDENTIALS_JSON }}
+        run: node ENGINE/scripts/push_to_gdoc.js
