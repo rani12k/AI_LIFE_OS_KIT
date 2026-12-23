@@ -30,15 +30,10 @@ window.openSetupWizard = function() {
         '</select>' +
         '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext1" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">המשך לשלב 2 ⬅️</button></div>';
     } else if (step === 2) {
-      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 2 מתוך 4: הפקה וטעינה של הרשאת גישה (פעם אחת)</h3>' +
-        '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;margin-bottom:12px;font-size:0.84rem;color:#e2e8f0;line-height:1.6;">' +
-          '<b style="color:#60a5fa;">איך מפיקים את קובץ ה-JSON ב-60 שניות?</b>' +
-          '<ol style="margin:6px 0 0 0;padding-right:20px;">' +
-            '<li>לחץ <a href="https://console.cloud.google.com/iam-admin/serviceaccounts/create" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;font-weight:bold;">כאן ליצירת Service Account ↗</a> (תן שם ולחץ Done).</li>' +
-            '<li>לחץ <a href="https://console.cloud.google.com/apis/library/https://googleapis.com" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;font-weight:bold;">כאן להפעלת Google Drive API ↗</a> (לחץ Enable).</li>' +
-            '<li>חזור לחשבון שיצרת ← לשונית <b>Keys</b> ← <b>Add Key → Create new key → JSON</b> (הקובץ יירד למחשב).</li>' +
-            '<li>טען כאן למטה את הקובץ שירד ולחץ על הכפתור הכחול:</li>' +
-          '</ol>' +
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 2 מתוך 4: חיבור אוטומטי ל-Google Drive</h3>' +
+        '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;margin-bottom:12px;font-size:0.85rem;color:#e2e8f0;line-height:1.6;">' +
+          '1. פתח את <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;font-weight:bold;">מסך המפתחות של Google Cloud ↗</a> (הפעל Drive API, לחץ <b>Create Credentials ← Service Account</b> והורד מפתח <b>JSON</b>).<br>' +
+          '2. בחר כאן למטה את הקובץ שירד ולחץ על הכפתור הכחול:' +
         '</div>' +
         '<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;">' +
           '<label class="g-btn" style="background:#334155;border-color:#475569;color:#e2e8f0;cursor:pointer;">📁 בחר קובץ הרשאה (JSON)<input id="wfJson" type="file" accept=".json" style="display:none;"></label>' +
