@@ -33,7 +33,7 @@ window.openSetupWizard = async function() {
       '</div>' +
       '<div id="wizStepBox" style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;">' +
         '<div style="font-size:0.9rem;color:#e2e8f0;"><b>שלב 1 מתוך 3:</b> המתן לטעינת הידע ולחץ לפתיחת NotebookLM.</div>' +
-        '<div><a id="wizOneClickNb" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#475569;border-color:#475569;color:#cbd5e1;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;pointer-events:none;">⏳ טוען חבילת ידע...</a></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="wizDownloadTxtBtn" class="g-btn" style="background:#0f766e;border-color:#0f766e;color:#fff;font-weight:bold;">📥 הורד קובץ LIVE_CONTEXT (.txt)</button><a id="wizOneClickNb" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#475569;border-color:#475569;color:#cbd5e1;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;pointer-events:none;">⏳ טוען חבילת ידע...</a></div>' +
       '</div>' +
     '</div>' +
     '<div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;">' +
@@ -57,6 +57,15 @@ window.openSetupWizard = async function() {
     }
   }).catch(() => {});
 
+  document.getElementById("wizDownloadTxtBtn").onclick = async () => {
+    const r = await (await fetch("/api/wizard/knowledge?t=" + Date.now())).json();
+    if (r.ok && r.text) {
+      const blob = new Blob([r.text], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "AI_LIFE_OS_LIVE_CONTEXT.txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      if (window.gToast) window.gToast("📥 קובץ LIVE_SYSTEM_CONTEXT הורד!");
+    }
+  };
   nbAnchor.addEventListener("click", (e) => {
     if (!preloadedKnowledge) { e.preventDefault(); return; }
     const ta = document.createElement("textarea");
