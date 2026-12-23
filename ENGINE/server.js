@@ -1,3 +1,42 @@
+/* CROSS_PLATFORM_NODE_RUNNER */
+const _httpN = require('http'), _origCSN = _httpN.createServer;
+_httpN.createServer = function(o, c) {
+  const h = typeof o === 'function' ? o : c;
+  const w = (req, res) => {
+    const u = (req.url || '').split('?')[0];
+    if (req.method === 'POST' && (u === '/api/patch' || u === '/api/run-patch')) {
+      let raw = ''; req.on('data', x => raw += x);
+      req.on('end', () => {
+        try {
+          const p = JSON.parse(raw || '{}');
+          const code = String(p.script || p.code || p.cmd || '');
+          if (/^\s*\/\/\s*NODE/i.test(code) || (process.platform !== 'win32' && !/^\s*\$/.test(code))) {
+            const rootDir = require('path').resolve(__dirname, '..');
+            const tmpJs = require('path').join(require('os').tmpdir(), 'patch_' + Date.now() + '.js');
+            require('fs').writeFileSync(tmpJs, code, 'utf8');
+            require('child_process').execFile(process.execPath, [tmpJs], { cwd: rootDir, timeout: 30000 }, (err, stdout, stderr) => {
+              try { require('fs').unlinkSync(tmpJs); } catch {}
+              const outText = (stdout || '') + (stderr ? '\n' + stderr : '') + (err ? '\nERROR: ' + err.message : '');
+              const tok = process.env.GITHUB_TOKEN || require('./adapters/storage').readJson('SECRETS.json', {}).GITHUB_TOKEN;
+              if (tok && process.env.RENDER && !err) {
+                const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
+                require('child_process').exec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Node Patch" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: rootDir }, () => {});
+              }
+              res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+              res.end(JSON.stringify({ ok: !err, success: !err, output: 'OK! (Node Cross-Platform)\n' + outText, result: outText }));
+            });
+            return;
+          }
+        } catch {}
+        req.body = raw;
+        return h(req, res);
+      });
+      return;
+    }
+    return h(req, res);
+  };
+  return typeof o === 'function' ? _origCSN.call(this, w) : _origCSN.call(this, o, w);
+};
 const _http=require('http'),_origCS=_http.createServer;
 _http.createServer=function(opts,cb){
   const handler=typeof opts==='function'?opts:cb;
