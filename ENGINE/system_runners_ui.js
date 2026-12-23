@@ -19,6 +19,13 @@ window.openSystemRunners = function() {
       '<p style="margin:0;font-size:0.84rem;color:#cbd5e1;">מגדיר סביבות עבודה, מאמת כספות ו-Adapters, בונה קונטקסט חי מלא ומסנכרן אוטומטית ל-GitHub.</p>' +
       '<div><button type="button" id="btnRunNewUser" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 20px;font-weight:bold;">⚡ הפעל Setup Runner למשתמש חדש</button></div>' +
     '</div>' +
+    '<div style="background:#1e293b;border:1px solid #8b5cf6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+        '<h4 style="margin:0;color:#c4b5fd;font-size:0.98rem;">📓 NotebookLM Context Bridge Runner (העברת קונטקסט חי)</h4>' +
+        '<button type="button" id="btnRunNotebookLm" class="g-btn" style="background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:bold;">⚡ הפעל ראנר והעבר ל-NotebookLM</button>' +
+      '</div>' +
+      '<p style="margin:0;font-size:0.82rem;color:#cbd5e1;">מושך בזמן אמת את כל הקונטקסט המעודכן מהשרת (ללא סודות), מעתיק ��לוח ופותח את NotebookLM להדבקה תחת <b>+ הוספת מקורות ← טקסט שהועתק</b>.</p>' +
+    '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">' +
       '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
         '<h4 style="margin:0;color:#34d399;font-size:0.95rem;">🧠 Full Brain & GitHub Sync Runner</h4>' +
@@ -34,8 +41,7 @@ window.openSystemRunners = function() {
         '</div>' +
       '</div>' +
     '</div>' +
-    '<div style="background:#1e293b;border:1px solid #8b5cf6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;grid-column:1 / -1;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><h4 style="margin:0;color:#c4b5fd;font-size:0.98rem;">📓 NotebookLM Context Bridge Runner (העברת קונטקסט חי)</h4><button type="button" id="btnRunNotebookLm" class="g-btn" style="background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:bold;">⚡ הפעל ראנר והעבר ל-NotebookLM</button></div><p style="margin:0;font-size:0.82rem;color:#cbd5e1;">מושך בזמן אמת את כל הקונטקסט המעודכן מהשרת (ללא סודות), מעתיק ללוח ופותח את NotebookLM להדבקה תחת <b>+ הוספת מקורות ← טקסט שהועתק</b>.</p></div>
-    <pre id="runnerConsole" style="background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:12px;color:#6ee7b7;font-size:0.82rem;min-height:90px;max-height:220px;overflow:auto;direction:ltr;text-align:left;margin:0;">Ready to execute System Runners...</pre>' +
+    '<pre id="runnerConsole" style="background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:12px;color:#6ee7b7;font-size:0.82rem;min-height:90px;max-height:220px;overflow:auto;direction:ltr;text-align:left;margin:0;">Ready to execute System Runners...</pre>' +
   '</div>';
 
   const log = (msg) => { const c = document.getElementById("runnerConsole"); if (c) { c.textContent += "\n" + msg; c.scrollTop = c.scrollHeight; } };
@@ -54,8 +60,9 @@ window.openSystemRunners = function() {
 
   document.getElementById("btnRunNotebookLm").onclick = async () => {
     const c = document.getElementById("runnerConsole");
-    c.textContent = "▶ Starting runner: notebooklm_context_bridge...\n  ⏳ Fetching latest LIVE_SYSTEM_CONTEXT from server...";
-    const popup = window.open("https://notebooklm.google.com/", "_blank", "noopener");
+    c.textContent = "▶ Starting runner: notebooklm_context_bridge...";
+    log("⏳ Fetching latest LIVE_SYSTEM_CONTEXT from server...");
+    window.open("https://notebooklm.google.com/", "_blank", "noopener");
     try {
       const res = await fetch("/api/wizard/knowledge?t=" + Date.now());
       const d = JSON.parse(await res.text());
@@ -67,8 +74,8 @@ window.openSystemRunners = function() {
       document.execCommand("copy");
       document.getElementById("gMBody").removeChild(ta);
       if (navigator.clipboard) navigator.clipboard.writeText(d.text).catch(()=>{});
-      log("  ✓ Context compiled & sanitized (" + d.bytes + " bytes)");
-      log("  ✓ Copied to clipboard! In NotebookLM click: [+ Add sources] -> [Copied text] -> Ctrl+V");
+      log("✓ Context compiled & sanitized (" + d.bytes + " bytes)");
+      log("✓ Copied to clipboard! In NotebookLM click: [+ Add sources] -> [Copied text] -> Ctrl+V");
       log("✅ COMPLETED SUCCESSFULLY!");
     } catch (e) { log("❌ ERROR: " + e.message); }
   };
@@ -81,6 +88,7 @@ window.openSystemRunners = function() {
     if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(()=>{});
     log("📋 Cloud Shell command copied! Paste in Cloud Shell to download nblm-key.json.");
   };
+
   document.getElementById("runJsonInp").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = () => execRunner("gdoc_connect", { credsJson: r.result }); r.readAsText(f);
