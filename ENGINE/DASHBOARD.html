@@ -1781,14 +1781,13 @@ window.openSetupWizard = function() {
         '</select>' +
         '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext1" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">המשך לשלב 2 ⬅️</button></div>';
     } else if (step === 2) {
-      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 2 מתוך 4: חיבור מסמך Google Doc לסנכרון אוטומטי</h3>' +
-        '<p style="margin:0 0 12px 0;font-size:0.85rem;color:#cbd5e1;">הדבק קישור למסמך Google Doc קבוע וטען את קובץ המפתח (JSON):</p>' +
-        '<input id="wfGdoc" value="' + savedGdocUrl + '" placeholder="https://google.com..." style="width:100%;padding:9px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;margin-bottom:10px;">' +
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 2 מתוך 4: הרשאת גישה ליצירת מסמך אוטומטי ב-Drive</h3>' +
+        '<p style="margin:0 0 12px 0;font-size:0.85rem;color:#cbd5e1;">המערכת תיצור ותעדכן בעצמה מסמך Google Doc ב-Drive שלך. טען פעם אחת קובץ הרשאה (JSON):</p>' +
         '<div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;">' +
-          '<label class="g-btn" style="background:#334155;border-color:#475569;color:#e2e8f0;cursor:pointer;">📁 בחר קובץ מפתח JSON<input id="wfJson" type="file" accept=".json" style="display:none;"></label>' +
+          '<label class="g-btn" style="background:#334155;border-color:#475569;color:#e2e8f0;cursor:pointer;">📁 בחר קובץ הרשאה (JSON)<input id="wfJson" type="file" accept=".json" style="display:none;"></label>' +
           '<span id="wfJsonLbl" style="font-size:0.82rem;color:#94a3b8;">' + (loadedCreds ? '✅ קובץ נטען' : 'טרם נבחר קובץ') + '</span>' +
         '</div>' +
-        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext2" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">🚀 חבר וסנכרן עכשיו</button></div>';
+        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext2" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">🚀 צור מסמך וסנכרן עכשיו</button></div>';
     } else if (step === 3) {
       bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 3 מתוך 4: הוספת המסמך ב-NotebookLM (פעם אחת)</h3>' +
         '<p style="margin:0 0 14px 0;font-size:0.88rem;color:#e2e8f0;line-height:1.5;">המידע סונכרן למסמך Google Doc! כעת פתח את NotebookLM, לחץ <b>+ הוספת מקורות ← Google Drive</b> ובחר את המסמך שלך.</p>' +
@@ -1824,7 +1823,7 @@ window.openSetupWizard = function() {
       document.getElementById("wfNext2").onclick = async () => {
         const btn = document.getElementById("wfNext2");
         const msg = document.getElementById("wfMsg");
-        savedGdocUrl = document.getElementById("wfGdoc").value.trim();
+        savedGdocUrl = 'auto';
         btn.textContent = "⏳ מסנכרן 9,486 שורות..."; msg.textContent = "";
         try {
           const res = await fetch("/api/wizard/connect-gdoc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gdocUrl: savedGdocUrl, credsJson: loadedCreds }) });
