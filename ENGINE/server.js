@@ -974,6 +974,13 @@ const _srv = http.createServer((req, res) => {
       jRes(200, { ok: true, mode });
     }); return;
   }
+  if (req.method === 'GET' && u.pathname === '/api/notebooklm/bundle.txt') {
+    const { buildNotebookLmBundle } = require('./adapters/notebooklm_bridge');
+    const info = buildNotebookLmBundle(ROOT_DIR);
+    const txt = fs.readFileSync(path.join(ROOT_DIR, info.outPath), 'utf8');
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Disposition': 'attachment; filename="NOTEBOOKLM_MASTER_KNOWLEDGE.txt"' });
+    return res.end(txt);
+  }
   if (req.method === 'GET' && u.pathname === '/api/vault/ledger') { return jRes(200, { ok: true, items: require('./adapters/key_vault').readLedger() }); }
 if (req.method === 'POST' && u.pathname === '/api/vault/rotate') { let b=''; req.on('data',c=>b+=c); req.on('end',()=>jRes(200, { ok: true, items: require('./adapters/key_vault').rotateKey(JSON.parse(b||'{}')) })); return; }
 if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
