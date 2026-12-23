@@ -1,0 +1,28 @@
+const fs = require('fs');
+const path = require('path');
+
+async function pushFilesToGitHub(relPaths, message = 'Cloud Patch Sync') {
+  const tok = process.env.GITHUB_TOKEN || '';
+  if (!tok) return { ok: false, error: 'Missing GITHUB_TOKEN' };
+  const owner = 'rani12k', repo = 'AI_LIFE_OS_KIT', branch = 'stable-v2-org';
+  const headers = { Authorization: 'Bearer ' + tok, 'User-Agent': 'AI-Life-OS', 'Content-Type': 'application/json' };
+  const results = [];
+  for (const rel of relPaths) {
+    const full = path.join(process.cwd(), rel);
+    if (!fs.existsSync(full)) continue;
+    const contentB64 = fs.readFileSync(full).toString('base64');
+    const apiUrl = 'https://github.com' + owner + '/' + repo + '/contents/' + rel.replace(/\\/g, '/');
+    let sha;
+    try {
+      const getRes = await fetch(apiUrl + '?ref=' + branch, { headers });
+      if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
+    } catch {}
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT', headers,
+      body: JSON.stringify({ message, content: contentB64, branch, ...(sha ? { sha } : {}) })
+    });
+    results.push({ file: rel, status: putRes.status });
+  }
+  return { ok: true, results };
+}
+module.exports = { pushFilesToGitHub };
