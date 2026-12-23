@@ -1620,24 +1620,7 @@ setInterval(() => {
 </script>
 
 
-<script id="fixCopyOutputFallback">
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b || !b.textContent.includes("העתק")) return;
-  const wrap = b.parentElement?.parentElement || document.body;
-  const box = Array.from(wrap.querySelectorAll("div, pre")).find(el => el !== b && !el.querySelector("button") && (el.textContent || "").includes("Backup:"));
-  const t = box ? box.textContent.trim() : "";
-  if (!t) return;
-  e.preventDefault(); e.stopImmediatePropagation();
-  const ta = document.createElement("textarea");
-  ta.value = t; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
-  document.body.appendChild(ta); ta.focus(); ta.select();
-  document.execCommand("copy");
-  document.body.removeChild(ta);
-  if (navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
-  const o = b.innerHTML; b.textContent = "✅ הועתק ללוח!"; setTimeout(() => b.innerHTML = o, 1800);
-}, true);
-</script>
+
 <script id="cloudRestartUi">
 setInterval(() => {
   const isCloud = !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
@@ -1650,4 +1633,25 @@ setInterval(() => {
     lbl.style.display = "none";
   }
 }, 600);
+</script>
+<script id="fixCopyOutputFallback">
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || !b.textContent.includes("העתק")) return;
+  const box = b.parentElement?.previousElementSibling;
+  const t = box ? (box.innerText || box.textContent || "").trim() : "";
+  if (!t) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const ta = document.createElement("textarea");
+  ta.value = t;
+  ta.style.cssText = "position:fixed;top:0;left:0;width:20px;height:20px;opacity:0.01;";
+  b.parentElement.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, 999999);
+  document.execCommand("copy");
+  b.parentElement.removeChild(ta);
+  if (navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
+  const o = b.innerHTML; b.textContent = "✅ הועתק ללוח!"; setTimeout(() => b.innerHTML = o, 1800);
+}, true);
 </script>
