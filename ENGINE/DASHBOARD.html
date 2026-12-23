@@ -1638,3 +1638,16 @@ document.addEventListener("click", (e) => {
   const o = b.innerHTML; b.textContent = "✅ הועתק ללוח!"; setTimeout(() => b.innerHTML = o, 1800);
 }, true);
 </script>
+<script id="cloudRestartUi">
+setInterval(() => {
+  const isCloud = !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+  if (!isCloud) return;
+  const lbl = Array.from(document.querySelectorAll("#gMBody label, #gMBody div, #gMBody span")).find(el => (el.textContent || "").includes("Auto-restart") && el.querySelector("input[type='checkbox']"));
+  if (lbl && !lbl.dataset.cloudAdapted) {
+    lbl.dataset.cloudAdapted = "1";
+    const cb = lbl.querySelector("input[type='checkbox']");
+    if (cb) cb.checked = false;
+    lbl.style.display = "none";
+  }
+}, 600);
+</script>
