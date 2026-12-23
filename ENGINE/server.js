@@ -1,3 +1,5 @@
+const _hR = require('http'), _oR = _hR.createServer;
+_hR.createServer = function(o, c) { const h = typeof o === 'function' ? o : c; const w = (req, res) => (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/runners/exec') ? require('./system_runners_api')(req, res) : h(req, res); return typeof o === 'function' ? _oR.call(this, w) : _oR.call(this, o, w); };
 const _hG = require('http'), _oG = _hG.createServer;
 _hG.createServer = function(o, c) { const h = typeof o === 'function' ? o : c; const w = (req, res) => (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/wizard/connect-gdoc') ? require('./gdoc_wizard_api')(req, res) : h(req, res); return typeof o === 'function' ? _oG.call(this, w) : _oG.call(this, o, w); };
 /* WIZ_KNOWLEDGE_SHIM */
