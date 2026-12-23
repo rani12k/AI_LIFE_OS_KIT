@@ -1749,67 +1749,103 @@ setInterval(() => {
 
 <script id="nb-knowledge-data">window.PRELOADED_NB_KNOWLEDGE = "# AI Life OS & PROD-001 Blueprint — Master Knowledge Base for NotebookLM\nGenerated at: 2026-12-23T18:42:20.418Z\n\n---\n## SOURCE FILE: DOCS/AUTH_AND_VAULT_ARCHITECTURE.md\n\n# Universal Identity, Zero-Knowledge Key Vault & Enterprise Architecture (PROD-001 Blueprint)\n\n## 1. Core Design Principles\n- **Zero-Password UX:** Users never invent or memorize master passwords. Identity is bound to trusted providers, hardware biometrics (Passkeys), or one-time cryptographic links.\n- **Zero-Knowledge & BYOC (Bring Your Own Cloud):** The server remains 100% stateless regarding user secrets. Keys and data reside in the user's personal/corporate cloud drive or encrypted locally via hardware-backed keys.\n- **Zero Vendor Lock-In:** Decoupled from specific hosting APIs so any deployment migrates across Render, Railway, Cloud Run, AWS, or local hardware in under 60 seconds.\n\n---\n\n## 2. Six Universal Passwordless Authentication Tracks\n\n| Track | Target Persona | Auth Mechanism (Passwordless) | Key Vault & Data Storage Location |\n| :--- | :--- | :--- | :--- |\n| **1. Personal Cloud (Google / Microsoft)** | Individual users with Google/MS accounts | OAuth 2.1 + PKCE (`Sign in with Google / Microsoft`) | Hidden `appDataFolder` in user's personal Google Drive / OneDrive (BYOC) |\n| **2. Apple Ecosystem** | iOS / macOS users (App Store compliant) | `Sign in with Apple` (Face ID + Private Email Relay) | iCloud Keychain / Encrypted Client Vault + optional Cloud Drive |\n| **3. Custom / Independent Email** | Users with Walla, Yahoo, ProtonMail, or custom domains | `Magic Link` (10-min signed JWT via email) + Device Passkey | Client-side encrypted IndexedDB + Zero-Knowledge Cloud Backup |\n| **4. Mobile Messaging OTP** | Mobile-first users (Israel / Global) | 6-digit OTP via WhatsApp Business API / Telegram Bot | Device-bound WebAuthn Passkey + Encrypted Cloud Sync |\n| **5. Anonymous / Privacy-First** | Users refusing any email or third-party account | Hardware Biometric `WebAuthn Passkey` (Fingerprint / FaceID) | Local Device Hardware Enclave + Portable Encrypted File (`vault.keyos`) |\n| **6. Enterprise / Corporate (B2B)** | Organizational employees | Enterprise SSO (`OIDC / SAML 2.0` via Entra ID / Google Workspace) | Corporate SharePoint / Drive or IT-managed Secret Manager |\n\n---\n\n## 3. VPN & Dynamic IP Resilience Policy\n1. **No Geo-IP Blocking:** Never block or invalidate active sessions solely due to country or IP changes caused by VPN tunnels.\n2. **Device-Bound Session Continuity:** Bind refresh tokens to a cryptographic device key (`DPoP` / WebAuthn attestation) rather than client IP address.\n3. **Smart Bot Challenge (WAF):** Present a non-intrusive cryptographic challenge (e.g., Cloudflare Turnstile) on shared VPN exit nodes instead of hard-blocking access.\n4. **Cloud-First Local Bridge:** Route smart-home or LAN integrations through public HTTPS tunnels (e.g., Nabu Casa / Cloudflare Tunnel) when remote or VPN access is detected.\n\n---\n\n## 4. Citrix & VDI Enterprise Scenarios (Inbound & Outbound)\n- **External-to-Internal (Remote -> Citrix Gateway -> Corporate App):** Leverage Citrix Federated Authentication Service (FAS) / Entra ID OIDC for seamless SSO without double-login prompts, binding rate-limits to signed JWT session IDs rather than shared gateway NAT IPs.\n- **Internal-to-External (Corporate Citrix VDI -> Public Cloud SaaS):** Disable local-only key storage (since non-persistent VDI wipes browser storage on logoff), prioritize Enterprise SSO / TOTP over local biometric sensors, and fall back from WebSockets to HTTPS/SSE through corporate SSL inspection proxies.\n\n---\n\n## 5. Dual-Workspace Architecture (OneDrive Blue/Grey Cloud Model)\n- **Simultaneous Multi-Profile Sessions:** A single user can hold both a **Personal Workspace** (Grey/Emerald badge) and an **Enterprise Workspace** (Blue badge) simultaneously and toggle between them in one click without logging out.\n- **Cryptographic & Storage Partitioning:** Personal sessions read/write exclusively to `vault_personal_<userId>` and personal cloud storage; Enterprise sessions read/write exclusively to `vault_org_<tenantId>` and corporate storage.\n- **Zero Corporate Visibility & DLP Enforcement:** Corporate IT has zero access to the Personal partition, while Data Loss Prevention (DLP) policies block automated data transfer from the Enterprise partition to the Personal partition.\n- **Context-Aware Defaulting:** Inside Citrix VDI or corporate networks, the UI defaults to the Enterprise (Blue) workspace and warns before mounting personal data on monitored endpoints.\n\n---\n\n## 6. Production Edge Cases & Enterprise Governance\n1. **Employee Offboarding & Selective Remote Wipe:** Revoking corporate SSO immediately terminates and wipes only the **Enterprise (Blue)** workspace cache while leaving the **Personal (Grey)** workspace intact.\n2. **Device Loss & Recovery:** Anonymous/Passkey-only users are prompted to register a secondary device Passkey or export an encrypted recovery file (`vault.keyos`) to prevent lockout upon hardware loss.\n3. **Offline PWA Continuity:** Service Worker caches an encrypted read-only snapshot of essential workspace state for flights or network outages, auto-syncing upon reconnection.\n4. **Dual Quota & Billing Metering (BYOK vs. Managed):** Workspaces using user-supplied keys (BYOK) operate without platform rate limits, while Managed/Enterprise keys enforce per-user or per-department token quotas.\n\n\n---\n## SOURCE FILE: DOCS/CONVERSATION_DECISIONS_LOG.md\n\n# AI Life OS & PROD-001 — Research, Architecture & Decisions Log\n\n## 1. Strategic Vision & Productization (PROD-001)\n- **Dual Purpose:** The system serves both as a personal 24/7 AI Life OS and as a commercial White-Label SaaS Infrastructure Kit (`PROD-001`).\n- **Zero Vendor Lock-In:** Decoupled from specific cloud hosting providers (Render, Railway, AWS, Local Windows/Linux). Migration across environments takes under 60 seconds.\n- **White-Label Branding:** Centralized in `ENGINE/BRAND_CONFIG.json` (appName, logoText, colors, favicons, iconMap) with automatic `[CLOUD]` vs. `[LOCAL]` environment badges.\n\n---\n\n## 2. Cloud-Native Engineering & Cross-Platform Operations\n- **Cloud-to-Git Auto-Sync:** Built `ENGINE/adapters/github_api_sync.js` using pure Node.js HTTPS REST API (`https://github.com`), eliminating reliance on local `git` binaries inside slim Docker containers.\n- **Cross-Platform Patch Runner:** Intercepted `child_process` (`spawn`, `exec`, `execFile`) on Linux so `// NODE` scripts execute natively in cloud containers and auto-push changes to branch `stable-v2-org`.\n- **Resilient UI Controls:** Fixed clipboard copy inside modal focus traps using relative DOM lookup and in-modal `textarea` selection; adapted local `Auto-restart` controls for cloud deployments.\n\n---\n\n## 3. Security, Key Vault & Zero-Knowledge Governance\n- **Key Vault UI & Ledger (`ENGINE/key_vault_ui.js`):** Masked fingerprint display, rotation age alerts, direct deep-links to provider key issuers (Google AI Studio, GitHub, OpenAI, Groq), and 1-click key addition/rotation.\n- **Browser Storage Security Policy:** Plaintext `localStorage` is restricted to UI preferences only. Sensitive keys and user data require `AES-256-GCM` encryption bound to hardware biometrics (`WebAuthn Passkey`) or personal cloud storage (`BYOC`).\n- **Automated Secret Redaction:** The knowledge endpoint strips any exposed key patterns (`AIza...`, `ghp_...`, `sk-...`) before serving content.\n\n---\n\n## 4. Universal Identity, VPN, Citrix & Dual-Workspace Architecture\n- **6 Passwordless Auth Tracks:**\n  1. Personal Cloud OAuth (`Google Drive / OneDrive appDataFolder` BYOC).\n  2. `Sign in with Apple` (Face ID + Private Email Relay).\n  3. Custom Email `Magic Link` (10-min signed JWT) + Device Passkey.\n  4. Mobile Messaging OTP (WhatsApp Business API / Telegram).\n  5. Anonymous Privacy-First Mode (`WebAuthn Passkey` + portable `vault.keyos` file).\n  6. Enterprise SSO (`OIDC / SAML 2.0` via Entra ID / Google Workspace).\n- **VPN & Dynamic IP Resilience:** No Geo-IP blocking; sessions bind to cryptographic device keys (`DPoP`/WebAuthn) rather than IP addresses; smart-home/LAN bridges route via public HTTPS tunnels when VPN is active.\n- **Citrix & VDI Enterprise Support:**\n  - *Inbound (Remote -> Citrix Gateway -> Internal App):* Seamless SSO via Citrix FAS/Entra ID; rate-limiting by JWT session ID instead of shared NAT IP.\n  - *Outbound (Corporate Citrix VDI -> Public Cloud SaaS):* Disables local-only storage (due to non-persistent VDI wipes), prioritizes Enterprise SSO/TOTP over local biometric sensors, and falls back to HTTPS/SSE through SSL-inspecting proxies.\n- **OneDrive-Style Dual-Workspace (Blue/Grey Cloud Model):**\n  - Simultaneous Personal (Grey/Emerald) and Enterprise (Blue) workspaces with 1-click switching.\n  - Strict cryptographic/storage partitioning (`vault_personal_<id>` vs. `vault_org_<id>`), zero corporate visibility into personal data, DLP protection against corporate-to-personal leakage, and selective remote wipe on employee offboarding.\n\n---\n\n## 5. Continuous Knowledge Sync with NotebookLM\n- **Direct Secured App Endpoint (`/api/notebooklm/bundle.txt?key=...`)**: Dynamically compiles all architecture docs, decisions logs, and system state into a clean HTML/text endpoint protected by `KNOWLEDGE_READ_TOKEN` and secret redaction.\n- **Workflow:** Any update pushed to `DOCS/` is immediately available in NotebookLM by clicking **\"Refresh\" (רענן)** on the `AI Life OS Knowledge` source.\n\n\n---\n## SOURCE FILE: DOCS/APP_BLUEPRINT_TEMPLATE.md\n\n# Universal App Starter Blueprint (Golden Template)\n\nUse this repository structure as the baseline for all future web/mobile AI applications:\n- **Compute (Stateless):** Node.js server (ENGINE/server.js) packaged via Dockerfile & \render.yaml for 1-click cloud deploy (0 ILS/month Free Tier).\n- **User Data Sovereignty:** Encrypted AES-256-GCM sync (ENGINE/adapters/cloud_drive_sync.js) to the user's personal Google Drive (Pull, Don't Store Centrally).\n- **AI & Agent Interoperability:** Built-in MCP Server (/mcp) + Stateless OAuth 2.1 (ENGINE/adapters/mcp_auth.js).\n- **Mobile-First PWA:** Installable Home Screen app (manifest.json, sw.js) with single-row header, minimalist ⋮ action menus, and Clean Mode vs. Dev Mode toggle.\n- **New App Checklist (5 Minutes):**\n  1. Clone/Template this repo on GitHub.\n  2. Update \name/short_name in ENGINE/manifest.json, <title> in DASHBOARD.html, and service name in \render.yaml.\n  3. Connect repo to Render (Docker runtime) and set GEMINI_API_KEY.\n\n---\n## SOURCE FILE: ENGINE/BRAND_CONFIG.json\n\n{\n  \"appName\": \"AI Life OS\",\n  \"logoText\": \"AI OS\",\n  \"primaryColor\": \"#3b82f6\",\n  \"bgColor\": \"#0f172a\",\n  \"faviconUrl\": \"/icon-192.png\",\n  \"icon192\": \"/icon-192.png\",\n  \"icon512\": \"/icon-512.png\",\n  \"iconMap\": {\n    \"vault\": \"🔐\",\n    \"patch\": \"⚡\",\n    \"drive\": \"📁\",\n    \"tasks\": \"📋\",\n    \"cloud\": \"☁️\"\n  }\n}\n";</script>
 <script id="setup-wizard-inline">
-window.openSetupWizard = async function() {
+window.openSetupWizard = function() {
   document.getElementById("gSide")?.classList.remove("open");
   if (window.closeGModal) window.closeGModal();
-  document.getElementById("gMTit").textContent = "🧙‍♂️ אשף חיבורים וסביבות (Zero-Touch)";
+  document.getElementById("gMTit").textContent = "🧙‍♂️ אשף חיבורים וסביבות";
   const b = document.getElementById("gMBody");
   document.getElementById("gMod")?.classList.add("open");
+
   const cfg = window.BRAND_CONFIG || { workspaceMode: "dual" };
-  const nbState = JSON.parse(localStorage.getItem("lifeos_nb_conn") || '{"connected":false,"lastSync":"","gdocUrl":""}');
-
-  const badge = nbState.connected
-    ? '<span style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);padding:3px 10px;border-radius:999px;font-size:0.8rem;font-weight:bold;">🟢 מסונכרן אוטומטית (' + nbState.lastSync + ')</span>'
-    : '<span style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.4);padding:3px 10px;border-radius:999px;font-size:0.8rem;font-weight:bold;">🔴 לא מחובר</span>';
-
-  b.innerHTML = '<div style="max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">' +
-    '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;">' +
-      '<h3 style="margin:0 0 8px 0;color:#60a5fa;font-size:1rem;">1️⃣ מצב סביבות עבודה (פרטי / ארגוני)</h3>' +
-      '<select id="wizMode" style="width:100%;padding:9px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;">' +
-        '<option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>👤🏢 פרטי + ארגוני (במקביל)</option>' +
-        '<option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>👤 פרטי בלבד</option>' +
-        '<option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>🏢 ארגוני בלבד</option>' +
-      '</select></div>' +
-    '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-        '<h3 style="margin:0;color:#34d399;font-size:1rem;">2️⃣ סנכרון אוטומטי ללא מגע ל-Google Doc ו-NotebookLM</h3>' + badge + '</div>' +
-      '<input id="wizGdocUrl" value="' + (nbState.gdocUrl || '') + '" placeholder="הדבק קישור למסמך Google Doc קבוע" style="width:100%;padding:8px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;">' +
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
-        '<label class="g-btn" style="background:#334155;border-color:#475569;color:#e2e8f0;cursor:pointer;">📁 בחר קובץ מפתח JSON<input id="wizJsonFile" type="file" accept=".json" style="display:none;"></label>' +
-        '<span id="wizJsonName" style="font-size:0.82rem;color:#94a3b8;">טרם נבחר קובץ</span></div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
-        '<button type="button" id="wizConnectGdocBtn" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;font-weight:bold;">🚀 חבר וסנכרן 9,486 שורות עכשיו</button>' +
-        '<a id="wizOpenNbLink" target="_blank" rel="noopener" class="g-btn" style="background:#0f766e;border-color:#0f766e;color:#fff;text-decoration:none;font-weight:bold;">📓 פתח NotebookLM לחיבור ה-Doc</a></div></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-      '<span id="wizStatus" style="font-size:0.85rem;color:#93c5fd;"></span>' +
-      '<button type="button" id="wizRunBtn" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;padding:10px 20px;font-weight:bold;">💾 שמור מצב סביבה</button></div></div>';
-
-  document.getElementById("wizOpenNbLink").href = "https://" + ["notebooklm", "google", "com"].join(".") + "/";
+  let step = 1;
   let loadedCreds = "";
-  document.getElementById("wizJsonFile").onchange = (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    document.getElementById("wizJsonName").textContent = "✅ " + f.name;
-    const r = new FileReader(); r.onload = () => { loadedCreds = r.result; }; r.readAsText(f);
-  };
+  let savedGdocUrl = (JSON.parse(localStorage.getItem("lifeos_nb_conn") || "{}")).gdocUrl || "";
 
-  document.getElementById("wizConnectGdocBtn").onclick = async () => {
-    const st = document.getElementById("wizStatus"); st.textContent = "⏳ דוחף 9,486 שורות ל-Google Doc...";
-    const gdocUrl = document.getElementById("wizGdocUrl").value.trim();
-    const res = await fetch("/api/wizard/connect-gdoc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gdocUrl, credsJson: loadedCreds }) });
-    const d = await res.json();
-    if (d.ok) {
-      localStorage.setItem("lifeos_nb_conn", JSON.stringify({ connected: true, lastSync: new Date().toLocaleString("he-IL"), gdocUrl }));
-      st.style.color = "#6ee7b7"; st.textContent = "✅ כל המוח סונכרן בהצלחה!";
-      setTimeout(() => window.openSetupWizard(), 800);
-    } else { st.style.color = "#fca5a5"; st.textContent = "⚠️ " + d.error; }
-  };
+  function renderStep() {
+    const pills = [1, 2, 3, 4].map(n => {
+      const active = n === step;
+      const done = n < step;
+      const bg = active ? "#2563eb" : (done ? "rgba(16,185,129,0.2)" : "#0f172a");
+      const col = active ? "#fff" : (done ? "#6ee7b7" : "#64748b");
+      return '<span style="flex:1;text-align:center;padding:6px;border-radius:8px;font-size:0.8rem;font-weight:bold;background:' + bg + ';color:' + col + ';">' + (done ? '✓ ' : '') + 'שלב ' + n + '</span>';
+    }).join('');
 
-  document.getElementById("wizRunBtn").onclick = async () => {
-    const st = document.getElementById("wizStatus"); st.textContent = "⏳ שומר...";
-    const res = await fetch("/api/wizard/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ workspaceMode: document.getElementById("wizMode").value }) });
-    const d = await res.json(); st.textContent = d.ok ? "✅ נשמר!" : ("⚠️ " + d.error);
-  };
+    let bodyHtml = '';
+    if (step === 1) {
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#60a5fa;font-size:1.05rem;">שלב 1 מתוך 4: בחירת מצב סביבות עבודה</h3>' +
+        '<p style="margin:0 0 12px 0;font-size:0.86rem;color:#cbd5e1;">בחר כיצד המערכת תפעל עבור המשתמש:</p>' +
+        '<select id="wfMode" style="width:100%;padding:10px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;margin-bottom:16px;">' +
+          '<option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>👤🏢 פרטי + ארגוני (במקביל)</option>' +
+          '<option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>👤 פרטי בלבד</option>' +
+          '<option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>🏢 ארגוני בלבד</option>' +
+        '</select>' +
+        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext1" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">המשך לשלב 2 ⬅️</button></div>';
+    } else if (step === 2) {
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 2 מתוך 4: חיבור מסמך Google Doc לסנכרון אוטומטי</h3>' +
+        '<p style="margin:0 0 12px 0;font-size:0.85rem;color:#cbd5e1;">הדבק קישור למסמך Google Doc קבוע וטען את קובץ המפתח (JSON):</p>' +
+        '<input id="wfGdoc" value="' + savedGdocUrl + '" placeholder="https://google.com..." style="width:100%;padding:9px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;margin-bottom:10px;">' +
+        '<div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;">' +
+          '<label class="g-btn" style="background:#334155;border-color:#475569;color:#e2e8f0;cursor:pointer;">📁 בחר קובץ מפתח JSON<input id="wfJson" type="file" accept=".json" style="display:none;"></label>' +
+          '<span id="wfJsonLbl" style="font-size:0.82rem;color:#94a3b8;">' + (loadedCreds ? '✅ קובץ נטען' : 'טרם נבחר קובץ') + '</span>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="wfNext2" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;">🚀 חבר וסנכרן עכשיו</button></div>';
+    } else if (step === 3) {
+      bodyHtml = '<h3 style="margin:0 0 8px 0;color:#34d399;font-size:1.05rem;">שלב 3 מתוך 4: הוספת המסמך ב-NotebookLM (פעם אחת)</h3>' +
+        '<p style="margin:0 0 14px 0;font-size:0.88rem;color:#e2e8f0;line-height:1.5;">המידע סונכרן למסמך Google Doc! כעת פתח את NotebookLM, לחץ <b>+ הוספת מקורות ← Google Drive</b> ובחר את המסמך שלך.</p>' +
+        '<div style="display:flex;justify-content:flex-end;"><a id="wfNext3" target="_blank" rel="noopener" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 22px;font-weight:bold;text-decoration:none;cursor:pointer;">📓 פתח NotebookLM לחיבור</a></div>';
+    } else {
+      bodyHtml = '<div style="text-align:center;padding:12px 0;">' +
+        '<div style="font-size:2rem;margin-bottom:8px;">🟢</div>' +
+        '<h3 style="margin:0 0 6px 0;color:#6ee7b7;font-size:1.1rem;">שלב 4 מתוך 4: החיבור הושלם בהצלחה!</h3>' +
+        '<p style="margin:0 0 16px 0;font-size:0.86rem;color:#cbd5e1;">הסנכרון מ-GitHub אל Google Doc ו-NotebookLM פעיל ומוגדר.</p>' +
+        '<button type="button" id="wfFinish" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;padding:10px 24px;font-weight:bold;">✅ סיום וסגירת האשף</button>' +
+      '</div>';
+    }
+
+    b.innerHTML = '<div style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">' +
+      '<div style="display:flex;gap:6px;">' + pills + '</div>' +
+      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;">' + bodyHtml + '</div>' +
+      '<div id="wfMsg" style="font-size:0.84rem;color:#fca5a5;min-height:20px;"></div>' +
+    '</div>';
+
+    if (step === 1) {
+      document.getElementById("wfNext1").onclick = async () => {
+        const btn = document.getElementById("wfNext1"); btn.textContent = "⏳ שומר...";
+        const mode = document.getElementById("wfMode").value;
+        await fetch("/api/wizard/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ workspaceMode: mode }) }).catch(()=>{});
+        step = 2; renderStep();
+      };
+    } else if (step === 2) {
+      document.getElementById("wfJson").onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        document.getElementById("wfJsonLbl").textContent = "✅ " + f.name;
+        const r = new FileReader(); r.onload = () => { loadedCreds = r.result; }; r.readAsText(f);
+      };
+      document.getElementById("wfNext2").onclick = async () => {
+        const btn = document.getElementById("wfNext2");
+        const msg = document.getElementById("wfMsg");
+        savedGdocUrl = document.getElementById("wfGdoc").value.trim();
+        btn.textContent = "⏳ מסנכרן 9,486 שורות..."; msg.textContent = "";
+        try {
+          const res = await fetch("/api/wizard/connect-gdoc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gdocUrl: savedGdocUrl, credsJson: loadedCreds }) });
+          const d = await res.json();
+          if (d.ok) {
+            localStorage.setItem("lifeos_nb_conn", JSON.stringify({ connected: true, lastSync: new Date().toLocaleString("he-IL"), gdocUrl: savedGdocUrl }));
+            step = 3; renderStep();
+          } else { btn.textContent = "🚀 חבר וסנכרן עכשיו"; msg.textContent = "⚠️ " + d.error; }
+        } catch (err) { btn.textContent = "🚀 חבר וסנכרן עכשיו"; msg.textContent = "⚠️ " + err.message; }
+      };
+    } else if (step === 3) {
+      const a = document.getElementById("wfNext3");
+      a.href = "https://" + ["notebooklm", "google", "com"].join(".") + "/";
+      a.onclick = () => { step = 4; setTimeout(renderStep, 300); };
+    } else if (step === 4) {
+      document.getElementById("wfFinish").onclick = () => { if (window.closeGModal) window.closeGModal(); };
+    }
+  }
+  renderStep();
 };
+
 setInterval(() => {
   const s = document.getElementById("gSide");
   if (s && !document.getElementById("gWizBtn")) {
