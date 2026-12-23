@@ -1619,17 +1619,22 @@ setInterval(() => {
 }, 500);
 </script>
 
+
 <script id="fixCopyOutputFallback">
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || !b.textContent.includes("העתק")) return;
-  const box = b.closest("div")?.parentElement?.querySelector("pre, div[style*='border'], div[style*='monospace']") || Array.from(document.querySelectorAll("div, pre")).reverse().find(el => !el.querySelector("button") && /Backup:|ERROR:|OK!|SYNCED/.test(el.innerText || ""));
-  const t = box ? box.innerText.trim() : "";
+  const wrap = b.parentElement?.parentElement || document.body;
+  const box = Array.from(wrap.querySelectorAll("div, pre")).find(el => el !== b && !el.querySelector("button") && (el.textContent || "").includes("Backup:"));
+  const t = box ? box.textContent.trim() : "";
   if (!t) return;
   e.preventDefault(); e.stopImmediatePropagation();
-  const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
-  document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  const ta = document.createElement("textarea");
+  ta.value = t; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
   if (navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
-  const o = b.innerHTML; b.textContent = "✅ הועתק!"; setTimeout(() => b.innerHTML = o, 1500);
+  const o = b.innerHTML; b.textContent = "✅ הועתק ללוח!"; setTimeout(() => b.innerHTML = o, 1800);
 }, true);
 </script>
