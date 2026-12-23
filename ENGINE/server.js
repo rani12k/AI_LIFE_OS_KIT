@@ -865,7 +865,9 @@ const _srv = http.createServer((req, res) => {
       jRes(200, { ok: true, mode });
     }); return;
   }
-  if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
+  if (req.method === 'GET' && u.pathname === '/api/vault/ledger') { return jRes(200, { ok: true, items: require('./adapters/key_vault').readLedger() }); }
+if (req.method === 'POST' && u.pathname === '/api/vault/rotate') { let b=''; req.on('data',c=>b+=c); req.on('end',()=>jRes(200, { ok: true, items: require('./adapters/key_vault').rotateKey(JSON.parse(b||'{}')) })); return; }
+if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
     return jRes(200, { mode: store.readJson('USER_PROFILE.json', {}).defaultRespMode || 'tldr_full' });
   }
   if (req.method === 'GET' && u.pathname === '/api/key') { const s = store.readJson('SECRETS.json', {}); const hasAny = !!(getKey() || s.OPENAI_API_KEY || s.ANTHROPIC_API_KEY || s.GROQ_API_KEY || s.OPENROUTER_API_KEY || store.readJson('PROVIDERS.json', []).some(p => p.adapter === 'web-agent' && p.status?.includes('מחובר'))); return jRes(200, {hasKey: hasAny}); }
