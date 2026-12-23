@@ -23,7 +23,7 @@ function buildNotebookLmBundle(rootDir) {
   const outPath = path.join(rootDir, 'DOCS', 'NOTEBOOKLM_MASTER_KNOWLEDGE.md');
   const bundle = sections.join('\n');
   fs.writeFileSync(outPath, bundle, 'utf8');
-  return { outPath: 'DOCS/NOTEBOOKLM_MASTER_KNOWLEDGE.md', bytes: Buffer.byteLength(bundle, 'utf8') };
+  fs.writeFileSync(path.join(rootDir, 'DOCS', 'NOTEBOOKLM_MASTER_KNOWLEDGE.txt'), bundle, 'utf8'); return { outPath: 'DOCS/NOTEBOOKLM_MASTER_KNOWLEDGE.txt', bytes: Buffer.byteLength(bundle, 'utf8') };
 }
 
 module.exports = { buildNotebookLmBundle };
