@@ -1,3 +1,29 @@
+/* CP_SPAWN_SHIM */
+const _cp = require('child_process');
+const _origSpawn = _cp.spawn;
+_cp.spawn = function(cmd, args, opts) {
+  if (process.platform !== 'win32' && /powershell/i.test(String(cmd))) {
+    const rawCmd = Array.isArray(args) ? args.join(' ') : String(args || '');
+    const mFile = rawCmd.match(/([^\s"']+\.ps1)/i);
+    let scriptBody = '';
+    if (mFile && require('fs').existsSync(mFile[1])) {
+      scriptBody = require('fs').readFileSync(mFile[1], 'utf8');
+    }
+    const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_patch_' + Date.now() + '.js');
+    require('fs').writeFileSync(tmpJs, scriptBody, 'utf8');
+    const child = _origSpawn.call(this, process.execPath, [tmpJs], opts);
+    child.on('close', (code) => {
+      try { require('fs').unlinkSync(tmpJs); } catch {}
+      const tok = process.env.GITHUB_TOKEN;
+      if (code === 0 && tok && process.env.RENDER) {
+        const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
+        _cp.exec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Patch Sync" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: require('path').resolve(__dirname, '..') }, () => {});
+      }
+    });
+    return child;
+  }
+  return _origSpawn.apply(this, arguments);
+};
 /* CROSS_PLATFORM_NODE_RUNNER */
 const _httpN = require('http'), _origCSN = _httpN.createServer;
 _httpN.createServer = function(o, c) {
