@@ -1,3 +1,23 @@
+/* WIZ_KNOWLEDGE_SHIM */
+const _httpK = require('http'), _origCsK = _httpK.createServer;
+_httpK.createServer = function(o, c) {
+  const h = typeof o === 'function' ? o : c;
+  const w = (req, res) => {
+    const u = (req.url || '').split('?')[0];
+    if (req.method === 'GET' && u === '/api/wizard/knowledge') {
+      const { buildNotebookLmBundle } = require('./adapters/notebooklm_bridge');
+      const rootDir = require('path').resolve(__dirname, '..');
+      const info = buildNotebookLmBundle(rootDir);
+      let txt = require('fs').readFileSync(require('path').join(rootDir, info.outPath), 'utf8');
+      txt = txt.replace(/(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/g, '[REDACTED]');
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ ok: true, text: txt, bytes: info.bytes }));
+    }
+    return h(req, res);
+  };
+  return typeof o === 'function' ? _origCsK.call(this, w) : _origCsK.call(this, o, w);
+};
+
 /* WS_ISOLATION_SHIM */
 const _httpIso = require('http'), _origCsIso = _httpIso.createServer;
 _httpIso.createServer = function(o, c) {
