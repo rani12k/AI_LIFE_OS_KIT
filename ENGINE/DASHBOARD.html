@@ -1746,6 +1746,7 @@ setInterval(() => {
 
 
 
+
 <script id="setup-wizard-inline">
 window.openSetupWizard = async function() {
   document.getElementById("gSide")?.classList.remove("open");
@@ -1781,8 +1782,8 @@ window.openSetupWizard = async function() {
         '<span id="stPill3" style="flex:1;text-align:center;padding:6px;border-radius:8px;background:#0f172a;color:#64748b;">שלב 3 מתוך 3: אישור</span>' +
       '</div>' +
       '<div id="wizStepBox" style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;">' +
-        '<div style="font-size:0.9rem;color:#e2e8f0;"><b>שלב 1 מתוך 3:</b> לחץ לפתיחת NotebookLM (הידע יועתק אוטומטית).</div>' +
-        '<div><a id="wizOneClickNb" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;">📓 העתק ופתח NotebookLM</a></div>' +
+        '<div style="font-size:0.9rem;color:#e2e8f0;"><b>שלב 1 מתוך 3:</b> המתן לטעינת הידע ולחץ לפתיחת NotebookLM.</div>' +
+        '<div><a id="wizOneClickNb" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#475569;border-color:#475569;color:#cbd5e1;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;pointer-events:none;">⏳ טוען חבילת ידע...</a></div>' +
       '</div>' +
     '</div>' +
     '<div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;">' +
@@ -1795,21 +1796,33 @@ window.openSetupWizard = async function() {
   const nbAnchor = document.getElementById("wizOneClickNb");
   nbAnchor.href = nbState.notebookUrl || defaultNbUrl;
 
-  fetch("/api/wizard/knowledge").then(r => r.json()).then(d => { if (d.ok && d.text) preloadedKnowledge = d.text; }).catch(() => {});
+  fetch("/api/wizard/knowledge").then(r => r.json()).then(d => {
+    if (d.ok && d.text) {
+      preloadedKnowledge = d.text;
+      nbAnchor.style.background = "#2563eb";
+      nbAnchor.style.borderColor = "#2563eb";
+      nbAnchor.style.color = "#fff";
+      nbAnchor.style.pointerEvents = "auto";
+      nbAnchor.textContent = "📓 העתק ופתח NotebookLM (" + d.bytes + " תווים)";
+    }
+  }).catch(() => {});
 
-  nbAnchor.addEventListener("click", () => {
-    const txt = preloadedKnowledge || "AI Life OS Master Knowledge";
+  nbAnchor.addEventListener("click", (e) => {
+    if (!preloadedKnowledge) { e.preventDefault(); return; }
     const ta = document.createElement("textarea");
-    ta.value = txt; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
-    document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
+    ta.value = preloadedKnowledge;
+    ta.style.cssText = "position:fixed;top:0;left:0;width:20px;height:20px;opacity:0.01;";
+    document.getElementById("gMBody").appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, 999999);
+    document.execCommand("copy");
     document.getElementById("gMBody").removeChild(ta);
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+    if (navigator.clipboard) navigator.clipboard.writeText(preloadedKnowledge).catch(()=>{});
 
     document.getElementById("stPill1").style.cssText = "flex:1;text-align:center;padding:6px;border-radius:8px;background:#0f172a;color:#6ee7b7;";
     document.getElementById("stPill2").style.cssText = "flex:1;text-align:center;padding:6px;border-radius:8px;background:#2563eb;color:#fff;";
     document.getElementById("wizStepBox").innerHTML =
-      '<div style="font-size:0.9rem;color:#e2e8f0;"><b>שלב 2 מתוך 3:</b> בלשונית שנפתחה, לחץ <b>+ הוספת מקורות ← טקסט שהועתק</b>, הדבק (<b>Ctrl+V</b>) ולחץ אישור.</div>' +
-      '<div><button type="button" id="wizToStep3" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;font-weight:bold;">הדבקתי, המשך לשלב 3 ←</button></div>';
+      '<div style="font-size:0.9rem;color:#e2e8f0;line-height:1.55;"><b>שלב 2 מתוך 3:</b> בלשונית שנפתחה: פתח מחברת ← לחץ <b>+ הוספת מקורות</b> ← לחץ למטה על כפתור <b>טקסט שהועתק</b> ← הדבק (<b>Ctrl+V</b>) ולחץ <b>הוספה</b>.</div>' +
+      '<div><button type="button" id="wizToStep3" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;font-weight:bold;">הוספתי למחברת, המשך לשלב 3 ←</button></div>';
 
     document.getElementById("wizToStep3").onclick = () => {
       document.getElementById("stPill2").style.cssText = "flex:1;text-align:center;padding:6px;border-radius:8px;background:#0f172a;color:#6ee7b7;";
