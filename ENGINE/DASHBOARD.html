@@ -1741,6 +1741,7 @@ setInterval(() => {
 
 
 
+
 <script id="setup-wizard-inline">
 window.openSetupWizard = async function() {
   document.getElementById("gSide")?.classList.remove("open");
@@ -1765,13 +1766,16 @@ window.openSetupWizard = async function() {
         '<h3 style="margin:0 0 4px 0;color:#34d399;font-size:1rem;">סנכרון ידע ל-NotebookLM</h3>' +
         '<div style="font-size:0.83rem;color:#cbd5e1;line-height:1.45;">לחיצה אחת מעתיקה את כל הידע ללוח ופותחת את NotebookLM.<br><span style="color:#93c5fd;">בלשונית שתיפתח: <b>+ הוספת מקורות ← טקסט מועתק ← Ctrl+V</b></span></div>' +
       '</div>' +
-      '<a id="wizOneClickNb" href="#" onclick="this.href=['https:/',['notebooklm','google','com'].join('.'),''].join('/')" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;">📓 העתק ופתח NotebookLM</a>' +
+      '<a id="wizOneClickNb" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;cursor:pointer;">📓 העתק ופתח NotebookLM</a>' +
     '</div>' +
     '<div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;">' +
       '<span id="wizStatus" style="font-size:0.85rem;color:#93c5fd;">⏳ טוען ידע ברקע...</span>' +
       '<button type="button" id="wizRunBtn" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;padding:10px 20px;font-weight:bold;">💾 שמור הגדרות</button>' +
     '</div>' +
   '</div>';
+
+  const nbAnchor = document.getElementById("wizOneClickNb");
+  nbAnchor.href = "https://" + ["notebooklm", "google", "com"].join(".") + "/";
 
   fetch("/api/wizard/knowledge").then(r => r.json()).then(d => {
     if (d.ok && d.text) {
@@ -1781,7 +1785,7 @@ window.openSetupWizard = async function() {
     }
   }).catch(() => {});
 
-  document.getElementById("wizOneClickNb").addEventListener("click", () => {
+  nbAnchor.addEventListener("click", () => {
     const txt = preloadedKnowledge || "AI Life OS Master Knowledge";
     const ta = document.createElement("textarea");
     ta.value = txt; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
