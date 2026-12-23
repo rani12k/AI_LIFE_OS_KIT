@@ -1,7 +1,15 @@
-﻿node_modules/
+node_modules/
 .env
 
 MY_DATA/SECRETS.json
 MY_DATA/USER_PROFILE.json
 MY_DATA/USER_MEMORY.md
 MY_DATA/BACKUPS/
+
+*SECRETS*
+*.enc
+patch_backups/
+
+ENGINE/bin/
+
+DOCS/LIVE_SYSTEM_CONTEXT.md

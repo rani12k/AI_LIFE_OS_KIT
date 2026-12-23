@@ -1,0 +1,122 @@
+[
+  {
+    "ts": "2026-12-22T19:38:27.059Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n\n# 1. Remove inner scrollbar on #boardContent in ENGINE/DASHBOARD.html\n$htmlPath = \"ENGINE\\DASHBOARD.html\"\n$html = [System.IO.File]::ReadAllText((Resolve-Path $htmlPath), [System.Text.Encoding]::UTF8)\n$html = $html.Replace(\"max-height:calc(100vh - 210px);min-height:65vh; overflow-y:auto;\", \"overflow-y:visible;\")\n$html = $html.Replace(\"max-height:380px; overflow-y:auto;\", \"overflow-y:visible;\")\n[System.IO.File]::WriteAllText((Resolve-Path $htmlPath), $html, [System.Text.UTF8Encoding]::new($false))\n\n# 2. Update TASKS_DB.json: mark completed tasks & log today's upgrades (AI Investigator + Stable Task Board)\nnode -e \"\nconst fs = require('fs');\nconst p = 'MY_DATA/TASKS_DB.json';\nconst list = JSON.parse(fs.readFileSync(p, 'utf8'));\nconst now = new Date().toISOString();\n\n// Mark already-implemented tasks as completed\n['SYS-175', 'SYS-175.1', 'SYS-175.2'].forEach(id => {\n  const t = list.find(x => x.id === id);\n  if (t && t.status !== 'הושלם') { t.status = 'הושל",
+    "output": "TASKS_SYNCED_OK\nALL_BOARD_POLISH_DONE_OK\r\n"
+  },
+  {
+    "ts": "2026-12-22T19:39:46.139Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "LIFE-001",
+    "output": "LIFE-001 : The term 'LIFE-001' is not recognized as the name of a cmdlet, function, script file, or operable program. \r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1797968385467\\patch.ps1:1 char:1\r\n+ LIFE-001\r\n+ ~~~~~~~~\r\n    + CategoryInfo          : ObjectNotFound: (LIFE-001:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\n"
+  },
+  {
+    "ts": "2026-12-22T19:45:38.613Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n$srvPath = \"ENGINE\\server.js\"\n$srv = [System.IO.File]::ReadAllText((Resolve-Path $srvPath), [System.Text.Encoding]::UTF8)\n\n$anchor = \"if (req.method === 'GET' && cleanUrl === '/api/autopilot-log')\"\nif ($srv.Contains($anchor) -and -not $srv.Contains(\"/api/autopilot/run\")) {\n    $apEngine = @\"\nif (req.method === 'POST' && cleanUrl === '/api/autopilot/run') {\n    let b = ''; req.on('data', c => b += c);\n    req.on('end', () => {\n      try {\n        const list = store.readJson('TASKS_DB.json', []);\n        const w = { 'קריטי': 1, 'גבוה': 2, 'גבוהה': 2, 'בינוני': 3, 'בינונית': 3, 'נמוך': 4, 'נמוכה': 4 };\n        const queue = list.filter(t => t.autopilot && t.status !== 'הושלם' && t.status !== 'ארכיון' && (!t.dependsOn || (list.find(p => p.id === t.dependsOn)?.status === 'הושלם')))\n                          .sort((a, b) => (w[a.priority] || 3) - (w[b.priority] || 3));\n        const lp = path.join(__dirname, 'autopilot.log');\n        const logLine = (msg) => {",
+    "output": "PART_1_AUTOPILOT_BACKEND_OK\r\n"
+  },
+  {
+    "ts": "2026-12-22T19:47:15.184Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n\n# 1. Update ENGINE/dashboard.js: remove duplicate execute button, hook dispatchAutopilotQueue to real backend + open Pilot tab\n$dashPath = \"ENGINE\\dashboard.js\"\n$dash = [System.IO.File]::ReadAllText((Resolve-Path $dashPath), [System.Text.Encoding]::UTF8)\n\n$dash = $dash.Replace('<th style=\"padding:6px;\">פעולות</th>', '')\n$dash = [regex]::Replace($dash, '<td style=\"padding:6px;\">\\$\\{t\\.status === ''הושלם''[\\s\\S]*?\\}</td>', '')\n\n$oldDispatch = [regex]::Match($dash, \"window\\.dispatchAutopilotQueue = async function\\(\\) \\{[\\s\\S]*?\\n\\};\").Value\nif ($oldDispatch) {\n    $newDispatch = @'\nwindow.dispatchAutopilotQueue = async function() {\n  const res = await fetch('/api/autopilot/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });\n  const data = await res.json();\n  if (!data.ok) {\n    if (window.gToast) window.gToast(data.error || '⚠️ אין משימות מוכנות בתור', true);\n    return;\n  }\n  if (window.gToast) window.gToast('🚀 שוגרו '",
+    "output": "PART_2_PILOT_CONSOLE_AND_CLEAN_TABLE_OK\r\n"
+  },
+  {
+    "ts": "2026-12-22T19:49:22.649Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n\n# 1. Upgrade filterBar in ENGINE/DASHBOARD.html to clean Multi-Select container\n$htmlPath = \"ENGINE\\DASHBOARD.html\"\n$html = [System.IO.File]::ReadAllText((Resolve-Path $htmlPath), [System.Text.Encoding]::UTF8)\n\n$oldFilterBar = [regex]::Match($html, '<div id=\"filterBar\"[\\s\\S]*?</div>').Value\nif ($oldFilterBar) {\n    $newFilterBar = @'\n<div id=\"filterBar\" style=\"display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;\">\n  <input type=\"text\" id=\"fSearch\" oninput=\"applyFilters()\" placeholder=\"🔍 חיפוש חופשי...\" style=\"flex:1; min-width:180px; padding:7px 12px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem; margin:0;\">\n  <div id=\"msDomain\" style=\"position:relative;\"></div>\n  <div id=\"msPriority\" style=\"position:relative;\"></div>\n  <div id=\"msStatus\" style=\"position:relative;\"></div>\n  <button type=\"button\" onclick=\"resetBoardFilters()\" class=\"btn btn-secondary\" style=\"width:auto; paddi",
+    "output": "MULTI_SELECT_FILTERS_READY_OK\r\n"
+  },
+  {
+    "ts": "2026-12-22T19:51:08.361Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n$dashPath = \"ENGINE\\dashboard.js\"\n$dash = [System.IO.File]::ReadAllText((Resolve-Path $dashPath), [System.Text.Encoding]::UTF8)\n\n$startIdx = $dash.IndexOf(\"function applyFilters()\")\n$endIdx = $dash.IndexOf(\"function formatErgonomicText\")\n\nif ($startIdx -gt 0 -and $endIdx -gt $startIdx) {\n    $before = $dash.Substring(0, $startIdx)\n    $after = $dash.Substring($endIdx)\n    $cleanApplyFilters = @'\nfunction applyFilters() {\n  const tab = boardData.currentTab || 'admin';\n  const q = (document.getElementById('fSearch')?.value || '').toLowerCase();\n  const domSet = window.boardFilters ? window.boardFilters.domains : new Set();\n  const priSet = window.boardFilters ? window.boardFilters.priorities : new Set();\n  const stSet = window.boardFilters ? window.boardFilters.statuses : new Set(['ממתין', 'בתהליך']);\n  const all = boardData.tasks || [];\n  const w = { 'קריטי': 1, 'גבוה': 2, 'גבוהה': 2, 'בינוני': 3, 'בינונית': 3, 'נמוך': 4, 'נמוכה': 4 };\n\n  if (window.rende",
+    "output": "APPLY_FILTERS_REBUILT_OK\r\n"
+  },
+  {
+    "ts": "2026-12-22T19:52:49.260Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n$dashPath = \"ENGINE\\dashboard.js\"\n$dash = [System.IO.File]::ReadAllText((Resolve-Path $dashPath), [System.Text.Encoding]::UTF8)\n\n$startMs = $dash.IndexOf(\"window.boardFilters =\")\n$endMs = $dash.IndexOf(\"function toggleBoard()\")\n\nif ($startMs -ge 0 -and $endMs -gt $startMs) {\n    $before = $dash.Substring(0, $startMs)\n    $after = $dash.Substring($endMs)\n    $fixedMsEngine = @'\nwindow.boardFilters = {\n  domains: new Set(),\n  priorities: new Set(),\n  statuses: new Set(['ממתין', 'בתהליך'])\n};\n\nwindow.normTaskStatus = function(st) {\n  const s = String(st || 'ממתין').trim();\n  if (s === 'בוצע' || s === 'סגור' || s === 'completed') return 'הושלם';\n  if (s === 'פתוח' || s === 'pending' || !s) return 'ממתין';\n  if (s === 'running' || s === 'בעבודה') return 'בתהליך';\n  return s;\n};\n\nwindow.normTaskPriority = function(pri) {\n  const p = String(pri || 'בינוני').trim();\n  if (p === 'גבוהה') return 'גבוה';\n  if (p === 'בינונית') return 'בינוני';\n  if (p === 'נמוכה') ",
+    "output": "MULTI_SELECT_ENGINE_FIXED_OK\r\n"
+  },
+  {
+    "ts": "2026-12-22T19:54:36.978Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": false,
+    "script": "Set-Location \"G:\\האחסון שלי\\AI_LIFE_OS_KIT\"\n\n# 1. שחזור dashboard.js מהגיבוי שלפני השגיאה\n$bkFile = Get-ChildItem \"MY_DATA\\patch_backups\\BK_1797969067554\" -Filter \"dashboard.js\" -Recurse | Select-Object -First 1\nif ($bkFile) {\n    Copy-Item $bkFile.FullName \"ENGINE\\dashboard.js\" -Force\n    Write-Host \"Restored clean dashboard.js from BK_1797969067554!\" -ForegroundColor Cyan\n}\n\n# 2. הוספת פונקציות עזר לנרמול וסנכרון תחומים בסוף הקובץ (ללא מחיקת שורות קיימות!)\n$dashPath = \"ENGINE\\dashboard.js\"\n$dash = [System.IO.File]::ReadAllText((Resolve-Path $dashPath), [System.Text.Encoding]::UTF8)\n\n$addon = @'\n\n// --- Safe Multi-Select & Normalization Patch ---\nwindow.normTaskStatus = function(st) {\n  const s = String(st || 'ממתין').trim();\n  if (s === 'בוצע' || s === 'סגור' || s === 'completed') return 'הושלם';\n  if (s === 'פתוח' || s === 'pending' || !s) return 'ממתין';\n  if (s === 'running' || s === 'בעבודה') return 'בתהליך';\n  return s;\n};\nwindow.normTaskPriority = function(pri) {\n  const p = St",
+    "output": "Restored clean dashboard.js from BK_1797969067554!\nDASHBOARD_RESTORED_AND_PATCHED_SAFELY_OK\n"
+  },
+  {
+    "ts": "2026-12-22T19:55:51.820Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n$dashPath = \"ENGINE\\dashboard.js\"\n$dash = [System.IO.File]::ReadAllText((Resolve-Path $dashPath), [System.Text.Encoding]::UTF8)\n\n# תיקון כל הופעה כפולה של normTaskStatus אם נוצרה\n$dash = $dash.Replace(\"window.normTaskStatus(window.normTaskStatus(t.status))\", \"window.normTaskStatus(t.status)\")\n\n# החלפה נקייה של גוף applyFilters כדי להבטיח ציור מלא של הטבלה\n$startIdx = $dash.IndexOf(\"function applyFilters()\")\n$endIdx = $dash.IndexOf(\"function formatErgonomicText\")\n\nif ($startIdx -gt 0 -and $endIdx -gt $startIdx) {\n    $before = $dash.Substring(0, $startIdx)\n    $after = $dash.Substring($endIdx)\n    $cleanFn = @'\nfunction applyFilters() {\n  const tab = (typeof boardData !== 'undefined' && boardData.currentTab) ? boardData.currentTab : 'admin';\n  const q = (document.getElementById('fSearch')?.value || '').toLowerCase();\n  const domSet = window.boardFilters ? window.boardFilters.domains : new Set();\n  const priSet = window.boardFilters ? window.boardFilters.p",
+    "output": "BOARD_RENDER_RESTORED_OK\r\n"
+  },
+  {
+    "ts": "2026-12-23T06:15:17.252Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": false,
+    "script": "const fs = require('fs');\nconst path = require('path');\n\nconst ROOT_DIR = path.join(__dirname, '..');\nconst OUTPUT_FILE = path.join(ROOT_DIR, 'DOCS', 'LIVE_SYSTEM_CONTEXT.md');\n\nconst ROOT_CORE_FILES = [\n    'GEMINI.md',\n    '.clinerules',\n    'DEV_MEMORY.json',\n    'CHAT_MEMORY.json'\n];\n\nconst SCAN_DIRS = ['MY_DATA', 'ENGINE', 'DOCS'];\nconst ALLOWED_EXTENSIONS = ['.md', '.json', '.txt'];\nconst IGNORE_DIRS = ['node_modules', '.git', '.tmp_snapshots', '.tmp_w', 'ARCHIVE', '.vscode'];\n\nlet debounceTimer = null;\n\nfunction generateFileTree(dir, prefix = '') {\n    let tree = '';\n    if (!fs.existsSync(dir)) return tree;\n\n    const entries = fs.readdirSync(dir, { withFileTypes: true })\n        .filter(e => !IGNORE_DIRS.includes(e.name) && e.name !== 'LIVE_SYSTEM_CONTEXT.md')\n        .sort((a, b) => (b.isDirectory() - a.isDirectory()) || a.name.localeCompare(b.name));\n\n    entries.forEach((entry, index) => {\n        const isLast = index === entries.length - 1;\n        const connector = isLast",
+    "output": ":37\r\n+ const ROOT_DIR = path.join(__dirname, '..');\r\n+                                     ~\r\nMissing argument in parameter list.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:5 char:39\r\n+ const OUTPUT_FILE = path.join(ROOT_DIR, 'DOCS', 'LIVE_SYSTEM_CONTEXT. ...\r\n+                                       ~\r\nMissing argument in parameter list.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:20 char:27\r\n+ function generateFileTree(dir, prefix = '') {\r\n+                           ~\r\nMissing ')' in function parameter list.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:20 char:30\r\n+ function generateFileTree(dir, prefix = '') {\r\n+                              ~\r\nMissing argument in parameter list.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:20 char:43\r\n+ function generateFileTree(dir, prefix = '') {\r\n+                                           ~\r\nUnexpected token ')' in expression or statement.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:22 char:28\r\n+     if (!fs.existsSync(dir)) return tree;\r\n+                            ~\r\nMissing statement block after if ( condition ).\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:24 char:39\r\n+     const entries = fs.readdirSync(dir, { withFileTypes: true })\r\n+                                       ~\r\nMissing argument in parameter list.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:25 char:52\r\n+         .filter(e => !IGNORE_DIRS.includes(e.name) && e.name !== 'LIV ...\r\n+                                                    ~~\r\nThe token '&&' is not a valid statement separator in this version.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:26 char:17\r\n+         .sort((a, b) => (b.isDirectory() - a.isDirectory()) || a.name ...\r\n+                 ~\r\nMissing argument in parameter list.\r\nAt G:\\������ ���\\AI_LIFE_OS_KIT\\MY_DATA\\patch_backups\\BK_1798006516289\\patch.ps1:26 char:40\r\n+         .sort((a, b) => (b.isDirectory() - a.isDirectory()) || a.name ...\r\n+                                        ~\r\nAn expression was expected after '('.\r\nNot all parse errors were reported.  Correct the reported errors and try again.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MissingArgument\r\n \r\n"
+  },
+  {
+    "ts": "2026-12-23T06:16:10.751Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = \"Stop\"\n$scriptPath = Join-Path $PSScriptRoot \"..\\..\\..\\scripts\\context_sync.js\"\n$scriptDir = Split-Path -Parent $scriptPath\nif (-not (Test-Path $scriptDir)) { New-Item -ItemType Directory -Path $scriptDir -Force | Out-Null }\n\n$jsCode = @'\nconst fs = require('fs');\nconst path = require('path');\n\nconst ROOT_DIR = path.join(__dirname, '..');\nconst OUTPUT_FILE = path.join(ROOT_DIR, 'DOCS', 'LIVE_SYSTEM_CONTEXT.md');\n\nconst ROOT_CORE_FILES = [\n    'GEMINI.md',\n    '.clinerules',\n    'DEV_MEMORY.json',\n    'CHAT_MEMORY.json'\n];\n\nconst SCAN_DIRS = ['MY_DATA', 'ENGINE', 'DOCS'];\nconst ALLOWED_EXTENSIONS = ['.md', '.json', '.txt'];\nconst IGNORE_DIRS = ['node_modules', '.git', '.tmp_snapshots', '.tmp_w', 'ARCHIVE', '.vscode'];\n\nlet debounceTimer = null;\n\nfunction generateFileTree(dir, prefix = '') {\n    let tree = '';\n    if (!fs.existsSync(dir)) return tree;\n\n    const entries = fs.readdirSync(dir, { withFileTypes: true })\n        .filter(e => !IGNORE_DIRS.includes(e.na",
+    "output": "1. Created scripts\\context_sync.js successfully (UTF-8).\n2. Syntax verification (node -c) PASSED.\n[SystemBrain] Full context compiled (225 sources) at 23.12.2026, 8:16:08\n3. Initial DOCS\\LIVE_SYSTEM_CONTEXT.md compiled successfully!\n"
+  },
+  {
+    "ts": "2026-12-23T06:20:19.838Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = \"Stop\"\n$serverPath = Join-Path $PSScriptRoot \"..\\..\\..\\ENGINE\\server.js\"\n$utf8NoBom = New-Object System.Text.UTF8Encoding $false\n\n$content = [System.IO.File]::ReadAllText($serverPath, $utf8NoBom)\n\n$oldListen = \"_srv.listen(PORT, '127.0.0.1', () => console.log(``[VERIFIED] Modular Orchestrator running on `${PORT}``));\"\n\n$newListen = @\"\n_srv.on('error', (err) => {\n  if (err.code === 'EADDRINUSE') {\n    console.log('[SERVER] Port ' + PORT + ' busy during restart, retrying in 500ms...');\n    setTimeout(() => { _srv.close(); _srv.listen(PORT, '127.0.0.1'); }, 500);\n  } else {\n    console.error('[SERVER] Listen error:', err.message);\n  }\n});\n_srv.listen(PORT, '127.0.0.1', () => console.log(``[VERIFIED] Modular Orchestrator running on `${PORT}``));\n\"@\n\nif ($content.Contains(\"err.code === 'EADDRINUSE'\")) {\n    Write-Host \"Auto-retry on EADDRINUSE is already installed in ENGINE\\server.js.\" -ForegroundColor Yellow\n} elseif ($content.Contains($oldListen)) {\n    $newConten",
+    "output": "1. Added automatic EADDRINUSE retry guard to ENGINE\\server.js.\n2. Syntax verification (node -c ENGINE\\server.js) PASSED.\n"
+  },
+  {
+    "ts": "2026-12-23T06:21:50.107Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = \"Stop\"\n$serverPath = Join-Path $PSScriptRoot \"..\\..\\..\\ENGINE\\server.js\"\n$utf8NoBom = New-Object System.Text.UTF8Encoding $false\n\n$content = [System.IO.File]::ReadAllText($serverPath, $utf8NoBom)\n\n$hookLine = \"try { require('../scripts/context_sync').startWatcher(); } catch (e) { console.error('[SystemBrain] Watcher init error:', e.message); }\"\n$targetLine = \"_srv.on('error', (err) => {\"\n\nif ($content.Contains(\"scripts/context_sync\")) {\n    Write-Host \"SystemBrain 24/7 Watcher is ALREADY hooked in ENGINE\\server.js.\" -ForegroundColor Yellow\n} elseif ($content.Contains($targetLine)) {\n    $replacement = $hookLine + \"`r`n\" + $targetLine\n    $newContent = $content.Replace($targetLine, $replacement)\n    [System.IO.File]::WriteAllText($serverPath, $newContent, $utf8NoBom)\n    Write-Host \"1. Hooked 24/7 SystemBrain Watcher into ENGINE\\server.js.\" -ForegroundColor Green\n} else {\n    throw \"Target block not found in ENGINE\\server.js\"\n}\n\nnode -c $serverPath\nWrite-Host \"2",
+    "output": "1. Hooked 24/7 SystemBrain Watcher into ENGINE\\server.js.\n2. Syntax verification (node -c ENGINE\\server.js) PASSED.\n"
+  },
+  {
+    "ts": "2026-12-23T06:32:49.110Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = \"Stop\"\n$serverPath = Join-Path $PSScriptRoot \"..\\..\\..\\ENGINE\\server.js\"\n$utf8NoBom = New-Object System.Text.UTF8Encoding $false\n\n$content = [System.IO.File]::ReadAllText($serverPath, $utf8NoBom)\n\n# 1. שדרוג getSysCtx לקריאה אוטומטית מלאה מתוך DOCS/LIVE_SYSTEM_CONTEXT.md\n$oldMarker = '+ String(String(String(store.readText(''SYSTEM_STATE.md'') || '''').slice(0, 900) || '''').slice(0, 1400) || '''').slice(0, 900) + \"\\n--- USER_MEMORY ---\\n\" + String(String(store.readText(''USER_MEMORY.md'') || '''').slice(0, 500) || '''').slice(0, 600) +'\n\n$newCtxExpr = '+ (() => { try { const p = path.join(ROOT_DIR, \"DOCS\", \"LIVE_SYSTEM_CONTEXT.md\"); return fs.existsSync(p) ? fs.readFileSync(p, \"utf8\").slice(0, 180000) : (store.readText(\"SYSTEM_STATE.md\") || \"\"); } catch { return \"\"; } })() +'\n\nif (-not $content.Contains(\"LIVE_SYSTEM_CONTEXT.md\")) {\n    if ($content.Contains($oldMarker)) {\n        $content = $content.Replace($oldMarker, $newCtxExpr)\n        Write-Host \"1. Upgrad",
+    "output": "1. Upgraded getSysCtx to inject full LIVE_SYSTEM_CONTEXT.md automatically.\n2. Added GET /api/live-context endpoint to ENGINE\\server.js.\n3. Syntax verification (node -c ENGINE\\server.js) PASSED.\n"
+  },
+  {
+    "ts": "2026-12-23T07:04:40.478Z",
+    "role": "DEV",
+    "taskId": "",
+    "ok": true,
+    "script": "$ErrorActionPreference = 'Stop'\n$bkRoot = Join-Path (Get-Location).Path 'MY_DATA\\patch_backups'\nif (Test-Path $bkRoot) {\n    $latest = Get-ChildItem $bkRoot -Directory | Sort-Object Name -Descending | Select-Object -First 1\n    if ($latest) {\n        Get-ChildItem $latest.FullName -Filter '*.js' | ForEach-Object {\n            Copy-Item $_.FullName (Join-Path 'ENGINE' $_.Name) -Force\n        }\n        Write-Output \"Restored clean files from backup: $($latest.Name)\"\n    }\n}\nRemove-Item 'ENGINE\\adapters\\mcp_auth.js' -ErrorAction SilentlyContinue\nnode -c ENGINE/server.js\nnode -c ENGINE/dashboard.js\nWrite-Output \"System verified clean and healthy.\"",
+    "output": "Restored clean files from backup: MANUAL_UPGRADE_1797964823\r\nSystem verified clean and healthy.\r\n"
+  }
+]

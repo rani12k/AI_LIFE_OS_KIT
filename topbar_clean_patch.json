@@ -1,0 +1,22 @@
+{
+    "operations":  [
+                       {
+                           "anchor":  "/* Google AI Mode - Welcome Center Stage \u0026 Typography Polish */",
+                           "content":  "  /* Clean Google-Style Topbar: Hide Legacy Injected Clutter */\n  #topbar { overflow: visible !important; height: 56px !important; }\n  #topbar \u003e *:not(.topbar-keep) { display: none !important; }\n  .topbar-keep { display: flex !important; align-items: center; gap: 10px; }",
+                           "file":  "ENGINE/DASHBOARD.html",
+                           "action":  "insert_before"
+                       },
+                       {
+                           "replace":  "\u003cdiv class=\"topbar-keep\"\u003e\u003cbutton onclick=\"toggleSidebar()\" class=\"attach-btn\" style=\"font-size:1.3rem;\"\u003e☰\u003c/button\u003e\u003ch1\u003eAI Life OS\u003c/h1\u003e\u003c/div\u003e",
+                           "search":  "\u003cdiv style=\"display:flex; align-items:center; gap:6px;\"\u003e\u003cbutton onclick=\"toggleSidebar()\" class=\"attach-btn\"\u003e☰\u003c/button\u003e\u003ch1\u003eAI Life OS\u003c/h1\u003e\u003c/div\u003e",
+                           "file":  "ENGINE/DASHBOARD.html",
+                           "action":  "replace"
+                       },
+                       {
+                           "replace":  "\u003cdiv id=\"modelStatusBadge\" class=\"topbar-keep\" style=\"cursor:pointer;\" onclick=\"openDrawer(\u0027boardDrawer\u0027)\" title=\"סטטוס מערכת ומודל פעיל\"\u003e\u003cspan\u003e🟢 מחובר\u003c/span\u003e\u003cspan\u003e•\u003c/span\u003e\u003cspan id=\"activeModelLabel\"\u003eGemini Cloud\u003c/span\u003e\u003c/div\u003e",
+                           "search":  "\u003cdiv id=\"modelStatusBadge\"\u003e\u003cspan\u003e🟢 מחובר\u003c/span\u003e\u003cspan\u003e•\u003c/span\u003e\u003cspan id=\"activeModelLabel\"\u003eGemini Cloud\u003c/span\u003e\u003c/div\u003e",
+                           "file":  "ENGINE/DASHBOARD.html",
+                           "action":  "replace"
+                       }
+                   ]
+}

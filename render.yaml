@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-life-os-hub
+    env: docker
+    plan: free
+    envVars:
+      - key: PORT
+        value: 3456
+      - key: MCP_ACCESS_TOKEN
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

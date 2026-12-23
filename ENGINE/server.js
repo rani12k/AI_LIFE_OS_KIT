@@ -1,10 +1,30 @@
+/* GLOBAL_CRASH_SHIELD */
+process.on('uncaughtException', (err) => { console.error('[SHIELD] Prevented crash:', err.message); });
+process.on('unhandledRejection', (err) => { console.error('[SHIELD] Prevented rejection:', err); });
+async function refreshHaToken(sec) {
+  if (!sec.HA_URL || !sec.HA_REFRESH_TOKEN) return null;
+  try {
+    const body = new URLSearchParams({ grant_type: 'refresh_token', refresh_token: sec.HA_REFRESH_TOKEN, client_id: 'http://localhost:3456' }).toString();
+    const r = await fetch(`${sec.HA_URL}/auth/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    const d = await r.json();
+    if (d && d.access_token) {
+      sec.HA_TOKEN = d.access_token;
+      store.writeJson('SECRETS.json', sec);
+      return d.access_token;
+    }
+  } catch {}
+  return null;
+}
 process.on('uncaughtException', e => console.error('[SERVER SHIELD]', e.message));
 process.on('unhandledRejection', e => console.error('[SERVER SHIELD]', e.message));
 const { saveChatArchive, searchArchive, startRemoteTunnel } = require('./modules/archive_and_tunnel');
 const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
 const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
 const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent'), enterprise = require('./adapters/enterprise');
-const PORT = 3456;
+const mcpAuth = require('./adapters/mcp_auth');
+const mcpTools = require('./adapters/mcp_tools');
+const cloudSync = require('./adapters/cloud_drive_sync');
+const PORT = process.env.PORT || 3456;
 const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', {}).GEMINI_API_KEY || '';
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -12,7 +32,7 @@ function getSysCtx(task = '') {
     if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
       return "ענה בעברית טבעית, ברורה, מובנית ומדויקת עם כותרות (###) ונקודות תבליט (*) מסודרות (השתמש בספרות רגילות). בסיום התשובה בלבד, הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות הרלוונטיות ישירות לנושא.";
     }
-  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE ---\n" + store.readText('SYSTEM_STATE.md') + "\n--- USER_MEMORY ---\n" + store.readText('USER_MEMORY.md') + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>";
+  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE (Proactive Co-Pilot: תמיד ציין במדויק כמה משימות פתוחות קיימות, פרט אותן, והמלץ אסטרטגית עם איזו משימה הכי כדאי להמשיך כעת ולמה): ---\n" + String(String(String(store.readText('SYSTEM_STATE.md') || '').slice(0, 900) || '').slice(0, 1400) || '').slice(0, 900) + "\n--- USER_MEMORY ---\n" + String(String(store.readText('USER_MEMORY.md') || '').slice(0, 500) || '').slice(0, 600) + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>";
 }
 
 function saveResponse(taskText, toolUsed, tokens, ms, raw) {
@@ -25,21 +45,184 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
     const rel = m[1].replace(/^[/\\]+/, ''), full = path.resolve(ROOT_DIR, rel);
     if (full.startsWith(ROOT_DIR) && !rel.includes('SECRETS')) { fs.mkdirSync(path.dirname(full), { recursive: true }); fs.writeFileSync(full, m[2].trim(), 'utf8'); clean = clean.replace(m[0], `\n✅ **נשמר קובץ:** \`${rel}\`\n`); }
   }
-  const runs = store.readJson('RUN_LOG.json', []);
+  const runs = store.readJson('RUN_LOG.json', []).slice(0, 10);
   const runEntry = { runId: `RUN-${String(runs.length + 1).padStart(3, '0')}`, timestamp: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jerusalem' }), task: taskText, tool: toolUsed, durationMs: ms, tokens, cost: 0, result: clean };
   runs.unshift(runEntry); store.writeJson('RUN_LOG.json', runs);
   return { clean, runEntry };
 }
 
-http.createServer((req, res) => {
+const _srv = http.createServer((req, res) => {
 
-  const cleanUrl = (req.url || '').split('?')[0];
+    const cleanUrl = (req.url || '').split('?')[0];
+  if (req.method === 'POST' && cleanUrl === '/api/ai-diag') {
+    let b = ''; req.on('data', c => b += c);
+    req.on('end', () => {
+      try {
+        const { taskId = '', role = '', currentText = '' } = JSON.parse(b || '{}');
+        const fallbackCmd = 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime';
+        const key = getKey();
+        if (!key) { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({ ok: true, cmd: fallbackCmd })); return; }
+        const prompt = 'Write ONLY a clean, read-only PowerShell diagnostic script (no backticks, no explanations, output plain objects only) to inspect ENGINE/ for: ' + (taskId || currentText || 'system health check');
+        ai.callGemini(key, prompt, 'Output raw PowerShell code only. Read-only inspection commands only.', 'lite', (r, err) => {
+          const cleanCmd = (!err && r) ? String(r).replace(/^`[a-z]*\(\r\)?\n?|`$/gi, '').trim() : fallbackCmd;
+          res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+          res.end(JSON.stringify({ ok: true, cmd: cleanCmd }));
+        });
+      } catch (e) { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    }); return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/cloud/sync') { cloudSync.syncVaultToDrive().then(r => { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify(r)); }).catch(e => { res.writeHead(500); res.end(JSON.stringify({ok:false, error:e.message})); }); return; }
+  if (req.method === 'GET' && cleanUrl === '/sw.js') { res.writeHead(200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(fs.readFileSync(path.join(__dirname, 'sw.js'))); return; }
+  if (req.method === 'GET' && cleanUrl === '/icon.svg') { res.writeHead(200, {'Content-Type':'image/svg+xml'}); res.end(fs.readFileSync(path.join(__dirname, 'icon.svg'))); return; }
+  if (req.method === 'OPTIONS' && (cleanUrl === '/mcp' || cleanUrl.startsWith('/oauth/') || cleanUrl.startsWith('/.well-known/'))) {
+    res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization, Mcp-Session-Id', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' });
+    res.end(); return;
+  }
+  const _mcpQ = Object.fromEntries(new URL(req.url || '/', 'http://localhost').searchParams);
+  if (mcpAuth.handleAuthRoutes(req, res, cleanUrl, _mcpQ)) return;
+  if (req.method === 'GET' && cleanUrl === '/api/mcp/config') {
+    const token = mcpAuth.ensureMasterToken(), baseUrl = mcpAuth.getBaseUrl(req);
+    const cfg = JSON.stringify({ mcpServers: { 'ai-life-os': { url: baseUrl + '/mcp', headers: { Authorization: 'Bearer ' + token } } } }, null, 2);
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: true, url: baseUrl + '/mcp', token, configJson: cfg })); return;
+  }
+  if (cleanUrl === '/mcp') {
+    const auth = mcpAuth.validateBearer(req);
+    if (!auth.valid) {
+      const wwwAuth = 'Bearer resource_metadata="' + mcpAuth.getBaseUrl(req) + '/.well-known/oauth-protected-resource"';
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8', 'WWW-Authenticate': wwwAuth });
+      res.end(JSON.stringify({ error: 'unauthorized', message: auth.reason })); return;
+    }
+    if (req.method === 'POST') {
+      let b = ''; req.on('data', c => b += c);
+      req.on('end', async () => {
+        try {
+          const reply = await mcpTools.handleMcpRpc(JSON.parse(b || '{}'));
+          if (!reply) { res.writeHead(202); res.end(); return; }
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(reply));
+        } catch (e) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: e.message } })); }
+      }); return;
+    }
+    res.writeHead(405, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'Method Not Allowed' })); return;
+  }
+  // 1-Click Governed Patch Runner (DevOps + Security + Audit)
+  if (req.method === 'POST' && cleanUrl === '/api/apply-patch') {
+    let body = ''; req.on('data', c => { body += c; });
+    req.on('end', () => {
+      try {
+        const fs = require('fs'), path = require('path'), { execFile } = require('child_process');
+        const { script, role = 'Lead Developer (DEV)', taskId = '', autoRestart = true } = JSON.parse(body);
+        if (!script || typeof script !== 'string') { res.writeHead(400, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false, error:'Missing script'})); return; }
+
+        // Security Guard: חסימת פקודות מחיקה גורפות או פרמוט
+        const blocked = [/Remove-Item\s+.*-Recurse/i, /\bformat\b/i, /\bdel\s+\/s/i, /\brm\s+-rf/i];
+        if (blocked.some(rx => rx.test(script))) {
+          res.writeHead(403, {'Content-Type':'application/json; charset=utf-8'});
+          res.end(JSON.stringify({ ok: false, error: 'נחסם ע״י מדיניות אבטחה ומשילות (Security Policy)' }));
+          return;
+        }
+
+        // גיבוי אוטומטי לפני שינוי
+        const rootDir = path.join(__dirname, '..');
+        const bkDir = path.join(rootDir, 'MY_DATA', 'patch_backups', 'BK_' + Date.now());
+        fs.mkdirSync(bkDir, { recursive: true });
+        ['server.js', 'DASHBOARD.html', 'dashboard.js', 'ai_drive_ui.js'].forEach(f => {
+          const src = path.join(__dirname, f);
+          if (fs.existsSync(src)) fs.copyFileSync(src, path.join(bkDir, f));
+        });
+
+        const tmpPs1 = path.join(bkDir, 'patch.ps1');
+        fs.writeFileSync(tmpPs1, Buffer.concat([Buffer.from([0xEF,0xBB,0xBF]), Buffer.from(script, 'utf8')]));
+
+        execFile('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', tmpPs1], { windowsHide: true,  cwd: rootDir, timeout: 25000, windowsHide: true }, (err, stdout, stderr) => {
+          const auditLine = JSON.stringify({ ts: new Date().toISOString(), role, taskId, backup: path.basename(bkDir), ok: !err, exitCode: err ? err.code : 0 }) + '\n';
+          fs.appendFileSync(path.join(rootDir, 'MY_DATA', 'PATCH_AUDIT.jsonl'), auditLine, 'utf8');
+
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: !err, stdout: stdout || '', stderr: stderr || (err ? err.message : ''), backup: path.basename(bkDir) }));
+
+                      // AUTO_GIT_VERSION_HOOK
+            if (!err) {
+              require('child_process').exec('git add . && git commit -m "Auto-patch: ' + (taskId || 'update') + '" && git push', { cwd: rootDir, windowsHide: true }, () => {});
+            }
+          if (!err && autoRestart) {
+            setTimeout(() => {
+              require('child_process').spawn(process.argv[0], [__filename], { windowsHide: true,  detached: true, stdio: 'ignore' }).unref();
+              (() => { /* PATCH_SYNTAX_GATE */ try { require('child_process').execFileSync(process.execPath, ['--check', __filename]); process.exit(0); } catch (e) { console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
+            }, 600);
+          }
+        });
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: e.message }));
+      }
+    });
+    return;
+  }
+  if (req.method === 'GET' && cleanUrl === '/ai_drive_ui.js') { res.writeHead(200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(require('fs').readFileSync(require('path').join(__dirname, 'ai_drive_ui.js'))); return; }
+  // Smart Media & Drive Index (SHA-256 Deduplication + Metadata)
+  const _upDir = require('path').join(__dirname, '..', 'MY_DATA', 'uploads');
+  const _upIdx = require('path').join(__dirname, '..', 'MY_DATA', 'uploads_index.json');
+  require('fs').mkdirSync(_upDir, { recursive: true });
+  const _readIdx = () => { try { return JSON.parse(require('fs').readFileSync(_upIdx, 'utf8').replace(/^\uFEFF/, '')); } catch (_) { return []; } };
+  const _writeIdx = a => require('fs').writeFileSync(_upIdx, JSON.stringify(a, null, 2), 'utf8');
+
+  if (req.method === 'GET' && cleanUrl === '/api/uploads') {
+    const files = _readIdx().sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: true, files }));
+    return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/uploads') {
+    let body = ''; req.on('data', c => { body += c; });
+    req.on('end', () => {
+      try {
+        const fs = require('fs'), path = require('path'), crypto = require('crypto');
+        const { name, dataBase64, contextNote } = JSON.parse(body);
+        const safeName = path.basename(name || ('file_' + Date.now()));
+        const buf = Buffer.from((dataBase64 || '').replace(/^data:[^;]+;base64,/, ''), 'base64');
+        const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+        const ext = path.extname(safeName).toLowerCase();
+        const category = ['.png','.jpg','.jpeg','.gif','.webp'].includes(ext) ? 'תמונה' : (['.pdf','.doc','.docx','.txt','.md'].includes(ext) ? 'מסמך' : 'קובץ');
+        const now = Date.now(), idx = _readIdx();
+        let entry = idx.find(x => x.sha256 === sha256), deduplicated = false;
+        if (entry) {
+          deduplicated = true; entry.lastUsed = now; entry.uploadCount = (entry.uploadCount || 1) + 1;
+          if (!entry.aliases.includes(safeName)) entry.aliases.push(safeName);
+        } else {
+          const storedName = sha256.slice(0, 12) + '_' + safeName;
+          fs.writeFileSync(path.join(_upDir, storedName), buf);
+          entry = { id: 'MED-' + sha256.slice(0, 8).toUpperCase(), sha256, name: safeName, storedName, category, size: Math.max(1, Math.round(buf.length / 1024)) + ' KB', url: '/uploads/' + encodeURIComponent(storedName), createdAt: new Date(now).toISOString(), lastUsed: now, uploadCount: 1, aliases: [safeName], contexts: contextNote ? [{ note: contextNote, at: new Date(now).toISOString() }] : [] };
+          idx.push(entry);
+        }
+        _writeIdx(idx);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, deduplicated, file: entry }));
+      } catch (e) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+    return;
+  }
+  if (req.method === 'GET' && cleanUrl.startsWith('/uploads/')) {
+    const fs = require('fs'), path = require('path');
+    const reqName = path.basename(decodeURIComponent(cleanUrl.replace('/uploads/', '')));
+    const fullPath = path.join(_upDir, reqName);
+    if (fs.existsSync(fullPath)) {
+      const ext = path.extname(reqName).toLowerCase();
+      const origName = reqName.replace(/^[a-f0-9]{12}_/, '');
+      const isDl = (req.url || '').includes('download=1');
+      const mime = { '.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.json': 'application/json; charset=utf-8', '.csv': 'text/plain; charset=utf-8' }[ext] || 'application/octet-stream';
+      const disp = (isDl ? 'attachment' : 'inline') + '; filename*=UTF-8\'\'' + encodeURIComponent(origName);
+      res.writeHead(200, { 'Content-Type': mime, 'Content-Disposition': disp }); fs.createReadStream(fullPath).pipe(res);
+    } else { res.writeHead(404); res.end('Not Found'); }
+    return;
+  }
   
   if (req.method === 'POST' && cleanUrl === '/api/ollama/install') {
     res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
     res.end(JSON.stringify({ ok: true, msg: 'Installing Ollama & pulling local model in background' }));
     const cmd = 'if (!(Get-Command ollama -ErrorAction SilentlyContinue)) { winget install -e --id Ollama.Ollama --silent --accept-package-agreements --accept-source-agreements }; Start-Sleep -Seconds 3; ollama pull gemma2:2b';
-    require('child_process').spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', cmd], {
+    require('child_process').spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', cmd], { windowsHide: true, 
       detached: true,
       stdio: 'ignore'
     }).unref();
@@ -56,7 +239,7 @@ http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: false, error: 'Blocked unsafe command' }));
           return;
         }
-        exec(cmd, { cwd: ROOT_DIR, timeout: 60000 }, (err, stdout, stderr) => {
+        exec(cmd, { windowsHide: true,  cwd: ROOT_DIR, timeout: 60000 }, (err, stdout, stderr) => {
           res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
           res.end(JSON.stringify({ ok: !err, output: (stdout || stderr || (err ? err.message : 'הפעולה הושלמה בהצלחה')).trim() }));
         });
@@ -121,12 +304,12 @@ http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify({ok:true}));
     setTimeout(() => {
-      require('child_process').spawn('powershell.exe', ['-NoProfile', '-Command', 'Start-Sleep -Milliseconds 400; Start-Process node -ArgumentList "ENGINE/server.js" -WindowStyle Hidden'], {
+      require('child_process').spawn('powershell.exe', ['-NoProfile', '-Command', 'Start-Sleep -Milliseconds 400; Start-Process node -ArgumentList "ENGINE/server.js" -WindowStyle Hidden'], { windowsHide: true, 
         cwd: ROOT_DIR,
         detached: true,
         stdio: 'ignore'
       }).unref();
-      process.exit(0);
+      (() => { /* PATCH_SYNTAX_GATE */ try { require('child_process').execFileSync(process.execPath, ['--check', __filename]); process.exit(0); } catch (e) { console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
     }, 200);
     return;
   }
@@ -266,8 +449,299 @@ http.createServer((req, res) => {
   const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
   if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
   if (req.method === 'GET' && u.pathname === '/') return fs.readFile(path.join(__dirname, 'DASHBOARD.html'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'text/html; charset=utf-8'}); res.end(e?'Not found':d); });
-  if (req.method === 'GET' && u.pathname === '/api/clipboard') return exec('powershell -NoProfile -Command "Get-Clipboard"', (_, out) => jRes(200, {text:(out||'').trim()}));
-  if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []));
+      // === SYS-175: Home Assistant Generic Tool Integration ===
+        if (u.pathname === '/api/ha/callback' && req.method === 'GET') {
+      const code = u.searchParams.get('code') || '';
+      const haUrl = (u.searchParams.get('state') || '').replace(/\/+$/, '');
+      if (!code || !haUrl) { res.writeHead(400, {'Content-Type':'text/html; charset=utf-8'}); return res.end('<h3>Missing code or HA URL</h3>'); }
+      const body = new URLSearchParams({ grant_type: 'authorization_code', code, client_id: 'http://localhost:3456' }).toString();
+      fetch(`${haUrl}/auth/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .then(r => r.json())
+        .then(tok => {
+          if (tok && tok.access_token) {
+            const sec = store.readJson('SECRETS.json', {});
+            sec.HA_URL = haUrl;
+            sec.HA_TOKEN = tok.access_token;
+            if (tok.refresh_token) sec.HA_REFRESH_TOKEN = tok.refresh_token;
+            store.writeJson('SECRETS.json', sec);
+            res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'});
+            res.end('<script>if(window.opener){window.opener.postMessage({haConnected:true},"*");}window.close();</script><div style="font-family:sans-serif;text-align:center;padding:40px;"><h2>✅ חובר בהצלחה! ניתן לסגור חלון זה.</h2></div>');
+          } else {
+            res.writeHead(400, {'Content-Type':'text/html; charset=utf-8'});
+            res.end('<h3>Token exchange failed: ' + JSON.stringify(tok) + '</h3>');
+          }
+        }).catch(err => { res.writeHead(500); res.end(err.message); });
+      return;
+    }
+    
+  
+  
+  if (req.method === 'GET' && cleanUrl === '/api/ha/backups') {
+    (async () => {
+      try {
+        const sec = store.readJson('SECRETS.json', {});
+        if (!sec.HA_URL || !sec.HA_TOKEN) return jRes(200, { ok: false, error: 'HA not configured' });
+        const r = await fetch(`${sec.HA_URL}/api/hassio/backups`, { headers: { Authorization: `Bearer ${sec.HA_TOKEN}` } });
+        if (!r.ok) return jRes(200, { ok: true, backups: [], historyLog: store.readJson('HA_BACKUP_LOG.json', []), fallbackUrl: `${sec.HA_URL}/config/backup` });
+        const d = await r.json();
+        const list = (d?.data?.backups || d?.backups || []).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 10);
+        jRes(200, { ok: true, backups: list, historyLog: store.readJson('HA_BACKUP_LOG.json', []), fallbackUrl: `${sec.HA_URL}/config/backup` });
+      } catch (e) { jRes(200, { ok: false, error: e.message }); }
+    })();
+    return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/ha/restore') {
+    let b = ''; req.on('data', c => b += c); req.on('end', async () => {
+      try {
+        const { slug } = JSON.parse(b || '{}');
+        const sec = store.readJson('SECRETS.json', {});
+        if (!sec.HA_URL || !sec.HA_TOKEN || !slug) return jRes(400, { ok: false, error: 'Missing slug or HA config' });
+        const snapFile = path.join(__dirname, '..', 'MY_DATA', 'HA_SNAPSHOTS', slug + '.json');
+        if (fs.existsSync(snapFile)) {
+          const snap = JSON.parse(fs.readFileSync(snapFile, 'utf8'));
+          let restoredAutos = 0;
+          for (const s of (snap.states || [])) {
+            if (s.entity_id.startsWith('automation.') && s.state === 'on') {
+              const ar = await fetch(`${sec.HA_URL}/api/services/automation/turn_on`, { method: 'POST', headers: { Authorization: `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ entity_id: s.entity_id }) });
+              if (ar.ok) restoredAutos++;
+            }
+          }
+          return jRes(200, { ok: true, message: `♻️ שוחזר בהצלחה מתוך ${slug} (${restoredAutos} אוטומציות הוחזרו למצבן הקודם)!` });
+        }
+        const r = await fetch(`${sec.HA_URL}/api/hassio/backups/${encodeURIComponent(slug)}/restore/full`, { method: 'POST', headers: { Authorization: `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' }, body: '{}' });
+        jRes(200, { ok: r.ok, message: r.ok ? '♻️ תהליך השחזור החל ב-Home Assistant! המערכת תתאתחל ותחזור למצב המגובה תוך כ-2 דקות.' : '⚠️ שגיאת שחזור (HTTP ' + r.status + ')' });
+      } catch (e) { jRes(500, { ok: false, error: e.message }); }
+    }); return;
+  }
+
+  /* HA_MAINTENANCE_AND_SELF_HEAL */
+  if (req.method === 'POST' && cleanUrl === '/api/ha/maintenance') {
+    let b = ''; req.on('data', c => b += c); req.on('end', async () => {
+      try {
+        const { action, entities } = JSON.parse(b || '{}');
+        const sec = store.readJson('SECRETS.json', {});
+        if (!sec.HA_URL || !sec.HA_TOKEN) return jRes(200, { ok: false, error: 'HA not configured' });
+        const hdr = { Authorization: `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' };
+
+        if (action === 'backup') {
+          const nowStr = new Date().toLocaleString('he-IL', { hour12: false });
+          const bkName = 'HA_Snapshot_' + new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+          const stRes = await fetch(`${sec.HA_URL}/api/states`, { headers: hdr });
+          const states = stRes.ok ? await stRes.json() : [];
+          const snapDir = path.join(__dirname, '..', 'MY_DATA', 'HA_SNAPSHOTS');
+          if (!fs.existsSync(snapDir)) fs.mkdirSync(snapDir, { recursive: true });
+          const snapBody = JSON.stringify({ name: bkName, date: nowStr, states }, null, 2);
+          fs.writeFileSync(path.join(snapDir, bkName + '.json'), snapBody, 'utf8');
+          const kbSize = Math.round(Buffer.byteLength(snapBody, 'utf8') / 1024);
+
+          const log = store.readJson('HA_BACKUP_LOG.json', []);
+          log.unshift({ slug: bkName, name: bkName, status: 'in_progress', timestamp: new Date().toISOString(), dateFormatted: nowStr, changelog: `⏳ בשלב יצירה בשרת Home Assistant... (Snapshot מקומי ${kbSize} KB נשמר)` });
+          store.writeJson('HA_BACKUP_LOG.json', log.slice(0, 50));
+
+          fetch(`${sec.HA_URL}/api/services/backup/create`, { method: 'POST', headers: hdr, body: '{}' })
+            .then(resHa => {
+              const curLog = store.readJson('HA_BACKUP_LOG.json', []);
+              const entry = curLog.find(x => x.slug === bkName);
+              if (entry) {
+                entry.status = resHa.ok ? 'done' : 'warn';
+                entry.changelog = resHa.ok
+                  ? `✅ נוצר בהצלחה בשרת Home Assistant + Snapshot מקומי (${kbSize} KB, ${states.length} ישויות)`
+                  : `⚠️ Snapshot מקומי נשמר (${kbSize} KB), שרת HA החזיר HTTP ${resHa.status}`;
+                store.writeJson('HA_BACKUP_LOG.json', curLog);
+              }
+            }).catch(() => {});
+
+          return jRes(200, { ok: true, message: '⏳ יצירת הגיבוי החלה ב-Home Assistant — הסטטוס יתעדכן אוטומטית בסיום!' });
+        }
+
+        if (action === 'heal_zwave') {
+          const stRes = await fetch(`${sec.HA_URL}/api/states`, { headers: hdr });
+          const states = stRes.ok ? await stRes.json() : [];
+          const dead = states.filter(e => /node_status/i.test(e.entity_id) && ['dead','unavailable'].includes(String(e.state).toLowerCase()));
+          for (const d of dead) {
+            const prefix = d.entity_id.replace(/^sensor\./, '').replace(/_node_status.*$/, '');
+            const pingBtn = states.find(s => s.entity_id.startsWith('button.' + prefix) && /ping/i.test(s.entity_id));
+            if (pingBtn) {
+              await fetch(`${sec.HA_URL}/api/services/button/press`, { method: 'POST', headers: hdr, body: JSON.stringify({ entity_id: pingBtn.entity_id }) }).catch(()=>{});
+            }
+          }
+          global._haSelfHealActive = true;
+          return jRes(200, { ok: true, healedCount: dead.length, message: `⚡ נשלחה פקודת Ping רשמית ל-${dead.length} צמתי Z-Wave מתים + שיקום עצמי אוטומטי הופעל ברקע!` });
+        }
+
+        if (action === 'disable_broken' && Array.isArray(entities)) {
+          let cnt = 0;
+          for (const eid of entities) {
+            const dom = String(eid).split('.')[0];
+            if (dom === 'automation') {
+              const r = await fetch(`${sec.HA_URL}/api/services/automation/turn_off`, { method: 'POST', headers: hdr, body: JSON.stringify({ entity_id: eid }) });
+              if (r.ok) cnt++;
+            }
+          }
+          const log = store.readJson('HA_BACKUP_LOG.json', []); log.unshift({ name: 'פעולת תחזוקה: השבתת אוטומציות', timestamp: new Date().toISOString(), dateFormatted: new Date().toLocaleString('he-IL', { hour12: false }), changelog: 'הושבתו ' + cnt + ' אוטומציות: ' + entities.join(', ') }); store.writeJson('HA_BACKUP_LOG.json', log.slice(0, 50)); return jRes(200, { ok: true, disabledCount: cnt, message: `🧹 הושבתו בבטחה ${cnt} אוטומציות שבורות ותועדו ביומן.` });
+        }
+        jRes(400, { ok: false, error: 'Unknown action' });
+      } catch (e) { jRes(500, { ok: false, error: e.message }); }
+    }); return;
+  }
+
+  if (req.method === 'GET' && cleanUrl === '/api/ha/health-audit') {
+    (async () => {
+      try {
+        let sec = store.readJson('SECRETS.json', {});
+        if (!sec.HA_URL || !sec.HA_TOKEN) return jRes(200, { ok: false, error: 'Home Assistant not configured' });
+        let stRes = await fetch(`${sec.HA_URL}/api/states`, { headers: { Authorization: `Bearer ${sec.HA_TOKEN}` } });
+        if (stRes.status === 401 && typeof refreshHaToken === 'function') {
+          const nt = await refreshHaToken(sec);
+          if (nt) { sec = store.readJson('SECRETS.json', {}); stRes = await fetch(`${sec.HA_URL}/api/states`, { headers: { Authorization: `Bearer ${nt}` } }); }
+        }
+        const states = stRes.ok ? await stRes.json() : [];
+        let rawLog = '';
+        try {
+          const logRes = await fetch(`${sec.HA_URL}/api/error_log`, { headers: { Authorization: `Bearer ${sec.HA_TOKEN}` } });
+          if (logRes.ok) rawLog = await logRes.text();
+        } catch {}
+
+        const unavailable = states.filter(e => e.state === 'unavailable').map(e => ({ id: e.entity_id, name: e.attributes?.friendly_name || e.entity_id }));
+        const deadNodes = states.filter(e => /node_status/i.test(e.entity_id) && ['dead','unavailable','asleep'].includes(String(e.state).toLowerCase())).map(e => ({ id: e.entity_id, name: e.attributes?.friendly_name || e.entity_id, state: e.state }));
+        const errLines = rawLog.split(/\r?\n/).filter(l => /\b(ERROR|WARNING)\b/.test(l));
+        const compCounts = {};
+        errLines.forEach(l => {
+          const m = l.match(/\[(homeassistant\.components\.[^\]]+|custom_components\.[^\]]+|zwave_js[^\]]*)\]/);
+          const comp = m ? m[1] : 'core/other';
+          compCounts[comp] = (compCounts[comp] || 0) + 1;
+        });
+        const topErrors = Object.entries(compCounts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([component, count]) => ({ component, count }));
+        const recentErrorSamples = errLines.filter(l => /\bERROR\b/.test(l)).slice(-12);
+        const brokenAutomations = states.filter(e => e.entity_id.startsWith('automation.') && (e.state === 'unavailable' || rawLog.includes(e.entity_id.replace('automation.','')))).map(e => ({ id: e.entity_id, name: e.attributes?.friendly_name || e.entity_id, state: e.state }));
+
+        jRes(200, { ok: true, totalEntities: states.length, unavailableCount: unavailable.length, unavailable: unavailable.slice(0, 40), deadNodes, totalLogWarningsErrors: errLines.length, topErrors, recentErrorSamples, brokenAutomations });
+      } catch (e) { jRes(500, { ok: false, error: e.message }); }
+    })();
+    return;
+  }
+
+  if (u.pathname === '/api/ha/discover' && req.method === 'GET') {
+      const os = require('os'), net = require('net');
+      const candidates = ['http://homeassistant.local:8123', 'http://localhost:8123'];
+      const nets = os.networkInterfaces();
+      let subnet = '';
+      for (const name of Object.keys(nets)) {
+        for (const iface of nets[name]) {
+          if (iface.family === 'IPv4' && !iface.internal && !iface.address.startsWith('169.254.') && !/vEthernet|WSL/i.test(name)) {
+            subnet = iface.address.split('.').slice(0, 3).join('.');
+            break;
+          }
+        }
+        if (subnet) break;
+      }
+      const probe = (host, port) => new Promise(resolve => {
+        const s = new net.Socket();
+        let done = false;
+        s.setTimeout(180);
+        s.on('connect', () => { if (!done) { done = true; s.destroy(); resolve(`http://${host}:${port}`); } });
+        s.on('timeout', () => { if (!done) { done = true; s.destroy(); resolve(null); } });
+        s.on('error', () => { if (!done) { done = true; s.destroy(); resolve(null); } });
+        s.connect(port, host);
+      });
+      (async () => {
+        const checks = [probe('homeassistant.local', 8123), probe('127.0.0.1', 8123)];
+        if (subnet) {
+          for (let i = 1; i <= 254; i++) checks.push(probe(`${subnet}.${i}`, 8123));
+        }
+        const found = (await Promise.all(checks)).filter(Boolean);
+        jRes(200, { ok: true, subnet, found: [...new Set(found)] });
+      })();
+      return;
+    }
+
+    if (u.pathname === '/api/ha/config' && req.method === 'POST') {
+      let b = ''; req.on('data', c => b += c);
+      req.on('end', () => {
+        try {
+          const { HA_URL = '', HA_TOKEN = '', disconnect = false } = JSON.parse(b || '{}');
+          const sec = store.readJson('SECRETS.json', {});
+          if (disconnect) {
+            delete sec.HA_URL;
+            delete sec.HA_TOKEN;
+          } else {
+            sec.HA_URL = String(HA_URL).trim().replace(/\/+$/, '');
+            sec.HA_TOKEN = String(HA_TOKEN).trim();
+          }
+          store.writeJson('SECRETS.json', sec);
+          jRes(200, { ok: true, configured: !!(sec.HA_URL && sec.HA_TOKEN) });
+        } catch (e) { jRes(500, { ok: false, error: e.message }); }
+      });
+      return;
+    }
+
+    if (u.pathname === '/api/ha/states' && req.method === 'GET') {
+      const sec = store.readJson('SECRETS.json', {});
+      if (!sec.HA_URL || !sec.HA_TOKEN) {
+        return jRes(200, { ok: false, configured: false, error: 'NOT_CONFIGURED' });
+      }
+      fetch(`${sec.HA_URL}/api/states`, {
+        headers: { 'Authorization': `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' }
+      }).then(async r => {
+        if (r.status === 401) { const nt = await refreshHaToken(sec); if (nt) { r = await fetch(`${sec.HA_URL}/api/states`, { headers: { 'Authorization': `Bearer ${nt}`, 'Content-Type': 'application/json' } }); } }
+        if (!r.ok) return jRes(200, { ok: false, configured: true, error: `HTTP ${r.status}` });
+        const states = await r.json();
+        try {
+          const tr = await fetch(`${sec.HA_URL}/api/template`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ template: '{% set ns = namespace(items=[]) %}{% for aid in areas() %}{% set aname = area_name(aid) %}{% for eid in area_entities(aid) %}{% set ns.items = ns.items + [eid ~ "::" ~ aname] %}{% endfor %}{% endfor %}{{ ns.items | join("||") }}' })
+          });
+          if (tr.ok) {
+            const areaMap = {};
+            (await tr.text()).split('||').forEach(p => { const [eid, ar] = p.split('::'); if (eid && ar) areaMap[eid] = ar; });
+            states.forEach(s => { if (areaMap[s.entity_id]) s.area = areaMap[s.entity_id]; });
+          }
+        } catch {}
+        global._haCache = { ts: Date.now(), states };
+        jRes(200, { ok: true, configured: true, url: sec.HA_URL, states });
+      }).catch(err => jRes(200, { ok: false, configured: true, error: err.message }));
+      return;
+    }
+
+    if (u.pathname === '/api/ha/service' && req.method === 'POST') {
+      let b = ''; req.on('data', c => b += c);
+      req.on('end', () => {
+        try {
+          const { domain, service, entity_id, data = {} } = JSON.parse(b || '{}');
+          const sec = store.readJson('SECRETS.json', {});
+          if (!sec.HA_URL || !sec.HA_TOKEN) return jRes(400, { ok: false, error: 'Home Assistant not configured' });
+          const payload = Object.assign({}, data, entity_id ? { entity_id } : {});
+          fetch(`${sec.HA_URL}/api/services/${domain}/${service}`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(async r => {
+            const out = await r.text();
+            jRes(r.ok ? 200 : 500, { ok: r.ok, status: r.status, result: out });
+          }).catch(err => jRes(500, { ok: false, error: err.message }));
+        } catch (e) { jRes(500, { ok: false, error: e.message }); }
+      });
+      return;
+    }
+    if (u.pathname === '/api/clipboard') {
+  if (req.method === 'GET') {
+    return exec('powershell -NoProfile -WindowStyle Hidden -Command "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Get-Clipboard -Raw"', { encoding: 'utf8' }, (_, out) => jRes(200, { ok: true, text: (out || '').trim() }));
+  }
+  if (req.method === 'POST') {
+    let b = ''; req.on('data', c => b += c);
+    req.on('end', () => {
+      try {
+        const { text = '' } = JSON.parse(b || '{}');
+        const b64 = Buffer.from(String(text), 'utf8').toString('base64');
+        const cmd = `powershell -NoProfile -WindowStyle Hidden -Command "[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${b64}')) | Set-Clipboard"`;
+        exec(cmd, (err) => jRes(200, { ok: !err }));
+      } catch (e) { jRes(500, { ok: false, error: e.message }); }
+    });
+    return;
+  }
+}
+  if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []).slice(-4));
   if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
   if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
       if (req.method === 'POST' && u.pathname === '/api/providers/test') {
@@ -385,7 +859,7 @@ http.createServer((req, res) => {
   if (req.method === 'GET' && u.pathname === '/api/key') { const s = store.readJson('SECRETS.json', {}); const hasAny = !!(getKey() || s.OPENAI_API_KEY || s.ANTHROPIC_API_KEY || s.GROQ_API_KEY || s.OPENROUTER_API_KEY || store.readJson('PROVIDERS.json', []).some(p => p.adapter === 'web-agent' && p.status?.includes('מחובר'))); return jRes(200, {hasKey: hasAny}); }
   if (req.method === 'POST' && u.pathname === '/api/tasks/toggle') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
-      const { id } = JSON.parse(b), ord = ['ממתין', 'בביצוע', 'הושלם'];
+      const { id } = JSON.parse(b), ord = ['ממתין', 'בביצוע', 'הושלם', 'בוטלה'];
       const list = store.readJson('TASKS_DB.json', []).map(t => { if (t.id === id) { t.status = ord[(ord.indexOf(t.status) + 1) % ord.length]; const td = new Date().toISOString().split('T')[0]; if (!t.createdAt) t.createdAt = t.date || td; t.completedAt = t.status === 'הושלם' ? td : ''; } return t; });
       store.writeJson('TASKS_DB.json', list); jRes(200, list);
     }); return;
@@ -432,7 +906,7 @@ http.createServer((req, res) => {
               }
             }
             if (body.taskId) {
-              const tList = store.readJson('TASKS_DB.json', []);
+              const tList = store.readJson('TASKS_DB.json', []).filter(t => t && t.status !== 'הושלם' && t.status !== 'בוטלה').slice(0, 20);
               const tItem = tList.find(x => x.id === body.taskId);
               if (tItem) { tItem.status = 'הושלם'; tItem.completedAt = new Date().toISOString(); store.writeJson('TASKS_DB.json', tList); }
             }
@@ -449,7 +923,7 @@ http.createServer((req, res) => {
       if (req.method === 'POST' && u.pathname === '/api/tasks/set-status') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id, status } = JSON.parse(b || '{}');
-      const list = store.readJson('TASKS_DB.json', []);
+      const list = store.readJson('TASKS_DB.json', []).filter(t => t && t.status !== 'הושלם' && t.status !== 'בוטלה').slice(0, 20);
       const item = list.find(x => x.id === id);
       if (item && status) {
         item.status = status;
@@ -463,7 +937,7 @@ http.createServer((req, res) => {
   if (req.method === 'POST' && u.pathname === '/api/tasks/complete') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id } = JSON.parse(b || '{}');
-      const list = store.readJson('TASKS_DB.json', []);
+      const list = store.readJson('TASKS_DB.json', []).filter(t => t && t.status !== 'הושלם' && t.status !== 'בוטלה').slice(0, 20);
       const item = list.find(x => x.id === id);
       if (item) { item.status = 'הושלם'; item.completedAt = new Date().toISOString(); store.writeJson('TASKS_DB.json', list); }
       jRes(200, list);
@@ -475,21 +949,138 @@ http.createServer((req, res) => {
     return jRes(200, { success: true });
   }
 
-    if (req.method === 'GET' && u.pathname === '/api/data-passport') {
-    const crypto = require('crypto');
-    const filesToHash = ['MY_DATA/TASKS_DB.json', '.clinerules', 'PRODUCT_BIBLE.md', 'ENGINE/server.js'];
-    const stamps = {};
-    filesToHash.forEach(rel => {
-      const fp = path.join(ROOT_DIR, rel);
-      stamps[rel] = fs.existsSync(fp) ? crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex').slice(0, 16) : 'missing';
-    });
-    return jRes(200, { success: true, verifiedAt: new Date().toISOString(), stamps });
-  }
-
   if (req.method === 'POST' && (u.pathname === '/api/run' || u.pathname === '/api/task')) {
     let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {
-        const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || ''; for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
+        const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || '';
+    /* HA_CHAT_BRIDGE_LEGACY_OFF */ if (false) {
+        try {
+          const secHa = store.readJson('SECRETS.json', {});
+          const rawUserLine = String(task).split('\n')[0].replace(/^\[.*?\]\s*/, '').trim();
+          const rxAct = /(הדלק|תדליק|להדליק|הדליק|כבה|תכבה|לכבות|כבי|קווי|קבה|סגור|תסגור|לסגור|פתח|תפתח|לפתוח|לגו|אור ב|תאורה ב)/;
+          const rxTgt = /(אור|תאורה|תאורת|מרכז|תריס|וילון|מזגן|מיזוג|סלון|מטבח|משרד|חדר|ממד|חוץ|מרפסת|יחידה|דוד|ספוט|ספןט|ספןט|לד|אי|יציאה)/;
+
+          // בדיקה אם המשתמש עונה לבחירת מכשיר מתוך רשימה שהוצגה לו הרגע
+          if (secHa.HA_URL && secHa.HA_TOKEN && global._haPendingChoice && (Date.now() - global._haPendingChoice.ts < 120000)) {
+            const pend = global._haPendingChoice;
+            const curSec = store.readJson('SECRETS.json', {});
+            let chosen = [];
+            const numM = rawUserLine.match(/^(\d+)$/);
+            if (/^(הכל|כולם|את כולם)$/.test(rawUserLine)) {
+              chosen = pend.options;
+            } else if (numM && pend.options[parseInt(numM[1], 10) - 1]) {
+              chosen = [pend.options[parseInt(numM[1], 10) - 1]];
+            } else {
+              const q = rawUserLine.replace(/^[בהלמשכ]/, '').toLowerCase();
+              const nearChoice = (a, b) => { if (!a || !b) return false; if (a === b || b.includes(a)) return true; const maxD = a.length >= 4 ? 2 : 1; if (Math.abs(a.length - b.length) > maxD) return false; const dp = Array.from({length: a.length+1}, (_,i)=>[i]); for (let j=1; j<=b.length; j++) dp[0][j]=j; for (let i=1; i<=a.length; i++) for (let j=1; j<=b.length; j++) dp[i][j]=Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return dp[a.length][b.length] <= maxD; };
+              chosen = pend.options.filter(o => { const fn = (o.attributes?.friendly_name || '').toLowerCase(); return fn.includes(q) || fn.split(/[\s\-_]+/).some(t => nearChoice(q, t)); });
+            }
+            if (chosen.length > 0) {
+              global._haPendingChoice = null;
+              const done = [];
+              for (const item of chosen) {
+                const dom = item.entity_id.split('.')[0];
+                const svc = dom === 'cover' ? (pend.isOff ? 'close_cover' : 'open_cover') : (pend.isOff ? 'turn_off' : 'turn_on');
+                const r = await fetch(`${curSec.HA_URL}/api/services/${dom}/${svc}`, { method: 'POST', headers: { 'Authorization': `Bearer ${curSec.HA_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ entity_id: item.entity_id }) });
+                if (r.ok) done.push(`✅ **${item.attributes?.friendly_name || item.entity_id}** — ${pend.isOff ? 'כובה / נסגר' : 'הודלק / נפתח'}`);
+              }
+              const rep = 'בוצע ב-Home Assistant:\n' + done.join('\n');
+              return jRes(200, { ok: true, result: rep, output: rep, text: rep, model: 'Home Assistant Direct', duration: ((Date.now() - t0)/1000).toFixed(2) + 's' });
+            }
+          }
+
+          if (secHa.HA_URL && secHa.HA_TOKEN && rxAct.test(rawUserLine) && rxTgt.test(rawUserLine)) {
+            let hr = await fetch(`${secHa.HA_URL}/api/states`, { headers: { 'Authorization': `Bearer ${secHa.HA_TOKEN}` } });
+            if (hr.status === 401 && typeof refreshHaToken === 'function') {
+              const nt = await refreshHaToken(secHa);
+              if (nt) hr = await fetch(`${secHa.HA_URL}/api/states`, { headers: { 'Authorization': `Bearer ${nt}` } });
+            }
+            if (hr.ok) {
+              const st = await hr.json();
+              try {
+                const tr = await fetch(`${secHa.HA_URL}/api/template`, { method: 'POST', headers: { 'Authorization': `Bearer ${secHa.HA_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ template: '{% set ns = namespace(items=[]) %}{% for aid in areas() %}{% set aname = area_name(aid) %}{% for eid in area_entities(aid) %}{% set ns.items = ns.items + [eid ~ "::" ~ aname] %}{% endfor %}{% endfor %}{{ ns.items | join("||") }}' }) });
+                if (tr.ok) {
+                  const am = {}, hm = {Kitchen:'מטבח',office:'משרד',salon:'סלון',mbr:'חדר הורים','dining-area':'פינת אוכל',corridor:'מסדרון ומדרגות','unit-a':'יחידה א','unit-b':'יחידה ב',ground:'יחידת קרקע',entrance:'כניסה','guest-toilet':'שירותי אורחים','under-stairs':'מתחת למדרגות'};
+                  (await tr.text()).split('||').forEach(p => { const [e, a] = p.split('::'); if (e && a) am[e] = hm[a] || a; });
+                  st.forEach(s => { if (am[s.entity_id]) s.area = am[s.entity_id]; });
+                }
+              } catch {}
+              global._haCache = { ts: Date.now(), states: st };
+            }
+
+            const subCmds = rawUserLine.split(/\s+(?=ו?(?:הדלק|תדליק|להדליק|כבה|תכבה|לכבות|סגור|תסגור|לסגור|פתח|תפתח|לפתוח)\b)|[,;]+/).map(s => s.trim()).filter(s => rxAct.test(s));
+            const results = [];
+            const curSec = store.readJson('SECRETS.json', {});
+
+            for (const sub of (subCmds.length ? subCmds : [rawUserLine])) {
+              const isOff = /(כבה|תכבה|לכבות|כבי|קווי|קבה|סגור|תסגור|לסגור)/.test(sub);
+              const wantLight = /(אור|תאורה|תאורת|מרכז|ספוט|לד)/.test(sub);
+              const wantCover = /(תריס|וילון)/.test(sub);
+              const wantClimate = /(מזגן|מיזוג)/.test(sub);
+              const wantAll = /(הכל|כולם|כל ה)/.test(sub);
+              const stopW = ['אור','תאורה','תאורת','תריס','וילון','מזגן','את','האור','בחדר','של','הכל','כל'];
+              const words = sub.replace(/[^\u0590-\u05FFa-zA-Z0-9\s]/g, '').split(/\s+/).filter(w => w.length >= 2 && !rxAct.test(w)).map(w => w.replace(/^[בהלמשכ]/, '')).map(w => w === 'מרכז' ? 'תאורת' : w).filter(w => w.length >= 2 && !stopW.includes(w));
+
+              const cands = (global._haCache?.states || []).filter(e => {
+                const dom = e.entity_id.split('.')[0];
+                const fn = (e.attributes?.friendly_name || '');
+                if (/\b(Ping|Basic|Firmware)\b/i.test(fn) || /^[a-z0-9_]+\s*\(\d+\)$/i.test(fn.trim()) || /^switch\.(schedule|scene|automation)_/i.test(e.entity_id) || /(שקיעה|זריחה|כיבוי)/.test(fn)) return false;
+                if (e.state === 'unavailable') return false;
+                const isShutterName = /(תריס|וטרינ|וילו|חלונ|חלון)/.test(fn);
+                if (wantCover) return dom === 'cover' || isShutterName;
+                if (wantLight && isShutterName) return false;
+                if (wantClimate) return dom === 'climate';
+                return ['light', 'switch', 'fan'].includes(dom);
+              });
+
+              const isNear=(a,b)=>{if(!a||!b)return false;if(a===b||b.includes(a))return true;const maxD=a.length>=5?2:1;if(Math.abs(a.length-b.length)>maxD)return false;const dp=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)dp[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return dp[a.length][b.length]<=maxD;};
+              const scored = cands.map(c => {
+                const fn = (c.attributes?.friendly_name || '').toLowerCase();
+                const ar = (c.area || '').toLowerCase();
+                let sc = 0, specificHit = false;
+                for (const w of words) {
+                  const wl = w.toLowerCase();
+                  const toks=fn.split(/[\s\-_]+/);if(ar===wl||isNear(wl,ar)){sc+=6;}else if(fn.includes(wl)||toks.some(t=>isNear(wl,t))){sc+=10;specificHit=true;}
+                  else if (ar === wl) sc += 5;
+                }
+                if (sc > 0 && wantLight && /(תאור|ספוט|לד)/.test(fn)) sc += 3;
+                return { c, sc, specificHit };
+              }).filter(x => x.sc >= 5).sort((a, b) => b.sc - a.sc);
+
+              if (scored.length === 0) continue;
+
+              // אם יש כמה אפשרויות בחדר ולא צוין מכשיר ספציפי (ולא נאמר "הכל") -> שאל את המשתמש!
+              const activeFiltered = isOff ? scored.filter(x => ['on','open','heat','cool'].includes(x.c.state)) : scored;
+              const pool = activeFiltered.length > 0 ? activeFiltered : scored;
+              const roomMatches = pool.filter(x => !x.specificHit && x.sc >= 6);
+              if (!wantAll && subCmds.length <= 1 && !pool[0].specificHit && roomMatches.length > 1) {
+                const opts = roomMatches.filter(x => !/^[a-zA-Z0-9_\s]+$/.test((x.c.attributes?.friendly_name||'').trim())).sort((a,b)=>(/(מרכז|תאורת|ספוט)/.test(b.c.attributes?.friendly_name||'')?1:0)-(/(מרכז|תאורת|ספוט)/.test(a.c.attributes?.friendly_name||'')?1:0)).slice(0, 3).map(x => x.c);
+                global._haPendingChoice = { ts: Date.now(), isOff, options: opts };
+                const names = opts.map(o => o.attributes?.friendly_name || o.entity_id);
+                const ask = `איזה תאורה תרצה ${isOff ? 'לכבות' : 'להדליק'}? ${names.join(' או ')}?\n[QUICK_REPLIES: ${names.join(' | ')} | הכל]`;
+                return jRes(200, { ok: true, result: ask, output: ask, text: ask, model: 'Home Assistant Direct', duration: ((Date.now() - t0)/1000).toFixed(2) + 's' });
+              }
+
+              const targets = wantAll ? pool.map(x => x.c) : [pool[0].c];
+              for (const best of targets) {
+                const dom = best.entity_id.split('.')[0];
+                const svc = dom === 'cover' ? (isOff ? 'close_cover' : 'open_cover') : (isOff ? 'turn_off' : 'turn_on');
+                const sRes = await fetch(`${curSec.HA_URL}/api/services/${dom}/${svc}`, { method: 'POST', headers: { 'Authorization': `Bearer ${curSec.HA_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ entity_id: best.entity_id }) });
+                if (sRes.ok) {
+                  const fn = best.attributes?.friendly_name || best.entity_id;
+                  const arTxt = best.area ? ` (${best.area})` : '';
+                  results.push(`✅ **${fn}**${arTxt} — ${isOff ? 'כובה / נסגר' : 'הודלק / נפתח'}`);
+                }
+              }
+            }
+
+            if (results.length > 0) {
+              const reply = 'בוצע ב-Home Assistant:\n' + results.join('\n');
+              return jRes(200, { ok: true, result: reply, output: reply, text: reply, model: 'Home Assistant Direct', duration: ((Date.now() - t0)/1000).toFixed(2) + 's' });
+            }
+          }
+        } catch (haErr) {} }
+        for (const a of atts) { if (a.textContent) { task += '\n\n--- תוכן הקובץ המצורף (' + a.name + ') ---\n' + String(a.textContent).slice(0, 12000); } else if (a.dataUrl && a.dataUrl.startsWith('data:')) { const m = a.dataUrl.match(/^data:([^;]+);base64,(.+)$/); if (m) partsExtra.push({ inlineData: { mimeType: m[1], data: m[2] } }); } }
         let providers = store.readJson('PROVIDERS.json', []);
           const pMode = p.privacyMode || (p.localOnlyMode ? 'local' : 'hybrid');
           if (pMode === 'hybrid') {
@@ -568,7 +1159,9 @@ http.createServer((req, res) => {
     }); return;
   }
   res.writeHead(404); res.end('Not Found');
-}).listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+});
+require('./live_proxy')(_srv, store);
+_srv.listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
 
 
 
@@ -581,3 +1174,5 @@ http.createServer((req, res) => {
 
 
 
+
+setInterval(async () => { try { if (global._haSelfHealActive === false) return; const sec = store.readJson('SECRETS.json', {}); if (!sec.HA_URL || !sec.HA_TOKEN) return; const r = await fetch(`${sec.HA_URL}/api/states`, { headers: { Authorization: `Bearer ${sec.HA_TOKEN}` } }); if (!r.ok) return; const st = await r.json(); const dead = st.filter(e => /node_status/i.test(e.entity_id) && ['dead','unavailable'].includes(String(e.state).toLowerCase())); for (const d of dead) { const pfx = d.entity_id.replace(/^sensor\./, '').replace(/_node_status.*$/, ''); const pb = st.find(s => s.entity_id.startsWith('button.' + pfx) && /ping/i.test(s.entity_id)); if (pb) await fetch(`${sec.HA_URL}/api/services/button/press`, { method: 'POST', headers: { Authorization: `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ entity_id: pb.entity_id }) }).catch(()=>{}); } } catch {} }, 300000);

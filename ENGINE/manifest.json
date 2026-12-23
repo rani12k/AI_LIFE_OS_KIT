@@ -1,0 +1,19 @@
+{
+    "background_color":  "#0f172a",
+    "short_name":  "Life OS",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/svg+xml",
+                      "sizes":  "any",
+                      "src":  "/icon.svg"
+                  }
+              ],
+    "dir":  "rtl",
+    "orientation":  "portrait-primary",
+    "theme_color":  "#0f172a",
+    "display":  "standalone",
+    "name":  "AI Life OS — Personal Context Hub",
+    "lang":  "he",
+    "start_url":  "/"
+}

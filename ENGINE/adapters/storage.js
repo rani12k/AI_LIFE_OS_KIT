@@ -1,7 +1,29 @@
-﻿const fs = require('fs'), path = require('path');
+
+// === DEBOUNCED AUTO-VAULT SYNC (5s) ===
+let _syncTimer = null;
+function scheduleVaultSync() {
+  clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(() => {
+    try { require('./cloud_drive_sync').syncVaultToDrive().catch(() => {}); } catch {}
+  }, 5000);
+}
+const fs = require('fs'), path = require('path');
 const DATA = path.join(__dirname, '..', '..', 'MY_DATA');
 const clean = s => s.replace(/^\uFEFF/, '');
-module.exports = {
+
+// === SOFT-DELETE / ARCHIVE POLICY (ROAD-001) ===
+function softDeleteToArchive(relPath) {
+  const fs = require('fs'), path = require('path');
+  const baseDir = path.resolve(__dirname, '../../MY_DATA');
+  const src = path.resolve(baseDir, relPath);
+  if (!fs.existsSync(src)) return false;
+  const archDir = path.join(baseDir, 'archive');
+  fs.mkdirSync(archDir, { recursive: true });
+  const dest = path.join(archDir, Date.now() + '_' + path.basename(src));
+  fs.renameSync(src, dest);
+  return dest;
+}
+module.exports = { softDeleteToArchive,
   readJson: (f, fb) => { try { const p = path.join(DATA, f); return fs.existsSync(p) ? JSON.parse(clean(fs.readFileSync(p, 'utf8'))) : fb; } catch { return fb; } },
   writeJson: (f, d) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(d, null, 2), 'utf8'),
   readText: (f) => { try { const p = path.join(DATA, f); return fs.existsSync(p) ? clean(fs.readFileSync(p, 'utf8')) : ''; } catch { return ''; } },

@@ -1,0 +1,691 @@
+﻿=== PATCH_RUNNER_UI.JS ===
+(function () {
+  const ROLES = [
+    { id: 'DEV', label: 'Lead Developer (DEV)' },
+    { id: 'SEC', label: 'Security & Governance (SEC)' },
+    { id: 'OPS', label: 'DevOps & Automation (OPS)' },
+    { id: 'PMO', label: 'PMO & Tasks (PMO)' }
+  ];
+
+  // ׳×׳©׳×׳™׳× ׳¨׳•׳—׳‘׳™׳× (SYS-170 / SYS-179) ׳׳”׳¢׳×׳§׳” ׳׳׳™׳ ׳” ׳’׳ ׳‘׳×׳•׳ Modals ׳—׳¡׳•׳׳™ ׳₪׳•׳§׳•׳¡
+  window.gCopyText = async function(text, hostEl) {
+    const val = String(text || '');
+    if (!val) return false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(val);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const container = hostEl || document.getElementById('gMBody') || document.body;
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:10px;left:10px;width:2px;height:2px;opacity:0.01;z-index:999999;';
+      container.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, val.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  window.executeGovernedPatch = async function(scriptText, roleId, taskId, autoRestart, statusEl, footerEl) {
+    if (!scriptText || !scriptText.trim()) return;
+    statusEl.style.display = 'block'; statusEl.style.color = '#93c5fd'; statusEl.textContent = 'Running governed execution...'; footerEl.innerHTML = '';
+    try {
+      const res = await fetch('/api/apply-patch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ script: scriptText, role: roleId, taskId: taskId || '', autoRestart: !!autoRestart }) });
+      const data = await res.json();
+      if (!res.ok || !data.ok) { statusEl.style.color = '#f87171'; statusEl.textContent = 'ERROR:\n' + (data.error || data.stderr || ''); }
+      else { statusEl.style.color = '#34d399'; statusEl.textContent = 'OK! Backup: ' + data.backup + '\n\n' + (data.stdout || '').trim(); }
+
+      const copyB = document.createElement('button'); copyB.type = 'button'; copyB.className = 'g-btn';
+      copyB.style.cssText = 'background:#0f766e;border-color:#0f766e;color:#fff;font-weight:bold;padding:8px 16px;';
+      copyB.textContent = '\ud83d\udccb \u05d4\u05e2\u05ea\u05e7 \u05ea\u05d5\u05e6\u05d0\u05d5\u05ea \u05e8\u05d9\u05e6\u05d4';
+      copyB.onclick = async () => {
+                let ok = false;
+        try {
+          const r = await fetch('/api/clipboard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: statusEl.textContent }) });
+          const j = await r.json();
+          ok = !!j.ok;
+        } catch (_) {}
+        if (!ok) ok = await window.gCopyText(statusEl.textContent, footerEl);
+        if (ok) {
+          copyB.textContent = '\u2705 \u05d4\u05d5\u05e2\u05ea\u05e7 \u05dc\u05dc\u05d5\u05d7!';
+          copyB.style.background = '#15803d';
+          if (window.gToast) window.gToast('\u2705 \u05d4\u05ea\u05d5\u05e6\u05d0\u05d5\u05ea \u05d4\u05d5\u05e2\u05ea\u05e7\u05d5 \u05dc\u05dc\u05d5\u05d7!');
+          setTimeout(() => { copyB.textContent = '\ud83d\udccb \u05d4\u05e2\u05ea\u05e7 \u05ea\u05d5\u05e6\u05d0\u05d5\u05ea \u05e8\u05d9\u05e6\u05d4'; copyB.style.background = '#0f766e'; }, 2200);
+        } else {
+          const rng = document.createRange(); rng.selectNodeContents(statusEl);
+          const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rng);
+          if (window.gToast) window.gToast('\u05d4\u05d8\u05e7\u05e1\u05d8 \u05e1\u05d5\u05de\u05df \u2014 \u05dc\u05d7\u05e5 Ctrl+C', true);
+        }
+      };
+
+      const refB = document.createElement('button'); refB.type = 'button'; refB.className = 'g-btn';
+      refB.style.cssText = 'background:#2563eb;border-color:#2563eb;color:#fff;font-weight:bold;padding:8px 16px;';
+      refB.textContent = '\ud83d\udd04 \u05e8\u05e2\u05e0\u05df \u05de\u05de\u05e9\u05e7';
+      refB.onclick = () => { sessionStorage.setItem('gReopenPatchRunner', '1'); location.reload(); };
+
+      footerEl.append(copyB, refB);
+    } catch (e) { statusEl.style.color = '#f87171'; statusEl.textContent = 'Network Error'; }
+  };
+
+  window.openPatchRunnerModal = function(prefill) {
+    document.getElementById('gSide')?.classList.remove('open');
+    if (window.closeGModal) window.closeGModal();
+    const tEl = document.getElementById('gMTit'), bEl = document.getElementById('gMBody'), mEl = document.getElementById('gMod');
+    if (!tEl || !bEl || !mEl) return;
+    tEl.textContent = '\u26a1 Patch Runner & Diagnostics (1-Click)'; bEl.innerHTML = '';
+    const wrap = document.createElement('div'); wrap.style.cssText = 'max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px;';
+    const top = document.createElement('div'); top.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0b1120;padding:10px;border-radius:12px;border:1px solid #334155;';
+    const rSel = document.createElement('select'); rSel.style.cssText = 'padding:7px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;font-size:0.85rem;';
+    ROLES.forEach(r => { const o = document.createElement('option'); o.value = r.id; o.textContent = r.label; rSel.appendChild(o); });
+    const tInp = document.createElement('input'); tInp.placeholder = 'Task ID (SYS-179)'; tInp.style.cssText = 'padding:7px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;width:150px;font-size:0.85rem;';
+
+    const diagPsBtn = document.createElement('button'); diagPsBtn.type = 'button'; diagPsBtn.className = 'g-btn'; diagPsBtn.style.cssText = 'padding:6px 10px;font-size:0.8rem;border-color:#38bdf8;color:#38bdf8;';
+    diagPsBtn.textContent = '\ud83d\udd0d \u05ea\u05d7\u05e7\u05d5\u05e8 PowerShell';
+    diagPsBtn.onclick = () => { txt.value = 'Get-Date; git status -s; Select-String -Path "ENGINE\\dashboard.js" -Pattern "SYS-175|roadmap|type === .admin." -Context 2,4 | Select-Object -First 3'; runB.click(); };
+
+    const diagClineBtn = document.createElement('button'); diagClineBtn.type = 'button'; diagClineBtn.className = 'g-btn'; diagClineBtn.style.cssText = 'padding:6px 10px;font-size:0.8rem;border-color:#a855f7;color:#d8b4fe;';
+    diagClineBtn.textContent = '\ud83e\udd16 \u05ea\u05d7\u05e7\u05d5\u05e8 Cline';
+    diagClineBtn.onclick = () => { txt.value = 'npx cline --version; git log -n 3 --oneline'; runB.click(); };
+
+    const chkL = document.createElement('label'); chkL.style.cssText = 'display:inline-flex;align-items:center;gap:5px;font-size:0.82rem;color:#cbd5e1;';
+    const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = true; chkL.append(chk, 'Auto-restart');
+
+    const pasteB = document.createElement('button'); pasteB.type = 'button'; pasteB.id = 'gPasteClipBtn'; pasteB.className = 'g-btn';
+    pasteB.style.cssText = 'padding:6px 12px;font-size:0.82rem;border-color:#38bdf8;color:#38bdf8;';
+    pasteB.textContent = '\ud83d\udccb \u05d4\u05d3\u05d1\u05e7 \u05de\u05d4\u05dc\u05d5\u05d7';
+    pasteB.onclick = async () => {
+      txt.focus();
+      txt.select();
+      try {
+                const cr = await fetch('/api/clipboard');
+        const cj = await cr.json();
+        if (cj && cj.ok && cj.text) {
+          txt.value = cj.text;
+          pasteB.textContent = '\u2705 \u05d4\u05d5\u05d3\u05d1\u05e7!';
+          if (window.gToast) window.gToast('\u2705 \u05d4\u05e1\u05e7\u05e8\u05d9\u05e4\u05d8 \u05d4\u05d5\u05d3\u05d1\u05e7 \u05de\u05d4\u05dc\u05d5\u05d7!');
+          setTimeout(() => { pasteB.textContent = '\ud83d\udccb \u05d4\u05d3\u05d1\u05e7 \u05de\u05d4\u05dc\u05d5\u05d7'; }, 1800);
+          return;
+        }
+      } catch (_) {}
+      // Fallback ׳›׳©׳”׳“׳₪׳“׳₪׳ ׳—׳•׳¡׳ ׳§׳¨׳™׳׳” ׳׳•׳˜׳•׳׳˜׳™׳× ׳׳”׳׳•׳— ׳‘-HTTP: ׳”׳›׳ ׳× ׳”׳×׳™׳‘׳” ׳׳”׳“׳‘׳§׳” ׳׳™׳™׳“׳™׳×
+      txt.value = '';
+      txt.placeholder = '\u2328\ufe0f \u05d4\u05d3\u05e4\u05d3\u05e4\u05df \u05d7\u05d5\u05e1\u05dd \u05e7\u05e8\u05d9\u05d0\u05d4 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u2014 \u05dc\u05d7\u05e5 \u05db\u05e2\u05ea Ctrl+V \u05db\u05d3\u05d9 \u05dc\u05d4\u05d3\u05d1\u05d9\u05e7...';
+      txt.style.borderColor = '#38bdf8';
+      txt.style.boxShadow = '0 0 0 2px rgba(56,189,248,0.45)';
+      if (window.gToast) window.gToast('\u05d4\u05ea\u05d9\u05d1\u05d4 \u05de\u05d5\u05db\u05e0\u05d4 \u2014 \u05dc\u05d7\u05e5 \u05db\u05e2\u05ea Ctrl+V', true);
+    };
+
+    const clearB = document.createElement('button'); clearB.type = 'button'; clearB.className = 'g-btn';
+    clearB.style.cssText = 'padding:6px 10px;font-size:0.8rem;border-color:#64748b;color:#cbd5e1;';
+    clearB.textContent = '\ud83e\uddf9 \u05e0\u05e7\u05d4';
+    clearB.onclick = () => { txt.value = ''; txt.focus(); };
+
+    top.append(rSel, tInp, pasteB, clearB, diagPsBtn, diagClineBtn, chkL);
+
+    const txt = document.createElement('textarea'); txt.placeholder = 'Click here and press Ctrl+V to paste script...'; txt.value = prefill || '';
+    txt.style.cssText = 'width:100%;height:210px;background:#020617;color:#38bdf8;border:1px solid #334155;border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:0.85rem;direction:ltr;outline:none;';
+
+    const stBox = document.createElement('pre'); stBox.style.cssText = 'display:none;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:12px;font-size:0.83rem;white-space:pre-wrap;direction:ltr;margin:0;max-height:220px;overflow-y:auto;';
+    const ftBox = document.createElement('div'); ftBox.style.cssText = 'display:flex !important;justify-content:center;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap;';
+
+    const runB = document.createElement('button'); runB.type = 'button'; runB.className = 'g-btn'; runB.style.cssText = 'background:#10b981;border-color:#10b981;color:#fff;font-weight:bold;justify-content:center;padding:10px;font-size:0.95rem;';
+    runB.textContent = '\u26a1 Apply Patch / Run Diagnostic';
+    runB.onclick = () => window.executeGovernedPatch(txt.value, rSel.value, tInp.value.trim(), chk.checked, stBox, ftBox);
+
+    wrap.append(top, txt, runB, stBox, ftBox); bEl.appendChild(wrap); mEl.classList.add('open');
+    setTimeout(() => txt.focus(), 60);
+  };
+
+  function boot() {
+    const side = document.getElementById('gSide');
+    if (side && !document.getElementById('gSidePatchBtn')) {
+      const b = document.createElement('button'); b.type = 'button'; b.id = 'gSidePatchBtn'; b.className = 'g-nav';
+      b.textContent = '\u26a1 Patch Runner & Diagnostics'; b.onclick = () => window.openPatchRunnerModal('');
+      side.insertBefore(b, side.children[3] || null);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(() => { boot(); if (sessionStorage.getItem('gReopenPatchRunner')) { sessionStorage.removeItem('gReopenPatchRunner'); window.openPatchRunnerModal(''); } }, 180)); else setTimeout(() => { boot(); if (sessionStorage.getItem('gReopenPatchRunner')) { sessionStorage.removeItem('gReopenPatchRunner'); window.openPatchRunnerModal(''); } }, 180);
+})();
+
+=== SERVER.JS (ROUTES & EXEC) ===
+
+  ENGINE\server.js:19:process.on('unhandledRejection', e => console.error('[SERVER SHIELD]', e.message));
+  ENGINE\server.js:20:const { saveChatArchive, searchArchive, startRemoteTunnel } = 
+require('./modules/archive_and_tunnel');
+  ENGINE\server.js:21:const { getRelevantContexts, upsertTopicMemory } = require('./dev_memory');
+> ENGINE\server.js:22:const http = require('http'), fs = require('fs'), path = require('path'), { exec } = 
+require('child_process');
+  ENGINE\server.js:23:const store = require('./adapters/storage'), ai = require('./adapters/ai'), gh = 
+require('./adapters/github'), router = require('./adapters/router'), webAgent = require('./adapters/web_agent'), 
+enterprise = require('./adapters/enterprise');
+  ENGINE\server.js:24:const PORT = 3456;
+> ENGINE\server.js:25:const getKey = () => process.env.GEMINI_API_KEY || store.readJson('SECRETS.json', 
+{}).GEMINI_API_KEY || '';
+  ENGINE\server.js:26:
+  ENGINE\server.js:27:const ROOT_DIR = path.resolve(__dirname, '..');
+  ENGINE\server.js:28:function getSysCtx(task = '') {
+  ENGINE\server.js:29:    if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פר
+ויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
+  ENGINE\server.js:30:      return "ענה בעברית טבעית, ברורה, מובנית ומדויקת עם כותרות (###) ונקודות תבליט (*) 
+מסודרות (השתמש בספרות רגילות). בסיום התשובה בלבד, הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות הרלוונטיות 
+ישירות לנושא.";
+  ENGINE\server.js:31:    }
+  ENGINE\server.js:32:  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: 
+<MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים 
+(04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE 
+path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE (Proactive Co-Pilot: תמיד ציין במדויק כמה משימות פתוחות 
+קיימות, פרט אותן, והמלץ אסטרטגית עם איזו משימה הכי כדאי להמשיך כעת ולמה): ---\n" + 
+String(String(String(store.readText('SYSTEM_STATE.md') || '').slice(0, 900) || '').slice(0, 1400) || '').slice(0, 
+900) + "\n--- USER_MEMORY ---\n" + String(String(store.readText('USER_MEMORY.md') || '').slice(0, 500) || 
+'').slice(0, 600) + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew 
+under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 
+1>\n* <suggestion 2>\n* <suggestion 3>";
+  ENGINE\server.js:33:}
+  ENGINE\server.js:34:
+  ENGINE\server.js:35:function saveResponse(taskText, toolUsed, tokens, ms, raw) {
+  ENGINE\server.js:36:  let clean = raw;
+  ENGINE\server.js:37:  const mMem = clean.match(/<MEM>([\s\S]*?)<\/MEM>/);
+  ENGINE\server.js:38:  if (mMem) { clean = clean.replace(/<MEM>[\s\S]*?<\/MEM>/, '').trim(); 
+store.appendText('USER_MEMORY.md', `\n- [${new Date().toISOString().split('T')[0]}] ${mMem[1].trim()}`); }
+  ENGINE\server.js:39:  const mUpd = clean.match(/<UPDATE>([\s\S]*?)<\/UPDATE>/);
+  ENGINE\server.js:40:  if (mUpd) { clean = clean.replace(/<UPDATE>[\s\S]*?<\/UPDATE>/, '').trim(); try { const u 
+= JSON.parse(mUpd[1]), list = store.readJson('TASKS_DB.json', []), pfx = u.type === 'admin' ? 'SYS' : 'LIFE'; 
+const maxNum = list.filter(t => t.id.startsWith(pfx)).reduce((m, t) => Math.max(m, parseInt(t.id.split('-')[1]) || 
+0), 0); list.push({ id: `${pfx}-${String(maxNum + 1).padStart(3, '0')}`, type: u.type || 'life', domain: u.domain 
+|| 'חיים (04)', title: u.title || taskText, priority: u.priority || 'בינונית', date: new 
+Date().toISOString().split('T')[0], status: 'ממתין', tool: toolUsed }); store.writeJson('TASKS_DB.json', list); } 
+catch {} }
+  ENGINE\server.js:56:    let body = ''; req.on('data', c => { body += c; });
+  ENGINE\server.js:57:    req.on('end', () => {
+  ENGINE\server.js:58:      try {
+> ENGINE\server.js:59:        const fs = require('fs'), path = require('path'), { execFile } = 
+require('child_process');
+  ENGINE\server.js:60:        const { script, role = 'Lead Developer (DEV)', taskId = '', autoRestart = true } = 
+JSON.parse(body);
+  ENGINE\server.js:61:        if (!script || typeof script !== 'string') { res.writeHead(400, 
+{'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false, error:'Missing script'})); return; }
+  ENGINE\server.js:62:
+  ENGINE\server.js:63:        // Security Guard: חסימת פקודות מחיקה גורפות או פרמוט
+  ENGINE\server.js:64:        const blocked = [/Remove-Item\s+.*-Recurse/i, /\bformat\b/i, /\bdel\s+\/s/i, 
+/\brm\s+-rf/i];
+  ENGINE\server.js:65:        if (blocked.some(rx => rx.test(script))) {
+  ENGINE\server.js:66:          res.writeHead(403, {'Content-Type':'application/json; charset=utf-8'});
+  ENGINE\server.js:67:          res.end(JSON.stringify({ ok: false, error: 'נחסם ע״י מדיניות אבטחה ומשילות 
+(Security Policy)' }));
+  ENGINE\server.js:68:          return;
+  ENGINE\server.js:69:        }
+  ENGINE\server.js:70:
+  ENGINE\server.js:71:        // גיבוי אוטומטי לפני שינוי
+  ENGINE\server.js:72:        const rootDir = path.join(__dirname, '..');
+  ENGINE\server.js:73:        const bkDir = path.join(rootDir, 'MY_DATA', 'patch_backups', 'BK_' + Date.now());
+  ENGINE\server.js:74:        fs.mkdirSync(bkDir, { recursive: true });
+  ENGINE\server.js:80:        const tmpPs1 = path.join(bkDir, 'patch.ps1');
+  ENGINE\server.js:81:        fs.writeFileSync(tmpPs1, Buffer.concat([Buffer.from([0xEF,0xBB,0xBF]), 
+Buffer.from(script, 'utf8')]));
+  ENGINE\server.js:82:
+> ENGINE\server.js:83:        execFile('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', 
+'-ExecutionPolicy', 'Bypass', '-File', tmpPs1], { windowsHide: true,  cwd: rootDir, timeout: 25000, windowsHide: 
+true }, (err, stdout, stderr) => {
+  ENGINE\server.js:84:          const auditLine = JSON.stringify({ ts: new Date().toISOString(), role, taskId, 
+backup: path.basename(bkDir), ok: !err, exitCode: err ? err.code : 0 }) + '\n';
+  ENGINE\server.js:85:          fs.appendFileSync(path.join(rootDir, 'MY_DATA', 'PATCH_AUDIT.jsonl'), auditLine, 
+'utf8');
+  ENGINE\server.js:86:
+  ENGINE\server.js:87:          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+  ENGINE\server.js:88:          res.end(JSON.stringify({ ok: !err, stdout: stdout || '', stderr: stderr || (err ? 
+err.message : ''), backup: path.basename(bkDir) }));
+  ENGINE\server.js:89:
+  ENGINE\server.js:90:          if (!err && autoRestart) {
+  ENGINE\server.js:91:            setTimeout(() => {
+> ENGINE\server.js:92:              require('child_process').spawn(process.argv[0], [__filename], { windowsHide: 
+true,  detached: true, stdio: 'ignore' }).unref();
+> ENGINE\server.js:93:              (() => { /* PATCH_SYNTAX_GATE */ try { 
+require('child_process').execFileSync(process.execPath, ['--check', __filename]); process.exit(0); } catch (e) { 
+console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
+  ENGINE\server.js:94:            }, 600);
+  ENGINE\server.js:95:          }
+  ENGINE\server.js:96:        });
+  ENGINE\server.js:97:      } catch (e) {
+  ENGINE\server.js:98:        res.writeHead(400, { 'Content-Type': 'application/json' });
+  ENGINE\server.js:99:        res.end(JSON.stringify({ ok: false, error: e.message }));
+  ENGINE\server.js:100:      }
+  ENGINE\server.js:101:    });
+  ENGINE\server.js:102:    return;
+  ENGINE\server.js:103:  }
+  ENGINE\server.js:104:  if (req.method === 'GET' && cleanUrl === '/ai_drive_ui.js') { res.writeHead(200, 
+{'Content-Type':'application/javascript; charset=utf-8'}); 
+res.end(require('fs').readFileSync(require('path').join(__dirname, 'ai_drive_ui.js'))); return; }
+  ENGINE\server.js:105:  // Smart Media & Drive Index (SHA-256 Deduplication + Metadata)
+  ENGINE\server.js:106:  const _upDir = require('path').join(__dirname, '..', 'MY_DATA', 'uploads');
+  ENGINE\server.js:107:  const _upIdx = require('path').join(__dirname, '..', 'MY_DATA', 'uploads_index.json');
+  ENGINE\server.js:108:  require('fs').mkdirSync(_upDir, { recursive: true });
+  ENGINE\server.js:163:    res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+  ENGINE\server.js:164:    res.end(JSON.stringify({ ok: true, msg: 'Installing Ollama & pulling local model in 
+background' }));
+  ENGINE\server.js:165:    const cmd = 'if (!(Get-Command ollama -ErrorAction SilentlyContinue)) { winget install 
+-e --id Ollama.Ollama --silent --accept-package-agreements --accept-source-agreements }; Start-Sleep -Seconds 3; 
+ollama pull gemma2:2b';
+> ENGINE\server.js:166:    require('child_process').spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 
+'Hidden', '-Command', cmd], { windowsHide: true, 
+  ENGINE\server.js:167:      detached: true,
+  ENGINE\server.js:168:      stdio: 'ignore'
+  ENGINE\server.js:169:    }).unref();
+  ENGINE\server.js:170:    return;
+  ENGINE\server.js:171:  }
+  ENGINE\server.js:172:
+  ENGINE\server.js:173:  
+> ENGINE\server.js:174:  if (req.method === 'POST' && cleanUrl === '/api/exec-guided') {
+  ENGINE\server.js:175:    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+  ENGINE\server.js:176:      try {
+  ENGINE\server.js:177:        const { cmd } = JSON.parse(b || '{}');
+  ENGINE\server.js:178:        if (!cmd) {
+  ENGINE\server.js:179:          res.writeHead(400, {'Content-Type':'application/json'});
+  ENGINE\server.js:180:          res.end(JSON.stringify({ ok: false, error: 'Blocked unsafe command' }));
+  ENGINE\server.js:181:          return;
+  ENGINE\server.js:182:        }
+> ENGINE\server.js:183:        exec(cmd, { windowsHide: true,  cwd: ROOT_DIR, timeout: 60000 }, (err, stdout, 
+stderr) => {
+  ENGINE\server.js:184:          res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+  ENGINE\server.js:185:          res.end(JSON.stringify({ ok: !err, output: (stdout || stderr || (err ? 
+err.message : 'הפעולה הושלמה בהצלחה')).trim() }));
+  ENGINE\server.js:186:        });
+  ENGINE\server.js:187:      } catch (e) { res.writeHead(500); res.end(JSON.stringify({ ok: false, error: 
+e.message })); }
+  ENGINE\server.js:188:    });
+  ENGINE\server.js:189:    return;
+  ENGINE\server.js:190:  }
+  ENGINE\server.js:191:
+  ENGINE\server.js:192:  
+  ENGINE\server.js:193:  if (req.method === 'POST' && cleanUrl === '/api/extract-file') {
+  ENGINE\server.js:194:    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+  ENGINE\server.js:195:      try {
+  ENGINE\server.js:196:        const os = require('os'), path = require('path'), zlib = require('zlib');
+  ENGINE\server.js:197:        const { name, base64 } = JSON.parse(b || '{}');
+  ENGINE\server.js:198:        const buf = Buffer.from(base64 || '', 'base64');
+  ENGINE\server.js:201:          const tmpZip = path.join(os.tmpdir(), 'lifeos_' + Date.now() + '.zip');
+  ENGINE\server.js:202:          const tmpDir = tmpZip + '_out';
+  ENGINE\server.js:203:          fs.writeFileSync(tmpZip, buf);
+> ENGINE\server.js:204:          require('child_process').execFileSync('powershell.exe', ['-NoProfile', 
+'-Command', 'Expand-Archive -Path "' + tmpZip + '" -DestinationPath "' + tmpDir + '" -Force']);
+  ENGINE\server.js:205:          const xmlPath = path.join(tmpDir, 'word', 'document.xml');
+  ENGINE\server.js:206:          if (fs.existsSync(xmlPath)) {
+  ENGINE\server.js:207:            txt = fs.readFileSync(xmlPath, 'utf8').replace(/<\/w:p>/g, 
+'\n').replace(/<[^>]+>/g, '');
+  ENGINE\server.js:208:          }
+  ENGINE\server.js:209:          try { fs.rmSync(tmpZip, { force: true }); fs.rmSync(tmpDir, { recursive: true, 
+force: true }); } catch {}
+  ENGINE\server.js:210:        } else if (/\.pdf$/i.test(name)) {
+  ENGINE\server.js:211:          const raw = buf.toString('latin1');
+  ENGINE\server.js:212:          const re = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+  ENGINE\server.js:213:          let m, parts = [];
+> ENGINE\server.js:214:          while ((m = re.exec(raw)) !== null) {
+  ENGINE\server.js:215:            try {
+  ENGINE\server.js:216:              const inf = zlib.inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1');
+  ENGINE\server.js:217:              const ops = 
+inf.match(/\(([^()]{1,300})\)\s*Tj|<([0-9A-Fa-f]{4,})>\s*Tj|\[([\s\S]*?)\]\s*TJ/g) || [];
+  ENGINE\server.js:218:              ops.forEach(op => {
+  ENGINE\server.js:219:                if (op.startsWith('<')) {
+  ENGINE\server.js:220:                  const hex = op.slice(1, op.indexOf('>'));
+  ENGINE\server.js:221:                  let u = ''; for (let i = 0; i < hex.length; i += 4) u += 
+String.fromCharCode(parseInt(hex.slice(i, i + 4), 16));
+  ENGINE\server.js:222:                  parts.push(u);
+  ENGINE\server.js:223:                } else {
+  ENGINE\server.js:224:                  const inner = op.replace(/\(([^()]*)\)/g, (_, s) => { 
+parts.push(Buffer.from(s, 'latin1').toString('utf8')); return ''; });
+  ENGINE\server.js:225:                }
+  ENGINE\server.js:226:              });
+  ENGINE\server.js:227:            } catch {}
+  ENGINE\server.js:228:          }
+  ENGINE\server.js:229:          txt = parts.join(' ').replace(/\s+/g, ' ');
+  ENGINE\server.js:245:    res.writeHead(200, {'Content-Type':'application/json'});
+  ENGINE\server.js:246:    res.end(JSON.stringify({ok:true}));
+  ENGINE\server.js:247:    setTimeout(() => {
+> ENGINE\server.js:248:      require('child_process').spawn('powershell.exe', ['-NoProfile', '-Command', 
+'Start-Sleep -Milliseconds 400; Start-Process node -ArgumentList "ENGINE/server.js" -WindowStyle Hidden'], { 
+windowsHide: true, 
+  ENGINE\server.js:249:        cwd: ROOT_DIR,
+  ENGINE\server.js:250:        detached: true,
+  ENGINE\server.js:251:        stdio: 'ignore'
+  ENGINE\server.js:252:      }).unref();
+> ENGINE\server.js:253:      (() => { /* PATCH_SYNTAX_GATE */ try { 
+require('child_process').execFileSync(process.execPath, ['--check', __filename]); process.exit(0); } catch (e) { 
+console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
+  ENGINE\server.js:254:    }, 200);
+  ENGINE\server.js:255:    return;
+  ENGINE\server.js:256:  }
+  ENGINE\server.js:257:  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
+  ENGINE\server.js:258:    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+  ENGINE\server.js:259:      try {
+  ENGINE\server.js:260:        const body = JSON.parse(b || '{}');
+  ENGINE\server.js:261:        // כאן ניתן לשלב את קריאת סוכן הפיתוח / ביקורת קוד
+  ENGINE\server.js:262:        let syntaxOk = true;
+  ENGINE\server.js:263:        try {
+> ENGINE\server.js:264:          require('child_process').execSync('node -c ENGINE/server.js', { cwd: ROOT_DIR, 
+timeout: 5000 });
+  ENGINE\server.js:265:        } catch { syntaxOk = false; }
+  ENGINE\server.js:266:        
+  ENGINE\server.js:267:        const reviewSummary = syntaxOk ? 'APPROVED: Syntax & rules verified' : 'REJECTED: 
+Syntax error detected';
+  ENGINE\server.js:268:        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+  ENGINE\server.js:269:        res.end(JSON.stringify({ ok: syntaxOk, reviewSummary, result: 'تم التنفيذ والفحص 
+بنجاح' }));
+  ENGINE\server.js:270:      } catch (e) {
+  ENGINE\server.js:271:        res.writeHead(400, {'Content-Type':'application/json'});
+  ENGINE\server.js:272:        res.end(JSON.stringify({ ok: false, reviewSummary: 'REJECTED: ' + e.message }));
+  ENGINE\server.js:273:      }
+  ENGINE\server.js:274:    });
+  ENGINE\server.js:275:    return;
+  ENGINE\server.js:276:  }
+  ENGINE\server.js:277:
+  ENGINE\server.js:278:  if (req.method === 'POST' && cleanUrl === '/api/roles/tools') {
+  ENGINE\server.js:279:    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+  ENGINE\server.js:356:    });
+  ENGINE\server.js:357:    return;
+  ENGINE\server.js:358:  }
+> ENGINE\server.js:359:  if (req.method === 'GET' && cleanUrl === '/api/exec-warning') { const wp = 
+path.join(__dirname, '_TMP', 'last_warning.txt'); const w = fs.existsSync(wp) ? fs.readFileSync(wp, 'utf8') : ''; 
+res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({warning: w})); 
+return; }
+> ENGINE\server.js:360:  if (req.method === 'POST' && cleanUrl === '/api/exec-warning/clear') { const wp = 
+path.join(__dirname, '_TMP', 'last_warning.txt'); if (fs.existsSync(wp)) fs.unlinkSync(wp); res.writeHead(200, 
+{'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
+  ENGINE\server.js:361:    if (req.method === 'GET' && cleanUrl === '/api/archive-search') { const q = (new 
+URL(req.url, 'http://localhost')).searchParams.get('q') || ''; res.writeHead(200, 
+{'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(searchArchive(q))); return; }
+  ENGINE\server.js:362:  if (req.method === 'POST' && cleanUrl === '/api/remote-tunnel') { startRemoteTunnel(); 
+res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
+  ENGINE\server.js:363:  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
+  ENGINE\server.js:364:    let rawBody = '';
+  ENGINE\server.js:365:    req.on('data', chunk => { rawBody += chunk; });
+  ENGINE\server.js:366:    req.on('end', async () => {
+  ENGINE\server.js:367:      try {
+  ENGINE\server.js:368:        const d = JSON.parse(rawBody || '{}');
+  ENGINE\server.js:369:        const { runAutonomousDevTask } = require('./dev_agent');
+  ENGINE\server.js:370:        const out = await runAutonomousDevTask(d.prompt || '', (fullP, partsExtra) => new 
+Promise((resolve, reject) => {
+  ENGINE\server.js:371:          const aiMod = require('./adapters/ai');
+  ENGINE\server.js:372:          const storageMod = require('./adapters/storage');
+  ENGINE\server.js:373:          const sec = storageMod.readJson ? storageMod.readJson('SECRETS.json', {}) : {};
+> ENGINE\server.js:374:          const key = sec.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+> ENGINE\server.js:375:          if (!key) return reject(new Error('Missing GEMINI_API_KEY'));
+> ENGINE\server.js:376:          aiMod.callGemini(key, fullP, null, 'preview', (r, e) => e ? reject(new 
+Error(String(e))) : resolve(r?.text || ''), false, partsExtra || []);
+  ENGINE\server.js:377:        }), d.attachments || [], d.history || [], d.roleId || d.role || null);
+  ENGINE\server.js:378:        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+  ENGINE\server.js:379:        res.end(JSON.stringify({ success: true, ...out }));
+  ENGINE\server.js:380:      } catch (err) {
+  ENGINE\server.js:381:        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+  ENGINE\server.js:382:        res.end(JSON.stringify({ success: false, error: err.message }));
+  ENGINE\server.js:383:      }
+  ENGINE\server.js:384:    });
+  ENGINE\server.js:385:    return;
+  ENGINE\server.js:386:  }
+  ENGINE\server.js:387:
+  ENGINE\server.js:388:
+  ENGINE\server.js:389:  const u = new URL(req.url, `http://${req.headers.host}`);
+  ENGINE\server.js:390:  const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; 
+charset=utf-8'}); res.end(JSON.stringify(obj)); };
+  ENGINE\server.js:391:  if (req.method === 'GET' && u.pathname === '/dashboard.js') return 
+fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, 
+{'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
+  ENGINE\server.js:667:    }
+  ENGINE\server.js:668:    if (u.pathname === '/api/clipboard') {
+  ENGINE\server.js:669:  if (req.method === 'GET') {
+> ENGINE\server.js:670:    return exec('powershell -NoProfile -WindowStyle Hidden -Command 
+"[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Get-Clipboard -Raw"', { encoding: 'utf8' }, (_, out) => 
+jRes(200, { ok: true, text: (out || '').trim() }));
+  ENGINE\server.js:671:  }
+  ENGINE\server.js:672:  if (req.method === 'POST') {
+  ENGINE\server.js:673:    let b = ''; req.on('data', c => b += c);
+  ENGINE\server.js:674:    req.on('end', () => {
+  ENGINE\server.js:675:      try {
+  ENGINE\server.js:676:        const { text = '' } = JSON.parse(b || '{}');
+  ENGINE\server.js:677:        const b64 = Buffer.from(String(text), 'utf8').toString('base64');
+  ENGINE\server.js:678:        const cmd = `powershell -NoProfile -WindowStyle Hidden -Command 
+"[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${b64}')) | Set-Clipboard"`;
+> ENGINE\server.js:679:        exec(cmd, (err) => jRes(200, { ok: !err }));
+  ENGINE\server.js:680:      } catch (e) { jRes(500, { ok: false, error: e.message }); }
+  ENGINE\server.js:681:    });
+  ENGINE\server.js:682:    return;
+  ENGINE\server.js:683:  }
+  ENGINE\server.js:684:}
+  ENGINE\server.js:685:  if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, 
+store.readJson('RUN_LOG.json', []).slice(-4));
+  ENGINE\server.js:686:  if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) 
+return jRes(200, store.readJson('TASKS_DB.json', []));
+  ENGINE\server.js:687:  if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; 
+req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = 
+store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: 
+p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 
+מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); 
+return; }
+  ENGINE\server.js:688:      if (req.method === 'POST' && u.pathname === '/api/providers/test') {
+  ENGINE\server.js:689:      let b = ''; req.on('data', c => b += c); req.on('end', async () => {
+  ENGINE\server.js:690:        const { id } = JSON.parse(b || '{}'), p = store.readJson('PROVIDERS.json', 
+[]).find(x => x.id === id);
+  ENGINE\server.js:691:        if (!p) return jRes(404, { ok: false, error: 'Not found' });
+  ENGINE\server.js:692:        const sec = store.readJson('SECRETS.json', {}), t0 = Date.now(), nm = (p.name || 
+'').toLowerCase();
+  ENGINE\server.js:693:        try {
+  ENGINE\server.js:694:          if (nm.includes('groq')) {
+  ENGINE\server.js:723:              return jRes(200, { ok: false, ms: Date.now() - t0, error: 'שרת Ollama לא 
+מותקן או לא פעיל (11434)' });
+  ENGINE\server.js:724:            }
+  ENGINE\server.js:725:          }
+> ENGINE\server.js:726:          if (nm.includes('gemini')) {
+> ENGINE\server.js:727:            if (!sec.GEMINI_API_KEY) return jRes(200, { ok: false, ms: 0, error: 'חסר 
+GEMINI_API_KEY בכספת' });
+> ENGINE\server.js:728:            const r = await 
+fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + sec.GEMINI_API_KEY);
+> ENGINE\server.js:729:            return jRes(200, { ok: r.ok, ms: Date.now() - t0, msg: r.ok ? 'Gemini API 
+מאומת' : 'HTTP ' + r.status });
+  ENGINE\server.js:730:          }
+  ENGINE\server.js:731:          return jRes(200, { ok: true, ms: Date.now() - t0, msg: 'שירות מקומי פעיל' });
+  ENGINE\server.js:732:        } catch (e) { return jRes(200, { ok: false, ms: Date.now() - t0, error: e.message 
+}); }
+  ENGINE\server.js:733:      }); return;
+  ENGINE\server.js:734:    }
+  ENGINE\server.js:735:  if (req.method === 'POST' && u.pathname === '/api/providers/toggle') {
+  ENGINE\server.js:736:    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+  ENGINE\server.js:737:      const { id } = JSON.parse(b);
+  ENGINE\server.js:738:      const list = store.readJson('PROVIDERS.json', []).map(p => {
+  ENGINE\server.js:739:        if (p.id === id) p.status = (p.status && p.status.includes('מושבת')) ? '🟢 מחובר' : 
+'⏸️ מושבת';
+  ENGINE\server.js:740:        return p;
+  ENGINE\server.js:741:      });
+  ENGINE\server.js:742:      store.writeJson('PROVIDERS.json', list); jRes(200, list);
+  ENGINE\server.js:743:    }); return;
+  ENGINE\server.js:744:  }
+  ENGINE\server.js:773:        const sec = store.readJson('SECRETS.json', {});
+  ENGINE\server.js:774:        const adp = (item.adapter || '').toLowerCase();
+  ENGINE\server.js:775:        const nm = (item.name || '').toLowerCase();
+> ENGINE\server.js:776:        if (adp.includes('gemini') || nm.includes('gemini')) delete sec.GEMINI_API_KEY;
+  ENGINE\server.js:777:        if (adp.includes('openai') || nm.includes('openai') || nm.includes('chatgpt')) 
+delete sec.OPENAI_API_KEY;
+  ENGINE\server.js:778:        if (adp.includes('anthropic') || nm.includes('claude')) delete 
+sec.ANTHROPIC_API_KEY;
+  ENGINE\server.js:779:        if (adp.includes('groq') || nm.includes('groq')) delete sec.GROQ_API_KEY;
+  ENGINE\server.js:780:        if (adp.includes('openrouter') || nm.includes('openrouter')) delete 
+sec.OPENROUTER_API_KEY;
+  ENGINE\server.js:781:        if (nm.includes('github')) delete sec.GITHUB_TOKEN;
+  ENGINE\server.js:782:        store.writeJson('SECRETS.json', sec);
+  ENGINE\server.js:783:      }
+  ENGINE\server.js:784:      const updated = list.filter(p => p.id !== id);
+  ENGINE\server.js:785:      store.writeJson('PROVIDERS.json', updated); jRes(200, updated);
+  ENGINE\server.js:786:    }); return;
+  ENGINE\server.js:787:  }
+  ENGINE\server.js:788:  if (req.method === 'GET' && u.pathname === '/api/providers') return jRes(200, 
+store.readJson('PROVIDERS.json', []));
+  ENGINE\server.js:789:  if (req.method === 'POST' && u.pathname === '/api/web-login') { let b = ''; 
+req.on('data', c => b += c); req.on('end', () => { const { url, pos } = JSON.parse(b); 
+webAgent.openLoginSession(url, pos).then(() => jRes(200, {success:true})).catch(e => jRes(500, {success:false, 
+error:e.message})); }); return; }
+  ENGINE\server.js:790:    if (req.method === 'POST' && u.pathname === '/api/prefs/mode') {
+  ENGINE\server.js:791:    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+  ENGINE\server.js:808:  if (req.method === 'POST' && (u.pathname === '/api/key' || u.pathname === 
+'/api/validate-key')) {
+  ENGINE\server.js:809:    let b = ''; req.on('data', c => b += c); req.on('end', async () => {
+  ENGINE\server.js:810:      const { apiKey = '' } = JSON.parse(b);
+> ENGINE\server.js:811:      if (u.pathname === '/api/key') { const { keyName = 'GEMINI_API_KEY', providerName, 
+category, role, adapter } = JSON.parse(b); const sec = store.readJson('SECRETS.json', {}); if (apiKey) 
+sec[keyName] = apiKey; store.writeJson('SECRETS.json', sec); if (providerName) { const list = 
+store.readJson('PROVIDERS.json', []); const ex = list.find(x => x.name === providerName); if (ex) { ex.status = 
+'🟢 מחובר'; } else { list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: providerName, 
+category: category || '🧠 מודל AI', role: role || 'חיבור API מאומת', cost: '0.00 ₪', status: '🟢 מחובר', adapter: 
+adapter || 'api-adapter' }); } store.writeJson('PROVIDERS.json', list); } if (keyName === 'GITHUB_TOKEN' && 
+apiKey) { gh.syncRepoAndCICD(apiKey).then(url => jRes(200, {success:true, repoUrl:url})).catch(e => jRes(400, 
+{success:false, error:e.message})); return; } return jRes(200, {success:true}); }
+> ENGINE\server.js:812:      ai.callGemini(apiKey, "hi", null, "lite", (_, e) => jRes(e?400:200, 
+e?{success:false,error:e}:{success:true}));
+  ENGINE\server.js:813:    }); return;
+  ENGINE\server.js:814:  }
+  ENGINE\server.js:815:  // DEV_CONSTITUTION_INJECTED
+  ENGINE\server.js:816:  if (req.method === 'POST' && u.pathname === '/api/dev-task') {
+  ENGINE\server.js:817:    let rawB = ''; req.on('data', c => rawB += c); req.on('end', async () => {
+  ENGINE\server.js:818:      try {
+  ENGINE\server.js:819:        const body = JSON.parse(rawB || '{}');
+  ENGINE\server.js:820:        const rules = fs.existsSync(path.join(ROOT_DIR, '.clinerules')) ? 
+fs.readFileSync(path.join(ROOT_DIR, '.clinerules'), 'utf8') : '';
+  ENGINE\server.js:821:        const bible = fs.existsSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md')) ? 
+fs.readFileSync(path.join(ROOT_DIR, 'PRODUCT_BIBLE.md'), 'utf8').slice(0, 4000) : '';
+  ENGINE\server.js:822:        const fullSrv = fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/server.js'), 'utf8'); 
+const idxDev = Math.max(0, fullSrv.indexOf('DEV_CONSTITUTION_INJECTED') - 200); const srvSnippet = 
+fullSrv.slice(idxDev, idxDev + 5500);
+  ENGINE\server.js:823:        const mcpCode = fs.existsSync(path.join(ROOT_DIR, 'ENGINE/adapters/mcp_tools.js')) 
+? fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/adapters/mcp_tools.js'), 'utf8').slice(0, 3000) : '';
+  ENGINE\server.js:824:        const dashTail = fs.existsSync(path.join(ROOT_DIR, 'ENGINE/dashboard.js')) ? 
+fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/dashboard.js'), 'utf8').slice(-6000) : '';
+  ENGINE\server.js:825:        const devSys = 'קובצי מקור רלוונטיים מהדיסק:\n--- server.js (head) ---\n' + 
+srvSnippet + '\n--- mcp_tools.js ---\n' + mcpCode + '\n--- dashboard.js (tail) ---\n' + dashTail + '\n\nאתה מהנדס 
+פיתוח וארכיטקט ראשי של AI Life OS. חובה ליישם אך ורק פתרונות רוחביים וגנריים (איסור מוחלט על פתרון נקודתי ללא 
+אישור מפורש). חובה עליך לפעול לפי חוקת הפיתוח הבאה:\n' + rules + '\n\nאפיון המערכת:\n' + bible + '\n\nהנחיות 
+קריטיות: 1) אל תנחש — תחקור את המבנה הקיים לפני עריכה. 2) שמור על RTL, Look & Feel אחיד, ותחביר JavaScript תקין 
+לחלוטין (בלי שורות חדשות לא מוברחות בתוך מחרוזות). 3) החזר JSON תקני בלבד עם מפתחות: summary (תיאור בעברית מה 
+בוצע) ו-files (מערך של {path, append} להוספת מודול חדש ומבודד לסוף הקובץ ללא שינוי קוד קיים, או {path, search, 
+replace} לעריכה נקודתית).';
+  ENGINE\server.js:826:        const provs = store.readJson('PROVIDERS.json', []);
+  ENGINE\server.js:827:        router.routeTask({ key: getKey(), task: '[משימת פיתוח אוטונומית - מודל דגל]\n' + 
+(body.prompt || ''), sysCtx: devSys, providers: provs }, (r, err) => {
+  ENGINE\server.js:837:                  const backup = fs.existsSync(targetP) ? fs.readFileSync(targetP, 'utf8') 
+: null;
+  ENGINE\server.js:838:                  let nextSrc = backup || ''; if (typeof f.append === 'string') { nextSrc 
++= '\n\n' + f.append; } else if (typeof f.search === 'string') { if (!nextSrc.includes(f.search)) return jRes(200, 
+{ success: false, error: 'לא נמצאה התאמה בקובץ ' + f.path }); nextSrc = nextSrc.replace(f.search, f.replace); } 
+else { nextSrc = f.content; } fs.writeFileSync(targetP, nextSrc, 'utf8');
+  ENGINE\server.js:839:                  try {
+> ENGINE\server.js:840:                    if (/.js$/i.test(f.path)) require('child_process').execFileSync('node', 
+['-c', targetP]);
+  ENGINE\server.js:841:                    applied.push(f.path);
+  ENGINE\server.js:842:                  } catch (syntaxErr) {
+  ENGINE\server.js:843:                    if (backup !== null) fs.writeFileSync(targetP, backup, 'utf8');
+  ENGINE\server.js:844:                    return jRes(200, { success: false, error: 'נחסמה שגיאת תחביר בקובץ ' + 
+f.path + ' (שוחזר אוטומטית): ' + syntaxErr.message });
+  ENGINE\server.js:845:                  }
+  ENGINE\server.js:846:                }
+  ENGINE\server.js:847:              }
+  ENGINE\server.js:848:            }
+  ENGINE\server.js:849:            if (body.taskId) {
+  ENGINE\server.js:850:              const tList = store.readJson('TASKS_DB.json', []).filter(t => t && t.status 
+!== 'הושלם' && t.status !== 'בוטלה').slice(0, 20);
+  ENGINE\server.js:851:              const tItem = tList.find(x => x.id === body.taskId);
+  ENGINE\server.js:852:              if (tItem) { tItem.status = 'הושלם'; tItem.completedAt = new 
+Date().toISOString(); store.writeJson('TASKS_DB.json', tList); }
+  ENGINE\server.js:853:            }
+  ENGINE\server.js:854:            return jRes(200, { success: true, model: r.model, summary: parsed.summary || 
+r.text.slice(0, 300), appliedFiles: applied });
+  ENGINE\server.js:855:          } catch {
+  ENGINE\server.js:1030:                       .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, 
+'[אימייל מוסתר]')
+  ENGINE\server.js:1031:                       .replace(/רני גולד|משפחת גולד/g, '[משתמש]');
+  ENGINE\server.js:1032:          }
+> ENGINE\server.js:1033:          if (partsExtra.length && !p.localOnlyMode) { const sec = 
+store.readJson('SECRETS.json', {}); const gKey = process.env.GEMINI_API_KEY || sec.GEMINI_API_KEY; if (gKey) { 
+const gRes = await new Promise(r => ai.callGemini(gKey, task || 'סכם ונתח את הקובץ המצורף:', 'ענה בעברית טבעית, 
+ברורה ומרווחת.', 'pro', (ok, err) => r({ ok, err }), false, partsExtra)); if (gRes.ok) return jRes(200, { success: 
+true, tool: gRes.ok.model || 'Google AI Multimodal', result: gRes.ok.text }); } }
+  ENGINE\server.js:1034:          if (p.attachedBinary && p.attachedBinary.base64) {
+  ENGINE\server.js:1035:            const sec = store.readJson('SECRETS.json', {});
+> ENGINE\server.js:1036:            if (sec.GEMINI_API_KEY) {
+  ENGINE\server.js:1037:                                          // Dynamically discover active Flash/Pro models 
+available for this API key
+  ENGINE\server.js:1038:              let modelsToTry = [];
+  ENGINE\server.js:1039:              try {
+> ENGINE\server.js:1040:                const listRes = await fetch('https://googleapis.com' + sec.GEMINI_API_KEY);
+  ENGINE\server.js:1041:                const listJson = await listRes.json();
+  ENGINE\server.js:1042:                modelsToTry = (listJson.models || [])
+> ENGINE\server.js:1043:                  .filter(m => (m.supportedGenerationMethods || 
+[]).includes('generateContent') && /gemini.*flash/i.test(m.name) && !/embedding|vision|audio|tts/i.test(m.name))
+  ENGINE\server.js:1044:                  .map(m => m.name.replace('models/', ''))
+  ENGINE\server.js:1045:                  .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  ENGINE\server.js:1046:              } catch {}
+> ENGINE\server.js:1047:              if (!modelsToTry.length) modelsToTry = ['gemini-flash-latest'];
+  ENGINE\server.js:1048:              let ans = '';
+  ENGINE\server.js:1049:              for (const mdl of modelsToTry) {
+> ENGINE\server.js:1050:                const gEndpoint = 
+'https://generativelanguage.googleapis.com/v1beta/models/' + mdl + ':generateContent?key=' + sec.GEMINI_API_KEY;
+  ENGINE\server.js:1051:                const gRes = await fetch(gEndpoint, {
+  ENGINE\server.js:1052:                  method: 'POST',
+  ENGINE\server.js:1053:                  headers: { 'Content-Type': 'application/json' },
+  ENGINE\server.js:1054:                  body: JSON.stringify({
+  ENGINE\server.js:1055:                    contents: [{
+  ENGINE\server.js:1056:                      parts: [
+  ENGINE\server.js:1057:                        { text: 'ענה בעברית טבעית, ברורה, מרווחת וישירה לשאלת המשתמש 
+בהתבסס על הקובץ המצורף (' + p.attachedBinary.name + ').\nשאלה: ' + task },
+  ENGINE\server.js:1058:                        { inlineData: { mimeType: mime, data: p.attachedBinary.base64 } }
+  ENGINE\server.js:1059:                      ]
+  ENGINE\server.js:1060:                    }]
+  ENGINE\server.js:1061:                  })
+  ENGINE\server.js:1062:                });
+  ENGINE\server.js:1063:                const gJson = await gRes.json();
+  ENGINE\server.js:1064:                ans = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+> ENGINE\server.js:1065:                if (ans) return jRes(200, { success: true, tool: 'Gemini (' + mdl + ' 
+Multimodal)', result: ans });
+  ENGINE\server.js:1066:              }
+  ENGINE\server.js:1067:            }
+  ENGINE\server.js:1068:          }
+  ENGINE\server.js:1069:          if (p.localOnlyMode) {
+  ENGINE\server.js:1070:            const nowHe = new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', 
+weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  ENGINE\server.js:1071:            const ollamaBase = ['http://', '127.0.0.1', ':11434'].join('');
+  ENGINE\server.js:1072:            try {
+  ENGINE\server.js:1073:              const tagsRes = await fetch(ollamaBase + '/api/tags');
+  ENGINE\server.js:1074:              const tagsJson = await tagsRes.json();
+  ENGINE\server.js:1075:              const modelName = tagsJson?.models?.[0]?.name;
+  ENGINE\server.js:1076:              if (!modelName) {
+  ENGINE\server.js:1077:                return jRes(200, { success: true, tool: 'Ollama Local', result: '🛡️ מצב 
+מקומי פעיל, אך טרם הורד מודל למחשב. לחץ למעלה על "⚡ מריץ פעולות" -> "התקן מודל פרטי" כדי להוריד מודל.' });
+  ENGINE\server.js:1078:              }
+> ENGINE\server.js:1079:              const genRes = await fetch(ollamaBase + '/api/generate', {
+  ENGINE\server.js:1080:                method: 'POST',
+  ENGINE\server.js:1081:                headers: { 'Content-Type': 'application/json' },
+  ENGINE\server.js:1082:                body: JSON.stringify({
+  ENGINE\server.js:1083:                  model: modelName,
+  ENGINE\server.js:1084:                  stream: false,
+  ENGINE\server.js:1085:                  prompt: (/יום|תאריך|שעה|זמן|מתי|היום|מחר/i.test(task) ? ('הזמן הנוכחי 
+במחשב: ' + nowHe + '. ') : '') + (/כלים|ספקים|מודל|עלות|מערכת/i.test(task) ? ('הכלים המחוברים: ' + 
+store.readJson('PROVIDERS.json', []).map(x => x.name + ' (' + x.status + ')').join(', ') + '. ') : '') + 'ענה 
+בעברית טבעית, ברורה וישירה לשאלת המשתמש.\n' + task
+  ENGINE\server.js:1086:                })
+  ENGINE\server.js:1087:              });
+  ENGINE\server.js:1088:              const genData = await genRes.json();
+  ENGINE\server.js:1089:              return jRes(200, { success: true, tool: 'Ollama (' + modelName + ')', 
+result: genData.response || 'אין תשובה מהמודל המקומי' });
+  ENGINE\server.js:1090:            } catch (e) {
+  ENGINE\server.js:1091:              return jRes(200, { success: true, tool: 'Ollama Local', result: '⚠️ שרת 
+Ollama המקומי אינו זמין כרגע (' + e.message + ').' });
+  ENGINE\server.js:1092:            }
+  ENGINE\server.js:1093:          }
+  ENGINE\server.js:1094:        router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + 
+(pMode === 'hybrid' ? '\n[הנחיית מידור היברידי: ענה על השאלה הכללית בלבד ללא חשיפת מידע אישי]' : 
+getRelevantContexts(task, [], 'chat'))), providers }, (r, err) => {
+
+

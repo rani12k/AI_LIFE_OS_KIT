@@ -1,3 +1,64 @@
+window.boardFilters = {
+  domains: new Set(),
+  priorities: new Set(),
+  statuses: new Set(['ממתין', 'בתהליך'])
+};
+
+window.renderMultiSelect = function(containerId, label, options, stateSet) {
+  const host = document.getElementById(containerId);
+  if (!host) return;
+  const activeCount = stateSet.size;
+  const btnText = activeCount ? `${label} (${activeCount} נבחרו) ▾` : `${label}: הכל ▾`;
+  const isOpen = host.dataset.open === '1';
+
+  host.innerHTML = `
+    <button type="button" onclick="event.stopPropagation(); const h=document.getElementById('${containerId}'); const was=h.dataset.open==='1'; document.querySelectorAll('[id^=ms]').forEach(x=>x.dataset.open='0'); h.dataset.open=was?'0':'1'; window.renderAllMultiSelects();"
+      style="padding:7px 12px; border-radius:8px; border:1px solid ${activeCount ? '#6366f1' : '#475569'}; background:${activeCount ? 'rgba(99,102,241,0.18)' : '#0f172a'}; color:#f8fafc; font-size:0.84rem; cursor:pointer; white-space:nowrap;">
+      ${btnText}
+    </button>
+    <div onclick="event.stopPropagation()" style="display:${isOpen ? 'block' : 'none'}; position:absolute; top:110%; right:0; z-index:999; min-width:190px; background:#0b1120; border:1px solid #475569; border-radius:10px; padding:8px; box-shadow:0 10px 25px rgba(0,0,0,0.7);">
+      ${options.map(opt => `
+        <label style="display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:6px; cursor:pointer; font-size:0.84rem; color:#e2e8f0;" onmouseover="this.style.background='#1e293b'" onmouseout="this.style.background='transparent'">
+          <input type="checkbox" ${stateSet.has(opt) ? 'checked' : ''} onchange="window.toggleMultiFilter('${containerId}', '${opt}')" style="width:15px; height:15px; cursor:pointer;">
+          <span>${opt}</span>
+        </label>
+      `).join('')}
+    </div>
+  `;
+};
+
+window.toggleMultiFilter = function(containerId, val) {
+  const map = { msDomain: window.boardFilters.domains, msPriority: window.boardFilters.priorities, msStatus: window.boardFilters.statuses };
+  const s = map[containerId];
+  if (!s) return;
+  if (s.has(val)) s.delete(val); else s.add(val);
+  window.renderAllMultiSelects();
+  applyFilters();
+};
+
+window.renderAllMultiSelects = function() {
+  const all = boardData.tasks || [];
+  const doms = [...new Set(all.map(t => t.domain).filter(Boolean))];
+  window.renderMultiSelect('msDomain', 'תחומים', doms, window.boardFilters.domains);
+  window.renderMultiSelect('msPriority', 'תעדוף', ['קריטי', 'גבוה', 'בינוני', 'נמוך'], window.boardFilters.priorities);
+  window.renderMultiSelect('msStatus', 'סטטוסים', ['ממתין', 'בתהליך', 'הושלם', 'ארכיון', 'בוטלה'], window.boardFilters.statuses);
+};
+
+window.resetBoardFilters = function() {
+  window.boardFilters.domains.clear();
+  window.boardFilters.priorities.clear();
+  window.boardFilters.statuses = new Set(['ממתין', 'בתהליך']);
+  const sInp = document.getElementById('fSearch');
+  if (sInp) sInp.value = '';
+  window.renderAllMultiSelects();
+  applyFilters();
+};
+
+document.addEventListener('click', () => {
+  let changed = false;
+  document.querySelectorAll('[id^=ms]').forEach(x => { if (x.dataset.open === '1') { x.dataset.open = '0'; changed = true; } });
+  if (changed && window.renderAllMultiSelects) window.renderAllMultiSelects();
+});
 
 window.sortBoardTasksChronological = function(list) {
   const roots = list.filter(t => !String(t.id || '').includes('.'));
@@ -93,13 +154,122 @@ function refreshChatModes() {
   const bubbles = [...document.querySelectorAll('.ai-bubble-raw')];
   bubbles.forEach((el, idx) => renderBubbleContent(el, idx === bubbles.length - 1));
 }
-let boardData = { tasks: [], currentTab: 'admin' }, dragIdx = -1;
+let boardData = { tasks: [], currentTab: 'all' }, dragIdx = -1;
 async function toggleBoard() { const p = document.getElementById('boardPanel'); if (p.style.display === 'none') { p.style.display = 'block'; boardData.tasks = await (await fetch('/api/tasks')).json(); const doms = [...new Set(boardData.tasks.map(t => t.domain).filter(Boolean))]; document.getElementById('fDomain').innerHTML = '<option value="">כל התחומים</option>' + doms.map(d => `<option value="${d}">${d}</option>`).join(''); showBoardTab(boardData.currentTab); } else p.style.display = 'none'; }
 function toggleCardSection(panelId, headerEl) { const p = document.getElementById(panelId); if (!p) return; p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
 function showBoardTab(tab) { boardData.currentTab = tab; document.getElementById('btnAdmin').className = tab === 'admin' ? 'btn btn-primary' : 'btn btn-secondary'; document.getElementById('btnLife').className = tab === 'life' ? 'btn btn-primary' : 'btn btn-secondary'; applyFilters(); }
 async function cycleStatus(id) { boardData.tasks = await (await apiPost('/api/tasks/toggle', { id })).json(); applyFilters(); }
-function applyFilters() { const tab = boardData.currentTab, q = (document.getElementById('fSearch')?.value || '').toLowerCase(), dom = document.getElementById('fDomain')?.value || '', pri = document.getElementById('fPriority')?.value || '', st = document.getElementById('fStatus')?.value || ''; const filtered = window.sortBoardTasksChronological((boardData.tasks || []).filter(t => t.type === tab && (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) && (!dom || t.domain === dom) && (!pri || t.priority === pri) && (!st || t.status === st))); document.getElementById('boardContent').innerHTML = `<table style="width:100%;border-collapse:collapse;text-align:right;"><thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th>מזהה</th><th>תחום</th><th>משימה</th><th>עדיפות</th><th>תאריך פתיחה</th><th>תאריך השלמה</th><th>סטטוס</th></tr></thead><tbody>` + filtered.map(t => `<tr style="border-bottom:1px solid #1e293b;"><td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td><td style="padding:6px;">${t.domain}</td><td style="padding:6px;">${t.title}</td><td style="padding:6px;">${t.priority}</td><td style="padding:6px;font-size:0.82rem;color:#94a3b8;">${(t.createdAt || t.date || '-').replace('T', ' ').slice(0, 16)}</td><td style="padding:6px;font-size:0.82rem;color:#6ee7b7;">${t.status === 'הושלם' ? (t.completedAt || t.date || '-').replace('T', ' ').slice(0, 16) : '-'}</td><td style="padding:6px;"><button onclick="cycleStatus('${t.id}')" class="btn btn-secondary" style="padding:2px 8px;font-size:0.8rem;">${t.status}</button></td></tr>`).join('') + `</tbody></table>`; }
+window.updateTaskMeta = async function(id, patch) {
+  const res = await fetch('/api/tasks/update-meta', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, ...patch })
+  });
+  if (res.ok) {
+    boardData.tasks = await res.json();
+    applyFilters();
+    if (window.gToast) window.gToast('✅ משימה ' + id + ' עודכנה ונשמרה');
+  }
+};
 
+window.executeTaskFromBoard = function(id) {
+  const t = (boardData.tasks || []).find(x => x.id === id);
+  if (!t) return;
+  if (t.dependsOn) {
+    const p = (boardData.tasks || []).find(x => x.id === t.dependsOn);
+    if (p && p.status !== 'הושלם') {
+      if (window.gToast) window.gToast('⛔ חסום: ממתין לסיום ' + t.dependsOn, true);
+      return;
+    }
+  }
+  if (window.closeGModal) window.closeGModal();
+  if (window.openPatchRunnerModal) {
+    window.openPatchRunnerModal(t.id);
+    setTimeout(() => {
+      const ta = document.querySelector('#patchModal textarea, textarea');
+      if (ta && !ta.value.trim()) ta.value = '# משימה: ' + t.id + ' - ' + t.title + '\n# הנחיה: ' + (t.prompt || t.title);
+    }, 250);
+  }
+};
+
+window.dispatchAutopilotQueue = async function() {
+  const res = await fetch('/api/autopilot/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  const data = await res.json();
+  if (!data.ok) {
+    if (window.gToast) window.gToast(data.error || '⚠️ אין משימות מוכנות בתור', true);
+    return;
+  }
+  if (window.gToast) window.gToast('🚀 שוגרו ' + data.count + ' משימות לטייס האוטומטי!');
+  if (window.openGSection) window.openGSection('govKpiStrip', '🤖 טייס אוטונומי ומשילות');
+  if (window.refreshAutopilotPanel) window.refreshAutopilotPanel();
+};
+
+function applyFilters() {
+  const tab = (typeof boardData !== 'undefined' && boardData.currentTab) ? boardData.currentTab : 'admin';
+  const q = (document.getElementById('fSearch')?.value || '').toLowerCase();
+  const domSet = window.boardFilters ? window.boardFilters.domains : new Set();
+  const priSet = window.boardFilters ? window.boardFilters.priorities : new Set();
+  const stSet = window.boardFilters ? window.boardFilters.statuses : new Set(['ממתין', 'בתהליך']);
+  const all = (typeof boardData !== 'undefined' && Array.isArray(boardData.tasks)) ? boardData.tasks : [];
+  const w = { 'קריטי': 1, 'גבוה': 2, 'גבוהה': 2, 'בינוני': 3, 'בינונית': 3, 'נמוך': 4, 'נמוכה': 4 };
+
+  if (window.renderAllMultiSelects && !document.getElementById('msStatus')?.innerHTML) {
+    window.renderAllMultiSelects();
+  }
+
+  const filtered = all.filter(t => {
+    const tType = t.type || (String(t.id || '').startsWith('SYS') ? 'admin' : 'life');
+    const nSt = window.normTaskStatus ? window.normTaskStatus(t.status) : (t.status || 'ממתין');
+    const nPri = window.normTaskPriority ? window.normTaskPriority(t.priority) : (t.priority || 'בינוני');
+    const tabOk = (tab === 'all' || tType === tab);
+    const stOk = stSet.size ? stSet.has(nSt) : (nSt !== 'ארכיון');
+    const qOk = !q || String(t.title || '').toLowerCase().includes(q) || String(t.id || '').toLowerCase().includes(q);
+    const domOk = !domSet.size || domSet.has(t.domain);
+    const priOk = !priSet.size || priSet.has(nPri) || priSet.has(t.priority);
+    return tabOk && stOk && qOk && domOk && priOk;
+  }).sort((a, b) => {
+    const stA = window.normTaskStatus ? window.normTaskStatus(a.status) : a.status;
+    const stB = window.normTaskStatus ? window.normTaskStatus(b.status) : b.status;
+    const dA = stA === 'הושלם' ? 1 : 0, dB = stB === 'הושלם' ? 1 : 0;
+    if (dA !== dB) return dA - dB;
+    return ((w[a.priority] || 3) - (w[b.priority] || 3)) || String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || ''));
+  });
+
+  const apCount = all.filter(t => t.autopilot && (window.normTaskStatus ? window.normTaskStatus(t.status) : t.status) !== 'הושלם').length;
+  const bar = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 12px;background:#1e293b;border-radius:8px;border:1px solid #334155;">
+    <span style="font-size:0.85rem;color:#cbd5e1;">🛡️ <b>הגנת אל-מחיקה פעילה</b> | מוצגות: <b>${filtered.length}</b> | מסומנות לטייס: <b>${apCount}</b></span>
+    <button type="button" onclick="dispatchAutopilotQueue()" class="btn btn-primary" style="width:auto;padding:5px 14px;font-size:0.85rem;background:#6366f1;">🚀 הרץ נבחרות בטייס אוטומטי (${apCount})</button>
+  </div>`;
+
+  const sameTab = all.filter(t => (window.normTaskStatus ? window.normTaskStatus(t.status) : t.status) !== 'ארכיון');
+  const box = document.getElementById('boardContent');
+  if (!box) return;
+
+  box.innerHTML = bar + `<table style="width:100%;border-collapse:collapse;text-align:right;font-size:0.88rem;">
+    <thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;">
+      <th style="padding:6px;">🤖 טייס</th><th style="padding:6px;">מזהה</th><th style="padding:6px;">תחום</th>
+      <th style="padding:6px;">משימה</th><th style="padding:6px;">תעדוף</th><th style="padding:6px;">ממתין למשימה</th>
+      <th style="padding:6px;">סטטוס</th>
+    </tr></thead><tbody>` + filtered.map(t => {
+      const nSt = window.normTaskStatus ? window.normTaskStatus(t.status) : (t.status || 'ממתין');
+      const nPri = window.normTaskPriority ? window.normTaskPriority(t.priority) : (t.priority || 'בינוני');
+      const parent = t.dependsOn ? all.find(p => p.id === t.dependsOn) : null;
+      const pSt = parent ? (window.normTaskStatus ? window.normTaskStatus(parent.status) : parent.status) : '';
+      const blocked = !!(parent && pSt !== 'הושלם');
+      const bg = blocked ? 'background:rgba(245,158,11,0.08);' : (t.autopilot && nSt !== 'הושלם' ? 'background:rgba(99,102,241,0.08);' : '');
+      const depOpts = `<option value="">ללא תלות</option>` + sameTab.filter(o => o.id !== t.id).map(o => `<option value="${o.id}" ${t.dependsOn === o.id ? 'selected' : ''}>${o.id}</option>`).join('');
+      const priOpts = ['קריטי', 'גבוה', 'בינוני', 'נמוך'].map(p => `<option value="${p}" ${nPri === p ? 'selected' : ''}>${p}</option>`).join('');
+      const stOpts = ['ממתין', 'בתהליך', 'הושלם', 'ארכיון', 'בוטלה'].map(s => `<option value="${s}" ${nSt === s ? 'selected' : ''}>${s}</option>`).join('');
+      return `<tr style="border-bottom:1px solid #1e293b;${bg}">
+        <td style="padding:6px;text-align:center;"><input type="checkbox" ${t.autopilot ? 'checked' : ''} onchange="updateTaskMeta('${t.id}',{autopilot:this.checked})" style="width:16px;height:16px;cursor:pointer;"></td>
+        <td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td>
+        <td style="padding:6px;">${t.domain || '-'}</td>
+        <td style="padding:6px;">${t.title}${blocked ? ` <span style="background:#78350f;color:#fde68a;padding:2px 6px;border-radius:4px;font-size:0.75rem;">⏳ ממתין ל-${t.dependsOn}</span>` : ''}</td>
+        <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{priority:this.value})" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:4px;padding:2px 6px;">${priOpts}</select></td>
+        <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{dependsOn:this.value})" style="background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:4px;padding:2px 6px;max-width:115px;">${depOpts}</select></td>
+        <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{status:this.value})" style="background:#0f172a;color:#6ee7b7;border:1px solid #334155;border-radius:4px;padding:2px 6px;">${stOpts}</select></td>
+      </tr>`;
+    }).join('') + `</tbody></table>`;
+}
 function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
 async function loadRuns() {
   try {
@@ -233,7 +403,7 @@ async function testProvider(id, btn) { const badge = document.getElementById('ba
 async function testAllProviders(btn) { if (btn) { btn.innerText = '⏳ בודק...'; btn.disabled = true; } await Promise.all([...document.querySelectorAll('.btn-test-single')].map(b => testProvider(b.dataset.id, b))); if (btn) { btn.innerText = '🔍 בדוק הכל במקביל'; btn.disabled = false; } }
 
 function isToolEffectivelyDisabled(t) {
-  if (t.status && (t.status.includes('מושבת') || t.status.includes('מושהה'))) return true;
+  if (window.normTaskStatus(t.status) && (window.normTaskStatus(t.status).includes('מושבת') || window.normTaskStatus(t.status).includes('מושהה'))) return true;
   if (localStorage.getItem('lifeos_privacy_routing') === 'local') {
     const nm = (t.name || '').toLowerCase();
     if (!nm.includes('ollama') && !nm.includes('local node') && !nm.includes('vs code')) return true;
@@ -262,7 +432,7 @@ function renderProviderRow(t, priIdx, totalLen, allowReorder) {
     '<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">' + t.category + '</span></td>' +
     '<td style="color:#cbd5e1;white-space:normal;min-width:180px;">' + t.role + '</td>' +
     '<td style="color:#10b981;font-weight:bold;white-space:nowrap;">' + t.cost + '</td>' +
-    '<td style="white-space:nowrap;"><span style="color:' + (isOff ? '#f59e0b' : '#10b981') + ';">' + t.status + '</span> <span id="badge-' + t.id + '" style="font-size:0.78rem;color:#94a3b8;"></span></td>' +
+    '<td style="white-space:nowrap;"><span style="color:' + (isOff ? '#f59e0b' : '#10b981') + ';">' + window.normTaskStatus(t.status) + '</span> <span id="badge-' + t.id + '" style="font-size:0.78rem;color:#94a3b8;"></span></td>' +
     '<td style="white-space:nowrap;">' + moveBtns +
     '<button class="btn-test-single" data-id="' + t.id + '" onclick="testProvider(\'' + t.id + '\',this)" title="בדוק חיבור" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">🔍</button>' +
     (isCore ? '' : '<button onclick="toggleProvider(\'' + t.id + '\')" title="' + (isOff ? 'הפעל כלי' : 'השבת כלי') + '" style="background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:4px;padding:3px 7px;cursor:pointer;margin-left:4px;">' + (isOff ? '▶️' : '⏸️') + '</button>' +
@@ -462,7 +632,7 @@ async function openMemoryModal() {
   window.setMemTopicStatus = async (ns, index, status) => { await fetch('/api/memory-topics/status', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ ns, index, status }) }); openMemoryModal(); refreshTopicFilter(); };
   const renderTbl = (arr, ns, title) => `<h4 style="color:#93c5fd;margin:14px 0 8px;">${title} (${arr.length})</h4>` +
     (arr.length ? `<div style="overflow-x:auto;border:1px solid #334155;border-radius:8px;"><table style="width:100%;border-collapse:collapse;font-size:0.86rem;background:#0f172a;text-align:right;"><thead><tr style="background:#1e293b;color:#93c5fd;border-bottom:1px solid #334155;"><th style="padding:9px;width:22%;">נושא</th><th style="padding:9px;">תמצית והקשר</th><th style="padding:9px;width:10%;">עדכון</th><th style="padding:9px;width:9%;">סטטוס</th><th style="padding:9px;width:15%;">פעולות</th></tr></thead><tbody>` +
-      arr.map((t, i) => `<tr style="border-bottom:1px solid #1e293b;opacity:${t.status==='ארכיון'?'0.6':'1'};"><td style="padding:9px;font-weight:bold;color:#f8fafc;">${t.topic}</td><td style="padding:9px;color:#cbd5e1;line-height:1.45;">${t.summary}</td><td style="padding:9px;color:#64748b;font-size:0.78rem;">${t.updatedAt||''}</td><td style="padding:9px;"><span style="font-size:0.74rem;padding:2px 8px;border-radius:99px;background:${t.status==='ארכיון'?'#334155':'#064e3b'};color:${t.status==='ארכיון'?'#cbd5e1':'#6ee7b7'};">${t.status||'פעיל'}</span></td><td style="padding:9px;white-space:nowrap;"><button onclick="setMemTopicStatus('${ns}',${i},'${t.status==='ארכיון'?'פעיל':'ארכיון'}')" style="background:#1e3a8a;color:#bfdbfe;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.76rem;margin-left:4px;">${t.status==='ארכיון'?'♻️ הפעל':'📦 ארכיון'}</button><button onclick="deleteMemTopic('${ns}',${i})" style="background:#7f1d1d;color:#fecaca;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.76rem;">מחק</button></td></tr>`).join('') +
+      arr.map((t, i) => `<tr style="border-bottom:1px solid #1e293b;opacity:${window.normTaskStatus(t.status)==='ארכיון'?'0.6':'1'};"><td style="padding:9px;font-weight:bold;color:#f8fafc;">${t.topic}</td><td style="padding:9px;color:#cbd5e1;line-height:1.45;">${t.summary}</td><td style="padding:9px;color:#64748b;font-size:0.78rem;">${t.updatedAt||''}</td><td style="padding:9px;"><span style="font-size:0.74rem;padding:2px 8px;border-radius:99px;background:${window.normTaskStatus(t.status)==='ארכיון'?'#334155':'#064e3b'};color:${window.normTaskStatus(t.status)==='ארכיון'?'#cbd5e1':'#6ee7b7'};">${window.normTaskStatus(t.status)||'פעיל'}</span></td><td style="padding:9px;white-space:nowrap;"><button onclick="setMemTopicStatus('${ns}',${i},'${window.normTaskStatus(t.status)==='ארכיון'?'פעיל':'ארכיון'}')" style="background:#1e3a8a;color:#bfdbfe;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.76rem;margin-left:4px;">${window.normTaskStatus(t.status)==='ארכיון'?'♻️ הפעל':'📦 ארכיון'}</button><button onclick="deleteMemTopic('${ns}',${i})" style="background:#7f1d1d;color:#fecaca;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.76rem;">מחק</button></td></tr>`).join('') +
       `</tbody></table></div>` : '<div style="color:#64748b;font-size:0.85rem;padding:8px;">אין נושאים שמורים עדיין.</div>');
   modal.innerHTML = `<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:14px;width:95vw;max-width:1440px;max-height:88vh;overflow-y:auto;padding:20px;direction:rtl;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
@@ -2501,7 +2671,7 @@ window.startAutonomousLoop = async function() {
     // 1. Fetch open tasks from TASKS_DB
     let tasks = [];
     try { tasks = await (await fetch('/api/tasks')).json(); } catch {}
-    const nextTask = (Array.isArray(tasks) ? tasks : []).filter(t => t.status !== 'הושלם' && t.status !== 'completed' && !(window._skippedTaskIds && window._skippedTaskIds[t.id]) && String(t.id || '').startsWith('SYS-') && (parseInt(String(t.id).replace(/\D/g, ''), 10) || 0) >= 159).sort((a,b) => (parseInt(a.id.replace(/\D/g,''))||0) - (parseInt(b.id.replace(/\D/g,''))||0))[0];
+    const nextTask = (Array.isArray(tasks) ? tasks : []).filter(t => window.normTaskStatus(t.status) !== 'הושלם' && window.normTaskStatus(t.status) !== 'completed' && !(window._skippedTaskIds && window._skippedTaskIds[t.id]) && String(t.id || '').startsWith('SYS-') && (parseInt(String(t.id).replace(/\D/g, ''), 10) || 0) >= 159).sort((a,b) => (parseInt(a.id.replace(/\D/g,''))||0) - (parseInt(b.id.replace(/\D/g,''))||0))[0];
 
     if (!nextTask) {
       if (out) out.textContent += '\n✅ כל המשימות הושלמו! המערכת ממתינה להנחיות חדשות.';
@@ -2846,3 +3016,105 @@ setTimeout(() => {
     }).catch(()=>{});
   }
 }, 1800);
+
+// === SYS-180: 1-Click Auto-Detect Clipboard & Local Auto-Connect ===
+(function () {
+  const KEY_PATTERNS = {
+    OPENAI_API_KEY: /^sk-[A-Za-z0-9_-]{20,}/,
+    ANTHROPIC_API_KEY: /^sk-ant-[A-Za-z0-9_-]{20,}/,
+    GROQ_API_KEY: /^gsk_[A-Za-z0-9]{20,}/,
+    GEMINI_API_KEY: /^AIza[0-9A-Za-z_-]{30,}/,
+    GITHUB_TOKEN: /^(ghp_|github_pat_)[A-Za-z0-9_]{20,}/
+  };
+
+  async function tryAutoFillFromClipboard() {
+    const inp = document.getElementById('gtwSecret');
+    const presetEl = document.getElementById('gtwPreset');
+    if (!inp || !presetEl || inp.value.trim()) return;
+    const k = (presetEl.value || '').split('|')[0];
+    const rx = KEY_PATTERNS[k];
+    if (!rx) return;
+    try {
+      const d = await (await fetch('/api/clipboard')).json();
+      const txt = (d && d.text ? d.text : '').trim();
+      if (rx.test(txt)) {
+        inp.value = txt;
+        inp.style.boxShadow = '0 0 0 2px #10b981';
+        if (window.gToast) window.gToast('✅ מפתח זוהה והודבק אוטומטית מהלוח!');
+      }
+    } catch (_) {}
+  }
+
+  window.addEventListener('focus', () => {
+    if (document.getElementById('globalToolWizard')) tryAutoFillFromClipboard();
+  });
+
+  const origOpen = window.openFocusedToolWizard;
+  if (typeof origOpen === 'function') {
+    window.openFocusedToolWizard = function (isAdd, targetName) {
+      origOpen(isAdd, targetName);
+      setTimeout(tryAutoFillFromClipboard, 250);
+    };
+  }
+})();
+
+// --- Safe Multi-Select & Normalization Patch ---
+window.normTaskStatus = function(st) {
+  const s = String(st || 'ממתין').trim();
+  if (s === 'בוצע' || s === 'סגור' || s === 'completed') return 'הושלם';
+  if (s === 'פתוח' || s === 'pending' || !s) return 'ממתין';
+  if (s === 'running' || s === 'בעבודה') return 'בתהליך';
+  return s;
+};
+window.normTaskPriority = function(pri) {
+  const p = String(pri || 'בינוני').trim();
+  if (p === 'גבוהה') return 'גבוה';
+  if (p === 'בינונית') return 'בינוני';
+  if (p === 'נמוכה') return 'נמוך';
+  return p;
+};
+window.renderAllMultiSelects = function() {
+  const tab = (typeof boardData !== 'undefined' && boardData.currentTab) ? boardData.currentTab : 'admin';
+  const all = (typeof boardData !== 'undefined' && boardData.tasks) ? boardData.tasks : [];
+  const tabTasks = all.filter(t => (t.type || (String(t.id || '').startsWith('SYS') ? 'admin' : 'life')) === tab);
+  const doms = [...new Set(tabTasks.map(t => t.domain).filter(Boolean))];
+  if (window.renderMultiSelect) {
+    window.renderMultiSelect('msDomain', 'תחומים', doms, window.boardFilters.domains);
+    window.renderMultiSelect('msPriority', 'תעדוף', ['קריטי', 'גבוה', 'בינוני', 'נמוך'], window.boardFilters.priorities);
+    window.renderMultiSelect('msStatus', 'סטטוסים', ['ממתין', 'בתהליך', 'הושלם', 'ארכיון', 'בוטלה'], window.boardFilters.statuses);
+  }
+};
+const _origShowBoardTab = window.showBoardTab;
+window.showBoardTab = function(tab) {
+  if (window.boardFilters) window.boardFilters.domains.clear();
+  if (_origShowBoardTab) _origShowBoardTab(tab);
+  if (window.renderAllMultiSelects) window.renderAllMultiSelects();
+};
+// === UNIVERSAL MCP + OAUTH 2.1 CONNECTOR UI ===
+window.openMcpConnectModal = async function() {
+  const r = await fetch('/api/mcp/config'); const d = await r.json(); if (!d.ok) return;
+  const old = document.getElementById('mcp-modal'); if (old) old.remove();
+  const m = document.createElement('div'); m.id = 'mcp-modal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;direction:rtl';
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#1e293b;color:#fff;border:1px solid #334155;border-radius:12px;padding:20px;max-width:520px;width:92%';
+  const top = document.createElement('div');
+  top.style.cssText = 'display:flex;justify-content:space-between;margin-bottom:10px';
+  const title = document.createElement('b'); title.style.color = '#38bdf8'; title.textContent = 'חיבור MCP + OAuth 2.1 אוניברסלי';
+  const closeBtn = document.createElement('button'); closeBtn.textContent = 'X'; closeBtn.style.cssText = 'background:none;border:0;color:#94a3b8;cursor:pointer;font-weight:bold'; closeBtn.onclick = () => m.remove();
+  top.append(title, closeBtn);
+  const urlDiv = document.createElement('div'); urlDiv.style.cssText = 'font-size:12px;margin-bottom:8px;direction:ltr;text-align:left;color:#38bdf8'; urlDiv.textContent = d.url;
+  const ta = document.createElement('textarea'); ta.readOnly = true; ta.value = d.configJson;
+  ta.style.cssText = 'width:100%;height:150px;background:#0f172a;color:#a7f3d0;border:1px solid #334155;border-radius:8px;padding:8px;font-family:monospace;font-size:12px;direction:ltr;box-sizing:border-box';
+  const copyBtn = document.createElement('button'); copyBtn.textContent = 'העתק הגדרת MCP';
+  copyBtn.style.cssText = 'margin-top:10px;background:#22c55e;color:#052e16;border:0;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer';
+  copyBtn.onclick = () => { navigator.clipboard.writeText(d.configJson); copyBtn.textContent = 'הועתק ללוח!'; };
+  box.append(top, urlDiv, ta, copyBtn); m.appendChild(box); document.body.appendChild(m);
+};
+function mountMcpBtn() {
+  if (document.getElementById('mcp-btn') || !document.body) return;
+  const b = document.createElement('button'); b.id = 'mcp-btn'; b.textContent = 'MCP Auth';
+  b.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9000;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:bold;cursor:pointer';
+  b.onclick = window.openMcpConnectModal; document.body.appendChild(b);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMcpBtn); else mountMcpBtn();
