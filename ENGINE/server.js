@@ -1,3 +1,5 @@
+const _kv = require('./adapters/key_vault'), _httpV = require('http'), _origCSV = _httpV.createServer;
+_httpV.createServer = function(o, c) { const h = typeof o === 'function' ? o : c; const w = (req, res) => { const u = (req.url || '').split('?')[0]; if (u === '/api/vault/ledger') { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); return res.end(JSON.stringify({ok:true,items:_kv.readLedger()})); } if (u === '/api/vault/rotate' && req.method === 'POST') { let b=''; req.on('data',x=>b+=x); req.on('end',()=>{ res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({ok:true,items:_kv.rotateKey(JSON.parse(b||'{}'))})); }); return; } return h(req, res); }; return typeof o === 'function' ? _origCSV.call(this, w) : _origCSV.call(this, o, w); };
 const _http=require('http'),_origCS=_http.createServer;
 _http.createServer=function(opts,cb){
   const handler=typeof opts==='function'?opts:cb;
