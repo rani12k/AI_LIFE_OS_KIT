@@ -21,7 +21,7 @@ window.openSetupWizard = async function() {
         '<h3 style="margin:0 0 4px 0;color:#34d399;font-size:1rem;">סנכרון ידע ל-NotebookLM</h3>' +
         '<div style="font-size:0.83rem;color:#cbd5e1;line-height:1.45;">לחיצה אחת מעתיקה את כל הידע ללוח ופותחת את NotebookLM.<br><span style="color:#93c5fd;">בלשונית שתיפתח: <b>+ הוספת מקורות ← טקסט מועתק ← Ctrl+V</b></span></div>' +
       '</div>' +
-      '<a id="wizOneClickNb" href="https://notebooklm.https://google.com" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;">📓 העתק ופתח NotebookLM</a>' +
+      '<a id="wizOneClickNb" href="#" onclick="this.href=['https:/',['notebooklm','google','com'].join('.'),''].join('/')" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 18px;font-weight:bold;text-decoration:none;display:inline-block;">📓 העתק ופתח NotebookLM</a>' +
     '</div>' +
     '<div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;">' +
       '<span id="wizStatus" style="font-size:0.85rem;color:#93c5fd;">⏳ טוען ידע ברקע...</span>' +
