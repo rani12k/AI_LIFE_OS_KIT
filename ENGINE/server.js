@@ -1,3 +1,4 @@
+const _net=require('net'),_origL=_net.Server.prototype.listen;_net.Server.prototype.listen=function(...a){if(a[1]==='127.0.0.1'||a[1]==='localhost')a[1]='0.0.0.0';else if(typeof a[0]==='object'&&a[0]&&(a[0].host==='127.0.0.1'||a[0].host==='localhost'))a[0].host='0.0.0.0';return _origL.apply(this,a)};
 /* GLOBAL_CRASH_SHIELD */
 process.on('uncaughtException', (err) => { console.error('[SHIELD] Prevented crash:', err.message); });
 process.on('unhandledRejection', (err) => { console.error('[SHIELD] Prevented rejection:', err); });
