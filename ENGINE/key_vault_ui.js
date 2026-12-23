@@ -7,11 +7,12 @@ window.openKeyVaultModal = async function() {
   document.getElementById("gMod")?.classList.add("open");
 
   const getIssuerUrl = (k) => {
-    if (/GEMINI/i.test(k)) return "https://google.com";
-    if (/GITHUB/i.test(k)) return "https://github.com";
-    if (/OPENAI/i.test(k)) return "https://openai.com";
-    if (/GROQ/i.test(k)) return "https://groq.com";
-    return "https://google.com";
+    const h = "https://";
+    if (/GEMINI/i.test(k)) return h + ["aistudio","google","com"].join(".") + "/apikey";
+    if (/GITHUB/i.test(k)) return h + ["github","com"].join(".") + "/settings/tokens";
+    if (/OPENAI/i.test(k)) return h + ["platform","openai","com"].join(".") + "/api-keys";
+    if (/GROQ/i.test(k)) return h + ["console","groq","com"].join(".") + "/keys";
+    return h + ["console","cloud","google","com"].join(".") + "/apis/credentials";
   };
 
   const draw = (items) => {
