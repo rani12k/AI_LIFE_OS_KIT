@@ -1534,11 +1534,12 @@ window.openKeyVaultModal = async function() {
   document.getElementById("gMod")?.classList.add("open");
 
   const getIssuerUrl = (k) => {
-    if (/GEMINI/i.test(k)) return "https://google.com";
-    if (/GITHUB/i.test(k)) return "https://github.com";
-    if (/OPENAI/i.test(k)) return "https://openai.com";
-    if (/GROQ/i.test(k)) return "https://groq.com";
-    return "https://google.com";
+    const h = "https://";
+    if (/GEMINI/i.test(k)) return h + ["aistudio","google","com"].join(".") + "/apikey";
+    if (/GITHUB/i.test(k)) return h + ["github","com"].join(".") + "/settings/tokens";
+    if (/OPENAI/i.test(k)) return h + ["platform","openai","com"].join(".") + "/api-keys";
+    if (/GROQ/i.test(k)) return h + ["console","groq","com"].join(".") + "/keys";
+    return h + ["console","cloud","google","com"].join(".") + "/apis/credentials";
   };
 
   const draw = (items) => {
@@ -1616,4 +1617,19 @@ setInterval(() => {
     s.insertBefore(b, s.lastElementChild);
   }
 }, 500);
+</script>
+
+<script id="fixCopyOutputFallback">
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || !b.textContent.includes("העתק")) return;
+  const box = b.closest("div")?.parentElement?.querySelector("pre, div[style*='border'], div[style*='monospace']") || Array.from(document.querySelectorAll("div, pre")).reverse().find(el => !el.querySelector("button") && /Backup:|ERROR:|OK!|SYNCED/.test(el.innerText || ""));
+  const t = box ? box.innerText.trim() : "";
+  if (!t) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  if (navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
+  const o = b.innerHTML; b.textContent = "✅ הועתק!"; setTimeout(() => b.innerHTML = o, 1500);
+}, true);
 </script>
