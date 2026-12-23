@@ -1516,3 +1516,14 @@ window.openKeyVaultModal = async function() {
 };
 setInterval(() => { const s = document.getElementById("gSide"); if (s && !document.getElementById("gVaultBtn")) { const b = document.createElement("button"); b.id="gVaultBtn"; b.type="button"; b.className="g-nav"; b.textContent="🔐 כספת וניהול מפתחות"; b.onclick=window.openKeyVaultModal; s.insertBefore(b, s.lastElementChild); } }, 800);
 </script>
+<script id="fixClipboardFallback">
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button");
+  if (!btn || !btn.textContent.includes("הדבק מהלוח")) return;
+  e.preventDefault(); e.stopPropagation();
+  const ta = document.querySelector("#gMBody textarea");
+  if (!ta) return;
+  try { const t = await navigator.clipboard.readText(); ta.value = t; ta.focus(); if(window.gToast) window.gToast("📋 הודבק בהצלחה!"); }
+  catch { ta.focus(); if(window.gToast) window.gToast("לחץ בתוך התיבה והקש Ctrl+V להדבקה", true); }
+}, true);
+</script>
