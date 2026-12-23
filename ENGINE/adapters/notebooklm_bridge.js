@@ -9,6 +9,7 @@ function buildNotebookLmBundle(rootDir) {
   ];
   const candidates = [
     'DOCS/AUTH_AND_VAULT_ARCHITECTURE.md',
+    'DOCS/CONVERSATION_DECISIONS_LOG.md',
     'DOCS/APP_BLUEPRINT_TEMPLATE.md',
     'PRODUCT_BIBLE.md',
     'SYSTEM_STATE.md',
