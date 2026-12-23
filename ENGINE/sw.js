@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lifeos-pwa-v1798025158';
+const CACHE_NAME = 'lifeos-pwa-v1798034412';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', (e) => {
