@@ -1,3 +1,50 @@
+/* WS_ISOLATION_SHIM */
+const _httpIso = require('http'), _origCsIso = _httpIso.createServer;
+_httpIso.createServer = function(o, c) {
+  const h = typeof o === 'function' ? o : c;
+  const w = (req, res) => {
+    const ws = (req.headers['x-workspace-mode'] || 'personal').toLowerCase();
+    const u = (req.url || '').split('?')[0];
+    if (ws === 'enterprise' && u.startsWith('/api/vault/')) {
+      const fsI = require('fs'), pathI = require('path');
+      const dataDir = pathI.join(pathI.resolve(__dirname, '..'), 'MY_DATA');
+      fsI.mkdirSync(dataDir, { recursive: true });
+      const entSecPath = pathI.join(dataDir, 'SECRETS_ENTERPRISE.json');
+      const entLedPath = pathI.join(dataDir, 'VAULT_LEDGER_ENTERPRISE.json');
+      let sec = {}; try { sec = JSON.parse(fsI.readFileSync(entSecPath, 'utf8')); } catch {}
+      let led = {}; try { led = JSON.parse(fsI.readFileSync(entLedPath, 'utf8')); } catch {}
+      const buildItems = () => Object.keys(sec).map(k => {
+        const v = String(sec[k] || '');
+        const fp = v.length > 8 ? v.slice(0, 4) + '••••' + v.slice(-4) : '••••';
+        const meta = led[k] || { rotatedAt: new Date().toISOString().slice(0, 10), purpose: 'מפתח ארגוני (Enterprise)', whereUsed: 'סביבה ארגונית מבודדת' };
+        const daysOld = Math.max(0, Math.floor((Date.now() - new Date(meta.rotatedAt).getTime()) / 86400000));
+        return { keyName: k, fingerprint: fp, rotatedAt: meta.rotatedAt, daysOld, needsRotation: daysOld > 90, purpose: meta.purpose, whereUsed: meta.whereUsed };
+      });
+      if (req.method === 'GET' && u === '/api/vault/ledger') {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        return res.end(JSON.stringify({ ok: true, workspace: 'enterprise', items: buildItems() }));
+      }
+      if (req.method === 'POST' && u === '/api/vault/rotate') {
+        let raw = ''; req.on('data', x => raw += x);
+        req.on('end', () => {
+          const p = JSON.parse(raw || '{}');
+          if (p.keyName && p.newValue) {
+            sec[p.keyName] = p.newValue;
+            led[p.keyName] = { rotatedAt: new Date().toISOString().slice(0, 10), purpose: p.purpose || 'מפתח ארגוני', whereUsed: p.whereUsed || 'Enterprise SSO / Citrix' };
+            fsI.writeFileSync(entSecPath, JSON.stringify(sec, null, 2), 'utf8');
+            fsI.writeFileSync(entLedPath, JSON.stringify(led, null, 2), 'utf8');
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: true, workspace: 'enterprise', items: buildItems() }));
+        });
+        return;
+      }
+    }
+    return h(req, res);
+  };
+  return typeof o === 'function' ? _origCsIso.call(this, w) : _origCsIso.call(this, o, w);
+};
+
 /* NBLM_DIRECT_SHIM */
 const _httpNb = require('http'), _origCsNb = _httpNb.createServer;
 _httpNb.createServer = function(o, c) {
