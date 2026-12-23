@@ -1,0 +1,16 @@
+{
+  "appName": "AI Life OS",
+  "logoText": "AI OS",
+  "primaryColor": "#3b82f6",
+  "bgColor": "#0f172a",
+  "faviconUrl": "/icon-192.png",
+  "icon192": "/icon-192.png",
+  "icon512": "/icon-512.png",
+  "iconMap": {
+    "vault": "🔐",
+    "patch": "⚡",
+    "drive": "📁",
+    "tasks": "📋",
+    "cloud": "☁️"
+  }
+}
