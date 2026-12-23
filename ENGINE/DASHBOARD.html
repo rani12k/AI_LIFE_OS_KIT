@@ -1660,7 +1660,7 @@ document.addEventListener("click", (e) => {
 window.downloadNotebookTxt = function() {
   document.getElementById("gSide")?.classList.remove("open");
   const a = document.createElement("a");
-  a.href = "/api/notebooklm/bundle.txt?t=" + Date.now();
+  a.href = "/api/notebooklm/bundle.txt?key=nblm_addc3e61010d94815e8f64440df9360b&t=" + Date.now();
   a.download = "NOTEBOOKLM_MASTER_KNOWLEDGE.txt";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   if (window.gToast) window.gToast("📓 קובץ הידע יורד כעת למכשיר!");
