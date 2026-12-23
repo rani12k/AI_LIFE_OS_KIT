@@ -1744,6 +1744,7 @@ setInterval(() => {
 
 
 
+
 <script id="setup-wizard-inline">
 window.openSetupWizard = async function() {
   document.getElementById("gSide")?.classList.remove("open");
@@ -1778,18 +1779,20 @@ window.openSetupWizard = async function() {
         badgeHtml +
       '</div>' +
       connectedInfoHtml +
+      '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;">' +
+        '<strong style="color:#93c5fd;font-size:0.88rem;">📋 מה עושים מיד לאחר הלחיצה על הכפתור הכחול:</strong>' +
+        '<ol style="margin:6px 0 0 0;padding-right:20px;color:#e2e8f0;font-size:0.84rem;line-height:1.6;">' +
+          '<li>בלשונית שנפתחה, פתח את המחברת שלך ולחץ על כפתור <b>+ הוספת מקורות</b> (למעלה — <b>לא</b> בתיבת החיפוש!).</li>' +
+          '<li>בחר <b>טקסט מועתק (Copied text)</b>, הדבק (<b>Ctrl + V</b>) ולחץ <b>הוספה</b>.</li>' +
+          '<li>חזור לכאן, הדבק למטה את קישור המחברת ולחץ <b>סיימתי — נעל חיבור</b>.</li>' +
+        '</ol>' +
+      '</div>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
         '<a id="wizOneClickNb" target="_blank" rel="noopener noreferrer" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer;">📓 ' + (nbState.connected ? 'סנכרן שוב ופתח NotebookLM' : 'העתק ידע ופתח NotebookLM') + '</a>' +
         (nbState.connected ? '<button type="button" id="wizDisconnectNb" class="g-btn" style="background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#fca5a5;">🔌 נתק חיבור</button>' : '') +
       '</div>' +
-      '<div id="wizNbGuide" style="display:none;background:#0f172a;border:1px solid #3b82f6;border-radius:10px;padding:14px;flex-direction:column;gap:10px;">' +
-        '<strong style="color:#60a5fa;font-size:0.92rem;">📋 השלמת החיבור בלשונית NotebookLM שנפתחה:</strong>' +
-        '<ol style="margin:0;padding-right:20px;color:#e2e8f0;font-size:0.85rem;line-height:1.6;">' +
-          '<li>בחר את המחברת שלך (או לחץ <b>+ מחברת חדשה</b>).</li>' +
-          '<li>לחץ על <b>+ הוספת מקורות ← טקסט מועתק</b>, הדבק (<b>Ctrl + V</b>) ולחץ <b>הוספה</b>.</li>' +
-          '<li>העתק משורת הכתובת למעלה את קישור המחברת והדבק כאן למטה לאישור:</li>' +
-        '</ol>' +
-        '<input id="wizNbUrlStep3" value="' + (nbState.notebookUrl || '') + '" placeholder="הדבק כאן את קישור המחברת (אופציונלי)" style="width:100%;padding:8px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;">' +
+      '<div id="wizNbConfirmBox" style="display:' + (nbState.connected ? 'none' : 'flex') + ';background:#0b1120;border:1px solid #1e3a8a;border-radius:10px;padding:12px;flex-direction:column;gap:8px;">' +
+        '<input id="wizNbUrlStep3" value="' + (nbState.notebookUrl || '') + '" placeholder="הדבק כאן את קישור המחברת מ-NotebookLM (אופציונלי)" style="width:100%;padding:8px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr;">' +
         '<div style="display:flex;justify-content:flex-end;">' +
           '<button type="button" id="wizConfirmNb" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;font-weight:bold;">✅ סיימתי — נעל חיבור</button>' +
         '</div>' +
@@ -1820,20 +1823,19 @@ window.openSetupWizard = async function() {
     document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
     document.getElementById("gMBody").removeChild(ta);
     if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
-    document.getElementById("wizNbGuide").style.display = "flex";
+    document.getElementById("wizNbConfirmBox").style.display = "flex";
     const st = document.getElementById("wizStatus");
     st.style.color = "#6ee7b7";
-    st.textContent = "✅ הועתק! בצע את 3 השלבים למעלה ולחץ 'סיימתי'";
+    st.textContent = "✅ הידע הועתק ללוח! הדבק ב-NotebookLM ולחץ 'סיימתי'";
   });
 
   document.getElementById("wizConfirmNb").onclick = () => {
     const step3Url = (document.getElementById("wizNbUrlStep3")?.value || "").trim();
-    const updated = {
+    localStorage.setItem("lifeos_nb_conn", JSON.stringify({
       connected: true,
       lastSync: new Date().toLocaleString("he-IL"),
       notebookUrl: step3Url
-    };
-    localStorage.setItem("lifeos_nb_conn", JSON.stringify(updated));
+    }));
     if (window.gToast) window.gToast("🟢 המחברת חוברה וננעלה בהצלחה!");
     window.openSetupWizard();
   };
