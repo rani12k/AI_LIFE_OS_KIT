@@ -28,6 +28,14 @@ module.exports = function handleRunnerExec(req, res) {
         logs.push('Brain built: ' + info.lines + ' lines');
         const sync = await require('./adapters/github_api_sync').pushFilesToGitHub(['DOCS/AI_LIFE_OS_LIVE_CONTEXT.md'], 'Full Brain Sync Runner');
         logs.push('GitHub Sync: ' + (sync.ok ? '200 OK' : 'Local'));
+      } else if (p.runner === 'gdoc_sync_existing') {
+        const sf = path.join(dataDir, 'SECRETS.json');
+        const sec = JSON.parse(fs.readFileSync(sf, 'utf8'));
+        if (!sec.GDRIVE_CREDENTIALS_JSON) throw new Error('Key missing — run Step 1 first');
+        process.env.GDRIVE_CREDENTIALS_JSON = sec.GDRIVE_CREDENTIALS_JSON;
+        if (sec.GDOC_ID) process.env.GDOC_ID = sec.GDOC_ID;
+        const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { timeout: 25000 }).toString();
+        logs.push('Google Doc updated automatically: ' + out.trim());
       } else if (p.runner === 'gdoc_connect') {
         if (!p.credsJson) throw new Error('Missing JSON credentials');
         JSON.parse(p.credsJson);
