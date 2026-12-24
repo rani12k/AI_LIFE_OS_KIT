@@ -1895,7 +1895,7 @@ window.openSystemRunners = function() {
   '</div>';
 
   const log = (m) => { const c = document.getElementById("runnerConsole"); if (c) { c.style.display = "block"; c.textContent += "\n" + m; c.scrollTop = c.scrollHeight; } };
-  const copySync = (txt) => { const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;"; document.body.appendChild(ta); ta.focus(); ta.select(); const r = document.execCommand("copy"); document.body.removeChild(ta); if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{}); return r; };
+  const copySync = (txt) => { const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;"; const host = document.getElementById("gMBody") || document.body; host.appendChild(ta); ta.focus(); ta.select(); const r = document.execCommand("copy"); host.removeChild(ta); if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{}); return r; };
   const setFocus = (key) => {
     const fb = document.getElementById("runFilterBar"); if (fb) fb.style.display = key ? "none" : "flex";
     document.querySelectorAll(".runner-row").forEach(r => { r.style.display = (!key || r.dataset.r === key) ? "flex" : "none"; });
@@ -1941,14 +1941,20 @@ window.openSystemRunners = function() {
   document.getElementById("btnNb1")?.addEventListener("click", () => execRunner("gdoc_sync_existing"));
   document.getElementById("btnNb2")?.addEventListener("click", () => { const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (u) copySync(u); window.open("https://notebooklm.google.com/notebook/3bb17c68-4059-4c74-80e4-f8ed7967db86?addSource=true", "notebooklm_popup"); setNbWf(3); });
   document.getElementById("btnNb3")?.addEventListener("click", () => { localStorage.setItem("lifeos_nb_wf_step", "4"); window.openSystemRunners(); setTimeout(() => { localStorage.removeItem("lifeos_active_runner"); window.openSystemRunners(); }, 650); });
-  document.getElementById("btnCopyDocUrl2").onclick = (e) => {
+  document.getElementById("btnCopyDocUrl2").onclick = async (e) => {
     e.stopPropagation();
-    const docHost = ['docs', 'google', 'com'].join('.');
-    const cfgId = (window.BRAND_CONFIG && window.BRAND_CONFIG.gdocId) || '';
-    const u = localStorage.getItem("lifeos_gdoc_url") || (cfgId ? ('https://' + docHost + '/document/d/' + cfgId + '/edit') : '');
-    if (!u) return log("⚠️ הרץ קודם סנכרון מסמך כדי לקבל קישור");
-    copySync(u);
     const b2 = document.getElementById("btnCopyDocUrl2");
+    let u = localStorage.getItem("lifeos_gdoc_url") || "";
+    if (!u) {
+      if (b2) b2.textContent = "⏳ שולף קישור...";
+      try {
+        const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) });
+        const d = JSON.parse(await res.text());
+        if (d.docUrl) { u = d.docUrl; localStorage.setItem("lifeos_gdoc_url", u); }
+      } catch {}
+    }
+    if (!u) { if (b2) b2.textContent = "📋 העתק קישור מקור"; return log("⚠️ לא נמצא קישור מסמך — הרץ תחילה סנכרון"); }
+    copySync(u);
     if (b2) { b2.textContent = "✅ הקישור הועתק!"; setTimeout(() => { b2.textContent = "📋 העתק קישור מקור"; }, 2500); }
     log("📋 Universal Context URL copied: " + u);
   };
@@ -1959,6 +1965,24 @@ window.openSystemRunners = function() {
   document.getElementById("btnBr3")?.addEventListener("click", () => execRunner("save_brand_config", { appIcon: document.getElementById("brIconInp").value, appName: document.getElementById("brNameInp").value, primaryColor: document.getElementById("brColorInp").value }));
   
   
+  
+  window.LifeOSConfirm = (title, msg) => new Promise((resolve) => {
+    document.getElementById("lifeosSysConfirm")?.remove();
+    const ov = document.createElement("div");
+    ov.id = "lifeosSysConfirm";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:system-ui,sans-serif;";
+    ov.innerHTML = '<div style="background:#111827;border:1px solid #334155;border-radius:14px;padding:20px 24px;max-width:420px;width:90%;box-shadow:0 20px 40px rgba(0,0,0,0.6);color:#f1f5f9;">' +
+      '<div style="font-size:1rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
+      '<div style="font-size:0.84rem;color:#cbd5e1;line-height:1.55;margin-bottom:18px;">' + msg + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;">' +
+        '<button type="button" id="sysConfCancel" style="padding:7px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:0.82rem;">ביטול</button>' +
+        '<button type="button" id="sysConfOk" style="padding:7px 16px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;font-size:0.82rem;">אישור וניתוק</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("#sysConfCancel").onclick = () => { ov.remove(); resolve(false); };
+    ov.querySelector("#sysConfOk").onclick = () => { ov.remove(); resolve(true); };
+  });
+
   document.getElementById("btnResetDrive").onclick = (e) => {
     e.stopPropagation();
     if (!confirm("⚠️ אזהרת ניתוק Google Drive:\nפעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף מהמערכת, ותחזיר את האשף לשלב 1.\n\nהאם אתה בטוח שברצונך לנתק?")) return;
