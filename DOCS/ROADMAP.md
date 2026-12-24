@@ -30,3 +30,4 @@
 - [ ] Extract core engine (ENGINE/, Dockerfile, ender.yaml, MCP + OAuth 2.1, Encrypted Drive Sync, Mobile PWA) into a standalone white-label repository.
 - [ ] Build 1-command branding & initialization CLI (init-brand.js) for buyers.
 - [ ] Prepare documentation, licensing structure, and version update pipeline.
+- [ ] **TSK-RUNNERS-QA-ALL4 (P1):** בדיקת QA מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners (Health QA, New User Setup, Google Drive Setup, White-Label Branding Wizard).
