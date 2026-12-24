@@ -9,7 +9,7 @@
     "priority": "קריטי",
     "date": "2026-12-24",
     "status": "בתהליך",
-    "ownerRole": "QA"
+    "ownerRole": "OPS"
   },
   {
     "id": "SYS-202",
@@ -19,7 +19,7 @@
     "priority": "קריטי",
     "date": "2026-12-24",
     "status": "בתהליך",
-    "ownerRole": "SEC",
+    "ownerRole": "OPS",
     "dependsOn": "SYS-201"
   },
   {
@@ -31,7 +31,7 @@
     "priority": "קריטי",
     "date": "2026-12-24",
     "status": "בתהליך",
-    "ownerRole": "QA",
+    "ownerRole": "OPS",
     "dependsOn": "ללא תלות"
   },
   {
@@ -43,7 +43,7 @@
     "priority": "קריטי",
     "date": "2026-12-24",
     "status": "בתהליך",
-    "ownerRole": "SEC",
+    "ownerRole": "OPS",
     "dependsOn": "SYS-200"
   },
   {
