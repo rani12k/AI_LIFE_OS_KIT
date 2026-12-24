@@ -2084,21 +2084,39 @@ window._resetRunner = function(type, e) {
 window._copyLiveDocUrl = function(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   const btn = document.getElementById("btnCopyDocUrl2");
+  const dHost = ["docs","google","com"].join(".");
+  const showUrlBox = (url) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(()=>{});
+    const wrap = document.getElementById("runListWrap") || document.getElementById("gMBody");
+    document.getElementById("inlineUrlBox")?.remove();
+    const box = document.createElement("div");
+    box.id = "inlineUrlBox";
+    box.style.cssText = "background:#0f172a;border:1px solid #38bdf8;border-radius:12px;padding:12px 16px;margin-bottom:8px;color:#f8fafc;direction:rtl;display:flex;align-items:center;gap:10px;";
+    box.innerHTML = '<span style="font-size:0.84rem;color:#93c5fd;white-space:nowrap;">🔗 קישור מקור חי:</span>' +
+      '<input id="inpLiveDocUrl" readonly value="' + url + '" style="flex:1;background:#020617;border:1px solid #334155;color:#34d399;padding:6px 10px;border-radius:8px;font-size:0.8rem;direction:ltr;">' +
+      '<button type="button" id="btnDoCopyNow" style="padding:6px 14px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;font-size:0.8rem;">העתק ללוח</button>' +
+      '<button type="button" id="btnCloseUrlBox" style="padding:6px 10px;border-radius:8px;border:1px solid #334155;background:transparent;color:#94a3b8;cursor:pointer;">✕</button>';
+    wrap.prepend(box);
+    const inp = box.querySelector("#inpLiveDocUrl");
+    inp.focus(); inp.select(); document.execCommand("copy");
+    if (btn) { btn.textContent = "✅ הקישור הועתק!"; setTimeout(() => { btn.textContent = "📋 העתק קישור מקור"; }, 2500); }
+    box.querySelector("#btnDoCopyNow").onclick = () => { inp.focus(); inp.select(); document.execCommand("copy"); if (navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); box.querySelector("#btnDoCopyNow").textContent = "✅ הועתק!"; };
+    box.querySelector("#btnCloseUrlBox").onclick = () => box.remove();
+  };
   const u = window._cachedLiveDocUrl || localStorage.getItem("lifeos_gdoc_url") || "";
-  if (!u.includes("/document/d/")) {
-    if (btn) btn.textContent = "⚠️ הרץ סנכרון תחילה";
-    return;
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).catch(()=>{});
-  const ta = document.createElement("textarea");
-  ta.value = u; ta.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;opacity:0.01;";
-  (btn ? btn.parentElement : document.body).appendChild(ta);
-  ta.focus(); ta.select();
-  document.execCommand("copy");
-  ta.remove();
-  if (btn) { btn.textContent = "✅ הקישור הועתק!"; setTimeout(() => { btn.textContent = "📋 העתק קישור מקור"; }, 2500); }
-  const c = document.getElementById("runnerConsole");
-  if (c) { c.style.display = "block"; c.textContent = "📋 Copied URL: " + u; }
+  if (u.includes("/document/d/")) return showUrlBox(u);
+  if (btn) btn.textContent = "⏳ שולף קישור...";
+  fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) })
+    .then(r => r.json()).then(d => {
+      if (d.docId) {
+        window._cachedLiveDocUrl = "https://" + dHost + "/document/d/" + d.docId + "/edit";
+        localStorage.setItem("lifeos_gdoc_url", window._cachedLiveDocUrl);
+        showUrlBox(window._cachedLiveDocUrl);
+      } else {
+        if (btn) btn.textContent = "⚠️ אין מסמך מחובר";
+        setTimeout(() => { if (btn) btn.textContent = "📋 העתק קישור מקור"; }, 2500);
+      }
+    }).catch(() => { if (btn) btn.textContent = "📋 העתק קישור מקור"; });
 };
 
 </script>
