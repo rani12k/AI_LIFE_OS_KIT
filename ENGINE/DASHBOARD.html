@@ -2012,8 +2012,8 @@ window.openSystemRunners = function() {
       if (!u.includes("/document/d/")) { copyBtn.textContent = "⚠️ הרץ סנכרון תחילה"; return; }
       if (navigator.clipboard) navigator.clipboard.writeText(u).catch(()=>{});
       const ta = document.createElement("textarea");
-      ta.value = u; ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
-      copyBtn.parentElement.appendChild(ta); ta.focus(); ta.select();
+      ta.value = u; ta.style.cssText = "display:block!important;position:fixed;top:10px;left:10px;width:20px;height:20px;opacity:0.01;";
+      (document.getElementById("gRoot") || document.body).appendChild(ta); ta.focus(); ta.select();
       document.execCommand("copy");
       ta.remove();
       copyBtn.textContent = "✅ הקישור הועתק!";
@@ -2040,7 +2040,7 @@ window.LifeOSConfirm = function(title, msg) {
     dlg.innerHTML = '<div style="font-size:1.05rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
       '<div style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;margin-bottom:20px;">' + msg + '</div>' +
       '<div style="display:flex;justify-content:flex-end;gap:10px;"><button type="button" id="dlgNo" style="padding:8px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;">ביטול</button><button type="button" id="dlgYes" style="padding:8px 18px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;">אישור וניתוק</button></div>';
-    document.body.appendChild(dlg);
+    (document.getElementById("gRoot") || document.body).appendChild(dlg);
     dlg.showModal();
     dlg.querySelector("#dlgNo").onclick = () => { dlg.close(); dlg.remove(); resolve(false); };
     dlg.querySelector("#dlgYes").onclick = () => { dlg.close(); dlg.remove(); resolve(true); };
