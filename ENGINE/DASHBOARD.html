@@ -2,24 +2,6 @@
 <html lang="he" dir="rtl">
 <head>
 
-
-<style id="g-atomic-css">
-  html, body { background: #0f172a !important; color: #f8fafc; }
-  body > header, #connStatus, #wizard { display: none !important; }
-  #gHdr, #gSide, #gMain, #gHdr *, #gSide * { transition: none !important; animation: none !important; }
-  #gSide button[data-mode="legacy"], #gLegacyBtn { display: none !important; }
-</style>
-<script id="g-atomic-reveal">
-  const cleanLegacy = () => {
-    document.querySelectorAll('#gSide button, #gSide a').forEach(el => {
-      if (/legacy/i.test(el.textContent.trim())) el.remove();
-    });
-  };
-  document.addEventListener('DOMContentLoaded', cleanLegacy);
-  window.addEventListener('load', cleanLegacy);
-  new MutationObserver(cleanLegacy).observe(document.documentElement, { childList: true, subtree: true });
-</script>
-
 <link rel="apple-touch-icon" href="/icon-192.png">
 
 
@@ -168,32 +150,122 @@
 
 <style id="g-permanent-env-frame">
   html::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2147483647;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483647;
     box-shadow: inset 0 0 0 4px var(--env-frame-color, #10b981);
   }
-  #main { display: block !important; visibility: visible !important; opacity: 1 !important; }
-  #wizard, .hidden { display: none !important; }
+  #wizard, body > header, #connStatus, [data-mode="legacy"], #gLegacyBtn { display: none !important; }
 </style>
 <script>
   document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#38bdf8' : '#10b981');
+  new MutationObserver(() => {
+    document.querySelectorAll('#gSide button, #gSide a').forEach(el => { if (/legacy/i.test(el.textContent.trim())) el.remove(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
 </script>
-<style id="SAFE_LEGACY_HIDE">#wizard, body > header, #connStatus, [data-mode="legacy"], #gLegacyBtn { display:none !important; }</style>
 </head>
 <body>
+    <header style="text-align: center; margin-bottom: 1rem;">
+        <h1>AI Life OS</h1>
+        <div id="connStatus" class="status-badge">טוען...</div>
+    </header>
+    <!-- WIZARD PURGED -->
 
-<div id="main" style="display:flex;flex-direction:column;height:100vh;">
-  <div id="gStage" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;">
-    <div id="gChat" style="width:100%;max-width:860px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;">
-      <div style="margin:auto;text-align:center;color:#e2e8f0;font-size:1.1rem;font-weight:600;">היי רני, מצב מייסד מוכן לעבודה</div>
-    </div>
+    <div id="main" class="hidden">
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;height:calc(100vh - 115px);min-height:460px;max-height:780px;margin-bottom:14px;"><div class="card" style="margin:0;display:flex;flex-direction:column;height:100%;overflow:hidden;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:1rem;">💬 שיחת AI חיה</h3><div style="display:flex;gap:5px;align-items:center;"><select id="respMode" onchange="refreshChatModes()" style="padding:3px 7px;border-radius:6px;background:#0f172a;color:#93c5fd;border:1px solid #3b82f6;font-size:0.78rem;"><option value="normal" selected>📄 רגיל</option><option value="short">🎯 תמצית</option><option value="detail">📚 פירוט</option><option value="tldr_full">⚡ משולב</option></select><button onclick="setDefaultRespMode(this)" class="btn btn-secondary" style="padding:3px 7px;font-size:0.76rem;width:auto;margin:0;">📌</button><select id="followUpMode" onchange="setFollowUpPref()" style="padding:3px 7px;border-radius:6px;background:#0f172a;color:#cbd5e1;border:1px solid #475569;font-size:0.78rem;"><option value="hide" selected>🚫 ללא הצעות</option><option value="show">💬 עם הצעות</option></select><button onclick="copyResult(this)" title="העתק תשובה אחרונה" class="btn btn-secondary" style="padding:3px 8px;font-size:0.76rem;width:auto;margin:0;">📋 העתק</button><button onclick="clearChat(this)" title="נקה היסטוריית שיחה" class="btn btn-secondary" style="padding:3px 8px;font-size:0.76rem;width:auto;margin:0;border-color:#ef4444;color:#fca5a5;">🗑️ נקה</button></div></div><div id="chatThread" style="flex:1;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;"><div style="color:#64748b;text-align:center;margin:auto;font-size:0.9rem;">התחל שיחה למטה — כל ההודעות נשמרות ברצף.</div></div><div id="taskStatus" style="display:none;"></div><div id="chatAttachmentsPreview" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div><div style="display:flex;gap:8px;align-items:stretch;"><input type="file" id="chatFileInput" multiple style="display:none;" onchange="handleChatFiles(this.files)"><button type="button" onclick="document.getElementById('chatFileInput').click()" title="צרף קובץ או תמונה" class="btn btn-secondary" style="width:auto;padding:0 12px;font-size:1rem;margin:0;">📎</button><textarea id="taskInput" onpaste="handleChatPaste(event)" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runTask();}" placeholder="כתוב הודעה ל-AI..." style="flex:1;height:46px;min-height:46px;padding:8px 10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569;margin:0;font-size:0.92rem;"></textarea><button onclick="runTask()" class="btn btn-success" style="width:auto;padding:0 18px;font-size:0.92rem;margin:0;">✨ שלח</button></div></div><div class="card admin-only" style="margin:0;display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #3b82f6;display:none;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;"><h3 style="margin:0;font-size:1rem;color:#93c5fd;">🛠️ סוכן פיתוח ועיצוב (Dev Agent)</h3><div style="display:flex;gap:6px;align-items:center;"><span style="font-size:0.72rem;background:#1e3a8a;color:#93c5fd;padding:2px 8px;border-radius:99px;">אוטונומי + GitHub</span><button onclick="clearDevChat()" class="btn btn-secondary" style="width:auto;padding:3px 8px;font-size:0.76rem;margin:0;border-color:#ef4444;color:#fca5a5;">🗑️</button></div></div><div id="devChatThread" style="flex:1;overflow-y:auto;background:#0b1120;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;"><div style="color:#64748b;text-align:center;margin:auto;font-size:0.88rem;">תאר שינוי עיצוב/קוד, צרף קובץ (📎) או הדבק צילום מסך (Ctrl+V).</div></div><div id="devAttachmentsPreview" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div><div style="display:flex;gap:6px;align-items:stretch;"><input type="file" id="devFileInput" multiple accept="image/*,.js,.html,.css,.json,.md,.txt" onchange="handleDevFiles(this.files);this.value='';" style="display:none;"><button onclick="document.getElementById('devFileInput').click()" title="צרף קובץ או צילום מסך" class="btn btn-secondary" style="width:auto;padding:0 11px;font-size:1.05rem;margin:0;border-color:#3b82f6;color:#93c5fd;">📎</button><textarea id="devPromptInput" rows="2" onpaste="handleDevPaste(event)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendDevChat();}" placeholder="הוראת פיתוח/עיצוב או צילום מסך (Ctrl+V)..." style="flex:1;height:46px;min-height:46px;padding:8px 10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #3b82f6;margin:0;font-size:0.9rem;"></textarea><button id="btnDevSend" onclick="sendDevChat()" class="btn btn-primary" style="width:auto;padding:0 16px;font-size:0.9rem;margin:0;">⚡ בצע</button></div></div></div>
+<div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleCardSection('provPanel',this)">
+                <h3 style="margin:0;">🔌 טבלת כלים, אחסון ומודלים מחוברים</h3>
+                <button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button>
+            </div>
+            <div id="provPanel" style="display:none; margin-top:14px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+  <h3 style="margin:0;display:none;">🔌 טבלת כלים, אחסון ומודלים מחוברים</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <select id="provViewMode" onchange="loadProviders()" style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;">
+      <option value="group" selected>📂 קבץ לפי סוג (ברירת מחדל)</option>
+      <option value="priority">⚡ סדר הפעלה מועדף (Priority)</option>
+      <option value="name">🔤 מיין לפי שם</option>
+    </select>
+    <select id="provFilterStatus" onchange="loadProviders()" style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;">
+      <option value="all" selected>כל הסטטוסים</option>
+      <option value="active">🟢 פעילים בלבד</option>
+      <option value="disabled">⏸️ מושבתים בלבד</option>
+    </select>
+    <input id="provSearch" oninput="loadProviders()" placeholder="🔍 סנן כלי..." style="padding:6px 10px;border-radius:6px;background:#0f172a;color:#fff;border:1px solid #475569;font-size:0.85rem;width:150px;">
+    <button id="btnTestAll" onclick="testAllProviders(this)" class="btn btn-secondary" style="padding:6px 12px;font-size:0.85rem;border-color:#10b981;color:#34d399;width:auto;white-space:nowrap;">🔍 בדוק הכל במקביל</button>
   </div>
 </div>
+            <div style="overflow-x:auto;">
+                <table class="tasks-table" style="width:100%; border-collapse:collapse; text-align:right; direction:rtl; font-size: 0.96rem;">
+                    <thead>
+                        <tr style="border-bottom:2px solid #475569; color:#94a3b8;">
+                            <th style="padding:8px;">מזהה</th>
+                            <th style="padding:8px;">שם הכלי / ספק</th>
+                            <th style="padding:8px;">סיווג (סוג)</th>
+                            <th style="padding:8px;">תפקיד במערכת</th>
+                            <th style="padding:8px;">עלות</th>
+                            <th style="padding:8px;">סטטוס</th><th style="padding:8px;">שליטה ועדיפות</th>
+                        </tr>
+                    </thead>
+                    <tbody id="providersBody"></tbody>
+                </table>
+            </div>
+            </div>
+        </div>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleBoard()">
+                <h3 style="margin:0;">🛠️ לוח ניהול מערכת ומשימות</h3>
+                <div style="display:flex;gap:6px;align-items:center;"><button type="button" onclick="event.stopPropagation(); refreshBoard(this);" class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">🔄 רענן לוח</button><button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button></div>
+            </div>
+            <div id="boardPanel" style="display:none; margin-top:14px; text-align:right;">
+                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                    <button id="btnAdmin" onclick="showBoardTab('admin')" class="btn btn-primary" style="padding:6px 12px; font-size:0.85rem;">מפת דרכים (Admin)</button>
+                    <button id="btnLife" onclick="showBoardTab('life')" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;">משימות חיים (01-04)</button>
+                </div>
+                                <div id="filterBar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+  <input type="text" id="fSearch" oninput="applyFilters()" placeholder="🔍 חיפוש חופשי..." style="flex:1; min-width:180px; padding:7px 12px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#f8fafc; font-size:0.85rem; margin:0;">
+  <div id="msDomain" style="position:relative;"></div>
+  <div id="msPriority" style="position:relative;"></div>
+  <div id="msStatus" style="position:relative;"></div>
+  <button type="button" onclick="resetBoardFilters()" class="btn btn-secondary" style="width:auto; padding:6px 12px; font-size:0.82rem; border-color:#475569;">🔄 איפוס סינון</button>
+</div>
+                <pre id="boardContent" style="background:rgba(15,23,42,0.7); padding:12px; border-radius:8px; white-space:pre-wrap; unicode-bidi:plaintext; font-family:inherit; font-size:0.9rem; line-height:1.6; overflow-y:visible; color:#e2e8f0;"></pre>
+            </div>
+        </div>
+                <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleCardSection('runsPanel',this)">
+                <h3 style="margin:0;">📊 יומן הרצות ותחקור עלויות</h3>
+                <button class="btn btn-secondary" style="width:auto; padding:4px 12px; font-size:0.85rem;">הצג / הסתר</button>
+            </div>
+            <div id="runsPanel" style="display:none; margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h3 style="margin:0;display:none;">📊 יומן הרצות ותחקור עלויות</h3>
+                <div id="runStats" style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.85rem; background:rgba(15,23,42,0.8); padding:6px 12px; border-radius:8px; border:1px solid #334155;"></div>
+            </div>
+            <div style="overflow-x:auto; max-height:360px; overflow-y:auto;">
+                <table class="tasks-table" style="width:100%; border-collapse:collapse; text-align:right; direction:rtl; font-size: 0.96rem;">
+                    <thead>
+                        <tr style="border-bottom:2px solid #475569; color:#94a3b8;">
+                            <th style="padding:8px;">מזהה</th>
+                            <th style="padding:8px;">זמן הרצה</th>
+                            <th style="padding:8px;">משימה</th>
+                            <th style="padding:8px;">כלי / מודל</th>
+                            <th style="padding:8px;">ביצועים (טוקנים / זמן)</th>
+                            <th style="padding:8px;">עלות</th>
+                            <th style="padding:8px;">תוצאה</th>
+                        </tr>
+                    </thead>
+                    <tbody id="runsTableBody"></tbody>
+                </table>
+            </div>
+            </div>
+        </div>
 
-<script src="/dashboard.js?v=1797513298476"></script><script>fetch('/api/key').then(r=>r.json()).then(d=>{if(d.hasKey){document.getElementById('wizard')?.classList.add('hidden');document.getElementById('main')?.classList.remove('hidden');}}).catch(()=>{});</script><style>#gHero{display:none!important}#gHero h2{display:none!important}#gStage{flex:1!important;min-height:0!important;padding-bottom:86px!important}#gPill{position:fixed!important;bottom:14px!important;left:50%!important;transform:translateX(-50%)!important;width:min(860px,94vw)!important;z-index:950!important;display:flex!important;box-shadow:0 8px 32px rgba(0,0,0,.65)!important  
+        
+
+        <button class="btn btn-outline" onclick="showWizard()">⚙️ הגדרות חיבור</button> <button class="btn btn-outline" style="margin-right:8px; border-color:#10b981; color:#10b981;" onclick="showWizard(true)">➕ חבר כלי חדש (WF)</button>
+    </div>
+
+    <script src="/dashboard.js?v=1797513298476"></script><script>fetch('/api/key').then(r=>r.json()).then(d=>{if(d.hasKey){document.getElementById('wizard')?.classList.add('hidden');document.getElementById('main')?.classList.remove('hidden');}}).catch(()=>{});</script><style>#gHero{display:none!important}#gHero h2{display:none!important}#gStage{flex:1!important;min-height:0!important;padding-bottom:86px!important}#gPill{position:fixed!important;bottom:14px!important;left:50%!important;transform:translateX(-50%)!important;width:min(860px,94vw)!important;z-index:950!important;display:flex!important;box-shadow:0 8px 32px rgba(0,0,0,.65)!important  
 }
 </style><script>
 (function(){const st=document.createElement("style");st.textContent="body>*:not(#gRoot){display:none!important}#gRoot{display:flex!important;flex-direction:column;height:100vh!important;max-height:100vh!important;overflow:hidden!important;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;direction:rtl}#gHead{position:sticky;top:0;z-index:900;height:56px;background:rgba(15,23,42,.95);border-bottom:1px solid #1e293b;padding:0 20px;display:flex;align-items:center;justify-content:space-between}.g-btn{background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:7px 14px;border-radius:999px;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}.g-badge{background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.45);color:#93c5fd;padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer}";document.head.appendChild(st);const st2=document.createElement("style");st2.textContent="#gSide{position:fixed;top:0;right:0;bottom:0;width:280px;z-index:1200;background:#0b1120;border-left:1px solid #334155;padding:16px;display:flex;flex-direction:column;gap:8px;transform:translateX(100%);transition:transform .25s}#gSide.open{transform:translateX(0)}.g-nav{width:100%;text-align:right;background:#1e293b;border:1px solid #334155;color:#f1f5f9;padding:11px 14px;border-radius:10px;font-size:.92rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-decoration:none}#gMod{position:fixed;inset:0;z-index:1100;background:rgba(2,6,23,.88);display:none;align-items:center;justify-content:center;padding:10px}#gMod.open{display:flex}#gCard{background:#0f172a;border:1px solid #334155;border-radius:14px;width:98vw;height:95vh;max-width:none;max-height:95vh;display:flex;flex-direction:column;overflow:hidden}#gMHead{padding:14px 20px;background:#0b1120;border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:space-between}#gMBody{padding:18px;overflow-y:auto;flex:1}#gMBody>*{display:block!important}#gHero{max-width:960px;width:100%;margin:10px auto 6px;text-align:center;padding:0 16px;flex-shrink:0}#gHero h2{font-size:1.45rem;font-weight:500;margin-bottom:10px}.g-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#gStage{max-width:960px;width:100%;flex:1;min-height:0;margin:0 auto;padding:0 16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}#gStage #chatThread{flex:1;min-height:0;overflow-y:auto;padding-bottom:96px!important;display:flex;flex-direction:column;gap:10px;background:rgba(15,23,42,.6);border-radius:14px;padding:8px}#gPill{position:fixed!important;bottom:16px!important;left:50%!important;transform:translateX(-50%)!important;width:min(860px,94vw)!important;z-index:850!important;display:flex!important;box-shadow:0 8px 32px rgba(0,0,0,0.6)!important;align-items:center;gap:8px;background:#1e293b;border:1px solid #475569;border-radius:26px;padding:8px 14px}#gPill #taskInput{flex:1;background:transparent!important;border:none!important;color:#f8fafc!important;font-size:1.05rem!important;outline:none!important;padding:6px 8px!important;height:38px!important;resize:none!important;display:block!important}#gPill #runBtn{background:#3b82f6!important;color:#fff!important;border:none!important;border-radius:20px!important;padding:8px 18px!important;font-weight:600!important;cursor:pointer!important;display:inline-block!important}#gToast{position:fixed;bottom:24px;left:24px;z-index:2000;background:#10b981;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;display:none}";document.head.appendChild(st2);let mEl=null,mPar=null;const el=(t,a,c)=>{const n=document.createElement(t);Object.entries(a||{}).forEach(([k,v])=>{if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(k==="onclick")n.onclick=v;else n.setAttribute(k,v)});(c||[]).forEach(x=>n.appendChild(typeof x==="string"?document.createTextNode(x):x));return n};window.gToast=(m,e)=>{const t=document.getElementById("gToast");if(!t)return;t.textContent=m;t.style.background=e?"#ef4444":"#10b981";t.style.display="block";clearTimeout(window._gtm);window._gtm=setTimeout(()=>t.style.display="none",3200)};window.toggleGNav=()=>document.getElementById("gSide")?.classList.toggle("open");window.closeGModal=()=>{document.getElementById("gMod")?.classList.remove("open");if(mEl&&mPar){mEl.style.display="";mPar.appendChild(mEl);mEl=null}};window.openGSection=(id,ti)=>{document.getElementById("gSide")?.classList.remove("open");window.closeGModal();const tg=document.getElementById(id);if(!tg){window.gToast("רכיב לא נמצא: "+id,true);return}mEl=tg;mPar=tg.parentNode;document.getElementById("gMTit").textContent=ti;const b=document.getElementById("gMBody");b.replaceChildren(tg);tg.style.display="block";document.getElementById("gMod").classList.add("open");if(id==="boardPanel"&&typeof refreshBoard==="function")refreshBoard()};window.restartGSystem=()=>{window.gToast("🔄 מאתחל מערכת...");document.getElementById("restartSystemBtn")?.click();fetch("/api/restart",{method:"POST"}).catch(()=>{});setTimeout(()=>location.reload(),1800)};window.openGHa=async()=>{document.getElementById("gSide")?.classList.remove("open");window.closeGModal();document.getElementById("gMTit").textContent="🏠 Home Assistant";const b=document.getElementById("gMBody");b.replaceChildren(el("div",{text:"בודק חיבור..."}));document.getElementById("gMod").classList.add("open");try{const r=await fetch("/api/ha/states"),d=await r.json();if(!r.ok||d.error){const u=el("input",{placeholder:"http://homeassistant.local:8123",style:"width:100%;padding:10px;margin-bottom:10px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr"}),tk=el("input",{type:"password",placeholder:"Token",style:"width:100%;padding:10px;margin-bottom:12px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;direction:ltr"}),sb=el("button",{type:"button",class:"g-btn",style:"background:#10b981;color:#fff;width:100%;justify-content:center",text:"💾 שמור והתחבר",onclick:async()=>{if(!u.value.trim()||!tk.value.trim())return window.gToast("נא למלא פרטים",true);const sr=await fetch("/api/ha/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({HA_URL:u.value.trim(),HA_TOKEN:tk.value.trim()})});if(sr.ok){window.gToast("✅ נשמר!");window.openGHa()}else window.gToast("שגיאה",true)}});b.replaceChildren(el("div",{style:"background:#1e293b;padding:18px;border-radius:12px;max-width:500px;margin:0 auto"},[el("h4",{style:"margin-bottom:8px;color:#fbbf24",text:"הגדרת Home Assistant"}),el("div",{style:"font-size:.85rem;color:#cbd5e1;margin-bottom:10px",text:"1. הכנס כתובת (למשל http://localhost:8123 או http://homeassistant.local:8123)  2. פתח פרופיל ליצירת Long-Lived Token:"}),el("button",{type:"button",class:"g-btn",style:"margin-bottom:12px;width:100%;justify-content:center;border-color:#38bdf8;color:#38bdf8",text:"🔗 פתח את דף הטוקנים ב-Home Assistant (/profile)",onclick:()=>{const base=(u.value.trim()||"http://homeassistant.local:8123").replace(/\/$/,"");window.open(base+"/profile","_blank")}}),u,tk,sb]));return}const ls=Array.isArray(d)?d:(d.states||[]);b.replaceChildren(el("div",{style:"margin-bottom:12px;color:#34d399;font-weight:bold",text:"✅ מחובר ("+ls.length+")"}),...ls.slice(0,30).map(e=>el("div",{style:"display:flex;justify-content:space-between;padding:10px;background:#1e293b;margin-bottom:6px;border-radius:8px"},[el("span",{text:(e.attributes?.friendly_name||e.entity_id) + (e.area ? ' ['+e.area+']' : '')}),el("strong",{style:"color:#38bdf8",text:String(e.state)})])))}catch(_){b.replaceChildren(el("div",{text:"⚠️ שגיאת תקשורת מול השרת."}))}};document.addEventListener("keydown",e=>{if(e.key==="Escape"){window.closeGModal();document.getElementById("gSide")?.classList.remove("open")}});const _initG=()=>{const hd=el("div",{id:"gHead"},[el("div",{style:"display:flex;align-items:center;gap:12px"},[el("button",{type:"button",class:"g-btn",text:"☰ תפריט כלים",onclick:window.toggleGNav}),el("strong",{style:"font-size:1.15rem",text:"AI Life OS"})]),el("div",{style:"display:flex;align-items:center;gap:10px"},[el("span",{class:"g-badge",text:"✨ Gemini Cloud",onclick:()=>window.openGSection("provPanel","🔌 ספקי AI")}),el("button",{type:"button",class:"g-btn",text:"📋 משימות",onclick:()=>window.openGSection("boardPanel","📋 לוח משימות")}),el("button",{type:"button",class:"g-btn",text:"🔌 כלים",onclick:()=>window.openGSection("provPanel","🔌 ספקים וכלים")})])]);const sb=el("aside",{id:"gSide"},[el("div",{style:"display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #334155"},[el("strong",{text:"🧭 ניווט וכלים"}),el("button",{type:"button",class:"g-btn",text:"✕ סגור",onclick:window.toggleGNav})]),el("button",{type:"button",class:"g-nav",text:"💬 חזרה לצאט",onclick:()=>{window.closeGModal();window.toggleGNav()}}),el("button",{type:"button",class:"g-nav",text:"📋 לוח משימות ומסננים",onclick:()=>window.openGSection("boardPanel","📋 לוח משימות ומסננים")}),el("button",{type:"button",class:"g-nav",text:"🤖 טייס אוטונומי ומשילות",onclick:()=>window.openGSection("govKpiStrip","🤖 טייס אוטונומי ומשילות")}),el("button",{type:"button",class:"g-nav",text:"🔌 ספקים וחיבור כלי",onclick:()=>window.openGSection("provPanel","🔌 ספקים וחיבור כלי")}),el("button",{type:"button",class:"g-nav",text:"🏛️ בניית ארגון וצוותים",onclick:()=>window.openGSection("enterpriseControlBar","🏛️ בניית ארגון וצוותים")}),el("button",{type:"button",class:"g-nav",text:"🏠 Home Assistant",onclick:window.openGHa}),el("button",{type:"button",class:"g-nav",text:"🔄 אתחול מערכת",onclick:window.restartGSystem}),el("a",{href:"/DASHBOARD_LEGACY.html",class:"g-nav",style:"margin-top:auto",text:"🖥️ Legacy"})]);const md=el("div",{id:"gMod",onclick:e=>{if(e.target.id==="gMod")window.closeGModal()}},[el("div",{id:"gCard"},[el("div",{id:"gMHead"},[el("h3",{id:"gMTit",style:"margin:0",text:"ניהול"}),el("button",{type:"button",class:"g-btn",style:"background:#ef4444;border-color:#ef4444;color:#fff",text:"✕ חזרה לצאט (ESC)",onclick:window.closeGModal})]),el("div",{id:"gMBody"})])]);const hr=el("div",{id:"gHero"},[el("h2",{text:"היי רני, איך אפשר לעזור לך היום?"}),el("div",{class:"g-pills"},[el("button",{type:"button",class:"g-btn",text:"📋 לוח משימות",onclick:()=>window.openGSection("boardPanel","📋 לוח משימות ומסננים")}),el("button",{type:"button",class:"g-btn",text:"🤖 טייס אוטונומי",onclick:()=>window.openGSection("govKpiStrip","🤖 טייס אוטונומי")}),el("button",{type:"button",class:"g-btn",text:"🔌 חיבור כלי / ספקים",onclick:()=>window.openGSection("provPanel","🔌 ספקים וכלים")}),el("button",{type:"button",class:"g-btn",text:"🏛️ ארגון וצוותים",onclick:()=>window.openGSection("enterpriseControlBar","🏛️ בניית ארגון וצוותים")}),el("button",{type:"button",class:"g-btn",text:"🏠 Home Assistant",onclick:window.openGHa})])]);const stg=el("div",{id:"gStage"}),tst=el("div",{id:"gToast"});document.body.prepend(el("div",{id:"gRoot"},[hd,sb,md,hr,stg,tst]));const t=document.getElementById("chatThread"),p=document.getElementById("chatAttachmentsPreview"),i=document.getElementById("taskInput");
