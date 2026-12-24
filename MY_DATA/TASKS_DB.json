@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-205",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "מנוע ניקוי מערכת תשתיתי (System Cleaner) להסרת קבצים זמניים, אשף Legacy ורכיבים מתים",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "dependsOn": "SYS-203"
+  },
+  {
     "id": "SYS-204",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
