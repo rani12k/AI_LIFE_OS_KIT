@@ -970,7 +970,9 @@ const _srv = http.createServer((req, res) => {
   if (req.method === 'POST' && u.pathname === '/api/tasks/meta') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
-        const { id, patch } = JSON.parse(b);
+        const { id, patch, create } = JSON.parse(b);
+        let curList = store.readJson('TASKS_DB.json', []);
+        if (create) { curList.unshift(create); store.writeJson('TASKS_DB.json', curList); try { require('./adapters/github_api_sync').pushFilesToGitHub(['MY_DATA/TASKS_DB.json'], 'Create bug ' + id).catch(()=>{}); } catch {} return jRes(200, { ok: true, tasks: curList }); }
         const list = store.readJson('TASKS_DB.json', []).map(t => t.id === id ? { ...t, ...patch } : t);
         store.writeJson('TASKS_DB.json', list);
         try { require('./adapters/github_api_sync').pushFilesToGitHub(['MY_DATA/TASKS_DB.json'], 'Update task role/status ' + id).catch(()=>{}); } catch {}
