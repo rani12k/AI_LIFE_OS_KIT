@@ -958,6 +958,19 @@ const _srv = http.createServer((req, res) => {
   }
 }
   if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []).slice(-4));
+  
+  if (req.method === 'POST' && u.pathname === '/api/tasks/meta') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      try {
+        const { id, patch } = JSON.parse(b);
+        const list = store.readJson('TASKS_DB.json', []).map(t => t.id === id ? { ...t, ...patch } : t);
+        store.writeJson('TASKS_DB.json', list);
+        jRes(200, { ok: true, tasks: list });
+      } catch (e) { jRes(400, { error: e.message }); }
+    });
+    return;
+  }
+  
   if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
   if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
       if (req.method === 'POST' && u.pathname === '/api/providers/test') {
