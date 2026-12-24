@@ -1799,9 +1799,9 @@ setInterval(() => {
       const anchor = document.getElementById('gMBody') || document.body;
       const r = anchor.getBoundingClientRect();
       const w = Math.min(1160, Math.max(1060, Math.round(window.innerWidth * 0.82)));
-      const h = 620;
+      const h = 560;
       const left = Math.max(20, Math.round(window.screenX + (window.outerWidth - w) / 2));
-      const top = Math.max(220, Math.round(window.screenY + 235));
+      const top = Math.max(290, Math.round(window.screenY + 315));
       return origOpen(uStr, 'lifeos_docked_viewport', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
     }
   };
@@ -1946,7 +1946,7 @@ window.openSystemRunners = function() {
   document.getElementById("btnBr2")?.addEventListener("click", () => setBrWf(3));
   document.getElementById("btnBr3")?.addEventListener("click", () => execRunner("save_brand_config", { appIcon: document.getElementById("brIconInp").value, appName: document.getElementById("brNameInp").value, primaryColor: document.getElementById("brColorInp").value }));
 
-  const af = localStorage.getItem("lifeos_active_runner");
+  const af = localStorage.getItem("lifeos_active_runner") || (!ok ? "drive" : (wfNb >= 1 && wfNb <= 3 ? "nb" : ""));
   if (af) { setFocus(af); if (af === "brand") document.getElementById("brCfgDrawer").style.display = "flex"; }
 };
 setInterval(() => {
