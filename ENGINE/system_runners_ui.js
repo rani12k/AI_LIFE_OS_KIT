@@ -370,3 +370,6 @@ setInterval(() => {
     s.insertBefore(b, s.firstElementChild.nextSibling);
   }
 }, 600);
+
+`;};
+setInterval(()=>{const s=document.getElementById("gSide");if(s&&!document.getElementById("gRunnersBtn")){const b=document.createElement("button");b.id="gRunnersBtn";b.type="button";b.className="g-nav";b.textContent="⚡ System Runners";b.onclick=window.openSystemRunners;s.insertBefore(b,s.firstElementChild.nextSibling);}},600);
