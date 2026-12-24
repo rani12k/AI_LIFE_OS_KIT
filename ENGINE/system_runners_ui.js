@@ -209,6 +209,15 @@ window.openSystemRunners = function() {
     const m = (d.logs || []).join(" ").match(/(\d+)\s+lines/);
     if (m) { const fmt = Number(m[1]).toLocaleString(); localStorage.setItem("lifeos_live_lines", fmt); const el = document.getElementById("liveBrainLines"); if (el) el.textContent = fmt; }
   }).catch(()=>{});
+  
+  const copyBtnEl = document.getElementById("btnCopyDocUrl2");
+  if (copyBtnEl) {
+    copyBtnEl.onpointerdown = (e) => {
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      if (window._copyLiveDocUrl) window._copyLiveDocUrl(e);
+    };
+  }
+
   if (af) setFocus(af);
 };
 window.LifeOSConfirm = function(title, msg) {
