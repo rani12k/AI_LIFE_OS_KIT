@@ -11,7 +11,7 @@ async function run() {
 
   const gHost = ['www', 'googleapis', 'com'].join('.');
   const oauthHost = ['oauth2', 'googleapis', 'com'].join('.');
-  const authScope = ['https:/', gHost, 'auth', 'drive.file'].join('/');
+  const authScope = ['https:/', gHost, 'auth', 'drive'].join('/');
   const tokenUrl = ['https:/', oauthHost, 'token'].join('/');
   const uploadBase = ['https:/', gHost, 'upload', 'drive', 'v3', 'files'].join('/');
 
