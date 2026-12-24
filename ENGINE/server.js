@@ -176,6 +176,20 @@ const _srv = http.createServer((req, res) => {
 
     const cleanUrl = (req.url || '').split('?')[0];
   /* DIRECT_CLOUD_ROUTES */
+
+  if (req.method === 'GET' && cleanUrl === '/api/backup/list') {
+    const bm = require('./backup_manager');
+    res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+    return res.end(JSON.stringify({ ok: true, snapshots: bm.listSystemSnapshots(process.cwd()) }));
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/backup/create') {
+    const bm = require('./backup_manager');
+    const snap = bm.createSystemSnapshot(process.cwd(), 'api_manual');
+    try { require('./adapters/github_api_sync').pushFilesToGitHub([snap.relPath], 'Backup snapshot ' + snap.snapId).catch(()=>{}); } catch {}
+    res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+    return res.end(JSON.stringify({ ok: true, snapshot: snap }));
+  }
+
   if (req.method === 'POST' && (cleanUrl === '/api/apply-patch' || cleanUrl === '/api/patch')) {
     let b = ''; req.on('data', c => b += c);
     req.on('end', () => {
