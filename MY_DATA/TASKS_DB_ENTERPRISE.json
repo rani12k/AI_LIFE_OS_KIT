@@ -1,6 +1,22 @@
 {
   "tasks": [
     {
+      "id": "SYS-191",
+      "domain": "ארכיטקטורה",
+      "title": "הפרדת רכיבי תשתית לשימוש חוזר (CORE) מרכיבים אפליקטיביים (APPS)",
+      "priority": "גבוה",
+      "status": "ממתין",
+      "dependsOn": "SYS-190"
+    },
+    {
+      "id": "SYS-190",
+      "domain": "תשתית (CORE)",
+      "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners",
+      "priority": "גבוה",
+      "status": "ממתין",
+      "dependsOn": "ללא תלות"
+    },
+    {
       "id": "TSK-RUNNERS-QA-ALL4",
       "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners",
       "description": "אימות מלא של כפתורי ההפעלה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון עבור: 1. System Runners Health & QA, 2. New User Setup Runner, 3. Google Drive & Key Setup, 4. White-Label Branding Wizard.",
