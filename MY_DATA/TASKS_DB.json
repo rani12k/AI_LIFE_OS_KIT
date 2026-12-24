@@ -1,5 +1,29 @@
 [
   {
+    "id": "BUG-002",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "parentTaskId": "SYS-190",
+    "title": "בדיקת ותיקון זרימת 4 ה-Workflows הנוספים ב-System Runners",
+    "description": "מאפייני תקלה: נדרש לוודא מעברי שלבים, לוגים וניתוק בכל 4 הראנרים הנותרים.",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "ownerRole": "DEV"
+  },
+  {
+    "id": "BUG-001",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "parentTaskId": "SYS-199",
+    "title": "תחקור מילולי החזיר [object Object] בתיבת הקוד",
+    "description": "מאפייני תקלה: ai.callGemini החזירה אובייקט במקום מחרוזת ב-/api/ai-diag. תוקן בשרת ומועבר ל-QA.",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "בתהליך",
+    "ownerRole": "QA"
+  },
+  {
     "id": "SYS-199",
     "type": "ADMIN",
     "domain": "תשתית (CORE)",
