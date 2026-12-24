@@ -1825,6 +1825,17 @@ window.openSystemRunners = function() {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = () => execRunner("save_json_key", { credsJson: r.result }); r.readAsText(f);
   };
+  const smartBtn = document.getElementById("btnSmartCreateDoc");
+  if (smartBtn) smartBtn.onclick = () => {
+    const ta = document.createElement("textarea"); ta.value = saEmail;
+    ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
+    document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
+    document.getElementById("gMBody").removeChild(ta);
+    if (navigator.clipboard) navigator.clipboard.writeText(saEmail).catch(()=>{});
+    const g = document.getElementById("docShareGuide"); if (g) g.style.display = "block";
+    log("📋 Service Account email copied! Opening floating Google Doc...");
+    window.open("https://docs.google.com/document/create?title=AI_LIFE_OS_MASTER_CONTEXT", "gdoc_share_popup", "width=1050,height=740,left=120,top=60");
+  };
   const bindBtn = document.getElementById("btnBindDoc");
   if (bindBtn) bindBtn.onclick = () => execRunner("bind_gdoc_and_sync", { gdocUrl: document.getElementById("gdocLinkInp").value });
   const nbBtn = document.getElementById("btnRunNotebookLm");
