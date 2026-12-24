@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<link rel="manifest" href="/manifest.json">
+
 <link rel="apple-touch-icon" href="/icon-192.png">
 
 
@@ -22,7 +22,7 @@
         .pill.active { background: var(--blue); }
         .pill.done { background: var(--green); }
         .wizard-step { display: none; }
-        .wizard-step.active { display: block; }
+        .wizard-step, .wizard-step.active, .step-pills { display: none !important; }
         .btn { width: 100%; padding: 0.8rem; border: none; border-radius: 0.5rem; font-weight: bold; cursor: pointer; font-size: 1rem; display: block; text-align: center; }
         .btn-blue, .btn-primary { background: var(--blue); color: white; }
         .btn-green, .btn-success { background: var(--green); color: white; }
@@ -917,93 +917,59 @@ if(i){
   
   
   setTimeout(() => {
-    ['gEnvSwitchBtn', 'gEnvSwitchWrap'].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(r => r.forEach(sw => sw.unregister())).catch(()=>{});
+    }
+    const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
+    if (!document.getElementById('gEnvViewportFrame')) {
+      const fEl = document.createElement('div');
+      fEl.id = 'gEnvViewportFrame';
+      fEl.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:999999;box-shadow:inset 0 0 0 4px ' + (isLoc ? '#38bdf8' : '#10b981') + ';';
+      document.body.appendChild(fEl);
+    }
     const side = document.getElementById('gSide');
-      const isLocEnv = ["localhost", "127.0.0.1"].includes(location.hostname);
-  const fCol = isLocEnv ? "#38bdf8" : "#10b981";
-  if (!document.getElementById("gEnvViewportFrame")) {
-    const fEl = document.createElement("div");
-    fEl.id = "gEnvViewportFrame";
-    fEl.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:999999;box-shadow:inset 0 0 0 4px " + fCol + ";";
-    document.body.appendChild(fEl);
-  }
-  if (side) { side.style.overflowY = "auto"; side.style.maxHeight = "calc(100vh - 60px)"; }
-    if (side && !document.getElementById('gEnvSwitchWrap')) {
-      const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
-      const cloudUrl = 'https://' + ['ai-life-os-kit', 'onrender', 'com'].join('.');
-      const targetUrl = isLoc ? cloudUrl : 'http://localhost:3456';
+    if (side) {
+      side.style.overflowY = 'auto';
+      side.style.maxHeight = 'calc(100vh - 60px)';
+      document.querySelectorAll('#gEnvSwitchWrap, #gEnvSwitchBtn').forEach(el => el.remove());
 
       const wrap = document.createElement('div');
       wrap.id = 'gEnvSwitchWrap';
-      wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px 0;padding:6px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;width:100%;box-sizing:border-box;';
+      wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px 0;padding:8px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;width:100%;box-sizing:border-box;';
 
-      const a = document.createElement('a');
-      a.id = 'gEnvSwitchBtn'; a.href = targetUrl; 
-      a.target = isLoc ? 'AI_LIFE_OS_CLOUD' : 'AI_LIFE_OS_LOCAL';
-      window.name = isLoc ? 'AI_LIFE_OS_LOCAL' : 'AI_LIFE_OS_CLOUD';
+      const cloudUrl = 'https://' + ['ai-life-os-kit', 'onrender', 'com'].join('.');
+      const targetUrl = isLoc ? cloudUrl : 'http://127.0.0.1:3456';
 
-      // סימון שינוי גלובלי ורענון אוטומטי חכם בעת מעבר בין חלונות
-      window._lastLoadedAt = Date.now();
-      const origFetch = window.fetch;
-      window.fetch = async function(...args) {
-        const res = await origFetch.apply(this, args);
-        const method = ((args[1] && args[1].method) || 'GET').toUpperCase();
-        if (method !== 'GET' && res.ok) {
-          try { localStorage.setItem('AI_OS_LAST_MUTATION', String(Date.now())); } catch (_) {}
-        }
-        return res;
+      const swBtn = document.createElement('button');
+      swBtn.type = 'button';
+      swBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;height:30px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:7px;font-size:0.75rem;font-weight:600;cursor:pointer;';
+      swBtn.textContent = isLoc ? '☁️ CLOUD (Alt+S)' : '💻 LOCAL (Alt+S)';
+      swBtn.onclick = async (e) => {
+        e.preventDefault(); e.stopPropagation();
+        swBtn.textContent = '⏳ עובר...';
+        if (isLoc) { try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {} }
+        window.location.replace(targetUrl);
       };
-      document.addEventListener('visibilitychange', async () => {
-        if (document.visibilityState === 'visible') {
-          const lastMut = Number(localStorage.getItem('AI_OS_LAST_MUTATION') || 0);
-          if (lastMut > window._lastLoadedAt) {
-            try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {}
-            location.reload();
-          }
-        }
-      });
- a.rel = 'noopener';
-      a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:32px;width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:8px;font-size:0.8rem;font-weight:600;text-decoration:none;cursor:pointer;';
-      a.textContent = isLoc ? '☁️ CLOUD (Alt+S)' : '💻 LOCAL (Alt+S)';
 
       const appBtn = document.createElement('button');
-      appBtn.id = 'gAppModeToggleBtn'; appBtn.type = 'button';
-      appBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:32px;width:100%;box-sizing:border-box;font-size:0.8rem;color:#e2e8f0;background:#151d2e;border:1px solid #475569;border-radius:8px;cursor:pointer;font-weight:600;';
-      const updateAppLabel = () => {
-        const isApp = !!document.fullscreenElement || window.matchMedia('(display-mode: standalone)').matches;
-        appBtn.textContent = isApp ? '🌐 דפדפן (Alt+A)' : '📱 אפליקציה (Alt+A)';
-      };
-      const toggleApp = async () => {
-        try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }
-        catch (_) { window.open(location.href, '_blank', 'popup=yes,width=1360,height=860'); }
-        setTimeout(updateAppLabel, 100);
-      };
-      appBtn.onclick = toggleApp;
-      document.addEventListener('fullscreenchange', updateAppLabel);
-      updateAppLabel();
+      appBtn.type = 'button';
+      appBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;height:30px;font-size:0.75rem;color:#e2e8f0;background:#151d2e;border:1px solid #475569;border-radius:7px;cursor:pointer;font-weight:600;';
+      const upd = () => { appBtn.textContent = document.fullscreenElement ? '🌐 דפדפן (Alt+A)' : '📱 אפליקציה (Alt+A)'; };
+      const tog = async () => { try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch(_) {} setTimeout(upd, 100); };
+      appBtn.onclick = tog; document.addEventListener('fullscreenchange', upd); upd();
 
-      const syncBadge = document.createElement('div');
-      syncBadge.id = 'gSyncStatusBadge';
-      syncBadge.style.cssText = 'grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:6px;height:22px;font-size:0.71rem;color:#10b981;background:rgba(16,185,129,0.08);border-radius:5px;';
-      syncBadge.textContent = '🟢 מסונכרן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+      if (!window._envKeysBound) {
+        window._envKeysBound = true;
+        document.addEventListener('keydown', (e) => {
+          if (e.altKey && (e.key === 's' || e.key === 'S' || e.key === 'ד')) { e.preventDefault(); swBtn.click(); }
+          if (e.altKey && (e.key === 'a' || e.key === 'A' || e.key === 'ש')) { e.preventDefault(); tog(); }
+        });
+      }
 
-      a.addEventListener('click', async () => {
-        if (isLoc) {
-          syncBadge.textContent = '⏳ מסנכרן...';
-          try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {}
-          syncBadge.textContent = '🟢 מסונכרן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-        }
-      });
-
-      document.addEventListener('keydown', (ev) => {
-        if (ev.altKey && (ev.key === 's' || ev.key === 'S' || ev.key === 'ד')) { ev.preventDefault(); a.click(); }
-        if (ev.altKey && (ev.key === 'a' || ev.key === 'A' || ev.key === 'ש')) { ev.preventDefault(); toggleApp(); }
-      });
-
-      wrap.append(a, appBtn, syncBadge);
+      wrap.append(swBtn, appBtn);
       side.insertBefore(wrap, side.children[1] || null);
     }
-  }, 450);
+  }, 350);
 
 
 
