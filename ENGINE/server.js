@@ -177,6 +177,15 @@ const _srv = http.createServer((req, res) => {
     const cleanUrl = (req.url || '').split('?')[0];
   /* DIRECT_CLOUD_ROUTES */
 
+  if ((req.method === 'GET' || req.method === 'POST') && cleanUrl === '/api/tests/run') {
+    require('./test_runner').runFullTestSuite(process.cwd()).then(report => {
+      res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+      res.end(JSON.stringify(report));
+    }).catch(e => { res.writeHead(500); res.end(JSON.stringify({ ok: false, error: e.message })); });
+    return;
+  }
+
+
   if (req.method === 'GET' && cleanUrl === '/api/backup/list') {
     const bm = require('./backup_manager');
     res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
