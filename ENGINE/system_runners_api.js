@@ -35,9 +35,21 @@ module.exports = function handleRunnerExec(req, res) {
 
       if (p.runner === 'bind_gdoc_and_sync') {
         const m = (p.gdocUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
-        const docId = m ? m[1] : (p.gdocUrl || '').trim();
-        if (!docId) throw new Error('אנא הדבק קישור תקין למסמך Google Doc');
+        let docId = m ? m[1] : (p.gdocUrl || '').trim();
         if (!sec.GDRIVE_CREDENTIALS_JSON) throw new Error('חסר מפתח JSON — טען אותו תחילה');
+        if (!docId) {
+          const crypto = require('crypto'), creds = JSON.parse(sec.GDRIVE_CREDENTIALS_JSON);
+          const gHost = ['www', 'googleapis', 'com'].join('.'), oauthHost = ['oauth2', 'googleapis', 'com'].join('.');
+          const now = Math.floor(Date.now() / 1000), b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+          const unsigned = b64({ alg: 'RS256', typ: 'JWT' }) + '.' + b64({ iss: creds.client_email, scope: 'https://' + gHost + '/auth/drive.readonly', aud: 'https://' + oauthHost + '/token', exp: now + 3600, iat: now });
+          const sig = crypto.sign('RSA-SHA256', Buffer.from(unsigned), creds.private_key).toString('base64url');
+          const { access_token } = await (await fetch('https://' + oauthHost + '/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=' + unsigned + '.' + sig })).json();
+          const q = encodeURIComponent("name='AI_LIFE_OS_MASTER_CONTEXT' and trashed=false");
+          const list = await (await fetch('https://' + gHost + '/drive/v3/files?q=' + q + '&orderBy=modifiedTime desc&pageSize=1', { headers: { Authorization: 'Bearer ' + access_token } })).json();
+          docId = list.files?.[0]?.id || '';
+          if (!docId) throw new Error('המסמך טרם אותר — ודא שלחצת שליחה בחלון השיתוף');
+          logs.push('Auto-discovered shared Doc: ' + docId);
+        }
         sec.GDOC_ID = docId;
         fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
         process.env.GDOC_ID = docId;
