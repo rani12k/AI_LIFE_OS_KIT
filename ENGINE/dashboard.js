@@ -1,3 +1,32 @@
+// CORE REUSABLE COMPONENT: LifeOS Slim Row List Engine (Standardized Lean UI)
+window.LifeOSSlimList = {
+  renderRow: function({ id, badge, domain, title, metaRight, controlsHtml, bgTint }) {
+    return '<div class="slim-row" data-id="' + id + '" style="background:' + (bgTint || '#151d2e') + ';border:1px solid #1e293b;border-radius:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;transition:border-color .15s;">' +
+      '<div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">' +
+        (badge || '') +
+        '<span style="font-size:0.74rem;color:#64748b;white-space:nowrap;">' + (domain || '') + '</span>' +
+        '<span style="font-size:0.86rem;font-weight:500;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + (title || '').replace(/"/g, '&quot;') + '">' + (title || '') + '</span>' +
+        (metaRight || '') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">' + (controlsHtml || '') + '</div>' +
+    '</div>';
+  }
+};
+
+
+window.stepTaskRole = function(taskId, currentRole, dir) {
+  const stages = window.TASK_ROLE_WF || [];
+  const idx = stages.findIndex(r => r.key === (currentRole || 'DEV'));
+  const curIdx = idx === -1 ? 2 : idx;
+  const nextIdx = Math.max(0, Math.min(stages.length - 1, curIdx + dir));
+  const next = stages[nextIdx];
+  const patch = { ownerRole: next.key };
+  if (next.key === 'DONE') patch.status = 'הושלם';
+  else if (next.key === 'PM') patch.status = 'ממתין';
+  else patch.status = 'בתהליך';
+  updateTaskMeta(taskId, patch);
+};
+
 
 window.TASK_ROLE_WF = [
   { key: 'PM', label: '📋 PM' },
@@ -262,49 +291,43 @@ function applyFilters() {
   const box = document.getElementById('boardContent');
   if (!box) return;
 
-  box.innerHTML = bar + `<table style="width:100%;border-collapse:collapse;text-align:right;font-size:0.88rem;">
-    <thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;">
-      <th style="padding:6px;">🤖 טייס</th><th style="padding:6px;">מזהה</th><th style="padding:6px;">תחום</th>
-      <th style="padding:6px;">משימה</th><th style="padding:6px;">תעדוף</th><th style="padding:6px;">בעלים (Owner)</th><th style="padding:6px;">תהליך עבודה (WF)</th><th style="padding:6px;">סטטוס</th>
-    </tr></thead><tbody>` + filtered.map(t => {
+  box.innerHTML = bar + '<div style="display:flex;flex-direction:column;gap:2px;margin-top:8px;">' + filtered.map(t => {
       const nSt = window.normTaskStatus ? window.normTaskStatus(t.status) : (t.status || 'ממתין');
       const nPri = window.normTaskPriority ? window.normTaskPriority(t.priority) : (t.priority || 'בינוני');
       const parent = t.dependsOn ? all.find(p => p.id === t.dependsOn) : null;
       const pSt = parent ? (window.normTaskStatus ? window.normTaskStatus(parent.status) : parent.status) : '';
       const blocked = !!(parent && pSt !== 'הושלם');
-      const bg = blocked ? 'background:rgba(245,158,11,0.08);' : (t.autopilot && nSt !== 'הושלם' ? 'background:rgba(99,102,241,0.08);' : '');
-      const depOpts = `<option value="">ללא תלות</option>` + sameTab.filter(o => o.id !== t.id).map(o => `<option value="${o.id}" ${t.dependsOn === o.id ? 'selected' : ''}>${o.id}</option>`).join('');
-      const priOpts = ['קריטי', 'גבוה', 'בינוני', 'נמוך'].map(p => `<option value="${p}" ${nPri === p ? 'selected' : ''}>${p}</option>`).join('');
-      const stOpts = ['ממתין', 'בתהליך', 'הושלם', 'ארכיון', 'בוטלה'].map(s => `<option value="${s}" ${nSt === s ? 'selected' : ''}>${s}</option>`).join('');
-      return `<tr style="border-bottom:1px solid #1e293b;${bg}">
-        <td style="padding:6px;text-align:center;"><input type="checkbox" ${t.autopilot ? 'checked' : ''} onchange="updateTaskMeta('${t.id}',{autopilot:this.checked})" style="width:16px;height:16px;cursor:pointer;"></td>
-        <td style="padding:6px;font-family:monospace;color:#93c5fd;">${t.id}</td>
-        <td style="padding:6px;">${t.domain || '-'}</td>
-        <td style="padding:6px;">${t.title}${blocked ? ` <span style="background:#78350f;color:#fde68a;padding:2px 6px;border-radius:4px;font-size:0.75rem;">⏳ ממתין ל-${t.dependsOn}</span>` : ''}</td>
-        <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{priority:this.value})" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:4px;padding:2px 6px;">${priOpts}</select></td>
-        <td style="padding:6px;white-space:nowrap;">${(() => {
-          const cur = nSt === 'הושלם' ? 'DONE' : (t.ownerRole || 'DEV');
-          const stages = window.TASK_ROLE_WF || [];
-          const opts = stages.map(s => '<option value="' + s.key + '" ' + (cur === s.key ? 'selected' : '') + '>' + s.label + '</option>').join('');
-          return '<select onchange="updateTaskMeta(\'' + t.id + '\',{ownerRole:this.value})" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;font-weight:600;font-size:0.78rem;">' + opts + '</select>';
-        })()}</td>
-        <td style="padding:6px;min-width:210px;">${(() => {
-          const cur = nSt === 'הושלם' ? 'DONE' : (t.ownerRole || 'DEV');
-          const stages = window.TASK_ROLE_WF || [];
-          const cIdx = stages.findIndex(s => s.key === cur);
-          const nextSt = (cIdx >= 0 && cIdx < stages.length - 1) ? stages[cIdx + 1] : null;
-          const pills = stages.slice(0, 5).map((s, i) => {
-            const active = i === cIdx;
-            const done = i < cIdx || cur === 'DONE';
-            const col = active ? '#38bdf8' : (done ? '#10b981' : '#475569');
-            return '<span style="font-size:0.68rem;padding:1px 5px;border-radius:4px;border:1px solid ' + col + ';color:' + col + ';font-weight:' + (active ? '700' : '400') + ';">' + s.key + '</span>';
-          }).join('<span style="color:#334155;font-size:0.65rem;">➔</span>');
-          const btn = nextSt ? '<button type="button" onclick="window.advanceTaskRole(\'' + t.id + '\',\'' + cur + '\')" style="margin-top:4px;background:#1e293b;border:1px solid #38bdf8;color:#93c5fd;border-radius:6px;padding:2px 8px;font-size:0.72rem;cursor:pointer;">העבר ל-' + nextSt.label + ' ➔</button>' : '';
-          return '<div style="display:flex;flex-direction:column;gap:3px;"><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">' + pills + '</div>' + btn + '</div>';
-        })()}</td>
-        <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{status:this.value})" style="background:#0f172a;color:#6ee7b7;border:1px solid #334155;border-radius:4px;padding:2px 6px;">${stOpts}</select></td>
-      </tr>`;
-    }).join('') + `</tbody></table>`;
+      const bg = blocked ? 'rgba(245,158,11,0.07)' : (t.autopilot && nSt !== 'הושלם' ? 'rgba(99,102,241,0.08)' : '#151d2e');
+      const priOpts = ['קריטי', 'גבוה', 'בינוני', 'נמוך'].map(p => '<option value="' + p + '" ' + (nPri === p ? 'selected' : '') + '>' + p + '</option>').join('');
+      const stOpts = ['ממתין', 'בתהליך', 'הושלם', 'ארכיון', 'בוטלה'].map(s => '<option value="' + s + '" ' + (nSt === s ? 'selected' : '') + '>' + s + '</option>').join('');
+      const cur = nSt === 'הושלם' ? 'DONE' : (t.ownerRole || 'DEV');
+      const stages = window.TASK_ROLE_WF || [];
+      const cIdx = stages.findIndex(s => s.key === cur);
+      const prevSt = cIdx > 0 ? stages[cIdx - 1] : null;
+      const nextSt = (cIdx >= 0 && cIdx < stages.length - 1) ? stages[cIdx + 1] : null;
+      const ownerOpts = stages.map(s => '<option value="' + s.key + '" ' + (cur === s.key ? 'selected' : '') + '>' + s.label + '</option>').join('');
+      const pills = stages.slice(0, 5).map((s, i) => {
+        const active = i === cIdx;
+        const done = i < cIdx || cur === 'DONE';
+        const col = active ? '#38bdf8' : (done ? '#10b981' : '#334155');
+        return '<span style="font-size:0.65rem;padding:1px 4px;border-radius:4px;border:1px solid ' + col + ';color:' + col + ';font-weight:' + (active ? '700' : '400') + ';">' + s.key + '</span>';
+      }).join('<span style="color:#334155;font-size:0.6rem;">➔</span>');
+
+      const badge = '<input type="checkbox" ' + (t.autopilot ? 'checked ' : '') + 'onchange="updateTaskMeta(\'' + t.id + '\',{autopilot:this.checked})" style="width:15px;height:15px;cursor:pointer;flex-shrink:0;">' +
+                    '<span style="font-family:monospace;font-size:0.78rem;color:#93c5fd;white-space:nowrap;">' + t.id + '</span>';
+      const metaRight = blocked ? '<span style="background:#78350f;color:#fde68a;padding:1px 6px;border-radius:999px;font-size:0.7rem;white-space:nowrap;">⏳ ' + t.dependsOn + '</span>' : '';
+      const controlsHtml =
+        '<select title="בעלים (Owner)" onchange="updateTaskMeta(\'' + t.id + '\',{ownerRole:this.value})" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;font-weight:600;">' + ownerOpts + '</select>' +
+        '<div style="display:inline-flex;align-items:center;gap:3px;background:#0f172a;padding:2px 6px;border-radius:999px;border:1px solid #1e293b;">' +
+          (prevSt ? '<button type="button" title="החזר ל-' + prevSt.label + '" onclick="window.stepTaskRole(\'' + t.id + '\',\'' + cur + '\',-1)" style="background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:0.75rem;padding:0 3px;">↩</button>' : '') +
+          pills +
+          (nextSt ? '<button type="button" title="העבר ל-' + nextSt.label + '" onclick="window.stepTaskRole(\'' + t.id + '\',\'' + cur + '\',1)" style="background:transparent;border:none;color:#38bdf8;cursor:pointer;font-size:0.75rem;font-weight:700;padding:0 3px;">➔</button>' : '') +
+        '</div>' +
+        '<select title="תעדוף" onchange="updateTaskMeta(\'' + t.id + '\',{priority:this.value})" style="background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;">' + priOpts + '</select>' +
+        '<select title="סטטוס" onchange="updateTaskMeta(\'' + t.id + '\',{status:this.value})" style="background:#0f172a;color:#6ee7b7;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;">' + stOpts + '</select>';
+
+      return window.LifeOSSlimList.renderRow({ id: t.id, badge, domain: t.domain || '', title: t.title, metaRight, controlsHtml, bgTint: bg });
+    }).join('') + '</div>';
 }
 function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
 async function loadRuns() {
