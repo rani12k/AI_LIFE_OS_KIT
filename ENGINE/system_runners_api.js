@@ -45,7 +45,7 @@ module.exports = function handleRunnerExec(req, res) {
       if (p.runner === 'bind_gdoc_and_sync') {
         if (!sec.GDRIVE_CREDENTIALS_JSON) throw new Error('חסר מפתח JSON — טען אותו ב-1ב');
         const m = (p.gdocUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
-        let docId = m ? m[1] : (p.gdocUrl || '').trim() || sec.GDOC_ID;
+        let docId = m ? m[1] : (p.gdocUrl || '').trim();
         if (!docId) {
           const crypto = require('crypto'), creds = JSON.parse(sec.GDRIVE_CREDENTIALS_JSON);
           const gHost = ['www', 'googleapis', 'com'].join('.'), oauthHost = ['oauth2', 'googleapis', 'com'].join('.');
