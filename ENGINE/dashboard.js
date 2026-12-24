@@ -14,7 +14,8 @@ window.LifeOSSlimList = {
 };
 
 
-window.stepTaskRole = function(taskId, currentRole, dir) {
+
+window.stepTaskRole = async function(taskId, currentRole, dir) {
   const stages = window.TASK_ROLE_WF || [];
   const idx = stages.findIndex(r => r.key === (currentRole || 'DEV'));
   const curIdx = idx === -1 ? 2 : idx;
@@ -24,8 +25,12 @@ window.stepTaskRole = function(taskId, currentRole, dir) {
   if (next.key === 'DONE') patch.status = 'הושלם';
   else if (next.key === 'PM') patch.status = 'ממתין';
   else patch.status = 'בתהליך';
-  updateTaskMeta(taskId, patch);
+  if (typeof updateTaskMeta === 'function') {
+    await updateTaskMeta(taskId, patch);
+  }
+  if (typeof refreshBoard === 'function') refreshBoard();
 };
+
 
 
 window.TASK_ROLE_WF = [
