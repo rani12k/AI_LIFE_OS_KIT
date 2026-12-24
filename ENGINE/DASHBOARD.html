@@ -1800,12 +1800,15 @@ setInterval(() => {
       const r = anchor.getBoundingClientRect();
       const activeCard = document.querySelector('.runner-row:not([style*="display: none"])') || anchor;
       const cr = activeCard.getBoundingClientRect();
-      const chromeOffset = Math.max(75, window.outerHeight - window.innerHeight);
-      const top = Math.round(window.screenY + chromeOffset + cr.bottom + 14);
-      const w = Math.max(960, Math.round(window.outerWidth * 0.96));
-      const h = Math.max(380, (window.screenY + window.outerHeight) - top - 14);
-      const left = Math.max(10, Math.round(window.screenX + (window.outerWidth - w) / 2));
-      return origOpen(uStr, 'lifeos_docked_viewport', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
+      const chromeOffset = Math.max(78, window.outerHeight - window.innerHeight);
+      const top = Math.round(window.screenY + chromeOffset + cr.bottom + 12);
+      const w = Math.max(680, Math.round(cr.width));
+      const h = Math.max(360, (window.screenY + window.outerHeight) - top - 16);
+      const left = Math.max(10, Math.round(window.screenX + cr.left));
+      const winName = 'lifeos_docked_' + Date.now();
+      const pop = origOpen(uStr, winName, 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
+      try { if (pop) { pop.moveTo(left, top); pop.resizeTo(w, h); } } catch {}
+      return pop;
     }
   };
 
