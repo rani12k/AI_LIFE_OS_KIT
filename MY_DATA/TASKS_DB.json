@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-198",
+    "type": "ADMIN",
+    "domain": "תשתית (CORE)",
+    "title": "רכיב תשתית לתצוגת שורה רזה (SlimListEngine) והחלתו על כל מסכי המערכת",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "dependsOn": "ללא תלות"
+  },
+  {
     "id": "SYS-197",
     "type": "ADMIN",
     "domain": "אריזה ומסחור",
