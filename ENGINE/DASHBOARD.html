@@ -1837,6 +1837,24 @@ window.LifeOSConfirm = function(title, msg) {
   });
 };
 
+
+window.LifeOSConfirm = function(title, msg) {
+  return new Promise(function(resolve) {
+    var old = document.getElementById("lifeosSysConfirm");
+    if (old) old.remove();
+    var ov = document.createElement("div");
+    ov.id = "lifeosSysConfirm";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.85);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:2147483647;font-family:system-ui,sans-serif;";
+    ov.innerHTML = '<div style="background:#111827;border:1px solid #334155;border-radius:14px;padding:20px 24px;max-width:420px;width:90%;box-shadow:0 20px 40px rgba(0,0,0,0.75);color:#f1f5f9;">' +
+      '<div style="font-size:1rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
+      '<div style="font-size:0.84rem;color:#cbd5e1;line-height:1.55;margin-bottom:18px;">' + msg + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;"><button type="button" id="sysConfCancel" style="padding:7px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:0.82rem;">ביטול</button><button type="button" id="sysConfOk" style="padding:7px 16px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;font-size:0.82rem;">אישור וניתוק</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("#sysConfCancel").onclick = function() { ov.remove(); resolve(false); };
+    ov.querySelector("#sysConfOk").onclick = function() { ov.remove(); resolve(true); };
+  });
+};
+
 window.LifeOSWorkflowEngine = {
   render(cfg) {
     const step = cfg.currentStep || 1;
