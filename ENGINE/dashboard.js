@@ -1,25 +1,3 @@
-
-window.saveTaskRoleDirect = async function(taskId, patch) {
-  try {
-    const r = await fetch('/api/tasks/meta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: taskId, patch }) });
-    const d = await r.json();
-    if (d.tasks && window.allTasks) window.allTasks = d.tasks;
-  } catch {}
-  if (typeof refreshBoard === 'function') await refreshBoard();
-};
-window.stepTaskRole = function(taskId, currentRole, dir) {
-  const stages = window.TASK_ROLE_WF || [];
-  const idx = stages.findIndex(r => r.key === (currentRole || 'DEV'));
-  const curIdx = idx === -1 ? 2 : idx;
-  const nextIdx = Math.max(0, Math.min(stages.length - 1, curIdx + dir));
-  const next = stages[nextIdx];
-  const patch = { ownerRole: next.key };
-  if (next.key === 'DONE') patch.status = 'הושלם';
-  else if (next.key === 'PM') patch.status = 'ממתין';
-  else patch.status = 'בתהליך';
-  window.saveTaskRoleDirect(taskId, patch);
-};
-
 // CORE REUSABLE COMPONENT: LifeOS Slim Row List Engine (Standardized Lean UI)
 window.LifeOSSlimList = {
   renderRow: function({ id, badge, domain, title, metaRight, controlsHtml, bgTint }) {
@@ -37,21 +15,7 @@ window.LifeOSSlimList = {
 
 
 
-window.stepTaskRole = async function(taskId, currentRole, dir) {
-  const stages = window.TASK_ROLE_WF || [];
-  const idx = stages.findIndex(r => r.key === (currentRole || 'DEV'));
-  const curIdx = idx === -1 ? 2 : idx;
-  const nextIdx = Math.max(0, Math.min(stages.length - 1, curIdx + dir));
-  const next = stages[nextIdx];
-  const patch = { ownerRole: next.key };
-  if (next.key === 'DONE') patch.status = 'הושלם';
-  else if (next.key === 'PM') patch.status = 'ממתין';
-  else patch.status = 'בתהליך';
-  if (typeof updateTaskMeta === 'function') {
-    await updateTaskMeta(taskId, patch);
-  }
-  if (typeof refreshBoard === 'function') refreshBoard();
-};
+
 
 
 
@@ -344,7 +308,7 @@ function applyFilters() {
                     '<span style="font-family:monospace;font-size:0.78rem;color:#93c5fd;white-space:nowrap;">' + t.id + '</span>';
       const metaRight = blocked ? '<span style="background:#78350f;color:#fde68a;padding:1px 6px;border-radius:999px;font-size:0.7rem;white-space:nowrap;">⏳ ' + t.dependsOn + '</span>' : '';
       const controlsHtml =
-        '<select title="בעלים (Owner)" onchange="updateTaskMeta(\'' + t.id + '\',{ownerRole:this.value})" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;font-weight:600;">' + ownerOpts + '</select>' +
+        '<select title="בעלים (Owner)" onchange="window.saveTaskRoleDirect(\'' + t.id + '\',{ownerRole:this.value})" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;font-weight:600;">' + ownerOpts + '</select>' +
         '<div style="display:inline-flex;align-items:center;gap:3px;background:#0f172a;padding:2px 6px;border-radius:999px;border:1px solid #1e293b;">' +
           (prevSt ? '<button type="button" title="החזר ל-' + prevSt.label + '" onclick="window.stepTaskRole(\'' + t.id + '\',\'' + cur + '\',-1)" style="background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:0.75rem;padding:0 3px;">↩</button>' : '') +
           pills +
@@ -3204,3 +3168,34 @@ function mountMcpBtn() {
   b.onclick = window.openMcpConnectModal; document.body.appendChild(b);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMcpBtn); else mountMcpBtn();
+
+window.saveTaskRoleDirect = async function(taskId, patch) {
+  try {
+    const r = await fetch('/api/tasks/meta', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: taskId, patch })
+    });
+    const d = await r.json();
+    if (d.tasks && Array.isArray(window.allTasks)) window.allTasks = d.tasks;
+  } catch (e) { console.error(e); }
+  if (typeof window.refreshBoard === 'function') await window.refreshBoard();
+  else if (typeof refreshBoard === 'function') await refreshBoard();
+};
+
+window.stepTaskRole = function(taskId, currentRole, dir) {
+  const stages = window.TASK_ROLE_WF || [
+    { key: 'PM', label: '📋 PM' }, { key: 'ARCH', label: '🏗️ ARCH' },
+    { key: 'DEV', label: '💻 DEV' }, { key: 'QA', label: '🧪 QA' },
+    { key: 'OPS', label: '🚀 OPS' }, { key: 'DONE', label: '✅ הושלם' }
+  ];
+  const idx = stages.findIndex(r => r.key === (currentRole || 'DEV'));
+  const curIdx = idx === -1 ? 2 : idx;
+  const nextIdx = Math.max(0, Math.min(stages.length - 1, curIdx + dir));
+  const next = stages[nextIdx];
+  const patch = { ownerRole: next.key };
+  if (next.key === 'DONE') patch.status = 'הושלם';
+  else if (next.key === 'PM') patch.status = 'ממתין';
+  else patch.status = 'בתהליך';
+  window.saveTaskRoleDirect(taskId, patch);
+};
