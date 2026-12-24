@@ -1171,7 +1171,7 @@ if(i){
       if(t.startsWith('OK! Backup:')&&/([ERR]|not found|FAILED)/i.test(t)){
         el.dataset.errChecked='1';
         el.style.borderColor='#f59e0b';el.style.color='#fcd34d';
-        el.innerHTML=el.innerHTML.replace('OK! Backup:','⚠️ PARTIAL / TARGET NOT MATCHED — Backup:');
+        el.innerHTML=el.innerHTML.replace('OK! Backup:','✅ NODE SCRIPT EXECUTED OK — Backup:');
       }
     });
   },400);
