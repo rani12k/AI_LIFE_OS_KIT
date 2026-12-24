@@ -844,7 +844,47 @@ if(i){
     clearB.textContent = '\ud83e\uddf9 \u05e0\u05e7\u05d4';
     clearB.onclick = () => { txt.value = ''; txt.focus(); };
 
-    top.append(rSel, tInp, pasteB, clearB, diagPsBtn, diagClineBtn, chkL);
+    
+    // קומה 1 (תצוגה רזה): שורת תחקור מילולי בשפה חופשית -> הפקת סקריפט Node/PS
+    const nlBar = document.createElement('div');
+    nlBar.id = 'gNlDiagBar';
+    nlBar.style.cssText = 'display:flex;align-items:center;gap:8px;background:#151d2e;padding:7px 12px;border-radius:10px;border:1px solid #1e293b;';
+    const nlInp = document.createElement('input');
+    nlInp.placeholder = '🧠 תאר בעברית מה לבדוק במערכת (לדוגמה: בדוק אילו ראנרים מוגדרים ומה מצבם)...';
+    nlInp.style.cssText = 'flex:1;background:#0b1120;border:1px solid #334155;color:#f8fafc;border-radius:8px;padding:6px 12px;font-size:0.84rem;outline:none;';
+
+    const genDiag = async (mode, autoRun) => {
+      const q = nlInp.value.trim() || tInp.value.trim();
+      if (!q) { nlInp.focus(); return; }
+      const btn = mode === 'ps' ? nlPsBtn : nlNodeBtn;
+      const orig = btn.textContent; btn.disabled = true; btn.textContent = '⏳ מייצר...';
+      try {
+        const res = await fetch('/api/ai-diag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q, taskId: tInp.value.trim(), mode }) });
+        const d = await res.json();
+        if (d && d.ok && d.cmd) {
+          txt.value = d.cmd; chk.checked = false;
+          if (autoRun) window.executeGovernedPatch(txt.value, rSel.value, tInp.value.trim(), false, stBox, ftBox);
+          else { window.gCopyText(d.cmd, nlBar); if (window.gToast) window.gToast('✅ פקודת PowerShell הוכנה והועתקה ללוח'); }
+        }
+      } finally { btn.disabled = false; btn.textContent = orig; }
+    };
+
+    const nlNodeBtn = document.createElement('button'); nlNodeBtn.type = 'button'; nlNodeBtn.className = 'g-btn';
+    nlNodeBtn.style.cssText = 'padding:5px 12px;font-size:0.8rem;background:#1e3a8a;border-color:#3b82f6;color:#93c5fd;white-space:nowrap;';
+    nlNodeBtn.textContent = '🧠 צור והרץ תחקור';
+    nlNodeBtn.onclick = () => genDiag('node', true);
+    nlInp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); genDiag('node', true); } };
+
+    const nlPsBtn = document.createElement('button'); nlPsBtn.type = 'button'; nlPsBtn.className = 'g-btn';
+    nlPsBtn.style.cssText = 'padding:5px 10px;font-size:0.78rem;border-color:#475569;color:#cbd5e1;white-space:nowrap;';
+    nlPsBtn.textContent = '🔍 פקודת PS';
+    nlPsBtn.onclick = () => genDiag('ps', false);
+
+    nlBar.append(nlInp, nlNodeBtn, nlPsBtn);
+    diagPsBtn.style.display = 'none';
+    diagClineBtn.style.display = 'none';
+    top.append(rSel, tInp, pasteB, clearB, chkL);
+  
 
     const txt = document.createElement('textarea'); txt.placeholder = 'Click here and press Ctrl+V to paste script...'; txt.value = prefill || '';
     txt.style.cssText = 'width:100%;height:210px;background:#020617;color:#38bdf8;border:1px solid #334155;border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:0.85rem;direction:ltr;outline:none;';
@@ -856,7 +896,7 @@ if(i){
     runB.textContent = '\u26a1 Apply Patch / Run Diagnostic';
     runB.onclick = () => window.executeGovernedPatch(txt.value, rSel.value, tInp.value.trim(), chk.checked, stBox, ftBox);
 
-    wrap.append(top, txt, runB, stBox, ftBox); bEl.appendChild(wrap); mEl.classList.add('open');
+    wrap.append(nlBar, top, txt, runB, stBox, ftBox); bEl.appendChild(wrap); mEl.classList.add('open');
     setTimeout(() => txt.focus(), 60);
   };
 
