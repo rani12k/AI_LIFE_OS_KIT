@@ -39,6 +39,6 @@ async function run() {
     sec.GDOC_ID = upData.id;
     fs.writeFileSync(secFile, JSON.stringify(sec, null, 2), 'utf8');
   }
-  console.log('GDOC_READY_ID=' + (upData.id || gdocId));
+  const id = upData.id || gdocId; console.log('GDOC_READY_ID=' + id + ' | LINES=' + info.lines + ' | URL=https://google.com' + id + '/edit');
 }
 run().catch(e => { console.error(e.message); process.exit(1); });
