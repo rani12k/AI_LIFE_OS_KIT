@@ -915,86 +915,63 @@ if(i){
 
 
   
+  
   setTimeout(() => {
     ['gEnvSwitchBtn', 'gEnvSwitchWrap'].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
-    if (!document.getElementById('gEnvSwitchWrap')) {
+    const side = document.getElementById('gSide');
+    if (side && !document.getElementById('gEnvSwitchWrap')) {
       const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
       const cloudUrl = 'https://' + ['ai-life-os-kit', 'onrender', 'com'].join('.');
       const targetUrl = isLoc ? cloudUrl : 'http://localhost:3456';
 
       const wrap = document.createElement('div');
       wrap.id = 'gEnvSwitchWrap';
-      wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-right:6px;position:relative;z-index:99999;white-space:nowrap;flex-shrink:0;';
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin:10px 0 14px 0;padding:10px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;width:100%;box-sizing:border-box;';
 
-      // כפתור החלפת מצב תצוגה: אפליקציה (ללא לשוניות כרום) <-> דפדפן רגיל (Alt+A)
-      const appBtn = document.createElement('button');
-      appBtn.id = 'gAppModeToggleBtn';
-      appBtn.type = 'button';
-      appBtn.title = 'מעבר מיידי בין מצב אפליקציה ללא לשוניות כרום למצב דפדפן (Alt + A)';
-      appBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:30px;width:100%;box-sizing:border-box;font-size:0.78rem;color:#e2e8f0;background:#151d2e;border:1px solid #475569;border-radius:8px;padding:0 12px;cursor:pointer;font-weight:600;pointer-events:auto;';
-
-      const updateAppBtnLabel = () => {
-        const isApp = !!document.fullscreenElement || window.matchMedia('(display-mode: standalone)').matches;
-        appBtn.textContent = isApp ? '🌐 דפדפן (Alt+A)' : '📱 אפליקציה (Alt+A)';
-        appBtn.style.borderColor = isApp ? '#10b981' : '#64748b';
-        appBtn.style.color = isApp ? '#34d399' : '#e2e8f0';
-      };
-
-      const toggleAppMode = async () => {
-        try {
-          if (!document.fullscreenElement) {
-            await document.documentElement.requestFullscreen();
-          } else {
-            await document.exitFullscreen();
-          }
-        } catch (_) {
-          // גיבוי אם הדפדפן חסם Fullscreen: פתיחה בחלון אפליקציה נקי ללא לשוניות
-          window.open(location.href, '_blank', 'popup=yes,width=1360,height=860,menubar=no,toolbar=no,location=no,status=no');
-        }
-        setTimeout(updateAppBtnLabel, 100);
-      };
-
-      appBtn.addEventListener('click', toggleAppMode);
-      document.addEventListener('fullscreenchange', updateAppBtnLabel);
-      updateAppBtnLabel();
-
-      // תגית סטטוס סנכרון חיה
-      const syncBadge = document.createElement('span');
-      syncBadge.id = 'gSyncStatusBadge';
-      syncBadge.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:24px;width:100%;box-sizing:border-box;font-size:0.73rem;color:#10b981;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0 8px;';
-      const nowStr = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-      syncBadge.textContent = '🟢 מסונכרן ' + nowStr;
-
-      // כפתור מעבר מסונכרן בין LOCAL ל-CLOUD (Alt+S)
       const a = document.createElement('a');
-      a.id = 'gEnvSwitchBtn';
-      a.href = targetUrl;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.title = 'מעבר בין סביבות (Alt + S)';
-      a.style.cssText = 'display:inline-flex;align-items:center;gap:4px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:3px 11px;font-size:0.74rem;font-weight:bold;text-decoration:none;cursor:pointer;pointer-events:auto;';
-      a.textContent = isLoc ? '☁️ CLOUD (Alt+S)' : '💻 LOCAL (Alt+S)';
+      a.id = 'gEnvSwitchBtn'; a.href = targetUrl; a.target = '_blank'; a.rel = 'noopener';
+      a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:32px;width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:8px;font-size:0.8rem;font-weight:600;text-decoration:none;cursor:pointer;';
+      a.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD (Alt+S)' : '💻 עבור ל-LOCAL (Alt+S)';
+
+      const appBtn = document.createElement('button');
+      appBtn.id = 'gAppModeToggleBtn'; appBtn.type = 'button';
+      appBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:32px;width:100%;box-sizing:border-box;font-size:0.8rem;color:#e2e8f0;background:#151d2e;border:1px solid #475569;border-radius:8px;cursor:pointer;font-weight:600;';
+      const updateAppLabel = () => {
+        const isApp = !!document.fullscreenElement || window.matchMedia('(display-mode: standalone)').matches;
+        appBtn.textContent = isApp ? '🌐 מצב דפדפן רגיל (Alt+A)' : '📱 מצב אפליקציה מלא (Alt+A)';
+      };
+      const toggleApp = async () => {
+        try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }
+        catch (_) { window.open(location.href, '_blank', 'popup=yes,width=1360,height=860'); }
+        setTimeout(updateAppLabel, 100);
+      };
+      appBtn.onclick = toggleApp;
+      document.addEventListener('fullscreenchange', updateAppLabel);
+      updateAppLabel();
+
+      const syncBadge = document.createElement('div');
+      syncBadge.id = 'gSyncStatusBadge';
+      syncBadge.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:26px;width:100%;box-sizing:border-box;font-size:0.74rem;color:#10b981;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;';
+      syncBadge.textContent = '🟢 מסונכרן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
 
       a.addEventListener('click', async () => {
         if (isLoc) {
-          syncBadge.style.color = '#fbbf24';
           syncBadge.textContent = '⏳ מסנכרן...';
           try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {}
-          const t = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-          syncBadge.style.color = '#10b981';
-          syncBadge.textContent = '🟢 מסונכרן ' + t;
+          syncBadge.textContent = '🟢 מסונכרן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
         }
       });
 
       document.addEventListener('keydown', (ev) => {
         if (ev.altKey && (ev.key === 's' || ev.key === 'S' || ev.key === 'ד')) { ev.preventDefault(); a.click(); }
-        if (ev.altKey && (ev.key === 'a' || ev.key === 'A' || ev.key === 'ש')) { ev.preventDefault(); toggleAppMode(); }
+        if (ev.altKey && (ev.key === 'a' || ev.key === 'A' || ev.key === 'ש')) { ev.preventDefault(); toggleApp(); }
       });
 
       wrap.append(a, appBtn, syncBadge);
-      const side = document.getElementById('gSide'); if (side) side.insertBefore(wrap, side.children[1] || null); else document.body.appendChild(wrap);
+      side.insertBefore(wrap, side.children[1] || null);
     }
-  }, 500);
+  }, 450);
+
 
 
 window.openAutoTestsModal = async function() {
