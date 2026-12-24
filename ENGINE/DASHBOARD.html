@@ -156,7 +156,7 @@
   #wizard, body > header, #connStatus, [data-mode="legacy"], #gLegacyBtn { display: none !important; }
 </style>
 <script>
-  document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#10b981' : '#38bdf8');
+  document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#f59e0b' : '#10b981');
   new MutationObserver(() => {
     document.querySelectorAll('#gSide button, #gSide a').forEach(el => { if (/legacy/i.test(el.textContent.trim())) el.remove(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
@@ -171,7 +171,7 @@
 <script id="g-zero-flicker-watch">
   (function waitFullLayout() {
     const check = () => {
-      if (document.getElementById('gHdr') && document.getElementById('gSide')) {
+      if (document.getElementById('gHdr') && document.getElementById('gSide') && document.getElementById('gEnvSwitchWrap')) {
         requestAnimationFrame(() => document.body.classList.add('g-ui-ready'));
         return true;
       }
