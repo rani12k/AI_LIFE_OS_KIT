@@ -1,19 +1,91 @@
 [
   {
+    "id": "SYS-197",
+    "type": "ADMIN",
+    "domain": "אריזה ומסחור",
+    "title": "אריזת המוצר (Boilerplate Release), תיעוד מפתחים, רישוי ובדיקות עומס",
+    "priority": "בינוני",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "dependsOn": "SYS-194",
+    "description": "הכנת גרסת הפצה נקייה (Starter Kit), מדריך התקנה מהיר ובדיקות יציבות מלאות."
+  },
+  {
+    "id": "SYS-196",
+    "type": "ADMIN",
+    "domain": "אבטחה ומשילות",
+    "title": "מנגנון הרשאות מבוסס תפקידים (RBAC) והפרדת סביבות Private / Enterprise",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "dependsOn": "SYS-191",
+    "description": "בקרת גישה קשיחה, בידוד נתונים בין מרחב פרטי לארגוני ויומן ביקורת פעולות."
+  },
+  {
+    "id": "SYS-195",
+    "type": "ADMIN",
+    "domain": "מובייל (PWA)",
+    "title": "שדרוג חוויית מובייל ו-PWA (Offline Sync, התראות דחיפה וניווט מהיר)",
+    "priority": "בינוני",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "dependsOn": "SYS-191",
+    "description": "התאמת ממשק המשתמש, תפריטי ה-Workflow וכפתורי הפעולה המהירה למסכי מגע."
+  },
+  {
+    "id": "SYS-194",
+    "type": "ADMIN",
+    "domain": "אוטומציה",
+    "title": "אשף הקמה אוטומטי למשתמש חדש (Zero-Touch Onboarding & Vault Provisioning)",
+    "priority": "בינוני",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "dependsOn": "SYS-192",
+    "description": "תהליך התקנה מודרך להקמת סביבה פרטית/ארגונית, מפתחות API וסנכרון ראשוני ללא התערבות ידנית."
+  },
+  {
+    "id": "SYS-193",
+    "type": "ADMIN",
+    "domain": "אינטגרציות (MCP)",
+    "title": "חבילת חיבוריות אוניברסלית (Universal Context Bridge + MCP + OAuth 2.1)",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "dependsOn": "SYS-191",
+    "description": "תבנית חיבור מהירה (1-Click) ל-NotebookLM, Claude, ChatGPT וכלים חיצוניים נוספים."
+  },
+  {
+    "id": "SYS-192",
+    "type": "ADMIN",
+    "domain": "מוצר ומיתוג",
+    "title": "השלמת מנוע White-Label מלא (שם, אייקון, צבעי מותג, טקסטים ותבניות)",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "dependsOn": "SYS-191",
+    "description": "החלת הגדרות BRAND_CONFIG דינמית על כל כותרות המסכים, תפריט הצד, התראות וייצוא קבצים."
+  },
+  {
     "id": "SYS-191",
     "domain": "ארכיטקטורה",
     "title": "הפרדת רכיבי תשתית לשימוש חוזר (CORE) מרכיבים אפליקטיביים (APPS)",
     "priority": "גבוה",
     "status": "ממתין",
-    "dependsOn": "SYS-190"
+    "dependsOn": "SYS-190",
+    "type": "ADMIN",
+    "date": "2026-12-24",
+    "description": "פיצול מודולרי של ENGINE/CORE ממודולי התוכן והדומיינים האישיים/ארגוניים ליצירת מוצר מדף נקי."
   },
   {
     "id": "SYS-190",
     "domain": "תשתית (CORE)",
-    "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners",
+    "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners (Health QA, New User, Drive, White-Label)",
     "priority": "גבוה",
     "status": "ממתין",
-    "dependsOn": "ללא תלות"
+    "dependsOn": "ללא תלות",
+    "type": "ADMIN",
+    "date": "2026-12-24",
+    "description": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים."
   },
   {
     "id": "PROD-001",
