@@ -41,4 +41,29 @@ function listSystemSnapshots(rootDir) {
   }).filter(Boolean);
 }
 
-module.exports = { createSystemSnapshot, listSystemSnapshots };
+
+function restoreSystemSnapshot(rootDir, snapId) {
+  const dataDir = path.join(rootDir, 'MY_DATA');
+  const snapFile = path.join(dataDir, 'system_backups', snapId + '.json');
+  if (!fs.existsSync(snapFile)) throw new Error('Snapshot not found: ' + snapId);
+
+  const snapObj = JSON.parse(fs.readFileSync(snapFile, 'utf8'));
+  const calcHash = crypto.createHash('sha256').update(JSON.stringify(snapObj.files || {})).digest('hex');
+  if (snapObj.checksum && calcHash !== snapObj.checksum) {
+    throw new Error('DR INTEGRITY BLOCKED: SHA-256 checksum mismatch for ' + snapId);
+  }
+
+  // יצירת גיבוי הצלה אוטומטי לפני דריסת הקבצים
+  const safetySnap = createSystemSnapshot(rootDir, 'pre_restore_safety');
+
+  const restored = [];
+  for (const [fname, content] of Object.entries(snapObj.files || {})) {
+    if (fname.includes('..') || fname.includes('/') || fname.includes('\\')) continue;
+    fs.writeFileSync(path.join(dataDir, fname), content, 'utf8');
+    restored.push(fname);
+  }
+  return { ok: true, snapId, restoredCount: restored.length, safetySnapId: safetySnap.snapId };
+}
+
+module.exports = { createSystemSnapshot, listSystemSnapshots, restoreSystemSnapshot };
+
