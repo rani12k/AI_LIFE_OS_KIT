@@ -47,6 +47,7 @@
             .tasks-table td::before { content: attr(data-label); color: #94a3b8; font-size: 0.8rem; font-weight: bold; }
           
 }
+/* AIRY_HEADER_SPACING */ #gHdr, header { padding-top: 8px !important; padding-bottom: 8px !important; gap: 12px !important; }
 </style>
 <style>#wizard { max-width: 560px !important; margin: 24px auto !important; padding: 28px 32px !important; box-sizing: border-box !important; } #wizard > div, #wizard .wizard-step { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; } #wizard h2 { font-size: 1.35rem !important; margin: 14px 0 10px !important; } #wizard p { font-size: 1rem !important; line-height: 1.6 !important; margin-bottom: 18px !important; } #wizard select, #wizard input { width: 100% !important; box-sizing: border-box !important; padding: 11px !important; font-size: 1rem !important; } #wizard .wizard-actions { margin-top: 20px !important; display: flex !important; gap: 12px !important; } #wizard .btn { flex: 1 !important; padding: 12px 16px !important; font-size: 1rem !important;   
 }
@@ -686,7 +687,7 @@ if(i){
       const ta = document.createElement('textarea');
       ta.value = val;
       ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;top:10px;left:10px;width:2px;height:2px;opacity:0.01;z-index:999999;';
+      ta.style.cssText = 'display:inline-flex;align-items:center;gap:6px;height:26px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:0 13px;font-size:0.75rem;font-weight:600;text-decoration:none;cursor:pointer;pointer-events:auto;';
       container.appendChild(ta);
       ta.focus();
       ta.select();
@@ -746,7 +747,7 @@ if(i){
     const tEl = document.getElementById('gMTit'), bEl = document.getElementById('gMBody'), mEl = document.getElementById('gMod');
     if (!tEl || !bEl || !mEl) return;
     tEl.textContent = '\u26a1 Patch Runner & Diagnostics (1-Click)'; bEl.innerHTML = '';
-    const wrap = document.createElement('div'); wrap.style.cssText = 'max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px;';
+    const wrap = document.createElement('div'); wrap.style.cssText = 'display:inline-flex;align-items:center;gap:10px;margin:0 16px;padding:3px 0;position:relative;z-index:99999;white-space:nowrap;flex-shrink:0;';
     const top = document.createElement('div'); top.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0b1120;padding:10px;border-radius:12px;border:1px solid #334155;';
     const rSel = document.createElement('select'); rSel.style.cssText = 'padding:7px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;font-size:0.85rem;';
     ROLES.forEach(r => { const o = document.createElement('option'); o.value = r.id; o.textContent = r.label; rSel.appendChild(o); });
@@ -930,7 +931,7 @@ if(i){
       appBtn.id = 'gAppModeToggleBtn';
       appBtn.type = 'button';
       appBtn.title = 'מעבר מיידי בין מצב אפליקציה ללא לשוניות כרום למצב דפדפן (Alt + A)';
-      appBtn.style.cssText = 'font-size:0.72rem;color:#e2e8f0;background:#0f172a;border:1px solid #64748b;border-radius:999px;padding:3px 10px;cursor:pointer;font-weight:bold;pointer-events:auto;';
+      appBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;height:26px;font-size:0.75rem;color:#e2e8f0;background:#0f172a;border:1px solid #475569;border-radius:999px;padding:0 13px;cursor:pointer;font-weight:600;pointer-events:auto;';
 
       const updateAppBtnLabel = () => {
         const isApp = !!document.fullscreenElement || window.matchMedia('(display-mode: standalone)').matches;
@@ -960,7 +961,7 @@ if(i){
       // תגית סטטוס סנכרון חיה
       const syncBadge = document.createElement('span');
       syncBadge.id = 'gSyncStatusBadge';
-      syncBadge.style.cssText = 'font-size:0.7rem;color:#10b981;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:999px;padding:2px 8px;';
+      syncBadge.style.cssText = 'display:inline-flex;align-items:center;gap:5px;height:26px;font-size:0.72rem;color:#10b981;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);border-radius:999px;padding:0 11px;';
       const nowStr = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
       syncBadge.textContent = '🟢 מסונכרן ' + nowStr;
 
