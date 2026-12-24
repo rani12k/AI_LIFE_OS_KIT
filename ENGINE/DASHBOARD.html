@@ -156,10 +156,33 @@
   #wizard, body > header, #connStatus, [data-mode="legacy"], #gLegacyBtn { display: none !important; }
 </style>
 <script>
-  document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#38bdf8' : '#10b981');
+  document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#10b981' : '#38bdf8');
   new MutationObserver(() => {
     document.querySelectorAll('#gSide button, #gSide a').forEach(el => { if (/legacy/i.test(el.textContent.trim())) el.remove(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
+</script>
+
+<style id="g-zero-flicker-final">
+  html, body { background: #0f172a !important; margin: 0; padding: 0; }
+  body:not(.g-ui-ready) > *:not(#gEnvViewportFrame) { opacity: 0 !important; pointer-events: none !important; }
+  body.g-ui-ready > * { opacity: 1 !important; }
+  #gHdr, #gSide, #gMain, #gHdr *, #gSide * { transition: none !important; animation: none !important; }
+</style>
+<script id="g-zero-flicker-watch">
+  (function waitFullLayout() {
+    const check = () => {
+      if (document.getElementById('gHdr') && document.getElementById('gSide')) {
+        requestAnimationFrame(() => document.body.classList.add('g-ui-ready'));
+        return true;
+      }
+      return false;
+    };
+    if (!check()) {
+      const obs = new MutationObserver(() => { if (check()) obs.disconnect(); });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(() => document.body.classList.add('g-ui-ready'), 1200);
+    }
+  })();
 </script>
 </head>
 <body>
