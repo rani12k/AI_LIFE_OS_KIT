@@ -924,7 +924,7 @@ if(i){
     sumEl.textContent = (rep.ok ? '✅ ' : '❌ ') + 'תוצאת הרצה: ' + (rep.summary || '');
     document.getElementById('gTestRows').innerHTML = (rep.results || []).map(r =>
       '<div style="background:#151d2e;border:1px solid #1e293b;border-radius:8px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;">' +
-        '<span>' + (r.pass ? '✅' : '❌') + ' <b>[' + r.category + ' | ' + r.feature + ']</b> ' + r.name + '</span>' +
+        '<div style="display:flex;flex-direction:column;gap:2px;"><span>' + (r.pass ? '✅' : '❌') + ' <span style="color:#94a3b8;font-size:0.75rem;">[' + r.category + ' • ' + r.feature + ']</span> <b>' + r.name + '</b></span><span style="color:#cbd5e1;font-size:0.76rem;padding-right:22px;">' + (r.plainDesc || '') + '</span></div>' +
         '<span style="color:#94a3b8;font-size:0.74rem;">' + (r.detail || '') + '</span>' +
       '</div>'
     ).join('');
@@ -944,7 +944,7 @@ window.openBackupDrModal = async function() {
     const tEl = document.getElementById('gMTit'), bEl = document.getElementById('gMBody'), mEl = document.getElementById('gMod');
     if (!tEl || !bEl || !mEl) return;
     tEl.textContent = '🛡️ גיבוי והתאוששות מאסון (Backup & DR)';
-    bEl.innerHTML = '<div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;justify-content:space-between;align-items:center;background:#151d2e;padding:10px 14px;border-radius:10px;border:1px solid #1e293b;"><span style="font-size:0.86rem;color:#cbd5e1;">נקודות גיבוי מאומתות (SHA-256 + סינון סודות)</span><div style="display:flex;gap:8px;"><button id="gRollbackBtn" type="button" class="g-btn" style="background:#334155;border-color:#64748b;color:#f8fafc;padding:6px 12px;border-radius:999px;font-size:0.8rem;">↩️ בטל שחזור אחרון</button><button id="gCreateSnapBtn" type="button" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;font-weight:bold;padding:6px 14px;border-radius:999px;">📸 צור גיבוי מיידי</button></div></div><div id="gSnapList" style="display:flex;flex-direction:column;gap:6px;">טוען גיבויים...</div></div>';
+    bEl.innerHTML = '<div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;justify-content:space-between;align-items:center;background:#151d2e;padding:10px 14px;border-radius:10px;border:1px solid #1e293b;"><div style="display:flex;flex-direction:column;gap:2px;"><b style="font-size:0.88rem;color:#f8fafc;">איך זה עובד? שמירה ושחזור של כל נתוני המערכת בלחיצה</b><span style="font-size:0.76rem;color:#94a3b8;">לפני כל שחזור נשמר אוטומטית גיבוי הצלה של המצב הנוכחי, כך שתמיד ניתן לבטל ולחזור אחורה.</span></div><div style="display:flex;gap:8px;"><button id="gRollbackBtn" type="button" class="g-btn" style="background:#334155;border-color:#64748b;color:#f8fafc;padding:6px 12px;border-radius:999px;font-size:0.8rem;">↩️ בטל שחזור אחרון</button><button id="gCreateSnapBtn" type="button" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;font-weight:bold;padding:6px 14px;border-radius:999px;">📸 צור גיבוי מיידי</button></div></div><div id="gSnapList" style="display:flex;flex-direction:column;gap:6px;">טוען גיבויים...</div></div>';
     mEl.classList.add('open');
 
     const loadList = async () => {
