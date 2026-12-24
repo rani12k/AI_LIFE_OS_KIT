@@ -1,6 +1,15 @@
 {
   "tasks": [
     {
+      "id": "TSK-RUNNERS-QA-ALL4",
+      "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners",
+      "description": "אימות מלא של כפתורי ההפעלה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון עבור: 1. System Runners Health & QA, 2. New User Setup Runner, 3. Google Drive & Key Setup, 4. White-Label Branding Wizard.",
+      "status": "Todo",
+      "priority": "P1",
+      "domain": "CORE",
+      "createdAt": "2026-12-24T14:21:53.765Z"
+    },
+    {
       "id": "TSK-WHITELABEL-WF",
       "title": "8. השלמת אשף המיתוג (White-Label Wizard) על בסיס מנוע LifeOSWorkflowEngine",
       "priority": "P8 - מוצר מדף",
@@ -74,7 +83,7 @@
       "id": "TSK-RUNNERS-QA",
       "title": "1. השלמה ובדיקת תקינות מלאה של כל הראנרים (System Runners QA)",
       "priority": "P1 - קריטי",
-      "status": "In Progress",
+      "status": "Done",
       "category": "Core Infrastructure",
       "workspace": "enterprise",
       "order": 1,
