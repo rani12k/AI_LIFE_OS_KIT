@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-204",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "כפתור מעבר מהיר ומסונכרן בין סביבת LOCAL לסביבת CLOUD למניעת התנגשויות גרסה",
+    "priority": "גבוה",
+    "date": "2026-12-24",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "dependsOn": "SYS-200"
+  },
+  {
     "id": "SYS-203",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
