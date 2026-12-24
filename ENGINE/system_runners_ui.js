@@ -50,7 +50,7 @@ window.openSystemRunners = function() {
   async function execRunner(name, extra = {}) {
     const c = document.getElementById("runnerConsole"); c.textContent = "▶ Starting runner: " + name + "...";
     try {
-      const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: name, ...extra }) });
+      const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: name, fallbackCreds: localStorage.getItem("lifeos_nblm_creds") || "", ...extra }) });
       const d = JSON.parse(await res.text());
       (d.logs || []).forEach(l => log("  ✓ " + l));
       if (d.ok) {
@@ -72,7 +72,7 @@ window.openSystemRunners = function() {
   };
   document.getElementById("runJsonInp").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = () => execRunner("save_json_key", { credsJson: r.result }); r.readAsText(f);
+    const r = new FileReader(); r.onload = () => { localStorage.setItem("lifeos_nblm_creds", r.result); execRunner("save_json_key", { credsJson: r.result }); }; r.readAsText(f);
   };
   const smartBtn = document.getElementById("btnSmartCreateDoc");
   if (smartBtn) smartBtn.onclick = () => {
