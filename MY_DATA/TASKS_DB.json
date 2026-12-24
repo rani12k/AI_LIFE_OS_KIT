@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-202",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "העלאה במצב בטוח (Safe Mode Boot), סינון סודות בגיבויים (Redaction) ושער אימות תחביר לפני פריסה",
+    "priority": "קריטי",
+    "date": "2026-12-24",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "dependsOn": "SYS-201"
+  },
+  {
     "id": "SYS-200",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
