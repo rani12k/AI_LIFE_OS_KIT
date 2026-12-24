@@ -130,7 +130,7 @@ window.openSystemRunners = function() {
   document.getElementById("btnBr2")?.addEventListener("click", () => setBrWf(3));
   document.getElementById("btnBr3")?.addEventListener("click", () => execRunner("save_brand_config", { appIcon: document.getElementById("brIconInp").value, appName: document.getElementById("brNameInp").value, primaryColor: document.getElementById("brColorInp").value }));
 
-  const af = localStorage.getItem("lifeos_active_runner");
+  const af = localStorage.getItem("lifeos_active_runner") || (!ok ? "drive" : (wfNb >= 1 && wfNb <= 3 ? "nb" : ""));
   if (af) { setFocus(af); if (af === "brand") document.getElementById("brCfgDrawer").style.display = "flex"; }
 };
 setInterval(() => {
