@@ -1791,7 +1791,7 @@ window.openSystemRunners = function() {
           '<span style="font-size:0.75rem;padding:2px 8px;border-radius:999px;background:#0f172a;color:' + (ok ? '#6ee7b7' : '#94a3b8') + ';">' + (ok ? '🔓 מוכן להרצה' : '🔒 נעול (השלם שלב 1)') + '</span>' +
         '</div>' +
         '<p style="margin:0;font-size:0.8rem;color:#cbd5e1;">דוחף אוטומטית 9,486+ שורות למסמך ופותח את NotebookLM.</p>' +
-        '<div id="nbStep2Guide" style="background:#0b1120;border:1px solid #8b5cf6;border-radius:10px;padding:10px;font-size:0.79rem;color:#e2e8f0;line-height:1.5;margin-top:4px;"><div><b>איך מחברים ב-NotebookLM (פעם אחת):</b></div><div><b>1.</b> בחר מחברת ← לחץ <b>+ הוספת מקורות</b> ← בחר <b>Google Drive</b>.</div><div><b>2.</b> בחר את השורה הראשונה למעלה (העדכנית ביותר):</div><div style="background:#f8fafc;color:#0f172a;border-radius:6px;padding:5px 8px;margin-top:4px;display:flex;justify-content:space-between;align-items:center;border:2px solid #7c3aed;font-weight:bold;font-size:0.75rem;"><span style="background:#7c3aed;color:#fff;padding:1px 7px;border-radius:4px;">✓ בחר שורה 1</span><span style="font-family:monospace;">📄 AI_LIFE_OS_MASTER_CONTEXT</span></div></div><div><button type="button" id="btnRunNotebookLm" ' + (ok ? '' : 'disabled ') + 'class="g-btn" style="background:' + (ok ? '#7c3aed' : '#475569') + ';border-color:' + (ok ? '#7c3aed' : '#475569') + ';color:#fff;font-weight:bold;cursor:' + (ok ? 'pointer' : 'not-allowed') + ';">⚡ הפעל סנכרון ל-NotebookLM</button></div>' +
+        '<div id="nbStep2Guide" style="background:#0b1120;border:1px solid #8b5cf6;border-radius:10px;padding:10px;font-size:0.79rem;color:#e2e8f0;line-height:1.5;margin-top:4px;"><style>@keyframes nbPulse{0%{box-shadow:0 0 0 0 rgba(139,92,246,0.85);}70%{box-shadow:0 0 0 7px rgba(139,92,246,0);}100%{box-shadow:0 0 0 0 rgba(139,92,246,0);}}.anim-nb-box{animation:nbPulse 1.5s infinite;background:#f8fafc;color:#0f172a;border-radius:6px;padding:5px 8px;margin-top:5px;display:flex;justify-content:space-between;align-items:center;border:2px solid #7c3aed;font-weight:bold;font-size:0.74rem;}</style><div><b>איך מחברים ב-NotebookLM (פעם אחת):</b></div><div><b>1.</b> בחלון הצף: בחר מחברת ← <b>+ הוספת מקורות</b> ← <b>Google Drive</b>.</div><div><b>2.</b> קישור המסמך <b>הועתק אוטומטית ללוח!</b> הדבק (<b>Ctrl+V</b>) בתיבת החיפוש למעלה ובחר:</div><div class="anim-nb-box"><span style="background:#7c3aed;color:#fff;padding:1px 7px;border-radius:4px;">Ctrl+V בחיפוש ↗</span><span style="font-family:monospace;">📄 AI_LIFE_OS_MASTER_CONTEXT</span></div></div><div><button type="button" id="btnRunNotebookLm" ' + (ok ? '' : 'disabled ') + 'class="g-btn" style="background:' + (ok ? '#7c3aed' : '#475569') + ';border-color:' + (ok ? '#7c3aed' : '#475569') + ';color:#fff;font-weight:bold;cursor:' + (ok ? 'pointer' : 'not-allowed') + ';">⚡ הפעל סנכרון ל-NotebookLM</button></div>' +
       '</div>' +
     '</div>' +
     '<pre id="runnerConsole" style="background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:12px;color:#6ee7b7;font-size:0.82rem;min-height:90px;max-height:220px;overflow:auto;direction:ltr;text-align:left;margin:0;">Ready to execute System Runners...</pre>' +
@@ -1807,7 +1807,7 @@ window.openSystemRunners = function() {
       if (d.ok) {
         log("✅ COMPLETED SUCCESSFULLY!");
         if (name === "save_json_key" && d.clientEmail) { localStorage.setItem("lifeos_sa_email", d.clientEmail); setTimeout(() => window.openSystemRunners(), 500); }
-        if (name === "bind_gdoc_and_sync") { localStorage.setItem("lifeos_nblm_key_ok", "1"); setTimeout(() => window.openSystemRunners(), 600); }
+        if (d.docUrl) localStorage.setItem("lifeos_gdoc_url", d.docUrl); if (name === "bind_gdoc_and_sync") { localStorage.setItem("lifeos_nblm_key_ok", "1"); setTimeout(() => window.openSystemRunners(), 600); }
       } else log("❌ FAILED: " + d.error);
     } catch (e) { log("❌ ERROR: " + e.message); }
   }
@@ -1841,7 +1841,18 @@ window.openSystemRunners = function() {
   const bindBtn = document.getElementById("btnBindDoc");
   if (bindBtn) bindBtn.onclick = () => execRunner("bind_gdoc_and_sync", { gdocUrl: "" });
   const nbBtn = document.getElementById("btnRunNotebookLm");
-  if (nbBtn && ok) nbBtn.onclick = async () => { await execRunner("gdoc_sync_existing"); window.open("https://notebooklm.google.com/", "notebooklm_popup", "width=860,height=640,left=15,top=30"); };
+  if (nbBtn && ok) nbBtn.onclick = async () => {
+    await execRunner("gdoc_sync_existing");
+    const savedUrl = localStorage.getItem("lifeos_gdoc_url") || "";
+    if (savedUrl) {
+      const ta = document.createElement("textarea"); ta.value = savedUrl; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
+      document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
+      document.getElementById("gMBody").removeChild(ta);
+      if (navigator.clipboard) navigator.clipboard.writeText(savedUrl).catch(()=>{});
+      log("📋 Exact Doc URL auto-copied to clipboard! Paste (Ctrl+V) in Drive search inside NotebookLM.");
+    }
+    window.open("https://notebooklm.google.com/", "notebooklm_popup", "width=860,height=640,left=15,top=30");
+  };
 };
 setInterval(() => {
   const s = document.getElementById("gSide"); if (!s) return;
