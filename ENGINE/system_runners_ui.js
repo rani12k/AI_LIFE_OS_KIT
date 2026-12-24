@@ -30,7 +30,7 @@ window.openSystemRunners = function() {
           '<label class="g-btn" style="font-size:0.78rem;background:#2563eb;border-color:#2563eb;color:#fff;cursor:pointer;font-weight:bold;">1ב. טען JSON<input id="runJsonInp" type="file" accept=".json" style="display:none;"></label>' +
         '</div>' +
         (saEmail ? '<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;font-size:0.78rem;color:#cbd5e1;display:flex;flex-direction:column;gap:6px;">' +
-          '<div><b>1ג.</b> צור <a href="https://docs.google.com/document/create" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">מסמך Google Doc חדש ↗</a> ושתף אותו (<b>Editor</b>) עם:<br><code style="color:#6ee7b7;user-select:all;">' + saEmail + '</code></div>' +
+          '<div><b>1ג.</b> לחץ ליצירת <a href="https://docs.google.com/document/create?title=AI_LIFE_OS_MASTER_CONTEXT" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">מסמך Google Doc חדש ↗</a> ושתף אותו (<b>Editor</b>) עם:<br><code style="color:#6ee7b7;user-select:all;">' + saEmail + '</code></div>' +
           '<div style="display:flex;gap:6px;"><input id="gdocLinkInp" placeholder="הדבק כאן את קישור המסמך..." style="flex:1;padding:6px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:6px;direction:ltr;"><button type="button" id="btnBindDoc" class="g-btn" style="background:#10b981;border-color:#10b981;color:#fff;font-weight:bold;">חבר</button></div>' +
         '</div>' : '') +
       '</div>' +
