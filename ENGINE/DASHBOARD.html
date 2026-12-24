@@ -926,19 +926,19 @@ if(i){
 
       const wrap = document.createElement('div');
       wrap.id = 'gEnvSwitchWrap';
-      wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin:10px 0 14px 0;padding:10px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;width:100%;box-sizing:border-box;';
+      wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px 0;padding:6px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;width:100%;box-sizing:border-box;';
 
       const a = document.createElement('a');
       a.id = 'gEnvSwitchBtn'; a.href = targetUrl; a.target = '_blank'; a.rel = 'noopener';
       a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:32px;width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:8px;font-size:0.8rem;font-weight:600;text-decoration:none;cursor:pointer;';
-      a.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD (Alt+S)' : '💻 עבור ל-LOCAL (Alt+S)';
+      a.textContent = isLoc ? '☁️ CLOUD (Alt+S)' : '💻 LOCAL (Alt+S)';
 
       const appBtn = document.createElement('button');
       appBtn.id = 'gAppModeToggleBtn'; appBtn.type = 'button';
       appBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:32px;width:100%;box-sizing:border-box;font-size:0.8rem;color:#e2e8f0;background:#151d2e;border:1px solid #475569;border-radius:8px;cursor:pointer;font-weight:600;';
       const updateAppLabel = () => {
         const isApp = !!document.fullscreenElement || window.matchMedia('(display-mode: standalone)').matches;
-        appBtn.textContent = isApp ? '🌐 מצב דפדפן רגיל (Alt+A)' : '📱 מצב אפליקציה מלא (Alt+A)';
+        appBtn.textContent = isApp ? '🌐 דפדפן (Alt+A)' : '📱 אפליקציה (Alt+A)';
       };
       const toggleApp = async () => {
         try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }
@@ -951,7 +951,7 @@ if(i){
 
       const syncBadge = document.createElement('div');
       syncBadge.id = 'gSyncStatusBadge';
-      syncBadge.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:26px;width:100%;box-sizing:border-box;font-size:0.74rem;color:#10b981;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;';
+      syncBadge.style.cssText = 'grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:6px;height:22px;font-size:0.71rem;color:#10b981;background:rgba(16,185,129,0.08);border-radius:5px;';
       syncBadge.textContent = '🟢 מסונכרן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
 
       a.addEventListener('click', async () => {
