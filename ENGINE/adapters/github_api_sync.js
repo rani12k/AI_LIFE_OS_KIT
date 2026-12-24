@@ -3,7 +3,15 @@ const path = require('path');
 
 async function pushFilesToGitHub(relPaths, message = 'Cloud Patch Sync') {
 /* PRE_DEPLOY_SYNTAX_GATE */
-  for (const rel of (arguments[0] || [])) {
+for (const rel of (arguments[0] || [])) {
+    
+    if (rel.endsWith('.html')) {
+      const fullH = require('path').join(process.cwd(), rel);
+      if (require('fs').existsSync(fullH)) {
+        const hTxt = require('fs').readFileSync(fullH, 'utf8');
+        for (const m of hTxt.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new Function(m[1]);
+      }
+    }
     if (rel.endsWith('.js')) {
       const full = require('path').join(process.cwd(), rel);
       if (require('fs').existsSync(full)) new Function(require('fs').readFileSync(full, 'utf8'));
