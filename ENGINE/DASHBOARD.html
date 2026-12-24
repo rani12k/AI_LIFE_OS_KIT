@@ -156,7 +156,7 @@
   #wizard, body > header, #connStatus, [data-mode="legacy"], #gLegacyBtn { display: none !important; }
 </style>
 <script>
-  document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#10b981' : '#38bdf8');
+  document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#f59e0b' : '#38bdf8');
   new MutationObserver(() => {
     document.querySelectorAll('#gSide button, #gSide a').forEach(el => { if (/legacy/i.test(el.textContent.trim())) el.remove(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
@@ -185,26 +185,25 @@
   })();
 </script>
 
+
 <script id="g-unified-env-colors">
   (function applyUnifiedEnvPalette() {
     const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
-    const activeCol = isLoc ? '#10b981' : '#38bdf8';   // LOCAL = ירוק, CLOUD = כחול
-    const activeBg  = isLoc ? '#059669' : '#2563eb';
-    const targetCol = isLoc ? '#38bdf8' : '#10b981';   // כפתור המעבר בצבע הסביבה הנגדית!
+    const activeCol = isLoc ? '#f59e0b' : '#38bdf8';   // LOCAL = כתום, CLOUD = כחול
+    const activeBg  = isLoc ? '#d97706' : '#2563eb';
+    const targetCol = isLoc ? '#38bdf8' : '#f59e0b';   // כפתור המעבר (Alt+S) בצבע היעד!
 
     document.documentElement.style.setProperty('--env-frame-color', activeCol);
 
     const paintAll = () => {
-      // א. תווית CLOUD / LOCAL בסרגל העליון
       document.querySelectorAll('span, div').forEach(el => {
         if (el.children.length === 0 && /^(CLOUD|LOCAL)$/i.test(el.textContent.trim())) {
           el.style.color = activeCol;
           el.style.borderColor = activeCol;
-          el.style.background = isLoc ? 'rgba(16,185,129,0.12)' : 'rgba(56,189,248,0.12)';
+          el.style.background = isLoc ? 'rgba(245,158,11,0.12)' : 'rgba(56,189,248,0.12)';
         }
       });
 
-      // ב. כפתור הרצת הראנר (Apply Patch / Run Diagnostic)
       document.querySelectorAll('button').forEach(btn => {
         if (btn.textContent.includes('Apply Patch')) {
           btn.style.background = activeBg;
@@ -213,7 +212,6 @@
         }
       });
 
-      // ג. כפתור המעבר (Alt+S) בצבע ההפוך (צבע היעד)
       const swWrap = document.getElementById('gEnvSwitchWrap');
       if (swWrap && swWrap.firstElementChild) {
         const sw = swWrap.firstElementChild;
