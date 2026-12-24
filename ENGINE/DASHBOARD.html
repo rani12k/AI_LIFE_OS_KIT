@@ -1924,9 +1924,9 @@ setInterval(() => {
       const anchor = document.getElementById('gMBody') || document.body;
       const r = anchor.getBoundingClientRect();
       const w = Math.min(880, Math.max(680, Math.round(r.width * 0.85)));
-      const h = 540;
+      const h = 430;
       const left = Math.max(20, Math.round(window.screenX + r.left + (r.width - w) / 2));
-      const top = Math.max(60, Math.round(window.screenY + Math.min(r.bottom - h, 220)));
+      const top = Math.max(280, Math.round(window.screenY + window.outerHeight - h - 24));
       return origOpen(uStr, 'lifeos_docked_viewport', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
     }
   };
