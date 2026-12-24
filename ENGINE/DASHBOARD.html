@@ -107,6 +107,44 @@
   }, 600);
 })();
 </script>
+
+<style id="slim-patch-runner-css">
+  #gMBody:has(#patchCodeInput), #gMBody:has(textarea[placeholder*="paste script"]) {
+    max-width: 880px !important;
+    margin: 0 auto !important;
+    padding: 12px 16px !important;
+  }
+  #gMBody:has(textarea[placeholder*="paste script"]) > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  #gMBody:has(textarea[placeholder*="paste script"]) > div > div:first-child {
+    background: #151d2e !important;
+    border: 1px solid #1e293b !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 0 !important;
+  }
+  #gMBody textarea[placeholder*="paste script"] {
+    min-height: 220px !important;
+    background: #0b1120 !important;
+    border: 1px solid #1e293b !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+    font-size: 0.84rem !important;
+  }
+  #gMBody button:has-text("Apply Patch"), #gMBody button[style*="#10b981"], #gMBody button[style*="background:#10b981"] {
+    padding: 8px 20px !important;
+    border-radius: 999px !important;
+    font-size: 0.86rem !important;
+  }
+</style>
+
 </head>
 <body>
     <header style="text-align: center; margin-bottom: 1rem;">
