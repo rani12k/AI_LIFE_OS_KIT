@@ -26,7 +26,7 @@ window.openSystemRunners = function() {
           '<span style="font-size:0.75rem;padding:2px 8px;border-radius:999px;background:#0f172a;color:' + (ok ? '#6ee7b7' : '#fcd34d') + ';">' + (ok ? '🟢 מחובר' : '⏳ בהגדרה') + '</span>' +
         '</div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-          '<a id="btnCopyGcloud" href="https://shell.cloud.google.com/?show=terminal" target="_blank" rel="noopener" class="g-btn" style="font-size:0.78rem;background:#334155;border-color:#475569;color:#38bdf8;text-decoration:none;font-weight:bold;">1א. הפק והורד JSON</a>' +
+          '<button type="button" id="btnCopyGcloud" class="g-btn" style="font-size:0.78rem;background:#334155;border-color:#475569;color:#38bdf8;font-weight:bold;">1א. הפק והורד JSON</button>' +
           '<label class="g-btn" style="font-size:0.78rem;background:#2563eb;border-color:#2563eb;color:#fff;cursor:pointer;font-weight:bold;">1ב. טען JSON<input id="runJsonInp" type="file" accept=".json" style="display:none;"></label>' +
         '</div>' +
         (saEmail ? '<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;font-size:0.78rem;color:#cbd5e1;display:flex;flex-direction:column;gap:6px;">' +
@@ -68,7 +68,9 @@ window.openSystemRunners = function() {
     document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
     document.getElementById("gMBody").removeChild(ta);
     if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(()=>{});
-    log("📋 Cloud Shell command copied!");
+    const csG = document.getElementById("cloudShellGuide"); if (csG) csG.style.display = "block";
+    log("📋 Cloud Shell command copied! Opening floating terminal...");
+    window.open("https://shell.cloud.google.com/?show=terminal", "cloudshell_popup", "width=620,height=560,left=20,top=40");
   };
   document.getElementById("runJsonInp").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
