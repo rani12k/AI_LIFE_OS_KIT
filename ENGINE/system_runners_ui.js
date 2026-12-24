@@ -121,16 +121,46 @@ window.openSystemRunners = function() {
   document.getElementById("btnNb1")?.addEventListener("click", () => execRunner("gdoc_sync_existing"));
   document.getElementById("btnNb2")?.addEventListener("click", () => { const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (u) copySync(u); window.open("https://notebooklm.google.com/notebook/3bb17c68-4059-4c74-80e4-f8ed7967db86?addSource=true", "notebooklm_popup"); setNbWf(3); });
   document.getElementById("btnNb3")?.addEventListener("click", () => { localStorage.setItem("lifeos_nb_wf_step", "4"); window.openSystemRunners(); setTimeout(() => { localStorage.removeItem("lifeos_active_runner"); window.openSystemRunners(); }, 650); });
-  document.getElementById("btnCopyDocUrl2").onclick = () => { const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (!u) return log("⚠️ הרץ קודם סנכרון"); copySync(u); const b2 = document.getElementById("btnCopyDocUrl2"); if (b2) b2.textContent = "✅ הקישור הועתק!"; log("📋 Universal Context URL copied: " + u); };
+  document.getElementById("btnCopyDocUrl2").onclick = (e) => {
+    e.stopPropagation();
+    const docHost = ['docs', 'google', 'com'].join('.');
+    const cfgId = (window.BRAND_CONFIG && window.BRAND_CONFIG.gdocId) || '';
+    const u = localStorage.getItem("lifeos_gdoc_url") || (cfgId ? ('https://' + docHost + '/document/d/' + cfgId + '/edit') : '');
+    if (!u) return log("⚠️ הרץ קודם סנכרון מסמך כדי לקבל קישור");
+    copySync(u);
+    const b2 = document.getElementById("btnCopyDocUrl2");
+    if (b2) { b2.textContent = "✅ הקישור הועתק!"; setTimeout(() => { b2.textContent = "📋 העתק קישור מקור"; }, 2500); }
+    log("📋 Universal Context URL copied: " + u);
+  };
   const setBrWf = (n) => { localStorage.setItem("lifeos_brand_wf_step", String(n)); localStorage.setItem("lifeos_active_runner", "brand"); window.openSystemRunners(); };
   document.getElementById("btnBrBack")?.addEventListener("click", () => setBrWf(Math.max(1, wfBrand - 1)));
   document.getElementById("btnBr1")?.addEventListener("click", () => setBrWf(2));
   document.getElementById("btnBr2")?.addEventListener("click", () => setBrWf(3));
   document.getElementById("btnBr3")?.addEventListener("click", () => execRunner("save_brand_config", { appIcon: document.getElementById("brIconInp").value, appName: document.getElementById("brNameInp").value, primaryColor: document.getElementById("brColorInp").value }));
   
-  document.getElementById("btnResetDrive").onclick = () => { ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k)); window.openSystemRunners(); };
-  document.getElementById("btnResetNb").onclick = () => { ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k)); window.openSystemRunners(); };
-  document.getElementById("btnResetBr").onclick = () => { localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner"); execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" }); };
+  
+  document.getElementById("btnResetDrive").onclick = (e) => {
+    e.stopPropagation();
+    if (!confirm("⚠️ אזהרת ניתוק Google Drive:\nפעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף מהמערכת, ותחזיר את האשף לשלב 1.\n\nהאם אתה בטוח שברצונך לנתק?")) return;
+    log("⏏️ מנתק את חיבור Google Drive ומאפס הגדרות...");
+    ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+    setTimeout(() => window.openSystemRunners(), 500);
+  };
+  document.getElementById("btnResetNb").onclick = (e) => {
+    e.stopPropagation();
+    if (!confirm("⚠️ אזהרת איפוס סנכרון קונטקסט:\nפעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש).\n\nהאם להמשיך?")) return;
+    log("⏏️ מאפס את מצב סנכרון הקונטקסט...");
+    ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+    setTimeout(() => window.openSystemRunners(), 500);
+  };
+  document.getElementById("btnResetBr").onclick = (e) => {
+    e.stopPropagation();
+    if (!confirm("⚠️ אזהרת איפוס מיתוג (White-Label):\nפעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS).\n\nהאם להמשיך?")) return;
+    log("⏏️ מאפס מיתוג לברירת מחדל...");
+    localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner");
+    execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" });
+  };
+
 
   if (af) setFocus(af);
 };
