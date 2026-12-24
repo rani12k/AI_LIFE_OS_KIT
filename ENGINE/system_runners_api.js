@@ -53,7 +53,7 @@ module.exports = function handleRunnerExec(req, res) {
           const unsigned = b64({ alg: 'RS256', typ: 'JWT' }) + '.' + b64({ iss: creds.client_email, scope: 'https://' + gHost + '/auth/drive.readonly', aud: 'https://' + oauthHost + '/token', exp: now + 3600, iat: now });
           const sig = crypto.sign('RSA-SHA256', Buffer.from(unsigned), creds.private_key).toString('base64url');
           const { access_token } = await (await fetch('https://' + oauthHost + '/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=' + unsigned + '.' + sig })).json();
-          const q = encodeURIComponent("name='AI_LIFE_OS_MASTER_CONTEXT' and trashed=false");
+          const q = encodeURIComponent("name='AI_LIFE_OS_ACTIVE_BRAIN' and trashed=false");
           const list = await (await fetch('https://' + gHost + '/drive/v3/files?q=' + q + '&orderBy=modifiedTime desc&pageSize=1', { headers: { Authorization: 'Bearer ' + access_token } })).json();
           docId = list.files?.[0]?.id || '';
           if (!docId) throw new Error('המסמך טרם אותר — ודא שלחצת שליחה בחלון השיתוף');
