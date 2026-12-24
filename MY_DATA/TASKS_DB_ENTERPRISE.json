@@ -1,0 +1,84 @@
+{
+  "tasks": [
+    {
+      "id": "TSK-WHITELABEL-WF",
+      "title": "8. השלמת אשף המיתוג (White-Label Wizard) על בסיס מנוע LifeOSWorkflowEngine",
+      "priority": "P8 - מוצר מדף",
+      "status": "In Progress",
+      "category": "PROD-001 White-Label",
+      "workspace": "enterprise",
+      "order": 8,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    },
+    {
+      "id": "TSK-VAULT-AES",
+      "title": "7. הטמעת הצפנת דפדפן מאובטחת (Web Crypto AES-256) עבור כספת המפתחות",
+      "priority": "P7 - בינוני",
+      "status": "Todo",
+      "category": "Security & Vault",
+      "workspace": "enterprise",
+      "order": 7,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    },
+    {
+      "id": "TSK-RBAC-ROLES",
+      "title": "6. הפרדת הרשאות, תפריטים ותצוגה בין מנהל מערכת (Admin) למשתמש (User)",
+      "priority": "P6 - בינוני",
+      "status": "Todo",
+      "category": "Security & RBAC",
+      "workspace": "enterprise",
+      "order": 6,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    },
+    {
+      "id": "TSK-TASK-SPLIT",
+      "title": "5. החלת הפרדת נתונים (פרטי מול ארגוני) על לוח המשימות (TASKS_DB_ENTERPRISE.json)",
+      "priority": "P5 - בינוני",
+      "status": "Todo",
+      "category": "Data & Storage",
+      "workspace": "enterprise",
+      "order": 5,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    },
+    {
+      "id": "TSK-APP-ISOLATE",
+      "title": "4. בניית רכיב תשתיתי להפרדה ובידוד בין אפליקציות באותה סביבה (App Isolation)",
+      "priority": "P4 - גבוה",
+      "status": "Todo",
+      "category": "Architecture",
+      "workspace": "enterprise",
+      "order": 4,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    },
+    {
+      "id": "TSK-CORE-SPLIT",
+      "title": "3. הפרדת רכיבי תשתית לשימוש חוזר (Auth, WF, Runners) מרכיבים אפליקטיביים (משימות בית)",
+      "priority": "P3 - גבוה",
+      "status": "Todo",
+      "category": "Architecture",
+      "workspace": "enterprise",
+      "order": 3,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    },
+    {
+      "id": "TSK-NBLM-WORK",
+      "title": "2. התחלת עבודה שוטפת מול NotebookLM עם המוח החי (AI_LIFE_OS_ACTIVE_BRAIN)",
+      "priority": "P2 - קריטי",
+      "status": "Todo",
+      "category": "Knowledge & AI",
+      "workspace": "enterprise",
+      "order": 2,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    },
+    {
+      "id": "TSK-RUNNERS-QA",
+      "title": "1. השלמה ובדיקת תקינות מלאה של כל הראנרים (System Runners QA)",
+      "priority": "P1 - קריטי",
+      "status": "In Progress",
+      "category": "Core Infrastructure",
+      "workspace": "enterprise",
+      "order": 1,
+      "updatedAt": "2026-12-24T09:12:13.506Z"
+    }
+  ]
+}
