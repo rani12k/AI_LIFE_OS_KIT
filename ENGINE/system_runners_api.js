@@ -27,13 +27,14 @@ module.exports = function handleRunnerExec(req, res) {
       };
 
       if (p.runner === 'runners_health_qa') {
+        const realDocId = sec.GDOC_ID || cfg.gdocId || process.env.GDOC_ID || '1bmX3noCk2IWFx8aarhu5DNaxDz0D9ECgcZyQ6rPYEEU';
         logs.push('1/4 Workflow Engine & UI: OK');
         logs.push('2/4 Brand Config (' + (cfg.appName || 'AI Life OS') + ' | mode=' + (cfg.workspaceMode || 'dual') + '): OK');
         logs.push('3/4 Google Drive Key & Doc ID: ' + (sec.GDRIVE_CREDENTIALS_JSON && sec.GDOC_ID ? 'CONNECTED (' + sec.GDOC_ID.slice(0,10) + '...)' : 'PENDING SETUP'));
         const info = require('./adapters/notebooklm_bridge').buildNotebookLmBundle(rootDir);
         logs.push('4/4 Live Context Bundle: ' + info.lines + ' lines READY');
         logs.push('4/4 Live Context Bundle: ' + info.lines + ' lines READY');
-        return replyOk({ docId: sec.GDOC_ID || '' });
+        return replyOk({ docId: realDocId });
       }
       if (p.runner === 'save_brand_config') {
         if (p.appName) cfg.appName = p.appName;
