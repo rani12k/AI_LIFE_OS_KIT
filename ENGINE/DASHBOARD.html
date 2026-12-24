@@ -2,6 +2,19 @@
 <html lang="he" dir="rtl">
 <head>
 
+<style id="g-atomic-css">html.g-loading { opacity: 0 !important; }</style>
+<script id="g-atomic-reveal">
+  document.documentElement.classList.add('g-loading');
+  const revealReady = () => {
+    document.querySelectorAll('#gSide button, #gSide a').forEach(el => {
+      if (el.textContent.trim() === 'Legacy') el.remove();
+    });
+    document.documentElement.classList.remove('g-loading');
+  };
+  window.addEventListener('load', () => setTimeout(revealReady, 150));
+  setTimeout(revealReady, 1200);
+</script>
+
 <link rel="apple-touch-icon" href="/icon-192.png">
 
 
