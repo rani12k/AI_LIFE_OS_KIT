@@ -32,6 +32,7 @@ module.exports = function handleRunnerExec(req, res) {
         logs.push('3/4 Google Drive Key & Doc ID: ' + (sec.GDRIVE_CREDENTIALS_JSON && sec.GDOC_ID ? 'CONNECTED (' + sec.GDOC_ID.slice(0,10) + '...)' : 'PENDING SETUP'));
         const info = require('./adapters/notebooklm_bridge').buildNotebookLmBundle(rootDir);
         logs.push('4/4 Live Context Bundle: ' + info.lines + ' lines READY');
+        logs.push('4/4 Live Context Bundle: ' + info.lines + ' lines READY');
         return replyOk({ docId: sec.GDOC_ID || '' });
       }
       if (p.runner === 'save_brand_config') {
