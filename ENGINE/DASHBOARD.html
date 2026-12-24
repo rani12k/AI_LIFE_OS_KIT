@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<link rel="manifest" href="/manifest.json">
+
 <link rel="apple-touch-icon" href="/icon-192.png">
 
 
@@ -929,7 +929,12 @@ if(i){
   }
   if (side) { side.style.overflowY = "auto"; side.style.maxHeight = "calc(100vh - 60px)"; }
     if (side && !document.getElementById('gEnvSwitchWrap')) {
-      const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
+      
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(()=>{});
+  }
+
+  const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
       const cloudUrl = 'https://' + ['ai-life-os-kit', 'onrender', 'com'].join('.');
       const targetUrl = isLoc ? cloudUrl : 'http://127.0.0.1:3456';
 
