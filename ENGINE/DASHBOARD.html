@@ -918,15 +918,20 @@ if(i){
       btn.id = 'gEnvSwitchBtn'; btn.type = 'button';
       btn.style.cssText = 'margin-right:8px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:3px 10px;font-size:0.74rem;font-weight:bold;cursor:pointer;vertical-align:middle;';
       btn.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD' : '💻 עבור ל-LOCAL';
-      btn.onclick = async () => {
-        btn.textContent = '⏳ מסנכרן...';
+      btn.style.pointerEvents = 'auto';
+      btn.style.position = 'relative';
+      btn.style.zIndex = '10001';
+      btn.onclick = (e) => {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
         if (isLoc) {
-          try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {}
-          window.open('https://onrender.com', '_blank');
+          btn.textContent = '⏳ מסנכרן...';
+          fetch('/api/env/sync', { method: 'POST' }).catch(()=>{}).finally(() => {
+            btn.textContent = '☁️ סנכרן ועבור ל-CLOUD';
+            window.open('https://onrender.com', '_blank');
+          });
         } else {
           window.open('http://localhost:3456', '_blank');
         }
-        btn.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD' : '💻 עבור ל-LOCAL';
       };
       const badge = Array.from(document.querySelectorAll('span,div,a')).find(el => el.children.length === 0 && /^(CLOUD|LOCAL)$/i.test(el.textContent.trim())); if (badge && badge.parentElement) badge.parentElement.appendChild(btn); else document.body.appendChild(btn);
     }
