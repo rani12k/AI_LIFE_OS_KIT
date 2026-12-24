@@ -1874,3 +1874,67 @@ setInterval(() => {
   }
 }, 600);
 </script>
+<script id="lifeos-global-viewport">
+
+(function() {
+  if (window.LifeOSViewport) return;
+  const origOpen = window.open.bind(window);
+  const blockedHosts = ['https://google.com', 'https://google.com', 'https://google.com', 'github.com'];
+
+  function ensureDock() {
+    let dock = document.getElementById('lifeosGlobalDock');
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.id = 'lifeosGlobalDock';
+      dock.style.cssText = 'display:none;max-width:860px;margin:12px auto;background:#0b0f19;border:1px solid #1e293b;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.45);z-index:9999;';
+      dock.innerHTML = '<div style="background:#151d2e;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;font-size:0.8rem;color:#cbd5e1;font-family:system-ui,sans-serif;">' +
+        '<span id="lifeosDockTit">🖥️ חלון עבודה מוטמע</span>' +
+        '<div style="display:flex;gap:10px;align-items:center;">' +
+          '<a id="lifeosDockExt" href="#" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;font-size:0.76rem;">↗ חלון נפרד</a>' +
+          '<button type="button" id="lifeosDockClose" style="background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:0.85rem;">✕ סגור</button>' +
+        '</div>' +
+      '</div>' +
+      '<iframe id="lifeosDockFrame" style="width:100%;height:520px;border:none;background:#fff;"></iframe>';
+      const host = document.getElementById('gMBody') || document.body;
+      host.appendChild(dock);
+      document.getElementById('lifeosDockClose').onclick = () => {
+        dock.style.display = 'none';
+        document.getElementById('lifeosDockFrame').src = 'about:blank';
+      };
+    } else {
+      const host = document.getElementById('gMBody');
+      if (host && dock.parentElement !== host) host.appendChild(dock);
+    }
+    return dock;
+  }
+
+  window.LifeOSViewport = {
+    open(url, title = 'Embedded Workspace', forceExternal = false) {
+      const uStr = String(url || '');
+      const isBlocked = forceExternal || blockedHosts.some(h => uStr.includes(h)) || uStr.includes('/document/create') || uStr.includes('/edit');
+      if (!isBlocked) {
+        const dock = ensureDock();
+        document.getElementById('lifeosDockTit').textContent = '🖥️ ' + title;
+        document.getElementById('lifeosDockExt').href = uStr;
+        document.getElementById('lifeosDockFrame').src = uStr;
+        dock.style.display = 'block';
+        dock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return null;
+      }
+      const anchor = document.getElementById('gMBody') || document.body;
+      const r = anchor.getBoundingClientRect();
+      const w = Math.min(880, Math.max(680, Math.round(r.width * 0.85)));
+      const h = 540;
+      const left = Math.max(20, Math.round(window.screenX + r.left + (r.width - w) / 2));
+      const top = Math.max(60, Math.round(window.screenY + Math.min(r.bottom - h, 220)));
+      return origOpen(uStr, 'lifeos_docked_viewport', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
+    }
+  };
+
+  window.open = function(url, target, features) {
+    if (!url || url === 'about:blank') return origOpen(url, target, features);
+    return window.LifeOSViewport.open(url, target || 'Workspace');
+  };
+})();
+
+</script>
