@@ -1950,7 +1950,7 @@ window.openSystemRunners = function() {
     const c = document.getElementById("runnerConsole"); c.style.display = "block"; c.textContent = "▶ " + name + "...";
     try {
       const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: name, fallbackCreds: localStorage.getItem("lifeos_nblm_creds") || "", ...extra }) });
-      const d = JSON.parse(await res.text());
+      const rawTxt = await res.text(); if (rawTxt.trim().startsWith("<")) return log("⏳ השרת מתעדכן כעת בענן — המתן 10 שניות ולחץ שוב על שלב 1"); const d = JSON.parse(rawTxt);
       (d.logs || []).forEach(l => log("  ✓ " + l));
       if (d.ok) {
         log("✅ DONE");
