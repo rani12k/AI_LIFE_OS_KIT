@@ -8,7 +8,8 @@
     "date": "2026-12-24",
     "status": "ממתין",
     "dependsOn": "SYS-194",
-    "description": "הכנת גרסת הפצה נקייה (Starter Kit), מדריך התקנה מהיר ובדיקות יציבות מלאות."
+    "description": "הכנת גרסת הפצה נקייה (Starter Kit), מדריך התקנה מהיר ובדיקות יציבות מלאות.",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-196",
@@ -19,7 +20,8 @@
     "date": "2026-12-24",
     "status": "ממתין",
     "dependsOn": "SYS-191",
-    "description": "בקרת גישה קשיחה, בידוד נתונים בין מרחב פרטי לארגוני ויומן ביקורת פעולות."
+    "description": "בקרת גישה קשיחה, בידוד נתונים בין מרחב פרטי לארגוני ויומן ביקורת פעולות.",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-195",
@@ -30,7 +32,8 @@
     "date": "2026-12-24",
     "status": "ממתין",
     "dependsOn": "SYS-191",
-    "description": "התאמת ממשק המשתמש, תפריטי ה-Workflow וכפתורי הפעולה המהירה למסכי מגע."
+    "description": "התאמת ממשק המשתמש, תפריטי ה-Workflow וכפתורי הפעולה המהירה למסכי מגע.",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-194",
@@ -41,7 +44,8 @@
     "date": "2026-12-24",
     "status": "ממתין",
     "dependsOn": "SYS-192",
-    "description": "תהליך התקנה מודרך להקמת סביבה פרטית/ארגונית, מפתחות API וסנכרון ראשוני ללא התערבות ידנית."
+    "description": "תהליך התקנה מודרך להקמת סביבה פרטית/ארגונית, מפתחות API וסנכרון ראשוני ללא התערבות ידנית.",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-193",
@@ -52,7 +56,8 @@
     "date": "2026-12-24",
     "status": "ממתין",
     "dependsOn": "SYS-191",
-    "description": "תבנית חיבור מהירה (1-Click) ל-NotebookLM, Claude, ChatGPT וכלים חיצוניים נוספים."
+    "description": "תבנית חיבור מהירה (1-Click) ל-NotebookLM, Claude, ChatGPT וכלים חיצוניים נוספים.",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-192",
@@ -63,7 +68,8 @@
     "date": "2026-12-24",
     "status": "ממתין",
     "dependsOn": "SYS-191",
-    "description": "החלת הגדרות BRAND_CONFIG דינמית על כל כותרות המסכים, תפריט הצד, התראות וייצוא קבצים."
+    "description": "החלת הגדרות BRAND_CONFIG דינמית על כל כותרות המסכים, תפריט הצד, התראות וייצוא קבצים.",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-191",
@@ -74,7 +80,8 @@
     "dependsOn": "SYS-190",
     "type": "ADMIN",
     "date": "2026-12-24",
-    "description": "פיצול מודולרי של ENGINE/CORE ממודולי התוכן והדומיינים האישיים/ארגוניים ליצירת מוצר מדף נקי."
+    "description": "פיצול מודולרי של ENGINE/CORE ממודולי התוכן והדומיינים האישיים/ארגוניים ליצירת מוצר מדף נקי.",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-190",
@@ -85,7 +92,8 @@
     "dependsOn": "ללא תלות",
     "type": "ADMIN",
     "date": "2026-12-24",
-    "description": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים."
+    "description": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים.",
+    "ownerRole": "QA"
   },
   {
     "id": "PROD-001",
@@ -95,7 +103,8 @@
     "priority": "גבוה",
     "date": "2026-12-23",
     "status": "ממתין",
-    "description": "הפרדת שכבת הליבה מהתוכן האישי, יצירת סקריפט התקנה בלחיצה (White-label), תיעוד למפתחים ומנגנון עדכון גרסאות ללקוחות רוכשים."
+    "description": "הפרדת שכבת הליבה מהתוכן האישי, יצירת סקריפט התקנה בלחיצה (White-label), תיעוד למפתחים ומנגנון עדכון גרסאות ללקוחות רוכשים.",
+    "ownerRole": "DEV"
   },
   {
     "id": "ROAD-004",
@@ -106,7 +115,8 @@
     "title": "שלב 4: אריזת Docker Container חסר-מצב + תבנית פריסה בלחיצה עם HTTPS ו-MCP Discovery",
     "status": "הושלם",
     "dependsOn": "ROAD-003",
-    "completedAt": "2026-12-23"
+    "completedAt": "2026-12-23",
+    "ownerRole": "DONE"
   },
   {
     "id": "ROAD-003",
@@ -117,7 +127,8 @@
     "title": "שלב 3: סנכרון מוצפן מול Google Drive האישי + התמדת טוקני MCP/OAuth ללא תלות ב-RAM (Stateless)",
     "status": "הושלם",
     "dependsOn": "ROAD-002",
-    "completedAt": "2026-12-23"
+    "completedAt": "2026-12-23",
+    "ownerRole": "DONE"
   },
   {
     "id": "ROAD-002",
@@ -128,7 +139,8 @@
     "title": "שלב 2: השלמת PWA מלא (Service Worker + התאמת נייד iOS/Android)",
     "status": "הושלם",
     "dependsOn": "ROAD-001",
-    "completedAt": "2026-12-23"
+    "completedAt": "2026-12-23",
+    "ownerRole": "DONE"
   },
   {
     "id": "ROAD-001",
@@ -138,7 +150,8 @@
     "priority": "קריטי",
     "title": "שלב 1: הפרדת Clean Hub Mode (4 מרחבים נקיים) מ-Dev Mode + מדיניות אל-מחיקה",
     "status": "הושלם",
-    "completedAt": "2026-12-23"
+    "completedAt": "2026-12-23",
+    "ownerRole": "DONE"
   },
   {
     "domain": "פרוטוקולים ואבטחה",
@@ -148,7 +161,8 @@
     "completedAt": "2026-12-23",
     "status": "הושלם",
     "priority": "קריטי",
-    "date": "2026-12-23"
+    "date": "2026-12-23",
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-186",
@@ -160,7 +174,8 @@
     "createdAt": "2026-12-22T19:38:26.731Z",
     "completedAt": "2026-12-22T19:38:26.731Z",
     "autopilot": false,
-    "dependsOn": ""
+    "dependsOn": "",
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-185",
@@ -172,7 +187,8 @@
     "createdAt": "2026-12-22T19:38:26.731Z",
     "completedAt": "2026-12-22T19:38:26.731Z",
     "autopilot": false,
-    "dependsOn": ""
+    "dependsOn": "",
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-175.2",
@@ -187,7 +203,8 @@
     "queueOrder": 1,
     "dependsOn": "",
     "autopilot": false,
-    "completedAt": "2026-12-22T19:38:26.731Z"
+    "completedAt": "2026-12-22T19:38:26.731Z",
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-175.1",
@@ -202,7 +219,8 @@
     "queueOrder": 2,
     "dependsOn": "",
     "autopilot": false,
-    "completedAt": "2026-12-22T19:38:26.731Z"
+    "completedAt": "2026-12-22T19:38:26.731Z",
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-175",
@@ -215,7 +233,8 @@
     "queueOrder": 3,
     "dependsOn": "",
     "autopilot": false,
-    "completedAt": "2026-12-22T19:38:26.731Z"
+    "completedAt": "2026-12-22T19:38:26.731Z",
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-152.1",
@@ -230,7 +249,8 @@
     "completedAt": "2026-12-21T19:03:07.662Z",
     "queueOrder": 4,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-151.1",
@@ -245,7 +265,8 @@
     "completedAt": "2026-12-21T19:03:07.662Z",
     "queueOrder": 5,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-174",
@@ -258,7 +279,8 @@
     "completedAt": "2026-12-21T18:59:22.356Z",
     "queueOrder": 6,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-173",
@@ -271,7 +293,8 @@
     "completedAt": "2026-12-21T18:51:39.434Z",
     "queueOrder": 7,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-168",
@@ -285,7 +308,8 @@
     "completedAt": "2026-12-21T17:57:08.716Z",
     "queueOrder": 8,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-167",
@@ -299,7 +323,8 @@
     "completedAt": "2026-12-21T17:49:36.606Z",
     "queueOrder": 9,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-166",
@@ -312,7 +337,8 @@
     "completedAt": "2026-12-21T17:33:14.007Z",
     "queueOrder": 10,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-163",
@@ -327,7 +353,8 @@
     "completedAt": "2026-12-21T17:24:18.619Z",
     "queueOrder": 11,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-162",
@@ -342,7 +369,8 @@
     "completedAt": "2026-12-21T17:21:56.430Z",
     "queueOrder": 12,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-161",
@@ -357,7 +385,8 @@
     "completedAt": "2026-12-21T17:21:56.429Z",
     "queueOrder": 13,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-160",
@@ -372,7 +401,8 @@
     "completedAt": "2026-12-21T19:00:00.000Z",
     "queueOrder": 14,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-159",
@@ -387,7 +417,8 @@
     "completedAt": "2026-12-21T19:00:00.000Z",
     "queueOrder": 15,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-158",
@@ -401,7 +432,8 @@
     "domain": "מערכת",
     "queueOrder": 16,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-157",
@@ -415,7 +447,8 @@
     "domain": "מערכת",
     "queueOrder": 17,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-156",
@@ -429,7 +462,8 @@
     "domain": "מערכת",
     "queueOrder": 18,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-155",
@@ -443,7 +477,8 @@
     "domain": "מערכת",
     "queueOrder": 19,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-154",
@@ -457,7 +492,8 @@
     "domain": "מערכת",
     "queueOrder": 20,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-153",
@@ -472,7 +508,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 21,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-152",
@@ -487,7 +524,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 22,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-151",
@@ -502,7 +540,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 23,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-150",
@@ -517,7 +556,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 24,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-149",
@@ -532,7 +572,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 25,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-148",
@@ -547,7 +588,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 26,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-147",
@@ -562,7 +604,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 27,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-145",
@@ -577,7 +620,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 28,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-144",
@@ -592,7 +636,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 29,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-118",
@@ -607,7 +652,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 30,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-117",
@@ -622,7 +668,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 31,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-116",
@@ -637,7 +684,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 32,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-115",
@@ -652,7 +700,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 33,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-114",
@@ -667,7 +716,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 34,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-113",
@@ -682,7 +732,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 35,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-112",
@@ -697,7 +748,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 36,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-111",
@@ -712,7 +764,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 37,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-110",
@@ -727,7 +780,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 38,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-109",
@@ -742,7 +796,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 39,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-108",
@@ -757,7 +812,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 40,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-107",
@@ -772,7 +828,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 41,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-106",
@@ -787,7 +844,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 42,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-105",
@@ -802,7 +860,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 43,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-104",
@@ -817,7 +876,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 44,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-103",
@@ -832,7 +892,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 45,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-102",
@@ -847,7 +908,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 46,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-101",
@@ -862,7 +924,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 47,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-100",
@@ -877,7 +940,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 48,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-099",
@@ -892,7 +956,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 49,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-098",
@@ -907,7 +972,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 50,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-097",
@@ -922,7 +988,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 51,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-096",
@@ -937,7 +1004,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 52,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-095",
@@ -952,7 +1020,8 @@
     "tool": "Auto-Pilot",
     "queueOrder": 53,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-094",
@@ -967,7 +1036,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 54,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-093",
@@ -982,7 +1052,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 55,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-092",
@@ -997,7 +1068,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 56,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-091",
@@ -1012,7 +1084,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 57,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-090",
@@ -1027,7 +1100,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 58,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-089",
@@ -1042,7 +1116,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 59,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-088",
@@ -1057,7 +1132,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 60,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-087",
@@ -1072,7 +1148,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 61,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-086",
@@ -1087,7 +1164,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 62,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-085",
@@ -1102,7 +1180,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 63,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-084",
@@ -1117,7 +1196,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 64,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-083",
@@ -1132,7 +1212,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 65,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-082",
@@ -1147,7 +1228,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 66,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-081",
@@ -1162,7 +1244,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 67,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-080",
@@ -1177,7 +1260,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 68,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-079",
@@ -1192,7 +1276,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 69,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-078",
@@ -1207,7 +1292,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 70,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-077",
@@ -1222,7 +1308,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 71,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-076",
@@ -1237,7 +1324,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 72,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-075",
@@ -1252,7 +1340,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 73,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-074",
@@ -1267,7 +1356,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 74,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-073",
@@ -1282,7 +1372,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 75,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-072",
@@ -1297,7 +1388,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 76,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-071",
@@ -1312,7 +1404,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 77,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-070",
@@ -1327,7 +1420,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 78,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-069",
@@ -1342,7 +1436,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 79,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-068",
@@ -1357,7 +1452,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 80,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-067",
@@ -1372,7 +1468,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 81,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-066",
@@ -1387,7 +1484,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 82,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-065",
@@ -1402,7 +1500,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 83,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-064",
@@ -1417,7 +1516,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 84,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-063",
@@ -1432,7 +1532,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 85,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-062",
@@ -1447,7 +1548,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 86,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-061",
@@ -1462,7 +1564,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 87,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-060",
@@ -1477,7 +1580,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 88,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-059",
@@ -1492,7 +1596,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 89,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-058",
@@ -1507,7 +1612,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 90,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-057",
@@ -1522,7 +1628,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 91,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-056",
@@ -1537,7 +1644,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 92,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-055",
@@ -1552,7 +1660,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 93,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-054",
@@ -1567,7 +1676,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 94,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-053",
@@ -1582,7 +1692,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 95,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-052",
@@ -1597,7 +1708,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 96,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-051",
@@ -1612,7 +1724,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 97,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-050",
@@ -1627,7 +1740,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 98,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-049",
@@ -1642,7 +1756,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 99,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-048",
@@ -1657,7 +1772,8 @@
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 100,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-047",
@@ -1672,7 +1788,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 101,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-046",
@@ -1687,7 +1804,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 102,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-045",
@@ -1702,7 +1820,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 103,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-044",
@@ -1717,7 +1836,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 104,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-043",
@@ -1732,7 +1852,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 105,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-042",
@@ -1747,7 +1868,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 106,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-041",
@@ -1762,7 +1884,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 107,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-040",
@@ -1777,7 +1900,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 108,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-039",
@@ -1792,7 +1916,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 109,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-038",
@@ -1807,7 +1932,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 110,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-037",
@@ -1822,7 +1948,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 111,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-036",
@@ -1837,7 +1964,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 112,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-035",
@@ -1852,7 +1980,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 113,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-034",
@@ -1867,7 +1996,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 114,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-033",
@@ -1882,7 +2012,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 115,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-032",
@@ -1897,7 +2028,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 116,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-031",
@@ -1912,7 +2044,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 117,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-030",
@@ -1927,7 +2060,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 118,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-029",
@@ -1942,7 +2076,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 119,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-028",
@@ -1957,7 +2092,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 120,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-027",
@@ -1972,7 +2108,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 121,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-026",
@@ -1987,7 +2124,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 122,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-024",
@@ -2002,7 +2140,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 123,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-023",
@@ -2017,7 +2156,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 124,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-021",
@@ -2032,7 +2172,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 125,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-020",
@@ -2047,7 +2188,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 126,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-019",
@@ -2062,7 +2204,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 127,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-018",
@@ -2077,7 +2220,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 128,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-017",
@@ -2092,7 +2236,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 129,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-016",
@@ -2107,7 +2252,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 130,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-015",
@@ -2122,7 +2268,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 131,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-014",
@@ -2137,7 +2284,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 132,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-012",
@@ -2152,7 +2300,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 133,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-011",
@@ -2167,7 +2316,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 136,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-010",
@@ -2182,7 +2332,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 137,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-009",
@@ -2197,7 +2348,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 138,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-008",
@@ -2212,7 +2364,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 139,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-007",
@@ -2227,7 +2380,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 140,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-006",
@@ -2242,7 +2396,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 141,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-005",
@@ -2257,7 +2412,8 @@
     "completedAt": "2026-12-20T19:00:00.000Z",
     "queueOrder": 142,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-004",
@@ -2272,7 +2428,8 @@
     "completedAt": "2026-12-17T19:00:00.000Z",
     "queueOrder": 143,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-003",
@@ -2287,7 +2444,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 144,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-002",
@@ -2302,7 +2460,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 145,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "LIFE-002",
@@ -2318,7 +2477,8 @@
     "queueOrder": 146,
     "dependsOn": "",
     "autopilot": false,
-    "updatedAt": "2026-12-22T19:56:56.832Z"
+    "updatedAt": "2026-12-22T19:56:56.832Z",
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-001",
@@ -2333,7 +2493,8 @@
     "completedAt": "2026-12-16T19:00:00.000Z",
     "queueOrder": 147,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "LIFE-001",
@@ -2349,7 +2510,8 @@
     "dependsOn": "",
     "autopilot": false,
     "updatedAt": "2026-12-22T19:56:55.664Z",
-    "completedAt": "2026-12-23"
+    "completedAt": "2026-12-23",
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-164",
@@ -2364,7 +2526,8 @@
     "tool": "Dev Agent",
     "queueOrder": 149,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-165",
@@ -2379,7 +2542,8 @@
     "tool": "Dev Agent",
     "queueOrder": 150,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-169",
@@ -2394,7 +2558,8 @@
     "tool": "Dev Agent",
     "queueOrder": 151,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-170",
@@ -2409,7 +2574,8 @@
     "tool": "Dev Agent",
     "queueOrder": 152,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-171",
@@ -2425,7 +2591,8 @@
     "prompt": "הוסף בסוף ENGINE/dashboard.js פונקציה המתרגמת אוטומטית את כפתורי ההפעלה המהירה בתחתית הצ׳אט לעברית (Check Logs -> בדיקת לוגים, Clean Cache -> ניקוי מטמון, New Task -> משימה חדשה, Summarize -> סיכום שיחה, Check System -> בדיקת מערכת).",
     "queueOrder": 153,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-172",
@@ -2441,7 +2608,8 @@
     "prompt": "הוסף ב-ENGINE/dashboard.js נעילת ריצה רוחבית (window._chatSendingLock) בעת שליחת הודעה או לחיצה כפולה על Enter כדי למנוע שליחת הודעות כפולות ברצף.",
     "queueOrder": 154,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "domain": "מערכת",
@@ -2455,7 +2623,8 @@
     "priority": "גבוהה",
     "queueOrder": 155,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "domain": "מערכת",
@@ -2469,7 +2638,8 @@
     "completedAt": "2026-12-22",
     "queueOrder": 156,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-182",
@@ -2483,7 +2653,8 @@
     "completedAt": "2026-12-22",
     "queueOrder": 157,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-183",
@@ -2497,7 +2668,8 @@
     "tool": "DEV",
     "queueOrder": 158,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   },
   {
     "id": "SYS-184",
@@ -2511,6 +2683,7 @@
     "tool": "DEV",
     "queueOrder": 159,
     "dependsOn": "",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE"
   }
 ]
