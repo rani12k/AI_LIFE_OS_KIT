@@ -8,7 +8,7 @@ function createSystemSnapshot(rootDir, reason = 'manual') {
   const files = {};
   for (const f of fs.readdirSync(dataDir)) {
     const full = path.join(dataDir, f);
-    if (fs.statSync(full).isFile() && !f.startsWith('_tmp') && !f.startsWith('_chk')) {
+    if (fs.statSync(full).isFile() && f !== 'SECRETS.json' && !f.startsWith('_tmp') && !f.startsWith('_chk')) {
       files[f] = fs.readFileSync(full, 'utf8');
     }
   }
