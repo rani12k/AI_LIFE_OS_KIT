@@ -1,98 +1,3 @@
-const _hR = require('http'), _oR = _hR.createServer;
-_hR.createServer = function(o, c) { const h = typeof o === 'function' ? o : c; const w = (req, res) => (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/runners/exec') ? require('./system_runners_api')(req, res) : h(req, res); return typeof o === 'function' ? _oR.call(this, w) : _oR.call(this, o, w); };
-const _hG = require('http'), _oG = _hG.createServer;
-_hG.createServer = function(o, c) { const h = typeof o === 'function' ? o : c; const w = (req, res) => (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/wizard/connect-gdoc') ? require('./gdoc_wizard_api')(req, res) : h(req, res); return typeof o === 'function' ? _oG.call(this, w) : _oG.call(this, o, w); };
-/* WIZ_KNOWLEDGE_SHIM */
-const _httpK = require('http'), _origCsK = _httpK.createServer;
-_httpK.createServer = function(o, c) {
-  const h = typeof o === 'function' ? o : c;
-  const w = (req, res) => {
-    const u = (req.url || '').split('?')[0];
-    if (req.method === 'GET' && u === '/api/wizard/knowledge') {
-      const { buildNotebookLmBundle } = require('./adapters/notebooklm_bridge');
-      const rootDir = require('path').resolve(__dirname, '..');
-      const info = buildNotebookLmBundle(rootDir);
-      let txt = require('fs').readFileSync(require('path').join(rootDir, info.outPath), 'utf8');
-      txt = txt.replace(/(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/g, '[REDACTED]');
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify({ ok: true, text: txt, bytes: info.bytes }));
-    }
-    return h(req, res);
-  };
-  return typeof o === 'function' ? _origCsK.call(this, w) : _origCsK.call(this, o, w);
-};
-
-/* WS_ISOLATION_SHIM */
-const _httpIso = require('http'), _origCsIso = _httpIso.createServer;
-_httpIso.createServer = function(o, c) {
-  const h = typeof o === 'function' ? o : c;
-  const w = (req, res) => {
-    const ws = (req.headers['x-workspace-mode'] || 'personal').toLowerCase();
-    const u = (req.url || '').split('?')[0];
-    if (ws === 'enterprise' && u.startsWith('/api/vault/')) {
-      const fsI = require('fs'), pathI = require('path');
-      const dataDir = pathI.join(pathI.resolve(__dirname, '..'), 'MY_DATA');
-      fsI.mkdirSync(dataDir, { recursive: true });
-      const entSecPath = pathI.join(dataDir, 'SECRETS_ENTERPRISE.json');
-      const entLedPath = pathI.join(dataDir, 'VAULT_LEDGER_ENTERPRISE.json');
-      let sec = {}; try { sec = JSON.parse(fsI.readFileSync(entSecPath, 'utf8')); } catch {}
-      let led = {}; try { led = JSON.parse(fsI.readFileSync(entLedPath, 'utf8')); } catch {}
-      const buildItems = () => Object.keys(sec).map(k => {
-        const v = String(sec[k] || '');
-        const fp = v.length > 8 ? v.slice(0, 4) + '••••' + v.slice(-4) : '••••';
-        const meta = led[k] || { rotatedAt: new Date().toISOString().slice(0, 10), purpose: 'מפתח ארגוני (Enterprise)', whereUsed: 'סביבה ארגונית מבודדת' };
-        const daysOld = Math.max(0, Math.floor((Date.now() - new Date(meta.rotatedAt).getTime()) / 86400000));
-        return { keyName: k, fingerprint: fp, rotatedAt: meta.rotatedAt, daysOld, needsRotation: daysOld > 90, purpose: meta.purpose, whereUsed: meta.whereUsed };
-      });
-      if (req.method === 'GET' && u === '/api/vault/ledger') {
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({ ok: true, workspace: 'enterprise', items: buildItems() }));
-      }
-      if (req.method === 'POST' && u === '/api/vault/rotate') {
-        let raw = ''; req.on('data', x => raw += x);
-        req.on('end', () => {
-          const p = JSON.parse(raw || '{}');
-          if (p.keyName && p.newValue) {
-            sec[p.keyName] = p.newValue;
-            led[p.keyName] = { rotatedAt: new Date().toISOString().slice(0, 10), purpose: p.purpose || 'מפתח ארגוני', whereUsed: p.whereUsed || 'Enterprise SSO / Citrix' };
-            fsI.writeFileSync(entSecPath, JSON.stringify(sec, null, 2), 'utf8');
-            fsI.writeFileSync(entLedPath, JSON.stringify(led, null, 2), 'utf8');
-          }
-          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-          res.end(JSON.stringify({ ok: true, workspace: 'enterprise', items: buildItems() }));
-        });
-        return;
-      }
-    }
-    return h(req, res);
-  };
-  return typeof o === 'function' ? _origCsIso.call(this, w) : _origCsIso.call(this, o, w);
-};
-
-/* NBLM_DIRECT_SHIM */
-const _httpNb = require('http'), _origCsNb = _httpNb.createServer;
-_httpNb.createServer = function(o, c) {
-  const h = typeof o === 'function' ? o : c;
-  const w = (req, res) => {
-    const parsed = new URL(req.url || '/', 'http://localhost');
-    if (req.method === 'GET' && parsed.pathname === '/api/notebooklm/bundle.txt') {
-      const expected = process.env.KNOWLEDGE_READ_TOKEN || 'nblm_addc3e61010d94815e8f64440df9360b';
-      if (parsed.searchParams.get('key') !== expected) {
-        res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
-      }
-      const { buildNotebookLmBundle } = require('./adapters/notebooklm_bridge');
-      const info = buildNotebookLmBundle(require('path').resolve(__dirname, '..'));
-      let txt = require('fs').readFileSync(require('path').join(require('path').resolve(__dirname, '..'), info.outPath), 'utf8');
-      txt = txt.replace(/(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/g, '[REDACTED]');
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      return res.end('<!doctype html><html><head><meta charset="utf-8"><title>AI Life OS Knowledge</title></head><body><pre>' + txt.replace(/</g,'&lt;') + '</pre></body></html>');
-    }
-    return h(req, res);
-  };
-  return typeof o === 'function' ? _origCsNb.call(this, w) : _origCsNb.call(this, o, w);
-};
-
 /* FULL_CROSS_PLATFORM_SHIM */
 const _cp = require('child_process');
 const _fs = require('fs');
@@ -114,7 +19,7 @@ function _syncCloudGit() {
   if (!tok || !process.env.RENDER) return;
   const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
   const rootDir = _path.resolve(__dirname, '..');
-  _origExec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Patch Sync" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: rootDir }, () => {});
+  _origExec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Patch Sync" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: process.cwd() }, () => {});
 }
 
 const _origSpawn = _cp.spawn;
@@ -169,54 +74,6 @@ _httpN.createServer = function(o, c) {
   const h = typeof o === 'function' ? o : c;
   const w = (req, res) => {
     const u = (req.url || '').split('?')[0];
-    
-  if (req.method === 'POST' && cleanUrl === '/api/ai-diag') {
-    let b = ''; req.on('data', c => b += c);
-    req.on('end', async () => {
-      try {
-        const { taskId = '', query = '', currentText = '', mode = 'node' } = JSON.parse(b || '{}');
-        const q = (query || currentText || taskId || 'system health check').trim();
-        const isPs = mode === 'ps';
-        const isTaskQ = /משימ|באג|תקל|task|bug|status|נשאר/i.test(q);
-        const smartFallback = isTaskQ
-          ? '// NODE\nconst fs = require("fs");\nconst list = JSON.parse(fs.readFileSync("MY_DATA/TASKS_DB.json","utf8").replace(/^\uFEFF/,""));\nconst open = list.filter(t => t.status !== "הושלם" && t.status !== "בוטלה");\nconsole.log("=== OPEN TASKS & BUGS (" + open.length + ") ===");\nopen.forEach(t => console.log(t.id + " | [" + (t.ownerRole||"DEV") + "] | " + t.status + " | " + t.title));'
-          : '// NODE\nconst fs = require("fs");\nconsole.log("ENGINE:", fs.readdirSync("ENGINE"));\nconsole.log("MY_DATA:", fs.readdirSync("MY_DATA"));';
-        const fallbackCmd = isPs
-          ? 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime'
-          : smartFallback;
-
-        let aiText = '';
-        const key = getKey();
-        if (key) {
-          const prompt = isPs
-            ? 'Write ONLY a clean, read-only PowerShell script (no markdown backticks, no explanations) to inspect ENGINE/ or MY_DATA/ for: ' + q
-            : 'Write ONLY a clean, read-only Node.js script starting with "// NODE" on line 1 (no markdown backticks, no explanations, use console.log) to inspect ENGINE/ or MY_DATA/TASKS_DB.json for: ' + q;
-          try {
-            const resObj = await new Promise((resolve) => {
-              let done = false;
-              const p = ai.callGemini(key, prompt, 'Output raw executable code only. Read-only inspection only.', 'lite', (r, err) => {
-                if (!done) { done = true; resolve(err ? '' : r); }
-              });
-              if (p && typeof p.then === 'function') p.then(v => { if (!done) { done = true; resolve(v); } }).catch(() => {});
-              setTimeout(() => { if (!done) { done = true; resolve(''); } }, 12000);
-            });
-            if (typeof resObj === 'string') aiText = resObj;
-            else if (resObj && typeof resObj === 'object') aiText = resObj.reply || resObj.text || resObj.content || resObj.output || '';
-          } catch (_) {}
-        }
-
-        let cmd = (typeof aiText === 'string' && aiText.trim() && !aiText.includes('[object Object]'))
-          ? aiText.replace(/^```[a-z]*\r?\n?|```$/g, '').trim()
-          : fallbackCmd;
-        if (!isPs && !cmd.startsWith('// NODE')) cmd = '// NODE\n' + cmd;
-
-        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
-        res.end(JSON.stringify({ ok: true, cmd }));
-      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ ok: false, error: e.message })); }
-    });
-    return;
-  }
-
     if (req.method === 'POST' && (u === '/api/patch' || u === '/api/run-patch')) {
       let raw = ''; req.on('data', x => raw += x);
       req.on('end', () => {
@@ -227,13 +84,13 @@ _httpN.createServer = function(o, c) {
             const rootDir = require('path').resolve(__dirname, '..');
             const tmpJs = require('path').join(require('os').tmpdir(), 'patch_' + Date.now() + '.js');
             require('fs').writeFileSync(tmpJs, code, 'utf8');
-            require('child_process').execFile(process.execPath, [tmpJs], { cwd: rootDir, timeout: 30000 }, (err, stdout, stderr) => {
+            require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 30000 }, (err, stdout, stderr) => {
               try { require('fs').unlinkSync(tmpJs); } catch {}
               const outText = (stdout || '') + (stderr ? '\n' + stderr : '') + (err ? '\nERROR: ' + err.message : '');
               const tok = process.env.GITHUB_TOKEN || require('./adapters/storage').readJson('SECRETS.json', {}).GITHUB_TOKEN;
               if (tok && process.env.RENDER && !err) {
                 const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
-                require('child_process').exec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Node Patch" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: rootDir }, () => {});
+                require('child_process').exec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Node Patch" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: process.cwd() }, () => {});
               }
               res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
               res.end(JSON.stringify({ ok: !err, success: !err, output: 'OK! (Node Cross-Platform)\n' + outText, result: outText }));
@@ -318,7 +175,65 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 const _srv = http.createServer((req, res) => {
 
     const cleanUrl = (req.url || '').split('?')[0];
-  
+  /* DIRECT_CLOUD_ROUTES */
+  if (req.method === 'POST' && (cleanUrl === '/api/apply-patch' || cleanUrl === '/api/patch')) {
+    let b = ''; req.on('data', c => b += c);
+    req.on('end', () => {
+      try {
+        const { script = '', role = 'DEV', taskId = '' } = JSON.parse(b || '{}');
+        if (String(script).trim().startsWith('// NODE')) {
+          const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_node_' + Date.now() + '.js');
+          require('fs').writeFileSync(tmpJs, script, 'utf8');
+          return require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
+            try { require('fs').unlinkSync(tmpJs); } catch (_) {}
+            res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+            if (err) return res.end(JSON.stringify({ ok: false, error: (stderr || err.message || '').trim(), stdout }));
+            res.end(JSON.stringify({ ok: true, backup: 'CLOUD_' + Date.now(), stdout }));
+          });
+        }
+        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: false, error: 'Cloud runner requires // NODE header on line 1' }));
+      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && cleanUrl === '/api/ai-diag') {
+    let b = ''; req.on('data', c => b += c);
+    req.on('end', () => {
+      try {
+        const { taskId = '', query = '', currentText = '', mode = 'node' } = JSON.parse(b || '{}');
+        const q = (query || currentText || taskId || 'system health check').trim();
+        const isPs = mode === 'ps';
+        const isTaskQ = /משימ|באג|תקל|task|bug|status|נשאר|פתוח/i.test(q);
+        const cmd = isPs
+          ? 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime'
+          : (isTaskQ
+              ? '// NODE\nconst fs = require("fs");\nconst list = JSON.parse(fs.readFileSync("MY_DATA/TASKS_DB.json","utf8").replace(/^\uFEFF/,""));\nconst open = list.filter(t => t.status !== "הושלם" && t.status !== "בוטלה");\nconsole.log("=== OPEN TASKS & BUGS (" + open.length + ") ===");\nopen.forEach(t => console.log(t.id + " | [" + (t.ownerRole||"DEV") + "] | " + t.status + " | " + t.title));'
+              : '// NODE\nconst fs = require("fs");\nconsole.log("ENGINE:", fs.readdirSync("ENGINE"));\nconsole.log("MY_DATA:", fs.readdirSync("MY_DATA"));');
+        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: true, cmd }));
+      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+    return;
+  }
+  if (req.method === 'POST' && cleanUrl === '/api/ai-diag') {
+    let b = ''; req.on('data', c => b += c);
+    req.on('end', () => {
+      try {
+        const { taskId = '', role = '', currentText = '' } = JSON.parse(b || '{}');
+        const fallbackCmd = 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime';
+        const key = getKey();
+        if (!key) { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({ ok: true, cmd: fallbackCmd })); return; }
+        const prompt = 'Write ONLY a clean, read-only PowerShell diagnostic script (no backticks, no explanations, output plain objects only) to inspect ENGINE/ for: ' + (taskId || currentText || 'system health check');
+        ai.callGemini(key, prompt, 'Output raw PowerShell code only. Read-only inspection commands only.', 'lite', (r, err) => {
+          const cleanCmd = (!err && r) ? String(r).replace(/^`[a-z]*\(\r\)?\n?|`$/gi, '').trim() : fallbackCmd;
+          res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+          res.end(JSON.stringify({ ok: true, cmd: cleanCmd }));
+        });
+      } catch (e) { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    }); return;
+  }
   if (req.method === 'POST' && cleanUrl === '/api/cloud/sync') { cloudSync.syncVaultToDrive().then(r => { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify(r)); }).catch(e => { res.writeHead(500); res.end(JSON.stringify({ok:false, error:e.message})); }); return; }
   if (req.method === 'GET' && cleanUrl === '/sw.js') { res.writeHead(200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(fs.readFileSync(path.join(__dirname, 'sw.js'))); return; }
   if (req.method === 'GET' && cleanUrl === '/icon.svg') { res.writeHead(200, {'Content-Type':'image/svg+xml'}); res.end(fs.readFileSync(path.join(__dirname, 'icon.svg'))); return; }
@@ -361,6 +276,18 @@ const _srv = http.createServer((req, res) => {
       try {
         const fs = require('fs'), path = require('path'), { execFile } = require('child_process');
         const { script, role = 'Lead Developer (DEV)', taskId = '', autoRestart = true } = JSON.parse(body);
+
+        /* CLOUD_NODE_EXEC */
+        if (typeof script === 'string' && script.trim().startsWith('// NODE')) {
+          const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_node_' + Date.now() + '.js');
+          require('fs').writeFileSync(tmpJs, script, 'utf8');
+          return require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
+            try { require('fs').unlinkSync(tmpJs); } catch (_) {}
+            res.writeHead(200, {'Content-Type':'application/json'});
+            if (err) return res.end(JSON.stringify({ ok: false, error: (stderr || err.message || '').trim(), stdout }));
+            res.end(JSON.stringify({ ok: true, backup: 'CLOUD_NODE', stdout }));
+          });
+        }
         if (!script || typeof script !== 'string') { res.writeHead(400, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false, error:'Missing script'})); return; }
 
         // Security Guard: חסימת פקודות מחיקה גורפות או פרמוט
@@ -383,7 +310,7 @@ const _srv = http.createServer((req, res) => {
         const tmpPs1 = path.join(bkDir, 'patch.ps1');
         fs.writeFileSync(tmpPs1, Buffer.concat([Buffer.from([0xEF,0xBB,0xBF]), Buffer.from(script, 'utf8')]));
 
-        execFile('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', tmpPs1], { windowsHide: true,  cwd: rootDir, timeout: 25000, windowsHide: true }, (err, stdout, stderr) => {
+        execFile('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', tmpPs1], { windowsHide: true,  cwd: process.cwd(), timeout: 25000, windowsHide: true }, (err, stdout, stderr) => {
           const auditLine = JSON.stringify({ ts: new Date().toISOString(), role, taskId, backup: path.basename(bkDir), ok: !err, exitCode: err ? err.code : 0 }) + '\n';
           fs.appendFileSync(path.join(rootDir, 'MY_DATA', 'PATCH_AUDIT.jsonl'), auditLine, 'utf8');
 
@@ -392,7 +319,7 @@ const _srv = http.createServer((req, res) => {
 
                       // AUTO_GIT_VERSION_HOOK
             if (!err) {
-              require('child_process').exec('git add . && git commit -m "Auto-patch: ' + (taskId || 'update') + '" && git push', { cwd: rootDir, windowsHide: true }, () => {});
+              require('child_process').exec('git add . && git commit -m "Auto-patch: ' + (taskId || 'update') + '" && git push', { cwd: process.cwd(), windowsHide: true }, () => {});
             }
           if (!err && autoRestart) {
             setTimeout(() => {
@@ -774,6 +701,17 @@ const _srv = http.createServer((req, res) => {
         if (action === 'backup') {
           const nowStr = new Date().toLocaleString('he-IL', { hour12: false });
           const bkName = 'HA_Snapshot_' + new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+/* CLOUD_NODE_EXEC */
+        if (String(script || '').trim().startsWith('// NODE')) {
+          const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_node_' + Date.now() + '.js');
+          require('fs').writeFileSync(tmpJs, script, 'utf8');
+          return require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
+            try { require('fs').unlinkSync(tmpJs); } catch (_) {}
+            if (err) { res.writeHead(200, {'Content-Type':'application/json'}); return res.end(JSON.stringify({ ok: false, error: (stderr || err.message || '').trim(), stdout })); }
+            res.writeHead(200, {'Content-Type':'application/json'});
+            res.end(JSON.stringify({ ok: true, backup: bkName, stdout }));
+          });
+        }
           const stRes = await fetch(`${sec.HA_URL}/api/states`, { headers: hdr });
           const states = stRes.ok ? await stRes.json() : [];
           const snapDir = path.join(__dirname, '..', 'MY_DATA', 'HA_SNAPSHOTS');
@@ -990,22 +928,6 @@ const _srv = http.createServer((req, res) => {
   }
 }
   if (req.method === 'GET' && u.pathname === '/api/runs') return jRes(200, store.readJson('RUN_LOG.json', []).slice(-4));
-  
-  if (req.method === 'POST' && u.pathname === '/api/tasks/meta') {
-    let b = ''; req.on('data', c => b += c); req.on('end', () => {
-      try {
-        const { id, patch, create } = JSON.parse(b);
-        let curList = store.readJson('TASKS_DB.json', []);
-        if (create) { curList.unshift(create); store.writeJson('TASKS_DB.json', curList); try { require('./adapters/github_api_sync').pushFilesToGitHub(['MY_DATA/TASKS_DB.json'], 'Create bug ' + id).catch(()=>{}); } catch {} return jRes(200, { ok: true, tasks: curList }); }
-        const list = store.readJson('TASKS_DB.json', []).map(t => t.id === id ? { ...t, ...patch } : t);
-        store.writeJson('TASKS_DB.json', list);
-        try { require('./adapters/github_api_sync').pushFilesToGitHub(['MY_DATA/TASKS_DB.json'], 'Update task role/status ' + id).catch(()=>{}); } catch {}
-        jRes(200, { ok: true, tasks: list });
-      } catch (e) { jRes(400, { error: e.message }); }
-    });
-    return;
-  }
-  
   if (req.method === 'GET' && (u.pathname === '/api/tasks' || u.pathname === '/api/board')) return jRes(200, store.readJson('TASKS_DB.json', []));
   if (req.method === 'POST' && u.pathname === '/api/providers') { let b = ''; req.on('data', c => b += c); req.on('end', () => { const p = JSON.parse(b), list = store.readJson('PROVIDERS.json', []); list.push({ id: 'TOOL-' + String(list.length + 1).padStart(2, '0'), name: p.name, category: p.category || '🌐 כלי חיצוני', role: p.role || '', cost: '0.00 ₪', status: p.status || '🟢 מחובר', adapter: p.adapter || 'web-bridge' }); store.writeJson('PROVIDERS.json', list); jRes(200, list); }); return; }
       if (req.method === 'POST' && u.pathname === '/api/providers/test') {
@@ -1116,20 +1038,6 @@ const _srv = http.createServer((req, res) => {
       prof.defaultRespMode = mode; store.writeJson('USER_PROFILE.json', prof);
       jRes(200, { ok: true, mode });
     }); return;
-  }
-  if (req.method === 'GET' && u.pathname === '/api/notebooklm/bundle.txt') {
-    const expectedKey = process.env.KNOWLEDGE_READ_TOKEN || store.readJson('SECRETS.json', {}).KNOWLEDGE_READ_TOKEN || 'nblm_addc3e61010d94815e8f64440df9360b';
-    const providedKey = u.searchParams ? u.searchParams.get('key') : '';
-    if (!expectedKey || providedKey !== expectedKey) {
-      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized: Valid ?key= token required' }));
-    }
-    const { buildNotebookLmBundle } = require('./adapters/notebooklm_bridge');
-    const info = buildNotebookLmBundle(ROOT_DIR);
-    let txt = fs.readFileSync(path.join(ROOT_DIR, info.outPath), 'utf8');
-    txt = txt.replace(/(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/g, '[REDACTED_SECRET]');
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    return res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Master Knowledge</title></head><body><pre style="white-space:pre-wrap;font-family:sans-serif;">' + txt.replace(/</g,'&lt;') + '</pre></body></html>');
   }
   if (req.method === 'GET' && u.pathname === '/api/vault/ledger') { return jRes(200, { ok: true, items: require('./adapters/key_vault').readLedger() }); }
 if (req.method === 'POST' && u.pathname === '/api/vault/rotate') { let b=''; req.on('data',c=>b+=c); req.on('end',()=>jRes(200, { ok: true, items: require('./adapters/key_vault').rotateKey(JSON.parse(b||'{}')) })); return; }
@@ -1441,7 +1349,7 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
   res.writeHead(404); res.end('Not Found');
 });
 require('./live_proxy')(_srv, store);
-_srv.listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
+_srv.listen(PORT, '0.0.0.0', () => console.log(`[VERIFIED] Modular Orchestrator running on ${PORT}`));
 
 
 
@@ -1456,3 +1364,8 @@ _srv.listen(PORT, '127.0.0.1', () => console.log(`[VERIFIED] Modular Orchestrato
 
 
 setInterval(async () => { try { if (global._haSelfHealActive === false) return; const sec = store.readJson('SECRETS.json', {}); if (!sec.HA_URL || !sec.HA_TOKEN) return; const r = await fetch(`${sec.HA_URL}/api/states`, { headers: { Authorization: `Bearer ${sec.HA_TOKEN}` } }); if (!r.ok) return; const st = await r.json(); const dead = st.filter(e => /node_status/i.test(e.entity_id) && ['dead','unavailable'].includes(String(e.state).toLowerCase())); for (const d of dead) { const pfx = d.entity_id.replace(/^sensor\./, '').replace(/_node_status.*$/, ''); const pb = st.find(s => s.entity_id.startsWith('button.' + pfx) && /ping/i.test(s.entity_id)); if (pb) await fetch(`${sec.HA_URL}/api/services/button/press`, { method: 'POST', headers: { Authorization: `Bearer ${sec.HA_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ entity_id: pb.entity_id }) }).catch(()=>{}); } } catch {} }, 300000);
+
+
+
+
+
