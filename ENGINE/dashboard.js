@@ -1,3 +1,21 @@
+
+window.openReportBugModal = async function(defaultParentId = '') {
+  const title = prompt('🐛 תיאור התקלה / הבאג:');
+  if (!title || !title.trim()) return;
+  const parentId = prompt('🔗 מזהה משימת-אב לקישור (למשל SYS-199, או השאר ריק לבאג עצמאי):', defaultParentId || '');
+  const details = prompt('📋 מאפייני התקלה / הודעת שגיאה (אופציונלי):', '');
+  const list = Array.isArray(window.allTasks) ? window.allTasks : [];
+  const maxNum = list.filter(x => String(x.id).startsWith('BUG-')).reduce((m, x) => Math.max(m, parseInt(x.id.split('-')[1]) || 0), 0);
+  const newId = 'BUG-' + String(maxNum + 1).padStart(3, '0');
+  const newBug = {
+    id: newId, type: 'BUG', domain: '🐛 באג מערכ��', parentTaskId: (parentId || '').trim().toUpperCase(),
+    title: title.trim(), description: (details || '').trim(), priority: 'גבוה',
+    date: new Date().toISOString().split('T')[0], status: 'ממתין', ownerRole: 'DEV'
+  };
+  await fetch('/api/tasks/meta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: newId, create: newBug }) });
+  if (typeof refreshBoard === 'function') await refreshBoard();
+};
+
 // CORE REUSABLE COMPONENT: LifeOS Slim Row List Engine (Standardized Lean UI)
 window.LifeOSSlimList = {
   renderRow: function({ id, badge, domain, title, metaRight, controlsHtml, bgTint }) {
@@ -306,7 +324,12 @@ function applyFilters() {
 
       const badge = '<input type="checkbox" ' + (t.autopilot ? 'checked ' : '') + 'onchange="updateTaskMeta(\'' + t.id + '\',{autopilot:this.checked})" style="width:15px;height:15px;cursor:pointer;flex-shrink:0;">' +
                     '<span style="font-family:monospace;font-size:0.78rem;color:#93c5fd;white-space:nowrap;">' + t.id + '</span>';
-      const metaRight = blocked ? '<span style="background:#78350f;color:#fde68a;padding:1px 6px;border-radius:999px;font-size:0.7rem;white-space:nowrap;">⏳ ' + t.dependsOn + '</span>' : '';
+      const openChildBugs = all.filter(b => b.type === 'BUG' && b.parentTaskId === t.id && b.status !== 'הושלם');
+      const bugBadge = t.type === 'BUG'
+        ? '<span style="background:#7f1d1d;color:#fca5a5;padding:1px 7px;border-radius:999px;font-size:0.7rem;white-space:nowrap;">🐛 ' + (t.parentTaskId ? 'אב: ' + t.parentTaskId : 'עצמאי') + '</span>'
+        : (openChildBugs.length ? '<span style="background:#7f1d1d;color:#fecaca;padding:1px 7px;border-radius:999px;font-size:0.7rem;white-space:nowrap;">🐛 ' + openChildBugs.length + ' באגים פתוחים</span>' : '');
+      const addBugBtn = t.type !== 'BUG' ? '<button type="button" title="פתח באג מקושר למשימה זו" onclick="window.openReportBugModal(\'' + t.id + '\')" style="background:transparent;border:1px solid #7f1d1d;color:#f87171;border-radius:999px;padding:1px 6px;font-size:0.68rem;cursor:pointer;">+🐛</button>' : '';
+      const metaRight = bugBadge + addBugBtn + (blocked ? '<span style="background:#78350f;color:#fde68a;padding:1px 6px;border-radius:999px;font-size:0.7rem;white-space:nowrap;">⏳ ' + t.dependsOn + '</span>' : '');
       const controlsHtml =
         '<select title="בעלים (Owner)" onchange="window.saveTaskRoleDirect(\'' + t.id + '\',{ownerRole:this.value})" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;font-weight:600;">' + ownerOpts + '</select>' +
         '<div style="display:inline-flex;align-items:center;gap:3px;background:#0f172a;padding:2px 6px;border-radius:999px;border:1px solid #1e293b;">' +
@@ -3170,6 +3193,15 @@ function mountMcpBtn() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMcpBtn); else mountMcpBtn();
 
 window.saveTaskRoleDirect = async function(taskId, patch) {
+  const list = Array.isArray(window.allTasks) ? window.allTasks : [];
+  if (patch.status === 'הושלם' || patch.ownerRole === 'DONE') {
+    const openBugs = list.filter(b => b.type === 'BUG' && b.parentTaskId === taskId && b.status !== 'הושלם');
+    if (openBugs.length > 0) {
+      alert('⛔ לא ניתן לסגור את המשימה ' + taskId + ' כל עוד יש לה ' + openBugs.length + ' באגים פתוחים: ' + openBugs.map(b => b.id).join(', '));
+      if (typeof refreshBoard === 'function') refreshBoard();
+      return;
+    }
+  }
   try {
     const r = await fetch('/api/tasks/meta', {
       method: 'POST',
