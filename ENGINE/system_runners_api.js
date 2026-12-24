@@ -34,6 +34,16 @@ module.exports = function handleRunnerExec(req, res) {
         logs.push('4/4 Live Context Bundle: ' + info.lines + ' lines READY');
         return replyOk();
       }
+      if (p.runner === 'save_brand_config') {
+        if (p.appName) cfg.appName = p.appName;
+        if (p.appIcon) cfg.appIcon = p.appIcon;
+        if (p.primaryColor) cfg.primaryColor = p.primaryColor;
+        fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
+        logs.push('Brand saved: ' + (cfg.appIcon || '') + ' ' + (cfg.appName || '') + ' (' + (cfg.primaryColor || '') + ')');
+        const sync = await require('./adapters/github_api_sync').pushFilesToGitHub(['ENGINE/BRAND_CONFIG.json'], 'Save White-Label brand settings').catch(() => ({ ok: false }));
+        logs.push('GitHub Sync: ' + (sync.ok ? '200 OK' : 'Local'));
+        return replyOk({ brandConfig: cfg });
+      }
       if (p.runner === 'new_user_setup') {
         cfg.workspaceMode = p.workspaceMode || 'dual';
         fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
