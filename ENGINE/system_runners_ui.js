@@ -231,3 +231,31 @@ if (!window._lifeosRunnersCaptureBound) {
     }
   }, true);
 }
+
+
+if (!window._lifeosPointerResetBound) {
+  window._lifeosPointerResetBound = true;
+  window.addEventListener('pointerdown', function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('#btnResetDrive, #btnResetNb, #btnResetBr') : null;
+    if (!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    const id = btn.id;
+    const map = {
+      btnResetDrive: ["⚠️ ניתוק חיבור Google Drive", "פעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף ותחזיר את האשף לשלב 1. להמשיך?"],
+      btnResetNb: ["⚠️ איפוס סנכרון קונטקסט", "פעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש). להמשיך?"],
+      btnResetBr: ["⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"]
+    };
+    const showDlg = window.LifeOSConfirm || function(t, m) { return Promise.resolve(confirm(t + "\n\n" + m)); };
+    showDlg(map[id][0], map[id][1]).then(function(ok) {
+      if (!ok) return;
+      if (id === 'btnResetDrive') ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+      if (id === 'btnResetNb') ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+      if (id === 'btnResetBr') {
+        localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner");
+        fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "save_brand_config", appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" }) }).then(() => window.openSystemRunners());
+        return;
+      }
+      if (window.openSystemRunners) window.openSystemRunners();
+    });
+  }, true);
+}
