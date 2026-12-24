@@ -1,5 +1,17 @@
 [
   {
+    "id": "BUG-003",
+    "type": "BUG",
+    "domain": "🛡️ באג אבטחה (SEC)",
+    "parentTaskId": "SYS-200",
+    "title": "דליפת SECRETS.json בקובץ Snapshot ראשוני שנמצא בסריקת PT-1",
+    "description": "ממצא PT-1: Snapshot ראשוני כלל SECRETS.json. נמחק לחלוטין ונוצר גיבוי מסונן חדש. מועבר ל-QA לאימות.",
+    "priority": "קריטי",
+    "date": "2026-12-24",
+    "status": "בתהליך",
+    "ownerRole": "QA"
+  },
+  {
     "id": "SYS-202",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
@@ -19,7 +31,7 @@
     "priority": "קריטי",
     "date": "2026-12-24",
     "status": "בתהליך",
-    "ownerRole": "SEC",
+    "ownerRole": "QA",
     "dependsOn": "ללא תלות"
   },
   {
