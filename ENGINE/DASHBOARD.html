@@ -1798,10 +1798,13 @@ setInterval(() => {
       }
       const anchor = document.getElementById('gMBody') || document.body;
       const r = anchor.getBoundingClientRect();
+      const activeCard = document.querySelector('.runner-row:not([style*="display: none"])') || anchor;
+      const cr = activeCard.getBoundingClientRect();
+      const chromeOffset = Math.max(75, window.outerHeight - window.innerHeight);
+      const top = Math.round(window.screenY + chromeOffset + cr.bottom + 14);
       const w = Math.max(960, Math.round(window.outerWidth * 0.96));
-      const h = Math.max(460, window.outerHeight - 395);
+      const h = Math.max(380, (window.screenY + window.outerHeight) - top - 14);
       const left = Math.max(10, Math.round(window.screenX + (window.outerWidth - w) / 2));
-      const top = Math.round(window.screenY + 375);
       return origOpen(uStr, 'lifeos_docked_viewport', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
     }
   };
