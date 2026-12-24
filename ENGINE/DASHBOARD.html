@@ -939,8 +939,8 @@ if(i){
 
       const a = document.createElement('a');
       a.id = 'gEnvSwitchBtn'; a.href = targetUrl; 
-      a.target = isLoc ? 'AI_LIFE_OS_CLOUD' : 'AI_LIFE_OS_LOCAL';
-      window.name = isLoc ? 'AI_LIFE_OS_LOCAL' : 'AI_LIFE_OS_CLOUD';
+      a.target = '_self';
+      
 
       // סימון שינוי גלובלי ורענון אוטומטי חכם בעת מעבר בין חלונות
       window._lastLoadedAt = Date.now();
@@ -987,10 +987,14 @@ if(i){
       syncBadge.style.cssText = 'grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:6px;height:22px;font-size:0.71rem;color:#10b981;background:rgba(16,185,129,0.08);border-radius:5px;';
       syncBadge.textContent = '🟢 מסונכרן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
 
-      a.addEventListener('click', async () => {
+      a.addEventListener('click', async (e) => {
         if (isLoc) {
+          e.preventDefault();
           syncBadge.textContent = '⏳ מסנכרן...';
           try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {}
+          location.href = targetUrl;
+        }
+      }); } catch (_) {}
           syncBadge.textContent = '🟢 מסונכרן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
         }
       });
@@ -1461,7 +1465,7 @@ window.openBackupDrModal = async function() {
       pan.style.cssText='background:#020617;border:1px solid #0d9488;border-radius:10px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px;';
       if(!r.backups||!r.backups.length){
         pan.innerHTML='<div style="font-size:.86rem;color:#5eead4;">לא נמצאו גיבויי Supervisor ישירים — ניתן לנהל ולשחזר גיבויים ישירות במסך הגיבויים של Home Assistant:</div>';
-        if(r.fallbackUrl){const a=document.createElement('a');a.href=r.fallbackUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='g-btn';a.style.cssText='background:#0d9488;color:#fff;align-self:flex-start;text-decoration:none;padding:6px 12px;';a.textContent='🔗 פתח מסך גיבויים ושחזור ב-HA';pan.appendChild(a);}
+        if(r.fallbackUrl){const a=document.createElement('a');a.href=r.fallbackUrl;a.target = '_self';a.rel='noopener noreferrer';a.className='g-btn';a.style.cssText='background:#0d9488;color:#fff;align-self:flex-start;text-decoration:none;padding:6px 12px;';a.textContent='🔗 פתח מסך גיבויים ושחזור ב-HA';pan.appendChild(a);}
       } else {
         pan.innerHTML='<strong style="color:#5eead4;font-size:.9rem;">♻️ בחר נקודת שחזור מלאה (Home Assistant):</strong>';
         r.backups.forEach(bk=>{
