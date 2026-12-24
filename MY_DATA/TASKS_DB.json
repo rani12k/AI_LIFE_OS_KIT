@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-203",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "מנוע בדיקות רגרסיה אוטומטיות לכל המערכת ובדיקות פיצ׳רים ייעודיות (Automated QA Suite)",
+    "priority": "קריטי",
+    "date": "2026-12-24",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "dependsOn": "SYS-202"
+  },
+  {
     "id": "BUG-003",
     "type": "BUG",
     "domain": "🛡️ באג אבטחה (SEC)",
