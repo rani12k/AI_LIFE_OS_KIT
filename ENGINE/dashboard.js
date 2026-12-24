@@ -42,6 +42,7 @@ window.TASK_ROLE_WF = [
   { key: 'ARCH', label: '🏗️ ARCH' },
   { key: 'DEV', label: '💻 DEV' },
   { key: 'QA', label: '🧪 QA' },
+  { key: 'SEC', label: '🛡️ SEC/PT' },
   { key: 'OPS', label: '🚀 OPS' },
   { key: 'DONE', label: '✅ הושלם' }
 ];
@@ -315,7 +316,7 @@ function applyFilters() {
       const prevSt = cIdx > 0 ? stages[cIdx - 1] : null;
       const nextSt = (cIdx >= 0 && cIdx < stages.length - 1) ? stages[cIdx + 1] : null;
       const ownerOpts = stages.map(s => '<option value="' + s.key + '" ' + (cur === s.key ? 'selected' : '') + '>' + s.label + '</option>').join('');
-      const pills = stages.slice(0, 5).map((s, i) => {
+      const pills = stages.slice(0, 6).map((s, i) => {
         const active = i === cIdx;
         const done = i < cIdx || cur === 'DONE';
         const col = active ? '#38bdf8' : (done ? '#10b981' : '#334155');
