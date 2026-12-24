@@ -965,6 +965,7 @@ const _srv = http.createServer((req, res) => {
         const { id, patch } = JSON.parse(b);
         const list = store.readJson('TASKS_DB.json', []).map(t => t.id === id ? { ...t, ...patch } : t);
         store.writeJson('TASKS_DB.json', list);
+        try { require('./adapters/github_api_sync').pushFilesToGitHub(['MY_DATA/TASKS_DB.json'], 'Update task role/status ' + id).catch(()=>{}); } catch {}
         jRes(200, { ok: true, tasks: list });
       } catch (e) { jRes(400, { error: e.message }); }
     });
