@@ -1,27 +1,5 @@
 [
   {
-    "id": "BUG-005",
-    "type": "BUG",
-    "domain": "🛡️ באג אבטחה (SEC)",
-    "parentTaskId": "SYS-200",
-    "title": "שאריות Snapshot ישן עם SECRETS.json בדיסק השרת",
-    "priority": "קריטי",
-    "date": "2026-12-24",
-    "status": "בתהליך",
-    "ownerRole": "QA"
-  },
-  {
-    "id": "BUG-004",
-    "type": "BUG",
-    "domain": "🐛 באג מערכת",
-    "parentTaskId": "SYS-203",
-    "title": "שגיאת תחביר (missing ) after argument list) ב-ENGINE/ai_drive_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-24",
-    "status": "בתהליך",
-    "ownerRole": "QA"
-  },
-  {
     "id": "SYS-203",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
@@ -29,7 +7,7 @@
     "priority": "קריטי",
     "date": "2026-12-24",
     "status": "בתהליך",
-    "ownerRole": "QA",
+    "ownerRole": "OPS",
     "dependsOn": "SYS-202"
   },
   {
