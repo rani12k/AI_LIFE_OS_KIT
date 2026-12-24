@@ -938,7 +938,31 @@ if(i){
       wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px 0;padding:6px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;width:100%;box-sizing:border-box;';
 
       const a = document.createElement('a');
-      a.id = 'gEnvSwitchBtn'; a.href = targetUrl; a.target = '_blank'; a.rel = 'noopener';
+      a.id = 'gEnvSwitchBtn'; a.href = targetUrl; 
+      a.target = isLoc ? 'AI_LIFE_OS_CLOUD' : 'AI_LIFE_OS_LOCAL';
+      window.name = isLoc ? 'AI_LIFE_OS_LOCAL' : 'AI_LIFE_OS_CLOUD';
+
+      // סימון שינוי גלובלי ורענון אוטומטי חכם בעת מעבר בין חלונות
+      window._lastLoadedAt = Date.now();
+      const origFetch = window.fetch;
+      window.fetch = async function(...args) {
+        const res = await origFetch.apply(this, args);
+        const method = ((args[1] && args[1].method) || 'GET').toUpperCase();
+        if (method !== 'GET' && res.ok) {
+          try { localStorage.setItem('AI_OS_LAST_MUTATION', String(Date.now())); } catch (_) {}
+        }
+        return res;
+      };
+      document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState === 'visible') {
+          const lastMut = Number(localStorage.getItem('AI_OS_LAST_MUTATION') || 0);
+          if (lastMut > window._lastLoadedAt) {
+            try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {}
+            location.reload();
+          }
+        }
+      });
+ a.rel = 'noopener';
       a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:6px;height:32px;width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:8px;font-size:0.8rem;font-weight:600;text-decoration:none;cursor:pointer;';
       a.textContent = isLoc ? '☁️ CLOUD (Alt+S)' : '💻 LOCAL (Alt+S)';
 
