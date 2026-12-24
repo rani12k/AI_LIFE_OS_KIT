@@ -6,8 +6,8 @@
     "title": "טיוב והבניית Flow התחקור המילולי ב-Patch Runner (המרת שפה חופשית לסקריפט Node/PowerShell והרצה ישירה)",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "ממתין",
-    "ownerRole": "ARCH",
+    "status": "בתהליך",
+    "ownerRole": "QA",
     "dependsOn": "ללא תלות",
     "description": "פיצול ברור בין תחקור בשפה חופשית (שמייצר אוטומטית פקודת Node/PS ומזין למסך הפקודה) לבין הרצת פקודה מוכנה."
   },
