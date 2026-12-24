@@ -1801,9 +1801,9 @@ setInterval(() => {
       const activeCard = Array.from(document.querySelectorAll('.runner-row')).find(el => el.offsetParent !== null && el.style.display !== 'none') || anchor;
       const cr = activeCard.getBoundingClientRect();
       const chromeOffset = Math.max(85, window.outerHeight - window.innerHeight);
-      const top = Math.round(window.screenY + chromeOffset + cr.bottom + 42);
+      const top = Math.round(window.screenY + chromeOffset + cr.bottom + 56);
       const availBottom = (window.screen.availTop || 0) + (window.screen.availHeight || window.outerHeight);
-      const h = Math.max(320, Math.round(availBottom - top - 20));
+      const h = Math.max(320, Math.round(availBottom - top - 8));
       const w = Math.max(680, Math.round(cr.width));
       const left = Math.max(10, Math.round(window.screenX + cr.left));
       const pop = origOpen(uStr, 'lifeos_docked_' + Date.now(), 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
