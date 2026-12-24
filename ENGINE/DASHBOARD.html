@@ -909,7 +909,30 @@ if(i){
 
   // מנוע UI לגיבוי והתאוששות מאסון (SYS-200 / SYS-201)
   
-  window.openAutoTestsModal = async function() {
+  
+  setTimeout(() => {
+    const hdr = document.querySelector('header, .g-hdr, #gHdr') || document.body;
+    if (!document.getElementById('gEnvSwitchBtn')) {
+      const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
+      const btn = document.createElement('button');
+      btn.id = 'gEnvSwitchBtn'; btn.type = 'button';
+      btn.style.cssText = 'position:fixed;top:10px;left:145px;z-index:9999;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:4px 12px;font-size:0.75rem;font-weight:bold;cursor:pointer;';
+      btn.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD' : '💻 עבור ל-LOCAL';
+      btn.onclick = async () => {
+        btn.textContent = '⏳ מסנכרן...';
+        if (isLoc) {
+          try { await fetch('/api/env/sync', { method: 'POST' }); } catch (_) {}
+          window.open('https://onrender.com', '_blank');
+        } else {
+          window.open('http://localhost:3456', '_blank');
+        }
+        btn.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD' : '💻 עבור ל-LOCAL';
+      };
+      document.body.appendChild(btn);
+    }
+  }, 600);
+
+window.openAutoTestsModal = async function() {
     document.getElementById('gSide')?.classList.remove('open');
     if (window.closeGModal) window.closeGModal();
     const tEl = document.getElementById('gMTit'), bEl = document.getElementById('gMBody'), mEl = document.getElementById('gMod');
