@@ -1771,13 +1771,13 @@ window.openSystemRunners = function() {
   ];
   const wfHtml = steps.map((s, idx) => {
     const done = wfStep > s.n, active = wfStep === s.n, locked = wfStep < s.n;
-    const st = done ? "background:rgba(16,185,129,0.18);border:1px solid #10b981;color:#34d399;cursor:pointer;"
+    const st = done ? "background:rgba(16,185,129,0.12);border:1px solid #065f46;color:#34d399;opacity:0.75;cursor:default;"
       : active ? "background:#2563eb;border:1px solid #60a5fa;color:#fff;font-weight:700;box-shadow:0 0 0 2px rgba(59,130,246,0.35);cursor:pointer;"
       : "background:#0f172a;border:1px solid #1e293b;color:#475569;opacity:0.55;cursor:not-allowed;";
     const arrow = idx > 0 ? '<span style="color:#475569;font-size:0.8rem;">←</span>' : '';
     return arrow + (s.isFile
-      ? '<label id="' + s.id + '" class="g-btn" style="font-size:0.76rem;padding:5px 11px;border-radius:8px;' + st + '">' + (done ? "✓ " : "") + s.lbl + '<input id="runJsonInp" type="file" accept=".json" ' + (locked ? "disabled " : "") + 'style="display:none;"></label>'
-      : '<button type="button" id="' + s.id + '" ' + (locked ? "disabled " : "") + 'class="g-btn" style="font-size:0.76rem;padding:5px 11px;border-radius:8px;' + st + '">' + (done ? "✓ " : "") + s.lbl + '</button>');
+      ? '<label id="' + s.id + '" class="g-btn" style="font-size:0.76rem;padding:5px 11px;border-radius:8px;' + st + '">' + (done ? "✓ " : "") + s.lbl + '<input id="runJsonInp" type="file" accept=".json" ' + (!active ? "disabled " : "") + 'style="display:none;"></label>'
+      : '<button type="button" id="' + s.id + '" ' + (!active ? "disabled " : "") + 'class="g-btn" style="font-size:0.76rem;padding:5px 11px;border-radius:8px;' + st + '">' + (done ? "✓ " : "") + s.lbl + '</button>');
   }).join('');
 
   const hints = {
