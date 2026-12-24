@@ -1,5 +1,29 @@
 [
   {
+    "id": "SYS-200",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "מנגנון גיבוי אוטומטי ומתוזמן לכל נתוני המערכת וההגדרות (Automated Backup Engine)",
+    "description": "גיבוי תקופתי ומיידי (Snapshot) של MY_DATA, הגדרות משתמש, משימות, ו-Workflows עם אימות תקינות (Checksum) ושמירה מרובת-מיקומים (GitHub / Drive / Local).",
+    "priority": "קריטי",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "ownerRole": "ARCH",
+    "dependsOn": "ללא תלות"
+  },
+  {
+    "id": "SYS-201",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "מנגנון התאוששות מאסון ושחזור מלא בלחיצת כפתור (Disaster Recovery & 1-Click Restore)",
+    "description": "נוהל ומנוע DR לשחזור מהיר מנקודת גיבוי מאומתת, אימות תחביר קוד (Syntax Gate) לפני פריסה, והקמת סביבה נקייה במקרה של השחתה או נפילה.",
+    "priority": "קריטי",
+    "date": "2026-12-24",
+    "status": "ממתין",
+    "ownerRole": "ARCH",
+    "dependsOn": "SYS-200"
+  },
+  {
     "id": "BUG-002",
     "type": "BUG",
     "domain": "🐛 באג מערכת",
