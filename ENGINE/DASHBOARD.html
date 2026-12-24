@@ -812,7 +812,7 @@ if(i){
     };
 
     const chkL = document.createElement('label'); chkL.style.cssText = 'display:inline-flex;align-items:center;gap:5px;font-size:0.82rem;color:#cbd5e1;';
-    const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = true; chkL.append(chk, 'Auto-restart');
+    const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = true; chkL.append(chk, 'Auto-restart'); /* CLOUD_HIDE_AUTORESTART */ if (!['localhost','127.0.0.1'].includes(location.hostname)) { chk.checked = false; chkL.style.display = 'none'; }
 
     const pasteB = document.createElement('button'); pasteB.type = 'button'; pasteB.id = 'gPasteClipBtn'; pasteB.className = 'g-btn';
     pasteB.style.cssText = 'padding:6px 12px;font-size:0.82rem;border-color:#38bdf8;color:#38bdf8;';
