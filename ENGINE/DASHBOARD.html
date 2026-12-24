@@ -1860,22 +1860,22 @@ window.openSystemRunners = function() {
   if (ok && wfNb < 1) wfNb = 1;
   let wfBrand = Number(localStorage.getItem("lifeos_brand_wf_step") || 1);
   const af = localStorage.getItem("lifeos_active_runner") || "";
+  const liveLines = localStorage.getItem("lifeos_live_lines") || "9,770+";
 
   const row = "background:#151d2e;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:10px;";
   const play = "width:34px;height:34px;border-radius:50%;border:1px solid #334155;background:#1e293b;color:#38bdf8;font-size:0.85rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;";
+  const rst = "width:34px;height:34px;border-radius:50%;border:1px solid #7f1d1d;background:#1e293b;color:#f87171;font-size:0.78rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;";
 
   const driveWf = window.LifeOSWorkflowEngine.render({
     currentStep: wfDrive, allowBackStep: true, backBtnId: "btnWfBack",
     steps: [{ n: 1, id: "btnWf1", lbl: "1. הפק JSON" }, { n: 2, id: "btnWf2", lbl: "2. טען JSON", isFile: true, inputId: "runJsonInp", accept: ".json" }, { n: 3, id: "btnWf3", lbl: "3. צור ושתף Doc" }, { n: 4, id: "btnWf4", lbl: "4. אתר וחבר" }],
     subFlows: { 1: [{ l: "1.1 הפק JSON", a: true }, { l: "1.2 Ctrl+V + Enter" }, { l: "1.3 Download" }], 2: [{ l: "1.1 Cloud Shell", d: true }, { l: "2.1 בחר nblm-key.json", a: true }], 3: [{ l: "3.1 צור מסמך (המייל הועתק)", a: true }, { l: "3.2 שיתוף ← Ctrl+V ← Editor ← שליחה" }], 4: [{ l: "3.1 מסמך משותף", d: true }, { l: "4.1 לחץ 4. אתר וחבר", a: true }], 5: [{ l: "✓ מפתח מאומת", d: true }, { l: "✓ מסמך משותף ומסונכרן", d: true }] }
   });
-
   const nbWf = window.LifeOSWorkflowEngine.render({
     currentStep: wfNb, allowBackStep: true, backBtnId: "btnNbBack",
     steps: [{ n: 1, id: "btnNb1", lbl: "1. סנכרן מוח ל-Doc" }, { n: 2, id: "btnNb2", lbl: "2. פתח NotebookLM" }, { n: 3, id: "btnNb3", lbl: "3. רענן מקור" }],
-    subFlows: { 0: [{ l: "🔒 ממתין להשלמת Google Drive Setup" }], 1: [{ l: "1.1 דחיפת <span id="liveBrainLines">' + (localStorage.getItem("lifeos_live_lines") || "9,770+") + '</span> שורות למסמך", a: true }], 2: [{ l: "1.1 מסמך מעודכן", d: true }, { l: "2.1 פתיחת NotebookLM (הקישור הועתק)", a: true }], 3: [{ l: "2.1 NotebookLM פתוח", d: true }, { l: "3.1 דרייב ← הדבקה ← Enter ← הוספה", a: true }], 4: [{ l: "✓ סנכרון מלא הושלם", d: true }] }
+    subFlows: { 0: [{ l: "🔒 ממתין להשלמת Google Drive Setup" }], 1: [{ l: "1.1 דחיפת " + liveLines + " שורות למסמך", a: true }], 2: [{ l: "1.1 מסמך מעודכן", d: true }, { l: "2.1 פתיחת NotebookLM (הקישור הועתק)", a: true }], 3: [{ l: "2.1 NotebookLM פתוח", d: true }, { l: "3.1 דרייב ← הדבקה ← Enter ← הוספה", a: true }], 4: [{ l: "✓ סנכרון מלא הושלם", d: true }] }
   });
-
   const brandWf = window.LifeOSWorkflowEngine.render({
     currentStep: wfBrand, allowBackStep: true, backBtnId: "btnBrBack",
     steps: [{ n: 1, id: "btnBr1", lbl: "1. זהות מותג" }, { n: 2, id: "btnBr2", lbl: "2. צבע ראשי" }, { n: 3, id: "btnBr3", lbl: "3. שמור וסנכרן" }],
@@ -1888,24 +1888,32 @@ window.openSystemRunners = function() {
     '<div id="runFilterBar" style="background:#151d2e;border:1px solid #1e293b;border-radius:999px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;"><input id="runSearch" placeholder="🔍 סינון ראנרים..." style="background:transparent;border:none;color:#e2e8f0;font-size:0.84rem;outline:none;flex:1;"><select id="runWsMode" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;border-radius:999px;padding:4px 10px;font-size:0.78rem;"><option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>פרטי + ארגוני</option><option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>פרטי בלבד</option><option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>ארגוני בלבד</option></select></div>' +
     '<div class="runner-row" data-r="qa" style="' + row + 'border-color:#065f46;"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🩺</span><div><div style="font-size:0.9rem;font-weight:600;color:#6ee7b7;">System Runners Health & QA</div><div style="font-size:0.76rem;color:#64748b;">בדיקת תקינות מלאה לכל הראנרים, הכספות והקונטקסט</div></div></div><button type="button" id="btnRunQa" style="' + play + 'color:#34d399;border-color:#10b981;">▶</button></div></div>' +
     '<div class="runner-row" data-r="setup" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🚀</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">New User Setup Runner</div><div style="font-size:0.76rem;color:#64748b;">הקמת סביבות, אימות כספות וסנכרון ל-GitHub</div></div></div><button type="button" id="btnRunNewUser" style="' + play + '">▶</button></div></div>' +
-    '<div class="runner-row" data-r="drive" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🔑</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Google Drive & Key Setup <span style="font-size:0.72rem;margin-right:6px;color:' + (ok ? '#34d399' : '#fbbf24') + ';">' + (ok ? '● מחובר' : '● שלב ' + wfDrive + '/4') + '</span></div><div style="font-size:0.76rem;color:#64748b;">הגדרת מפתח JSON וחיבור מסמך קבוע</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnResetDrive" title="נתק ואפס חיבור Drive" style="' + play + 'font-size:0.78rem;color:#f87171;border-color:#7f1d1d;">⏏️</button><button type="button" id="btnToggleDriveCfg" style="' + play + '">▶</button></div></div><div id="driveCfgDrawer" style="display:' + (!ok || af === 'drive' ? 'block' : 'none') + ';">' + driveWf + '</div></div>' +
-    '<div class="runner-row" data-r="nb" style="' + row + 'opacity:' + (ok ? '1' : '0.55') + ';"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">📓</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">🌐 Universal Live Context Sync (NotebookLM / AI) ' + nbBadge + '</div><div style="font-size:0.76rem;color:#64748b;">סנכרון 9,770+ שורות לקישור מקור גנרי (מתאים ל-NotebookLM, Claude, ChatGPT ועוד)</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnCopyDocUrl2" title="העתק קישור מקור להדבקה ב-NotebookLM או בכל כלי AI" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#93c5fd;font-size:0.76rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">📋 העתק קישור מקור</button><button type="button" id="btnResetNb" title="נתק ואפס סנכרון קונטקסט" style="' + play + 'font-size:0.78rem;color:#f87171;border-color:#7f1d1d;">⏏️</button><button type="button" id="btnToggleNbCfg" ' + (ok ? '' : 'disabled ') + 'style="' + play + 'color:#c084fc;border-color:#6b21a8;">▶</button></div></div><div id="nbCfgDrawer" style="display:' + (af === 'nb' ? 'block' : 'none') + ';">' + nbWf + '</div></div>' +
-    '<div class="runner-row" data-r="brand" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🎨</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">White-Label Branding Wizard <span style="font-size:0.72rem;margin-right:6px;color:' + (wfBrand >= 4 ? '#34d399' : '#38bdf8') + ';">' + (wfBrand >= 4 ? '● מוגדר' : '● שלב ' + wfBrand + '/3') + '</span></div><div style="font-size:0.76rem;color:#64748b;">מיתוג מוצר מדף: שם אפליקציה, אייקון וצבע מותג ראשי</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnResetBr" title="אפס מיתוג לברירת מחדל" style="' + play + 'font-size:0.78rem;color:#f87171;border-color:#7f1d1d;">⏏️</button><button type="button" id="btnToggleBrCfg" style="' + play + 'color:#38bdf8;">▶</button></div></div><div id="brCfgDrawer" style="display:' + (af === 'brand' ? 'flex' : 'none') + ';flex-direction:column;gap:8px;"><div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #1e293b;"><input id="brIconInp" value="' + (cfg.appIcon || '🧠') + '" style="width:48px;text-align:center;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:8px;padding:6px;"><input id="brNameInp" value="' + (cfg.appName || 'AI Life OS') + '" style="flex:1;min-width:140px;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:8px;padding:6px 10px;font-size:0.82rem;"><input id="brColorInp" type="color" value="' + (cfg.primaryColor || '#2563eb') + '" style="width:44px;height:34px;border:none;background:transparent;cursor:pointer;"></div>' + brandWf + '</div></div>' +
+    '<div class="runner-row" data-r="drive" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🔑</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Google Drive & Key Setup <span style="font-size:0.72rem;margin-right:6px;color:' + (ok ? '#34d399' : '#fbbf24') + ';">' + (ok ? '● מחובר' : '● שלב ' + wfDrive + '/4') + '</span></div><div style="font-size:0.76rem;color:#64748b;">הגדרת מפתח JSON וחיבור מסמך קבוע</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnResetDrive" title="נתק ואפס" style="' + rst + '">⏏️</button><button type="button" id="btnToggleDriveCfg" style="' + play + '">▶</button></div></div><div id="driveCfgDrawer" style="display:' + (!ok || af === 'drive' ? 'block' : 'none') + ';">' + driveWf + '</div></div>' +
+    '<div class="runner-row" data-r="nb" style="' + row + 'opacity:' + (ok ? '1' : '0.55') + ';"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🌐</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Universal Live Context Sync (NotebookLM / AI) ' + nbBadge + '</div><div style="font-size:0.76rem;color:#64748b;">סנכרון <span id="liveBrainLines">' + liveLines + '</span> שורות לקישור מקור גנרי (מתאים ל-NotebookLM, Claude, ChatGPT ועוד)</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnCopyDocUrl2" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#93c5fd;font-size:0.76rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">📋 העתק קישור מקור</button><button type="button" id="btnResetNb" title="נתק ואפס" style="' + rst + '">⏏️</button><button type="button" id="btnToggleNbCfg" ' + (ok ? '' : 'disabled ') + 'style="' + play + 'color:#c084fc;border-color:#6b21a8;">▶</button></div></div><div id="nbCfgDrawer" style="display:' + (af === 'nb' ? 'block' : 'none') + ';">' + nbWf + '</div></div>' +
+    '<div class="runner-row" data-r="brand" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🎨</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">White-Label Branding Wizard <span style="font-size:0.72rem;margin-right:6px;color:' + (wfBrand >= 4 ? '#34d399' : '#38bdf8') + ';">' + (wfBrand >= 4 ? '● מוגדר' : '● שלב ' + wfBrand + '/3') + '</span></div><div style="font-size:0.76rem;color:#64748b;">מיתוג מוצר מדף: שם אפליקציה, אייקון וצבע מותג ראשי</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnResetBr" title="אפס מיתוג" style="' + rst + '">⏏️</button><button type="button" id="btnToggleBrCfg" style="' + play + 'color:#38bdf8;">▶</button></div></div><div id="brCfgDrawer" style="display:' + (af === 'brand' ? 'flex' : 'none') + ';flex-direction:column;gap:8px;"><div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #1e293b;"><input id="brIconInp" value="' + (cfg.appIcon || '🧠') + '" style="width:48px;text-align:center;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:8px;padding:6px;"><input id="brNameInp" value="' + (cfg.appName || 'AI Life OS') + '" style="flex:1;min-width:140px;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:8px;padding:6px 10px;font-size:0.82rem;"><input id="brColorInp" type="color" value="' + (cfg.primaryColor || '#2563eb') + '" style="width:44px;height:34px;border:none;background:transparent;cursor:pointer;"></div>' + brandWf + '</div></div>' +
     '<pre id="runnerConsole" style="display:none;background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:10px 14px;color:#34d399;font-size:0.76rem;max-height:140px;overflow:auto;direction:ltr;text-align:left;margin-top:4px;"></pre>' +
   '</div>';
 
   const log = (m) => { const c = document.getElementById("runnerConsole"); if (c) { c.style.display = "block"; c.textContent += "\n" + m; c.scrollTop = c.scrollHeight; } };
   const copySync = (txt) => {
-    const ta = document.createElement("textarea");
-    ta.value = txt;
-    ta.style.cssText = "position:fixed;top:0;left:0;width:12px;height:12px;opacity:0.01;";
-    const host = document.getElementById("gMBody") || document.body;
-    host.appendChild(ta); ta.focus(); ta.select();
-    const r = document.execCommand("copy");
-    host.removeChild(ta);
+    const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;top:0;left:0;width:12px;height:12px;opacity:0.01;";
+    const host = document.getElementById("gMBody") || document.body; host.appendChild(ta); ta.focus(); ta.select();
+    const r = document.execCommand("copy"); host.removeChild(ta);
     if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
     return r;
   };
+  window.LifeOSConfirm = (title, msg) => new Promise((resolve) => {
+    document.getElementById("lifeosSysConfirm")?.remove();
+    const ov = document.createElement("div"); ov.id = "lifeosSysConfirm";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:system-ui,sans-serif;";
+    ov.innerHTML = '<div style="background:#111827;border:1px solid #334155;border-radius:14px;padding:20px 24px;max-width:420px;width:90%;box-shadow:0 20px 40px rgba(0,0,0,0.6);color:#f1f5f9;">' +
+      '<div style="font-size:1rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
+      '<div style="font-size:0.84rem;color:#cbd5e1;line-height:1.55;margin-bottom:18px;">' + msg + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;"><button type="button" id="sysConfCancel" style="padding:7px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:0.82rem;">ביטול</button><button type="button" id="sysConfOk" style="padding:7px 16px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;font-size:0.82rem;">אישור וניתוק</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("#sysConfCancel").onclick = () => { ov.remove(); resolve(false); };
+    ov.querySelector("#sysConfOk").onclick = () => { ov.remove(); resolve(true); };
+  });
   const setFocus = (key) => {
     const fb = document.getElementById("runFilterBar"); if (fb) fb.style.display = key ? "none" : "flex";
     document.querySelectorAll(".runner-row").forEach(r => { r.style.display = (!key || r.dataset.r === key) ? "flex" : "none"; });
@@ -1940,86 +1948,46 @@ window.openSystemRunners = function() {
   document.getElementById("btnToggleBrCfg").onclick = () => { document.getElementById("brCfgDrawer").style.display = "flex"; localStorage.setItem("lifeos_active_runner", "brand"); setFocus("brand"); };
   document.getElementById("btnRunQa").onclick = () => execRunner("runners_health_qa");
   document.getElementById("btnRunNewUser").onclick = () => execRunner("new_user_setup", { workspaceMode: document.getElementById("runWsMode").value });
+
   const setDriveWf = (n) => { localStorage.setItem("lifeos_drive_wf_step", String(n)); localStorage.setItem("lifeos_active_runner", "drive"); if (n < 5) localStorage.removeItem("lifeos_nblm_key_ok"); window.openSystemRunners(); };
   document.getElementById("btnWfBack")?.addEventListener("click", () => setDriveWf(Math.max(1, wfDrive - 1)));
   document.getElementById("btnWf1")?.addEventListener("click", () => { copySync('PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '$' + '{PID}.iam.gserviceaccount.com" && sleep 3 && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json'); localStorage.setItem("lifeos_json_generated", "1"); window.open("https://shell.cloud.google.com/?show=terminal", "cloudshell_popup"); if (wfDrive === 1) setDriveWf(2); });
   document.getElementById("runJsonInp")?.addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { localStorage.setItem("lifeos_nblm_creds", r.result); localStorage.setItem("lifeos_drive_wf_step", "3"); execRunner("save_json_key", { credsJson: r.result }); }; r.readAsText(f); });
   document.getElementById("btnWf3")?.addEventListener("click", () => { copySync(saEmail); window.open("https://docs.google.com/document/create?title=AI_LIFE_OS_ACTIVE_BRAIN", "gdoc_share_popup"); if (wfDrive === 3) setDriveWf(4); });
   document.getElementById("btnWf4")?.addEventListener("click", () => execRunner("bind_gdoc_and_sync", { gdocUrl: "" }));
+
   const setNbWf = (n) => { localStorage.setItem("lifeos_nb_wf_step", String(n)); localStorage.setItem("lifeos_active_runner", "nb"); window.openSystemRunners(); };
   document.getElementById("btnNbBack")?.addEventListener("click", () => setNbWf(Math.max(1, wfNb - 1)));
   document.getElementById("btnNb1")?.addEventListener("click", () => execRunner("gdoc_sync_existing"));
   document.getElementById("btnNb2")?.addEventListener("click", () => { const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (u) copySync(u); window.open("https://notebooklm.google.com/notebook/3bb17c68-4059-4c74-80e4-f8ed7967db86?addSource=true", "notebooklm_popup"); setNbWf(3); });
   document.getElementById("btnNb3")?.addEventListener("click", () => { localStorage.setItem("lifeos_nb_wf_step", "4"); window.openSystemRunners(); setTimeout(() => { localStorage.removeItem("lifeos_active_runner"); window.openSystemRunners(); }, 650); });
-  window.LifeOSConfirm = (title, msg) => new Promise((resolve) => {
-    document.getElementById("lifeosSysConfirm")?.remove();
-    const ov = document.createElement("div");
-    ov.id = "lifeosSysConfirm";
-    ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:system-ui,sans-serif;";
-    ov.innerHTML = '<div style="background:#111827;border:1px solid #334155;border-radius:14px;padding:20px 24px;max-width:420px;width:90%;box-shadow:0 20px 40px rgba(0,0,0,0.6);color:#f1f5f9;">' +
-      '<div style="font-size:1rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
-      '<div style="font-size:0.84rem;color:#cbd5e1;line-height:1.55;margin-bottom:18px;">' + msg + '</div>' +
-      '<div style="display:flex;justify-content:flex-end;gap:10px;">' +
-        '<button type="button" id="sysConfCancel" style="padding:7px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:0.82rem;">ביטול</button>' +
-        '<button type="button" id="sysConfOk" style="padding:7px 16px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;font-size:0.82rem;">אישור וניתוק</button>' +
-      '</div></div>';
-    document.body.appendChild(ov);
-    ov.querySelector("#sysConfCancel").onclick = () => { ov.remove(); resolve(false); };
-    ov.querySelector("#sysConfOk").onclick = () => { ov.remove(); resolve(true); };
-  });
 
   document.getElementById("btnCopyDocUrl2").onclick = async (e) => {
-    e.stopPropagation();
-    const b2 = document.getElementById("btnCopyDocUrl2");
+    e.stopPropagation(); const b2 = document.getElementById("btnCopyDocUrl2");
     let u = localStorage.getItem("lifeos_gdoc_url") || "";
     if (!u || !u.startsWith("http")) {
-      if (b2) b2.textContent = "⏳ שולף קישור...";
-      try {
-        const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) });
-        const d = JSON.parse(await res.text());
-        if (d.docUrl) { u = d.docUrl; localStorage.setItem("lifeos_gdoc_url", u); }
-      } catch {}
+      if (b2) b2.textContent = "⏳ שולף...";
+      try { const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) }); const d = JSON.parse(await res.text()); if (d.docUrl) { u = d.docUrl; localStorage.setItem("lifeos_gdoc_url", u); } } catch {}
     }
-    if (!u || !u.startsWith("http")) { if (b2) b2.textContent = "📋 העתק קישור מקור"; return log("⚠️ לא נמצא קישור — הרץ תחילה סנכרון"); }
-    copySync(u);
-    if (b2) { b2.textContent = "✅ הקישור הועתק!"; setTimeout(() => { b2.textContent = "📋 העתק קישור מקור"; }, 2500); }
-    log("📋 Universal Context URL copied: " + u);
+    if (!u || !u.startsWith("http")) { if (b2) b2.textContent = "📋 העתק קישור מקור"; return log("⚠️ הרץ תחילה סנכרון"); }
+    copySync(u); if (b2) { b2.textContent = "✅ הקישור הועתק!"; setTimeout(() => { b2.textContent = "📋 העתק קישור מקור"; }, 2500); } log("📋 URL: " + u);
   };
 
-  document.getElementById("btnResetDrive").onclick = async (e) => {
-    e.stopPropagation();
-    if (!(await window.LifeOSConfirm("⚠️ ניתוק חיבור Google Drive", "פעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף מהמערכת ותחזיר את האשף לשלב 1. להמשיך?"))) return;
-    log("⏏️ מנתק את חיבור Google Drive...");
-    ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
-    setTimeout(() => window.openSystemRunners(), 400);
-  };
-  document.getElementById("btnResetNb").onclick = async (e) => {
-    e.stopPropagation();
-    if (!(await window.LifeOSConfirm("⚠️ איפוס סנכרון קונטקסט", "פעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש). להמשיך?"))) return;
-    log("⏏️ מאפס את מצב סנכרון הקונטקסט...");
-    ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
-    setTimeout(() => window.openSystemRunners(), 400);
-  };
-  document.getElementById("btnResetBr").onclick = async (e) => {
-    e.stopPropagation();
-    if (!(await window.LifeOSConfirm("⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"))) return;
-    log("⏏️ מאפס מיתוג לברירת מחדל...");
-    localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner");
-    execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" });
-  };
+  document.getElementById("btnResetDrive").onclick = async (e) => { e.stopPropagation(); if (!(await window.LifeOSConfirm("⚠️ ניתוק חיבור Google Drive", "פעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף ותחזיר את האשף לשלב 1. להמשיך?"))) return; ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k)); window.openSystemRunners(); };
+  document.getElementById("btnResetNb").onclick = async (e) => { e.stopPropagation(); if (!(await window.LifeOSConfirm("⚠️ איפוס סנכרון קונטקסט", "פעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש). להמשיך?"))) return; ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k)); window.openSystemRunners(); };
+  document.getElementById("btnResetBr").onclick = async (e) => { e.stopPropagation(); if (!(await window.LifeOSConfirm("⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"))) return; localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner"); execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" }); };
 
-  fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) })
-    .then(r => r.json()).then(d => {
-      if (d.docUrl) localStorage.setItem("lifeos_gdoc_url", d.docUrl);
-      const m = (d.logs || []).join(" ").match(/(\d+)\s+lines/);
-      if (m) {
-        const fmt = Number(m[1]).toLocaleString();
-        localStorage.setItem("lifeos_live_lines", fmt);
-        const el = document.getElementById("liveBrainLines");
-        if (el) el.textContent = fmt;
-      }
-    }).catch(()=>{});
+  const setBrWf = (n) => { localStorage.setItem("lifeos_brand_wf_step", String(n)); localStorage.setItem("lifeos_active_runner", "brand"); window.openSystemRunners(); };
+  document.getElementById("btnBrBack")?.addEventListener("click", () => setBrWf(Math.max(1, wfBrand - 1)));
+  document.getElementById("btnBr1")?.addEventListener("click", () => setBrWf(2));
+  document.getElementById("btnBr2")?.addEventListener("click", () => setBrWf(3));
+  document.getElementById("btnBr3")?.addEventListener("click", () => execRunner("save_brand_config", { appIcon: document.getElementById("brIconInp").value, appName: document.getElementById("brNameInp").value, primaryColor: document.getElementById("brColorInp").value }));
 
+  fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) }).then(r => r.json()).then(d => {
+    if (d.docUrl) localStorage.setItem("lifeos_gdoc_url", d.docUrl);
+    const m = (d.logs || []).join(" ").match(/(\d+)\s+lines/);
+    if (m) { const fmt = Number(m[1]).toLocaleString(); localStorage.setItem("lifeos_live_lines", fmt); const el = document.getElementById("liveBrainLines"); if (el) el.textContent = fmt; }
+  }).catch(()=>{});
   if (af) setFocus(af);
 };
 setInterval(() => {
