@@ -923,7 +923,7 @@ if(i){
 
       const wrap = document.createElement('div');
       wrap.id = 'gEnvSwitchWrap';
-      wrap.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-right:10px;position:relative;z-index:99999;';
+      wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-right:6px;position:relative;z-index:99999;white-space:nowrap;flex-shrink:0;';
 
       // כפתור החלפת מצב תצוגה: אפליקציה (ללא לשוניות כרום) <-> דפדפן רגיל (Alt+A)
       const appBtn = document.createElement('button');
@@ -934,7 +934,7 @@ if(i){
 
       const updateAppBtnLabel = () => {
         const isApp = !!document.fullscreenElement || window.matchMedia('(display-mode: standalone)').matches;
-        appBtn.textContent = isApp ? '🌐 מצב דפדפן (Alt+A)' : '📱 מצב אפליקציה (Alt+A)';
+        appBtn.textContent = isApp ? '🌐 דפדפן (Alt+A)' : '📱 אפליקציה (Alt+A)';
         appBtn.style.borderColor = isApp ? '#10b981' : '#64748b';
         appBtn.style.color = isApp ? '#34d399' : '#e2e8f0';
       };
@@ -972,7 +972,7 @@ if(i){
       a.rel = 'noopener';
       a.title = 'מעבר בין סביבות (Alt + S)';
       a.style.cssText = 'display:inline-flex;align-items:center;gap:4px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:3px 11px;font-size:0.74rem;font-weight:bold;text-decoration:none;cursor:pointer;pointer-events:auto;';
-      a.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD (Alt+S)' : '💻 עבור ל-LOCAL (Alt+S)';
+      a.textContent = isLoc ? '☁️ CLOUD (Alt+S)' : '💻 LOCAL (Alt+S)';
 
       a.addEventListener('click', async () => {
         if (isLoc) {
