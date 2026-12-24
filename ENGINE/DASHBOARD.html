@@ -1879,7 +1879,7 @@ setInterval(() => {
 (function() {
   if (window.LifeOSViewport) return;
   const origOpen = window.open.bind(window);
-  const blockedHosts = ['https://google.com', 'https://google.com', 'https://google.com', 'github.com'];
+  const blockedHosts = ['shell.cloud.google.com', 'notebooklm.google.com', 'docs.google.com', 'github.com'];
 
   function ensureDock() {
     let dock = document.getElementById('lifeosGlobalDock');
