@@ -1,3 +1,25 @@
+
+window.saveTaskRoleDirect = async function(taskId, patch) {
+  try {
+    const r = await fetch('/api/tasks/meta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: taskId, patch }) });
+    const d = await r.json();
+    if (d.tasks && window.allTasks) window.allTasks = d.tasks;
+  } catch {}
+  if (typeof refreshBoard === 'function') await refreshBoard();
+};
+window.stepTaskRole = function(taskId, currentRole, dir) {
+  const stages = window.TASK_ROLE_WF || [];
+  const idx = stages.findIndex(r => r.key === (currentRole || 'DEV'));
+  const curIdx = idx === -1 ? 2 : idx;
+  const nextIdx = Math.max(0, Math.min(stages.length - 1, curIdx + dir));
+  const next = stages[nextIdx];
+  const patch = { ownerRole: next.key };
+  if (next.key === 'DONE') patch.status = 'הושלם';
+  else if (next.key === 'PM') patch.status = 'ממתין';
+  else patch.status = 'בתהליך';
+  window.saveTaskRoleDirect(taskId, patch);
+};
+
 // CORE REUSABLE COMPONENT: LifeOS Slim Row List Engine (Standardized Lean UI)
 window.LifeOSSlimList = {
   renderRow: function({ id, badge, domain, title, metaRight, controlsHtml, bgTint }) {
