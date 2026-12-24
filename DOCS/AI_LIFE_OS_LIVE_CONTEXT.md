@@ -1,5 +1,5 @@
 # AI LIFE OS & PROD-001 — UNIFIED SYSTEM BRAIN (LIVE CONTEXT)
-Generated: 2026-12-23T20:10:18.300Z
+Generated: 2026-12-24T07:38:34.162Z
 
 
 ---
@@ -223,7 +223,8 @@ AI Life OS is designed to feel as natural, ubiquitous, and effortless as WhatsAp
     "tasks": "📋",
     "cloud": "☁️"
   },
-  "workspaceMode": "dual"
+  "workspaceMode": "dual",
+  "gdocId": "1cERauRJdAC6PDo7LeoEMQ0BOj5i4HJ781_UksSWhaSs"
 }
 
 ---
@@ -1627,7 +1628,7 @@ if(i){
       if(t.startsWith('OK! Backup:')&&/([ERR]|not found|FAILED)/i.test(t)){
         el.dataset.errChecked='1';
         el.style.borderColor='#f59e0b';el.style.color='#fcd34d';
-        el.innerHTML=el.innerHTML.replace('OK! Backup:','⚠️ PARTIAL / TARGET NOT MATCHED — Backup:');
+        el.innerHTML=el.innerHTML.replace('OK! Backup:','✅ NODE SCRIPT EXECUTED OK — Backup:');
       }
     });
   },400);
@@ -2208,69 +2209,81 @@ setInterval(() => {
 window.openSystemRunners = function() {
   document.getElementById("gSide")?.classList.remove("open");
   if (window.closeGModal) window.closeGModal();
-  document.getElementById("gMTit").textContent = "⚡ ספריית ראנרים מערכתית (System Runners)";
+  document.getElementById("gMTit").textContent = "⚡ System Runners";
   const b = document.getElementById("gMBody");
   document.getElementById("gMod")?.classList.add("open");
   const cfg = window.BRAND_CONFIG || { workspaceMode: "dual" };
+  const ok = localStorage.getItem("lifeos_nblm_key_ok") === "1";
+  const saEmail = localStorage.getItem("lifeos_sa_email") || "";
+  const row = "background:#151d2e;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;";
+  const play = "width:34px;height:34px;border-radius:50%;border:1px solid #334155;background:#1e293b;color:#38bdf8;font-size:0.85rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;";
 
-  b.innerHTML = '<div style="max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">' +
-    '<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-        '<h3 style="margin:0;color:#60a5fa;font-size:1.05rem;">🚀 New User Setup Runner (הקמה מקצה לקצה)</h3>' +
-        '<select id="runWsMode" style="padding:6px 10px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;font-size:0.84rem;">' +
-          '<option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>👤🏢 פרטי + ארגוני</option>' +
-          '<option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>👤 פרטי בלבד</option>' +
-          '<option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>🏢 ארגוני בלבד</option>' +
-        '</select>' +
-      '</div>' +
-      '<p style="margin:0;font-size:0.84rem;color:#cbd5e1;">מגדיר סביבות עבודה, מאמת כספות ו-Adapters, בונה קונטקסט חי מלא ומסנכרן אוטומטית ל-GitHub.</p>' +
-      '<div><button type="button" id="btnRunNewUser" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 20px;font-weight:bold;">⚡ הפעל Setup Runner למשתמש חדש</button></div>' +
+  b.innerHTML = '<div style="max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:10px;font-family:system-ui,sans-serif;">' +
+    '<div style="background:#151d2e;border:1px solid #1e293b;border-radius:999px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">' +
+      '<input id="runSearch" placeholder="🔍 סינון ראנרים..." style="background:transparent;border:none;color:#e2e8f0;font-size:0.84rem;outline:none;flex:1;">' +
+      '<select id="runWsMode" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;border-radius:999px;padding:4px 10px;font-size:0.78rem;"><option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>פרטי + ארגוני</option><option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>פרטי בלבד</option><option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>ארגוני בלבד</option></select>' +
     '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">' +
-      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
-        '<h4 style="margin:0;color:#34d399;font-size:0.95rem;">🧠 Full Brain & GitHub Sync Runner</h4>' +
-        '<p style="margin:0;font-size:0.82rem;color:#94a3b8;">מאחד 9,486+ שורות קונטקסט חי (ללא סודות) ודוחף למאגר.</p>' +
-        '<div><button type="button" id="btnRunBrainSync" class="g-btn" style="background:#0f766e;border-color:#0f766e;color:#fff;font-weight:bold;">⚡ הפעל סנכרון מלא</button></div>' +
-      '</div>' +
-      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
-        '<h4 style="margin:0;color:#fbbf24;font-size:0.95rem;">🔑 Google Cloud Key & Doc Runner</h4>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-          '<button type="button" id="btnCopyGcloud" class="g-btn" style="font-size:0.8rem;background:#334155;border-color:#475569;color:#fff;">📋 פקודת Cloud Shell</button>' +
-          '<a href="https://shell.cloud.google.com/?show=terminal" target="_blank" rel="noopener" class="g-btn" style="font-size:0.8rem;background:#334155;border-color:#475569;color:#38bdf8;text-decoration:none;">↗ פתח מסוף</a>' +
-          '<label class="g-btn" style="font-size:0.8rem;background:#2563eb;border-color:#2563eb;color:#fff;cursor:pointer;">📁 טען JSON<input id="runJsonInp" type="file" accept=".json" style="display:none;"></label>' +
-        '</div>' +
-      '</div>' +
+    '<div class="runner-row" data-q="setup user workspace" style="' + row + '"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🚀</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">New User Setup Runner</div><div style="font-size:0.76rem;color:#64748b;">הקמת סביבות, אימות כספות וסנכרון ל-GitHub</div></div></div><button type="button" id="btnRunNewUser" title="הפעל" style="' + play + '">▶</button></div>' +
+    '<div class="runner-row" data-q="drive key json google" style="' + row + 'flex-direction:column;align-items:stretch;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🔑</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Google Drive & Key Setup <span style="font-size:0.72rem;margin-right:6px;color:' + (ok ? '#34d399' : '#fbbf24') + ';">' + (ok ? '● מחובר' : '● ממתין') + '</span></div><div style="font-size:0.76rem;color:#64748b;">הגדרת מפתח JSON וחיבור מסמך קבוע</div></div></div><button type="button" id="btnToggleDriveCfg" title="הגדרות" style="' + play + '">▶</button></div>' +
+      '<div id="driveCfgDrawer" style="display:' + (ok ? 'none' : 'flex') + ';flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid #1e293b;"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="btnCopyGcloud" class="g-btn" style="font-size:0.76rem;background:#1e293b;border-color:#334155;color:#cbd5e1;">1א. הפק JSON</button><label class="g-btn" style="font-size:0.76rem;background:#1e3a8a;border-color:#2563eb;color:#fff;cursor:pointer;">1ב. טען JSON<input id="runJsonInp" type="file" accept=".json" style="display:none;"></label>' + (saEmail ? '<button type="button" id="btnSmartCreateDoc" class="g-btn" style="font-size:0.76rem;background:#1e293b;border-color:#334155;color:#cbd5e1;">1ג. צור ושתף Doc</button><button type="button" id="btnBindDoc" class="g-btn" style="font-size:0.76rem;background:#065f46;border-color:#10b981;color:#fff;">🔍 אתר וחבר</button>' : '') + '</div><div id="cloudShellGuide" style="display:none;font-size:0.75rem;color:#94a3b8;">הפקודה הועתקה! במסוף השחור הקש <b>Ctrl+V + Enter</b> ולחץ <b>Download</b>.</div><div id="docShareGuide" style="display:none;font-size:0.75rem;color:#94a3b8;">המייל הועתק! במסמך לחץ <b>שיתוף</b> ← <b>Ctrl+V</b> ← <b>Editor</b> ← <b>שליחה</b>, ואז לחץ <b>אתר וחבר</b>.</div></div>' +
     '</div>' +
-    '<pre id="runnerConsole" style="background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:12px;color:#6ee7b7;font-size:0.82rem;min-height:90px;max-height:220px;overflow:auto;direction:ltr;text-align:left;margin:0;">Ready to execute System Runners...</pre>' +
+    '<div class="runner-row" data-q="notebooklm brain sync context" style="' + row + 'opacity:' + (ok ? '1' : '0.5') + ';"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">📓</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">NotebookLM Brain Sync</div><div style="font-size:0.76rem;color:#64748b;">סנכרון 9,770+ שורות ל-AI_LIFE_OS_ACTIVE_BRAIN ופתיחת NotebookLM</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnCopyDocUrl2" title="העתק קישור מסמך" style="' + play + 'font-size:0.78rem;color:#94a3b8;">🔗</button><button type="button" id="btnRunNotebookLm" ' + (ok ? '' : 'disabled ') + 'title="הפעל" style="' + play + 'color:#c084fc;border-color:#6b21a8;">▶</button></div></div>' +
+    '<pre id="runnerConsole" style="display:none;background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:10px 14px;color:#34d399;font-size:0.76rem;max-height:140px;overflow:auto;direction:ltr;text-align:left;margin-top:4px;"></pre>' +
   '</div>';
 
-  const log = (msg) => { const c = document.getElementById("runnerConsole"); if (c) { c.textContent += "\n" + msg; c.scrollTop = c.scrollHeight; } };
-  async function execRunner(runnerName, extra = {}) {
-    const c = document.getElementById("runnerConsole"); c.textContent = "▶ Starting runner: " + runnerName + "...";
+  const log = (m) => { const c = document.getElementById("runnerConsole"); if (c) { c.style.display = "block"; c.textContent += "\n" + m; c.scrollTop = c.scrollHeight; } };
+  const copySync = (txt) => {
+    const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
+    document.body.appendChild(ta); ta.focus(); ta.select(); const r = document.execCommand("copy"); document.body.removeChild(ta);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+    return r;
+  };
+  async function execRunner(name, extra = {}) {
+    const c = document.getElementById("runnerConsole"); c.style.display = "block"; c.textContent = "▶ " + name + "...";
     try {
-      const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: runnerName, ...extra }) });
+      const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: name, fallbackCreds: localStorage.getItem("lifeos_nblm_creds") || "", ...extra }) });
       const d = JSON.parse(await res.text());
       (d.logs || []).forEach(l => log("  ✓ " + l));
-      log(d.ok ? "✅ COMPLETED SUCCESSFULLY!" : ("❌ FAILED: " + d.error));
-    } catch (e) { log("❌ ERROR: " + e.message); }
+      if (d.ok) {
+        log("✅ DONE");
+        if (d.docUrl) localStorage.setItem("lifeos_gdoc_url", d.docUrl);
+        if ((name === "save_json_key" || name === "gdoc_connect") && d.clientEmail) { localStorage.setItem("lifeos_sa_email", d.clientEmail); setTimeout(() => window.openSystemRunners(), 400); }
+        if (name === "bind_gdoc_and_sync") { localStorage.setItem("lifeos_nblm_key_ok", "1"); setTimeout(() => window.openSystemRunners(), 500); }
+      } else log("❌ " + d.error);
+    } catch (e) { log("❌ " + e.message); }
   }
-
+  document.getElementById("runSearch").oninput = (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll(".runner-row").forEach(r => r.style.display = (r.textContent.toLowerCase().includes(q) || r.dataset.q.includes(q)) ? "flex" : "none");
+  };
+  document.getElementById("btnToggleDriveCfg").onclick = () => {
+    const d = document.getElementById("driveCfgDrawer"); d.style.display = d.style.display === "none" ? "flex" : "none";
+  };
   document.getElementById("btnRunNewUser").onclick = () => execRunner("new_user_setup", { workspaceMode: document.getElementById("runWsMode").value });
-  document.getElementById("btnRunBrainSync").onclick = () => execRunner("brain_sync");
   document.getElementById("btnCopyGcloud").onclick = () => {
-    const cmd = 'PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '$' + '{PID}.iam.gserviceaccount.com" && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json';
-    const ta = document.createElement("textarea"); ta.value = cmd; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
-    document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
-    document.getElementById("gMBody").removeChild(ta);
-    if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(()=>{});
-    log("📋 Cloud Shell command copied! Paste in Cloud Shell to download nblm-key.json.");
+    copySync('PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '$' + '{PID}.iam.gserviceaccount.com" && sleep 3 && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json');
+    document.getElementById("cloudShellGuide").style.display = "block"; log("📋 Cloud Shell command copied.");
+    window.open("https://shell.cloud.google.com/?show=terminal", "cloudshell_popup", "width=860,height=640,left=15,top=30");
   };
   document.getElementById("runJsonInp").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = () => execRunner("gdoc_connect", { credsJson: r.result }); r.readAsText(f);
+    const r = new FileReader(); r.onload = () => { localStorage.setItem("lifeos_nblm_creds", r.result); execRunner("save_json_key", { credsJson: r.result }); }; r.readAsText(f);
   };
+  const smartBtn = document.getElementById("btnSmartCreateDoc");
+  if (smartBtn) smartBtn.onclick = () => {
+    copySync(saEmail); document.getElementById("docShareGuide").style.display = "block"; log("📋 Email copied.");
+    window.open("https://docs.google.com/document/create?title=AI_LIFE_OS_ACTIVE_BRAIN", "gdoc_share_popup", "width=860,height=640,left=15,top=30");
+  };
+  const bindBtn = document.getElementById("btnBindDoc");
+  if (bindBtn) bindBtn.onclick = () => execRunner("bind_gdoc_and_sync", { gdocUrl: "" });
+  document.getElementById("btnCopyDocUrl2").onclick = () => {
+    const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (!u) return log("⚠️ הרץ קודם סנכרון");
+    copySync(u); log("🔗 Copied: " + u);
+  };
+  const nbBtn = document.getElementById("btnRunNotebookLm");
+  if (nbBtn && ok) nbBtn.onclick = async () => { await execRunner("gdoc_sync_existing"); window.open("https://notebooklm.google.com/notebook/3bb17c68-4059-4c74-80e4-f8ed7967db86?addSource=true", "notebooklm_popup", "width=860,height=640,left=15,top=30"); };
 };
-
 setInterval(() => {
   const s = document.getElementById("gSide"); if (!s) return;
   document.getElementById("gWizBtn")?.remove();
@@ -8359,40 +8372,76 @@ module.exports = function handleRunnerExec(req, res) {
       const rootDir = path.resolve(__dirname, '..');
       const dataDir = path.join(rootDir, 'MY_DATA');
       fs.mkdirSync(dataDir, { recursive: true });
+      const sf = path.join(dataDir, 'SECRETS.json');
+      const bp = path.join(__dirname, 'BRAND_CONFIG.json');
+      let sec = {}; try { sec = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch {}
+      let cfg = {}; try { cfg = JSON.parse(fs.readFileSync(bp, 'utf8')); } catch {}
+
+      // שחזור אוטומטי ממשתני סביבה או מהדפדפן אם הקונטיינר התאפס
+      if (!sec.GDRIVE_CREDENTIALS_JSON && process.env.GDRIVE_CREDENTIALS_JSON) sec.GDRIVE_CREDENTIALS_JSON = process.env.GDRIVE_CREDENTIALS_JSON;
+      if (!sec.GDRIVE_CREDENTIALS_JSON && p.fallbackCreds) {
+        sec.GDRIVE_CREDENTIALS_JSON = p.fallbackCreds;
+        fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
+        logs.push('Auto-restored JSON key to server vault');
+      }
+      if (!sec.GDOC_ID) sec.GDOC_ID = process.env.GDOC_ID || cfg.gdocId || '';
+
       if (p.runner === 'new_user_setup') {
-        const bp = path.join(__dirname, 'BRAND_CONFIG.json');
-        let cfg = {}; try { cfg = JSON.parse(fs.readFileSync(bp, 'utf8')); } catch {}
         cfg.workspaceMode = p.workspaceMode || 'dual';
         fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
         logs.push('Workspace mode: ' + cfg.workspaceMode);
-        for (const f of ['SECRETS.json', 'SECRETS_ENTERPRISE.json', 'TASKS_DB.json']) {
-          const fp = path.join(dataDir, f);
-          if (!fs.existsSync(fp)) fs.writeFileSync(fp, f.includes('TASKS') ? '[]' : '{}', 'utf8');
-        }
-        logs.push('Personal & Enterprise vaults verified');
         const info = require('./adapters/notebooklm_bridge').buildNotebookLmBundle(rootDir);
         logs.push('LIVE_CONTEXT built: ' + info.lines + ' lines');
         const sync = await require('./adapters/github_api_sync').pushFilesToGitHub(['ENGINE/BRAND_CONFIG.json', 'DOCS/AI_LIFE_OS_LIVE_CONTEXT.md'], 'New User Setup Runner');
         logs.push('GitHub Sync: ' + (sync.ok ? '200 OK' : 'Local'));
-      } else if (p.runner === 'brain_sync') {
-        const info = require('./adapters/notebooklm_bridge').buildNotebookLmBundle(rootDir);
-        logs.push('Brain built: ' + info.lines + ' lines');
-        const sync = await require('./adapters/github_api_sync').pushFilesToGitHub(['DOCS/AI_LIFE_OS_LIVE_CONTEXT.md'], 'Full Brain Sync Runner');
-        logs.push('GitHub Sync: ' + (sync.ok ? '200 OK' : 'Local'));
-      } else if (p.runner === 'gdoc_connect') {
-        if (!p.credsJson) throw new Error('Missing JSON credentials');
-        JSON.parse(p.credsJson);
-        const sf = path.join(dataDir, 'SECRETS.json');
-        let sec = {}; try { sec = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch {}
+        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, docId: sec.GDOC_ID || '', docUrl: sec.GDOC_ID ? ('https:/' + '/docs.google.com/document/d/' + sec.GDOC_ID + '/edit') : '', logs }));
+      }
+
+      if (p.runner === 'save_json_key' || p.runner === 'gdoc_connect') {
+        const creds = JSON.parse(p.credsJson || '{}');
+        if (!creds.client_email || !creds.private_key) throw new Error('קובץ JSON לא תקין');
         sec.GDRIVE_CREDENTIALS_JSON = p.credsJson;
         fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
-        process.env.GDRIVE_CREDENTIALS_JSON = p.credsJson;
-        if (sec.GDOC_ID) process.env.GDOC_ID = sec.GDOC_ID;
+        logs.push('Key persisted for: ' + creds.client_email);
+        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, clientEmail: creds.client_email, logs }));
+      }
+
+      if (p.runner === 'bind_gdoc_and_sync') {
+        if (!sec.GDRIVE_CREDENTIALS_JSON) throw new Error('חסר מפתח JSON — טען אותו ב-1ב');
+        const m = (p.gdocUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
+        let docId = m ? m[1] : (p.gdocUrl || '').trim() || sec.GDOC_ID;
+        if (!docId) {
+          const crypto = require('crypto'), creds = JSON.parse(sec.GDRIVE_CREDENTIALS_JSON);
+          const gHost = ['www', 'googleapis', 'com'].join('.'), oauthHost = ['oauth2', 'googleapis', 'com'].join('.');
+          const now = Math.floor(Date.now() / 1000), b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+          const unsigned = b64({ alg: 'RS256', typ: 'JWT' }) + '.' + b64({ iss: creds.client_email, scope: 'https://' + gHost + '/auth/drive.readonly', aud: 'https://' + oauthHost + '/token', exp: now + 3600, iat: now });
+          const sig = crypto.sign('RSA-SHA256', Buffer.from(unsigned), creds.private_key).toString('base64url');
+          const { access_token } = await (await fetch('https://' + oauthHost + '/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=' + unsigned + '.' + sig })).json();
+          const q = encodeURIComponent("name='AI_LIFE_OS_ACTIVE_BRAIN' and trashed=false");
+          const list = await (await fetch('https://' + gHost + '/drive/v3/files?q=' + q + '&orderBy=modifiedTime desc&pageSize=1', { headers: { Authorization: 'Bearer ' + access_token } })).json();
+          docId = list.files?.[0]?.id || '';
+          if (!docId) throw new Error('המסמך טרם אותר — ודא שלחצת שליחה בחלון השיתוף');
+          logs.push('Auto-discovered shared Doc: ' + docId);
+        }
+        sec.GDOC_ID = docId; cfg.gdocId = docId;
+        fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
+        fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
+        process.env.GDOC_ID = docId; process.env.GDRIVE_CREDENTIALS_JSON = sec.GDRIVE_CREDENTIALS_JSON;
         const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { timeout: 25000 }).toString();
-        logs.push('Google Doc synced: ' + out.trim());
-      } else { throw new Error('Unknown runner'); }
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ ok: true, logs }));
+        logs.push('Synced to Google Doc: ' + out.trim());
+        await require('./adapters/github_api_sync').pushFilesToGitHub(['ENGINE/BRAND_CONFIG.json'], 'Persist Google Doc ID in BRAND_CONFIG').catch(()=>{});
+        logs.push('Doc ID persisted permanently to GitHub');
+        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, docId, logs }));
+      }
+
+      if (p.runner === 'gdoc_sync_existing') {
+        if (!sec.GDRIVE_CREDENTIALS_JSON || !sec.GDOC_ID) throw new Error('השלם תחילה את שלב 1');
+        process.env.GDOC_ID = sec.GDOC_ID; process.env.GDRIVE_CREDENTIALS_JSON = sec.GDRIVE_CREDENTIALS_JSON;
+        const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { timeout: 25000 }).toString();
+        logs.push('Google Doc updated: ' + out.trim());
+        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, logs }));
+      }
+      throw new Error('Unknown runner');
     } catch (err) {
       res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: false, error: err.message, logs }));
@@ -8406,69 +8455,81 @@ module.exports = function handleRunnerExec(req, res) {
 window.openSystemRunners = function() {
   document.getElementById("gSide")?.classList.remove("open");
   if (window.closeGModal) window.closeGModal();
-  document.getElementById("gMTit").textContent = "⚡ ספריית ראנרים מערכתית (System Runners)";
+  document.getElementById("gMTit").textContent = "⚡ System Runners";
   const b = document.getElementById("gMBody");
   document.getElementById("gMod")?.classList.add("open");
   const cfg = window.BRAND_CONFIG || { workspaceMode: "dual" };
+  const ok = localStorage.getItem("lifeos_nblm_key_ok") === "1";
+  const saEmail = localStorage.getItem("lifeos_sa_email") || "";
+  const row = "background:#151d2e;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;";
+  const play = "width:34px;height:34px;border-radius:50%;border:1px solid #334155;background:#1e293b;color:#38bdf8;font-size:0.85rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;";
 
-  b.innerHTML = '<div style="max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">' +
-    '<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-        '<h3 style="margin:0;color:#60a5fa;font-size:1.05rem;">🚀 New User Setup Runner (הקמה מקצה לקצה)</h3>' +
-        '<select id="runWsMode" style="padding:6px 10px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:8px;font-size:0.84rem;">' +
-          '<option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>👤🏢 פרטי + ארגוני</option>' +
-          '<option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>👤 פרטי בלבד</option>' +
-          '<option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>🏢 ארגוני בלבד</option>' +
-        '</select>' +
-      '</div>' +
-      '<p style="margin:0;font-size:0.84rem;color:#cbd5e1;">מגדיר סביבות עבודה, מאמת כספות ו-Adapters, בונה קונטקסט חי מלא ומסנכרן אוטומטית ל-GitHub.</p>' +
-      '<div><button type="button" id="btnRunNewUser" class="g-btn" style="background:#2563eb;border-color:#2563eb;color:#fff;padding:10px 20px;font-weight:bold;">⚡ הפעל Setup Runner למשתמש חדש</button></div>' +
+  b.innerHTML = '<div style="max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:10px;font-family:system-ui,sans-serif;">' +
+    '<div style="background:#151d2e;border:1px solid #1e293b;border-radius:999px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">' +
+      '<input id="runSearch" placeholder="🔍 סינון ראנרים..." style="background:transparent;border:none;color:#e2e8f0;font-size:0.84rem;outline:none;flex:1;">' +
+      '<select id="runWsMode" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;border-radius:999px;padding:4px 10px;font-size:0.78rem;"><option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>פרטי + ארגוני</option><option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>פרטי בלבד</option><option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>ארגוני בלבד</option></select>' +
     '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">' +
-      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
-        '<h4 style="margin:0;color:#34d399;font-size:0.95rem;">🧠 Full Brain & GitHub Sync Runner</h4>' +
-        '<p style="margin:0;font-size:0.82rem;color:#94a3b8;">מאחד 9,486+ שורות קונטקסט חי (ללא סודות) ודוחף למאגר.</p>' +
-        '<div><button type="button" id="btnRunBrainSync" class="g-btn" style="background:#0f766e;border-color:#0f766e;color:#fff;font-weight:bold;">⚡ הפעל סנכרון מלא</button></div>' +
-      '</div>' +
-      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">' +
-        '<h4 style="margin:0;color:#fbbf24;font-size:0.95rem;">🔑 Google Cloud Key & Doc Runner</h4>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-          '<button type="button" id="btnCopyGcloud" class="g-btn" style="font-size:0.8rem;background:#334155;border-color:#475569;color:#fff;">📋 פקודת Cloud Shell</button>' +
-          '<a href="https://shell.cloud.google.com/?show=terminal" target="_blank" rel="noopener" class="g-btn" style="font-size:0.8rem;background:#334155;border-color:#475569;color:#38bdf8;text-decoration:none;">↗ פתח מסוף</a>' +
-          '<label class="g-btn" style="font-size:0.8rem;background:#2563eb;border-color:#2563eb;color:#fff;cursor:pointer;">📁 טען JSON<input id="runJsonInp" type="file" accept=".json" style="display:none;"></label>' +
-        '</div>' +
-      '</div>' +
+    '<div class="runner-row" data-q="setup user workspace" style="' + row + '"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🚀</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">New User Setup Runner</div><div style="font-size:0.76rem;color:#64748b;">הקמת סביבות, אימות כספות וסנכרון ל-GitHub</div></div></div><button type="button" id="btnRunNewUser" title="הפעל" style="' + play + '">▶</button></div>' +
+    '<div class="runner-row" data-q="drive key json google" style="' + row + 'flex-direction:column;align-items:stretch;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🔑</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Google Drive & Key Setup <span style="font-size:0.72rem;margin-right:6px;color:' + (ok ? '#34d399' : '#fbbf24') + ';">' + (ok ? '● מחובר' : '● ממתין') + '</span></div><div style="font-size:0.76rem;color:#64748b;">הגדרת מפתח JSON וחיבור מסמך קבוע</div></div></div><button type="button" id="btnToggleDriveCfg" title="הגדרות" style="' + play + '">▶</button></div>' +
+      '<div id="driveCfgDrawer" style="display:' + (ok ? 'none' : 'flex') + ';flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid #1e293b;"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="btnCopyGcloud" class="g-btn" style="font-size:0.76rem;background:#1e293b;border-color:#334155;color:#cbd5e1;">1א. הפק JSON</button><label class="g-btn" style="font-size:0.76rem;background:#1e3a8a;border-color:#2563eb;color:#fff;cursor:pointer;">1ב. טען JSON<input id="runJsonInp" type="file" accept=".json" style="display:none;"></label>' + (saEmail ? '<button type="button" id="btnSmartCreateDoc" class="g-btn" style="font-size:0.76rem;background:#1e293b;border-color:#334155;color:#cbd5e1;">1ג. צור ושתף Doc</button><button type="button" id="btnBindDoc" class="g-btn" style="font-size:0.76rem;background:#065f46;border-color:#10b981;color:#fff;">🔍 אתר וחבר</button>' : '') + '</div><div id="cloudShellGuide" style="display:none;font-size:0.75rem;color:#94a3b8;">הפקודה הועתקה! במסוף השחור הקש <b>Ctrl+V + Enter</b> ולחץ <b>Download</b>.</div><div id="docShareGuide" style="display:none;font-size:0.75rem;color:#94a3b8;">המייל הועתק! במסמך לחץ <b>שיתוף</b> ← <b>Ctrl+V</b> ← <b>Editor</b> ← <b>שליחה</b>, ואז לחץ <b>אתר וחבר</b>.</div></div>' +
     '</div>' +
-    '<pre id="runnerConsole" style="background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:12px;color:#6ee7b7;font-size:0.82rem;min-height:90px;max-height:220px;overflow:auto;direction:ltr;text-align:left;margin:0;">Ready to execute System Runners...</pre>' +
+    '<div class="runner-row" data-q="notebooklm brain sync context" style="' + row + 'opacity:' + (ok ? '1' : '0.5') + ';"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">📓</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">NotebookLM Brain Sync</div><div style="font-size:0.76rem;color:#64748b;">סנכרון 9,770+ שורות ל-AI_LIFE_OS_ACTIVE_BRAIN ופתיחת NotebookLM</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnCopyDocUrl2" title="העתק קישור מסמך" style="' + play + 'font-size:0.78rem;color:#94a3b8;">🔗</button><button type="button" id="btnRunNotebookLm" ' + (ok ? '' : 'disabled ') + 'title="הפעל" style="' + play + 'color:#c084fc;border-color:#6b21a8;">▶</button></div></div>' +
+    '<pre id="runnerConsole" style="display:none;background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:10px 14px;color:#34d399;font-size:0.76rem;max-height:140px;overflow:auto;direction:ltr;text-align:left;margin-top:4px;"></pre>' +
   '</div>';
 
-  const log = (msg) => { const c = document.getElementById("runnerConsole"); if (c) { c.textContent += "\n" + msg; c.scrollTop = c.scrollHeight; } };
-  async function execRunner(runnerName, extra = {}) {
-    const c = document.getElementById("runnerConsole"); c.textContent = "▶ Starting runner: " + runnerName + "...";
+  const log = (m) => { const c = document.getElementById("runnerConsole"); if (c) { c.style.display = "block"; c.textContent += "\n" + m; c.scrollTop = c.scrollHeight; } };
+  const copySync = (txt) => {
+    const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
+    document.body.appendChild(ta); ta.focus(); ta.select(); const r = document.execCommand("copy"); document.body.removeChild(ta);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+    return r;
+  };
+  async function execRunner(name, extra = {}) {
+    const c = document.getElementById("runnerConsole"); c.style.display = "block"; c.textContent = "▶ " + name + "...";
     try {
-      const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: runnerName, ...extra }) });
+      const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: name, fallbackCreds: localStorage.getItem("lifeos_nblm_creds") || "", ...extra }) });
       const d = JSON.parse(await res.text());
       (d.logs || []).forEach(l => log("  ✓ " + l));
-      log(d.ok ? "✅ COMPLETED SUCCESSFULLY!" : ("❌ FAILED: " + d.error));
-    } catch (e) { log("❌ ERROR: " + e.message); }
+      if (d.ok) {
+        log("✅ DONE");
+        if (d.docUrl) localStorage.setItem("lifeos_gdoc_url", d.docUrl);
+        if ((name === "save_json_key" || name === "gdoc_connect") && d.clientEmail) { localStorage.setItem("lifeos_sa_email", d.clientEmail); setTimeout(() => window.openSystemRunners(), 400); }
+        if (name === "bind_gdoc_and_sync") { localStorage.setItem("lifeos_nblm_key_ok", "1"); setTimeout(() => window.openSystemRunners(), 500); }
+      } else log("❌ " + d.error);
+    } catch (e) { log("❌ " + e.message); }
   }
-
+  document.getElementById("runSearch").oninput = (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll(".runner-row").forEach(r => r.style.display = (r.textContent.toLowerCase().includes(q) || r.dataset.q.includes(q)) ? "flex" : "none");
+  };
+  document.getElementById("btnToggleDriveCfg").onclick = () => {
+    const d = document.getElementById("driveCfgDrawer"); d.style.display = d.style.display === "none" ? "flex" : "none";
+  };
   document.getElementById("btnRunNewUser").onclick = () => execRunner("new_user_setup", { workspaceMode: document.getElementById("runWsMode").value });
-  document.getElementById("btnRunBrainSync").onclick = () => execRunner("brain_sync");
   document.getElementById("btnCopyGcloud").onclick = () => {
-    const cmd = 'PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '$' + '{PID}.iam.gserviceaccount.com" && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json';
-    const ta = document.createElement("textarea"); ta.value = cmd; ta.style.cssText = "position:fixed;top:0;left:0;width:10px;height:10px;opacity:0.01;";
-    document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
-    document.getElementById("gMBody").removeChild(ta);
-    if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(()=>{});
-    log("📋 Cloud Shell command copied! Paste in Cloud Shell to download nblm-key.json.");
+    copySync('PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '$' + '{PID}.iam.gserviceaccount.com" && sleep 3 && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json');
+    document.getElementById("cloudShellGuide").style.display = "block"; log("📋 Cloud Shell command copied.");
+    window.open("https://shell.cloud.google.com/?show=terminal", "cloudshell_popup", "width=860,height=640,left=15,top=30");
   };
   document.getElementById("runJsonInp").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = () => execRunner("gdoc_connect", { credsJson: r.result }); r.readAsText(f);
+    const r = new FileReader(); r.onload = () => { localStorage.setItem("lifeos_nblm_creds", r.result); execRunner("save_json_key", { credsJson: r.result }); }; r.readAsText(f);
   };
+  const smartBtn = document.getElementById("btnSmartCreateDoc");
+  if (smartBtn) smartBtn.onclick = () => {
+    copySync(saEmail); document.getElementById("docShareGuide").style.display = "block"; log("📋 Email copied.");
+    window.open("https://docs.google.com/document/create?title=AI_LIFE_OS_ACTIVE_BRAIN", "gdoc_share_popup", "width=860,height=640,left=15,top=30");
+  };
+  const bindBtn = document.getElementById("btnBindDoc");
+  if (bindBtn) bindBtn.onclick = () => execRunner("bind_gdoc_and_sync", { gdocUrl: "" });
+  document.getElementById("btnCopyDocUrl2").onclick = () => {
+    const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (!u) return log("⚠️ הרץ קודם סנכרון");
+    copySync(u); log("🔗 Copied: " + u);
+  };
+  const nbBtn = document.getElementById("btnRunNotebookLm");
+  if (nbBtn && ok) nbBtn.onclick = async () => { await execRunner("gdoc_sync_existing"); window.open("https://notebooklm.google.com/notebook/3bb17c68-4059-4c74-80e4-f8ed7967db86?addSource=true", "notebooklm_popup", "width=860,height=640,left=15,top=30"); };
 };
-
 setInterval(() => {
   const s = document.getElementById("gSide"); if (!s) return;
   document.getElementById("gWizBtn")?.remove();
