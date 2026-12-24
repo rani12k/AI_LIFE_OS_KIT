@@ -1799,9 +1799,9 @@ setInterval(() => {
       const anchor = document.getElementById('gMBody') || document.body;
       const r = anchor.getBoundingClientRect();
       const w = Math.min(1160, Math.max(1060, Math.round(window.innerWidth * 0.82)));
-      const h = 430;
-      const left = Math.max(20, Math.round(window.screenX + r.left + (r.width - w) / 2));
-      const top = Math.max(280, Math.round(window.screenY + window.outerHeight - h - 24));
+      const h = 620;
+      const left = Math.max(20, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(220, Math.round(window.screenY + 235));
       return origOpen(uStr, 'lifeos_docked_viewport', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
     }
   };
@@ -1910,9 +1910,24 @@ window.openSystemRunners = function() {
   }
 
   document.getElementById("runSearch").oninput = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll(".runner-row").forEach(r => r.style.display = (r.textContent.toLowerCase().includes(q) || r.dataset.q.includes(q)) ? "flex" : "none"); };
-  document.getElementById("btnToggleDriveCfg").onclick = () => { const d = document.getElementById("driveCfgDrawer"); d.style.display = d.style.display === "none" ? "block" : "none"; };
-  document.getElementById("btnToggleNbCfg").onclick = () => { const d = document.getElementById("nbCfgDrawer"); d.style.display = d.style.display === "none" ? "block" : "none"; };
-  document.getElementById("btnToggleBrCfg").onclick = () => { const d = document.getElementById("brCfgDrawer"); d.style.display = d.style.display === "none" ? "flex" : "none"; };
+  
+  const enterRunnerFocus = (activeRowEl) => {
+    const sb = document.getElementById("runSearch")?.parentElement;
+    if (sb) sb.style.display = "none";
+    document.querySelectorAll(".runner-row").forEach(r => { if (r !== activeRowEl) r.style.display = "none"; });
+    if (!document.getElementById("btnExitRunnerFocus")) {
+      const backBar = document.createElement("div");
+      backBar.id = "btnExitRunnerFocus";
+      backBar.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;";
+      backBar.innerHTML = '<button type="button" class="g-btn" style="font-size:0.78rem;background:#1e293b;border-color:#334155;color:#93c5fd;padding:4px 12px;border-radius:999px;">→ חזרה לכל הראנרים</button><span style="font-size:0.74rem;color:#64748b;">מצב הרצה ממוקד (Focus Mode)</span>';
+      backBar.querySelector("button").onclick = () => { localStorage.removeItem("lifeos_active_runner"); window.openSystemRunners(); };
+      activeRowEl.parentElement.insertBefore(backBar, activeRowEl);
+    }
+  };
+
+  document.getElementById("btnToggleDriveCfg").onclick = (e) => { const d = document.getElementById("driveCfgDrawer"); d.style.display = "block"; localStorage.setItem("lifeos_active_runner", "drive"); enterRunnerFocus(e.currentTarget.closest(".runner-row")); };
+  document.getElementById("btnToggleNbCfg").onclick = (e) => { const d = document.getElementById("nbCfgDrawer"); d.style.display = "block"; localStorage.setItem("lifeos_active_runner", "nb"); enterRunnerFocus(e.currentTarget.closest(".runner-row")); };
+  document.getElementById("btnToggleBrCfg").onclick = (e) => { const d = document.getElementById("brCfgDrawer"); d.style.display = "flex"; localStorage.setItem("lifeos_active_runner", "brand"); enterRunnerFocus(e.currentTarget.closest(".runner-row")); };
   document.getElementById("btnRunQa").onclick = () => execRunner("runners_health_qa");
   document.getElementById("btnRunNewUser").onclick = () => execRunner("new_user_setup", { workspaceMode: document.getElementById("runWsMode").value });
 
@@ -1935,6 +1950,11 @@ window.openSystemRunners = function() {
   document.getElementById("btnBr1")?.addEventListener("click", () => setBrWf(2));
   document.getElementById("btnBr2")?.addEventListener("click", () => setBrWf(3));
   document.getElementById("btnBr3")?.addEventListener("click", () => execRunner("save_brand_config", { appIcon: document.getElementById("brIconInp").value, appName: document.getElementById("brNameInp").value, primaryColor: document.getElementById("brColorInp").value }));
+};
+const savedFocus = localStorage.getItem("lifeos_active_runner");
+  if (savedFocus === "drive") enterRunnerFocus(document.getElementById("btnToggleDriveCfg").closest(".runner-row"));
+  if (savedFocus === "nb") enterRunnerFocus(document.getElementById("btnToggleNbCfg").closest(".runner-row"));
+  if (savedFocus === "brand") enterRunnerFocus(document.getElementById("btnToggleBrCfg").closest(".runner-row"));
 };
 setInterval(() => {
   const s = document.getElementById("gSide"); if (!s) return;
