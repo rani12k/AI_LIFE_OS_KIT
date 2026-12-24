@@ -274,18 +274,26 @@ const _srv = http.createServer((req, res) => {
     let b = ''; req.on('data', c => b += c);
     req.on('end', () => {
       try {
-        const { taskId = '', role = '', currentText = '' } = JSON.parse(b || '{}');
-        const fallbackCmd = 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime';
+        const { taskId = '', query = '', currentText = '', mode = 'node' } = JSON.parse(b || '{}');
+        const userIntent = (query || currentText || taskId || 'system health check').trim();
+        const isPs = mode === 'ps';
+        const fallbackCmd = isPs
+          ? 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime'
+          : '// NODE\nconst fs = require("fs");\nconsole.log("ENGINE:", fs.readdirSync("ENGINE"));\nconsole.log("MY_DATA:", fs.readdirSync("MY_DATA"));';
         const key = getKey();
         if (!key) { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({ ok: true, cmd: fallbackCmd })); return; }
-        const prompt = 'Write ONLY a clean, read-only PowerShell diagnostic script (no backticks, no explanations, output plain objects only) to inspect ENGINE/ for: ' + (taskId || currentText || 'system health check');
-        ai.callGemini(key, prompt, 'Output raw PowerShell code only. Read-only inspection commands only.', 'lite', (r, err) => {
-          const cleanCmd = (!err && r) ? String(r).replace(/^`[a-z]*\(\r\)?\n?|`$/gi, '').trim() : fallbackCmd;
+        const prompt = isPs
+          ? 'Write ONLY a clean, read-only PowerShell script (no backticks, no explanations) to inspect ENGINE/ or MY_DATA/ for: ' + userIntent
+          : 'Write ONLY a clean, read-only Node.js diagnostic script starting with "// NODE" on line 1 (no backticks, no explanations, use console.log) to inspect ENGINE/ or MY_DATA/ for: ' + userIntent;
+        ai.callGemini(key, prompt, 'Output raw executable diagnostic code only. Read-only inspection only.', 'lite', (r, err) => {
+          let cleanCmd = (!err && r) ? String(r).replace(/^```[a-z]*\r?\n?|```$/g, '').trim() : fallbackCmd;
+          if (!isPs && !cleanCmd.startsWith('// NODE')) cleanCmd = '// NODE\n' + cleanCmd;
           res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
           res.end(JSON.stringify({ ok: true, cmd: cleanCmd }));
         });
-      } catch (e) { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ ok: false, error: e.message })); }
-    }); return;
+      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+    return;
   }
   if (req.method === 'POST' && cleanUrl === '/api/cloud/sync') { cloudSync.syncVaultToDrive().then(r => { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify(r)); }).catch(e => { res.writeHead(500); res.end(JSON.stringify({ok:false, error:e.message})); }); return; }
   if (req.method === 'GET' && cleanUrl === '/sw.js') { res.writeHead(200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(fs.readFileSync(path.join(__dirname, 'sw.js'))); return; }
