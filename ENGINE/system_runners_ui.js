@@ -259,3 +259,40 @@ if (!window._lifeosPointerResetBound) {
     });
   }, true);
 }
+
+
+window.LifeOSConfirm = function(title, msg) {
+  return new Promise(function(resolve) {
+    document.getElementById("lifeosSysConfirm")?.remove();
+    const host = document.getElementById("gMod") || document.body;
+    const ov = document.createElement("div");
+    ov.id = "lifeosSysConfirm";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.85);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:2147483647;font-family:system-ui,sans-serif;";
+    ov.innerHTML = '<div style="background:#111827;border:1px solid #475569;border-radius:14px;padding:22px 26px;max-width:420px;width:90%;box-shadow:0 20px 50px rgba(0,0,0,0.85);color:#f1f5f9;">' +
+      '<div style="font-size:1.05rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
+      '<div style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;margin-bottom:20px;">' + msg + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;"><button type="button" id="sysConfCancel" style="padding:8px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:0.84rem;">ביטול</button><button type="button" id="sysConfOk" style="padding:8px 18px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;font-size:0.84rem;">אישור וניתוק</button></div></div>';
+    host.appendChild(ov);
+    ov.querySelector("#sysConfCancel").onclick = () => { ov.remove(); resolve(false); };
+    ov.querySelector("#sysConfOk").onclick = () => { ov.remove(); resolve(true); };
+  });
+};
+window._copyLiveDocUrl = function(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  const btn = document.getElementById("btnCopyDocUrl2");
+  const u = localStorage.getItem("lifeos_gdoc_url") || "";
+  if (!u.includes("/document/d/")) {
+    if (btn) btn.textContent = "⚠️ הרץ סנכרון תחילה";
+    return;
+  }
+  if (navigator.clipboard) navigator.clipboard.writeText(u).catch(()=>{});
+  const host = document.getElementById("gMod") || document.body;
+  const ta = document.createElement("textarea");
+  ta.value = u; ta.style.cssText = "position:fixed;top:10px;left:10px;width:20px;height:20px;opacity:0.01;";
+  host.appendChild(ta); ta.focus(); ta.select();
+  document.execCommand("copy");
+  host.removeChild(ta);
+  if (btn) { btn.textContent = "✅ הקישור הועתק!"; setTimeout(() => { btn.textContent = "📋 העתק קישור מקור"; }, 2500); }
+  const c = document.getElementById("runnerConsole");
+  if (c) { c.style.display = "block"; c.textContent += "\n📋 Copied to clipboard: " + u; }
+};
