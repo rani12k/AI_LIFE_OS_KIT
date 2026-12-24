@@ -7,6 +7,8 @@ window.openSystemRunners = function() {
   const cfg = window.BRAND_CONFIG || { workspaceMode: "dual" };
   const ok = localStorage.getItem("lifeos_nblm_key_ok") === "1";
   const saEmail = localStorage.getItem("lifeos_sa_email") || "";
+  let wfStep = Number(localStorage.getItem("lifeos_drive_wf_step") || (ok ? 5 : (saEmail ? 3 : 1)));
+  if (ok && wfStep < 5) wfStep = 5;
   const row = "background:#151d2e;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;";
   const play = "width:34px;height:34px;border-radius:50%;border:1px solid #334155;background:#1e293b;color:#38bdf8;font-size:0.85rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;";
 
@@ -53,22 +55,46 @@ window.openSystemRunners = function() {
     const d = document.getElementById("driveCfgDrawer"); d.style.display = d.style.display === "none" ? "flex" : "none";
   };
   document.getElementById("btnRunNewUser").onclick = () => execRunner("new_user_setup", { workspaceMode: document.getElementById("runWsMode").value });
-  document.getElementById("btnCopyGcloud").onclick = () => {
-    copySync('PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '$' + '{PID}.iam.gserviceaccount.com" && sleep 3 && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json');
-    document.getElementById("cloudShellGuide").style.display = "block"; log("📋 Cloud Shell command copied.");
+  
+  const setWf = (n) => { localStorage.setItem("lifeos_drive_wf_step", String(n)); if (n < 5) localStorage.removeItem("lifeos_nblm_key_ok"); window.openSystemRunners(); };
+  const bBack = document.getElementById("btnWfBack");
+  if (bBack) bBack.onclick = () => setWf(Math.max(1, wfStep - 1));
+  const b1 = document.getElementById("btnWf1");
+  if (b1) b1.onclick = () => {
+    copySync('PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '
+  document.getElementById("btnCopyDocUrl2").onclick = () => {
+    const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (!u) return log("⚠️ הרץ קודם סנכרון");
+    copySync(u); log("🔗 Copied: " + u);
+  };
+  const nbBtn = document.getElementById("btnRunNotebookLm");
+  if (nbBtn && ok) nbBtn.onclick = async () => { await execRunner("gdoc_sync_existing"); window.open("https://notebooklm.google.com/notebook/3bb17c68-4059-4c74-80e4-f8ed7967db86?addSource=true", "notebooklm_popup", "width=860,height=640,left=15,top=30"); };
+};
+setInterval(() => {
+  const s = document.getElementById("gSide"); if (!s) return;
+  document.getElementById("gWizBtn")?.remove();
+  if (!document.getElementById("gRunnersBtn")) {
+    const b = document.createElement("button"); b.id = "gRunnersBtn"; b.type = "button"; b.className = "g-nav";
+    b.textContent = "⚡ System Runners"; b.onclick = window.openSystemRunners;
+    s.insertBefore(b, s.firstElementChild.nextSibling);
+  }
+}, 600); + '{PID}.iam.gserviceaccount.com" && sleep 3 && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json');
+    log("📋 Step 1 done: Cloud Shell command copied.");
     window.open("https://shell.cloud.google.com/?show=terminal", "cloudshell_popup", "width=860,height=640,left=15,top=30");
+    if (wfStep === 1) setWf(2);
   };
   document.getElementById("runJsonInp").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = () => { localStorage.setItem("lifeos_nblm_creds", r.result); execRunner("save_json_key", { credsJson: r.result }); }; r.readAsText(f);
+    const r = new FileReader(); r.onload = () => { localStorage.setItem("lifeos_nblm_creds", r.result); localStorage.setItem("lifeos_drive_wf_step", "3"); execRunner("save_json_key", { credsJson: r.result }); }; r.readAsText(f);
   };
-  const smartBtn = document.getElementById("btnSmartCreateDoc");
-  if (smartBtn) smartBtn.onclick = () => {
-    copySync(saEmail); document.getElementById("docShareGuide").style.display = "block"; log("📋 Email copied.");
+  const b3 = document.getElementById("btnWf3");
+  if (b3) b3.onclick = () => {
+    copySync(saEmail); log("📋 Step 3 done: Service Account email copied.");
     window.open("https://docs.google.com/document/create?title=AI_LIFE_OS_ACTIVE_BRAIN", "gdoc_share_popup", "width=860,height=640,left=15,top=30");
+    if (wfStep === 3) setWf(4);
   };
-  const bindBtn = document.getElementById("btnBindDoc");
-  if (bindBtn) bindBtn.onclick = () => execRunner("bind_gdoc_and_sync", { gdocUrl: "" });
+  const b4 = document.getElementById("btnWf4");
+  if (b4) b4.onclick = () => { localStorage.setItem("lifeos_drive_wf_step", "5"); execRunner("bind_gdoc_and_sync", { gdocUrl: "" }); };
+
   document.getElementById("btnCopyDocUrl2").onclick = () => {
     const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (!u) return log("⚠️ הרץ קודם סנכרון");
     copySync(u); log("🔗 Copied: " + u);
