@@ -2,18 +2,6 @@
 <html lang="he" dir="rtl">
 <head>
 
-<script id="g-atomic-reveal">
-  document.documentElement.style.visibility = 'hidden';
-  const revealReady = () => {
-    document.querySelectorAll('#gSide button, #gSide a').forEach(el => {
-      if (el.textContent.trim() === 'Legacy') el.remove();
-    });
-    document.documentElement.style.visibility = 'visible';
-  };
-  window.addEventListener('DOMContentLoaded', () => setTimeout(revealReady, 220));
-  setTimeout(revealReady, 650);
-</script>
-
 <link rel="apple-touch-icon" href="/icon-192.png">
 
 
@@ -60,18 +48,7 @@
           
 }
 /* AIRY_HEADER_SPACING */ #gHdr, header { padding-top: 8px !important; padding-bottom: 8px !important; gap: 12px !important; }
-
-  /* ZERO_FLICKER_VERIFIED */
-  body > header, #wizard, #connStatus { display: none !important; }
-  #gSide { will-change: transform; backface-visibility: hidden; }
-
 /* HIDE_LEGACY_BTN */ [data-mode="legacy"], #gLegacyBtn { display: none !important; }
-
-  /* STRICT_NO_FLICKER_AND_NO_LEGACY */
-  body > header, #connStatus, #wizard { display: none !important; }
-  #gSide, #gSide * { transition: none !important; animation: none !important; }
-  button[data-mode="legacy"], #gLegacyBtn { display: none !important; }
-
 </style>
 <style>#wizard { max-width: 560px !important; margin: 24px auto !important; padding: 28px 32px !important; box-sizing: border-box !important; } #wizard > div, #wizard .wizard-step { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; } #wizard h2 { font-size: 1.35rem !important; margin: 14px 0 10px !important; } #wizard p { font-size: 1rem !important; line-height: 1.6 !important; margin-bottom: 18px !important; } #wizard select, #wizard input { width: 100% !important; box-sizing: border-box !important; padding: 11px !important; font-size: 1rem !important; } #wizard .wizard-actions { margin-top: 20px !important; display: flex !important; gap: 12px !important; } #wizard .btn { flex: 1 !important; padding: 12px 16px !important; font-size: 1rem !important;   
 }
@@ -172,7 +149,10 @@
 
 </head>
 <body>
-    <!-- LEGACY HEADER PURGED -->
+    <header style="text-align: center; margin-bottom: 1rem;">
+        <h1>AI Life OS</h1>
+        <div id="connStatus" class="status-badge">טוען...</div>
+    </header>
     <!-- WIZARD PURGED -->
 
     <div id="main" class="hidden">
@@ -382,7 +362,7 @@ if(i){
           if (r.ok) {
             clearInterval(poll);
             document.getElementById('gRestartSub').textContent = '✅ השרת חזר לפעילות! מרענן ממשק...';
-            setTimeout(() => location.reload(), 50);
+            setTimeout(() => location.reload(), 400);
           }
         } catch (_) {}
         if (tries > 30) { clearInterval(poll); location.reload(); }
@@ -459,7 +439,7 @@ if(i){
       reader.onload = async () => {
         try {
           await fetch('/api/uploads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: f.name, dataBase64: reader.result, contextNote: promptTxt }) });
-          setTimeout(enrichChatFileCards, 50);
+          setTimeout(enrichChatFileCards, 450);
         } catch (_) {}
       };
       reader.readAsDataURL(f);
@@ -941,11 +921,9 @@ if(i){
       wrap.append(swBtn, appBtn);
       side.insertBefore(wrap, side.children[1] || null);
     }
-  }, 50);
+  }, 350);
 
-
-
-window.openAutoTestsModal = async function() {
+  window.openAutoTestsModal = async function() {
     document.getElementById('gSide')?.classList.remove('open');
     if (window.closeGModal) window.closeGModal();
     const tEl = document.getElementById('gMTit'), bEl = document.getElementById('gMBody'), mEl = document.getElementById('gMod');
@@ -1161,13 +1139,13 @@ window.openBackupDrModal = async function() {
             if(/\b(Ping|Basic \(|Firmware|Node status|Last seen|RSSI|Linkquality|Identify|Restart)\b/i.test(fnRaw))return false;
             if(/(מצב הצומת|נראה לאחרונה)/.test(fnRaw))return false;
             if(['unavailable','unknown'].includes(String(e.state)))return false;
-          }const fn=(e.attributes?.friendly_name||e.entity_id).toLowerCase();return !q||fn.includes(q)||e.entity_id.toLowerCase().includes(q);}).slice(0,90).forEach(e=>{const dm=e.entity_id.split('.')[0],on=['on','open','heat','cool'].includes(e.state),c=h('div','background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;');c.append(h('span','font-size:.86rem;color:#f8fafc;',e.attributes?.friendly_name||e.entity_id));if(['light','switch','cover','climate','fan'].includes(dm)){const bt=h('button','padding:5px 10px;background:'+(on?'#10b981':'#334155')+';color:#fff;',on?'פעיל':'כבוי',{type:'button',class:'g-btn'});bt.onclick=async()=>{await fetch('/api/ha/service',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:dm,service:'toggle',entity_id:e.entity_id})});setTimeout(()=>window.openGHa(), 50);};c.appendChild(bt);}else c.appendChild(h('strong','color:#38bdf8;font-size:.82rem;',String(e.state)));gr.appendChild(c);});}[["all","הכל"],["light","💡 תאורה"],["cover","🪟 תריסים"],["climate","❄️ מיזוג"],["switch","🔌 מתגים"],["sensor","🌡️ חיישנים"]].forEach(([id,lb])=>{const b=h("button","padding:6px 12px;font-size:.82rem;",lb,{type:"button",class:"g-btn"});b.onclick=()=>{cat=id;drawHa();};fBar.appendChild(b);});const techBtn=h('button','padding:6px 12px;font-size:.82rem;border-color:#475569;color:#94a3b8;','🧹 תצוגה נקייה (הסתר טכני)',{type:'button',class:'g-btn'});
+          }const fn=(e.attributes?.friendly_name||e.entity_id).toLowerCase();return !q||fn.includes(q)||e.entity_id.toLowerCase().includes(q);}).slice(0,90).forEach(e=>{const dm=e.entity_id.split('.')[0],on=['on','open','heat','cool'].includes(e.state),c=h('div','background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;');c.append(h('span','font-size:.86rem;color:#f8fafc;',e.attributes?.friendly_name||e.entity_id));if(['light','switch','cover','climate','fan'].includes(dm)){const bt=h('button','padding:5px 10px;background:'+(on?'#10b981':'#334155')+';color:#fff;',on?'פעיל':'כבוי',{type:'button',class:'g-btn'});bt.onclick=async()=>{await fetch('/api/ha/service',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:dm,service:'toggle',entity_id:e.entity_id})});setTimeout(()=>window.openGHa(),400);};c.appendChild(bt);}else c.appendChild(h('strong','color:#38bdf8;font-size:.82rem;',String(e.state)));gr.appendChild(c);});}[["all","הכל"],["light","💡 תאורה"],["cover","🪟 תריסים"],["climate","❄️ מיזוג"],["switch","🔌 מתגים"],["sensor","🌡️ חיישנים"]].forEach(([id,lb])=>{const b=h("button","padding:6px 12px;font-size:.82rem;",lb,{type:"button",class:"g-btn"});b.onclick=()=>{cat=id;drawHa();};fBar.appendChild(b);});const techBtn=h('button','padding:6px 12px;font-size:.82rem;border-color:#475569;color:#94a3b8;','🧹 תצוגה נקייה (הסתר טכני)',{type:'button',class:'g-btn'});
       techBtn.onclick=()=>{showTechEntities=!showTechEntities;techBtn.textContent=showTechEntities?'🔧 מציג גם ישויות טכניות':'🧹 תצוגה נקייה (הסתר טכני)';techBtn.style.borderColor=showTechEntities?'#f59e0b':'#475569';drawHa();};
       fBar.appendChild(techBtn);
       fBar.prepend(sInp);sInp.oninput=drawHa;drawHa();
     w.append(tb,areaBar,fBar,gr);b.innerHTML='';b.appendChild(w);
   };
-  setTimeout(card, 50);
+  setTimeout(card,350);
 })();
 </script>
 
@@ -1265,7 +1243,7 @@ window.openBackupDrModal = async function() {
         }
       }
     };
-    wakeRecog.onend = () => { if(!window._voiceModeActive && window._wakeEnabled) setTimeout(startWakeListener, 50); };
+    wakeRecog.onend = () => { if(!window._voiceModeActive && window._wakeEnabled) setTimeout(startWakeListener, 500); };
     try{ wakeRecog.start(); }catch{}
   }
 
@@ -1322,8 +1300,8 @@ window.openBackupDrModal = async function() {
     }
   };
 
-  setInterval(ensureUi, 50);
-  setTimeout(() => { ensureUi(); window._wakeEnabled = true; startWakeListener(); }, 50);
+  setInterval(ensureUi, 350);
+  setTimeout(() => { ensureUi(); window._wakeEnabled = true; startWakeListener(); }, 400);
 })();
 </script>
 <script id="g-ha-audit-observer">
@@ -1376,7 +1354,7 @@ window.openBackupDrModal = async function() {
         el.innerHTML=el.innerHTML.replace('OK! Backup:','✅ NODE SCRIPT EXECUTED OK — Backup:');
       }
     });
-  }, 50);
+  },400);
 })();
 </script>
 <script id="g-ha-maint-observer">
@@ -1399,7 +1377,7 @@ window.openBackupDrModal = async function() {
       pan.style.cssText='background:#020617;border:1px solid #0d9488;border-radius:10px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px;';
       if(!r.backups||!r.backups.length){
         pan.innerHTML='<div style="font-size:.86rem;color:#5eead4;">לא נמצאו גיבויי Supervisor ישירים — ניתן לנהל ולשחזר גיבויים ישירות במסך הגיבויים של Home Assistant:</div>';
-        if(r.fallbackUrl){const a=document.createElement('a');a.href=r.fallbackUrl;a.target = '_self';a.rel='noopener noreferrer';a.className='g-btn';a.style.cssText='background:#0d9488;color:#fff;align-self:flex-start;text-decoration:none;padding:6px 12px;';a.textContent='🔗 פתח מסך גיבויים ושחזור ב-HA';pan.appendChild(a);}
+        if(r.fallbackUrl){const a=document.createElement('a');a.href=r.fallbackUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='g-btn';a.style.cssText='background:#0d9488;color:#fff;align-self:flex-start;text-decoration:none;padding:6px 12px;';a.textContent='🔗 פתח מסך גיבויים ושחזור ב-HA';pan.appendChild(a);}
       } else {
         pan.innerHTML='<strong style="color:#5eead4;font-size:.9rem;">♻️ בחר נקודת שחזור מלאה (Home Assistant):</strong>';
         r.backups.forEach(bk=>{
@@ -1464,7 +1442,7 @@ window.addEventListener('DOMContentLoaded', () => {
         btn.textContent = origTxt;
       }
     };
-  }, 50);
+  }, 500);
 });
 </script>
 <script>
@@ -1636,7 +1614,7 @@ setTimeout(() => {
   const b = document.createElement('button'); b.id = 'mcp-btn'; b.textContent = 'MCP Auth';
   b.style.cssText = 'position:fixed;top:62px;left:18px;z-index:999990;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.5)';
   b.onclick = window.openMcpConnectModal; document.body.appendChild(b);
-}, 50);
+}, 500);
 </script>
 
 
@@ -1818,7 +1796,7 @@ setInterval(() => {
     b.onclick = window.openKeyVaultModal;
     s.insertBefore(b, s.lastElementChild);
   }
-}, 50);
+}, 500);
 </script>
 
 
@@ -2019,7 +1997,7 @@ setInterval(() => {
 })();
 
 </script>
-<script id="runners-menu-guard">setInterval(()=>{const s=document.getElementById("gSide");if(s&&!document.getElementById("gRunnersBtn")){const b=document.createElement("button");b.id="gRunnersBtn";b.type="button";b.className="g-nav";b.textContent="⚡ System Runners";b.onclick=()=>window.openSystemRunners&&window.openSystemRunners();s.insertBefore(b,s.firstElementChild.nextSibling);}}, 50);</script>
+<script id="runners-menu-guard">setInterval(()=>{const s=document.getElementById("gSide");if(s&&!document.getElementById("gRunnersBtn")){const b=document.createElement("button");b.id="gRunnersBtn";b.type="button";b.className="g-nav";b.textContent="⚡ System Runners";b.onclick=()=>window.openSystemRunners&&window.openSystemRunners();s.insertBefore(b,s.firstElementChild.nextSibling);}},500);</script>
 <script id="system-runners-inline">
 
 window.LifeOSConfirm = function(title, msg) {
@@ -2158,10 +2136,10 @@ window.openSystemRunners = function() {
         log("✅ DONE");
         const dHost = ["docs","google","com"].join(".");
         if (d.docId) localStorage.setItem("lifeos_gdoc_url", "https://" + dHost + "/document/d/" + d.docId + "/edit");
-        if ((name === "save_json_key" || name === "gdoc_connect") && d.clientEmail) { localStorage.setItem("lifeos_sa_email", d.clientEmail); setTimeout(() => window.openSystemRunners(), 50); }
-        if (name === "bind_gdoc_and_sync") { localStorage.setItem("lifeos_drive_wf_step", "5"); localStorage.setItem("lifeos_nblm_key_ok", "1"); localStorage.setItem("lifeos_nb_wf_step", "1"); localStorage.removeItem("lifeos_active_runner"); setTimeout(() => window.openSystemRunners(), 50); }
-        if (name === "gdoc_sync_existing") { localStorage.setItem("lifeos_nb_wf_step", "2"); setTimeout(() => window.openSystemRunners(), 50); }
-        if (name === "save_brand_config" && d.brandConfig) { window.BRAND_CONFIG = d.brandConfig; localStorage.setItem("lifeos_brand_wf_step", "4"); localStorage.removeItem("lifeos_active_runner"); setTimeout(() => window.openSystemRunners(), 50); }
+        if ((name === "save_json_key" || name === "gdoc_connect") && d.clientEmail) { localStorage.setItem("lifeos_sa_email", d.clientEmail); setTimeout(() => window.openSystemRunners(), 400); }
+        if (name === "bind_gdoc_and_sync") { localStorage.setItem("lifeos_drive_wf_step", "5"); localStorage.setItem("lifeos_nblm_key_ok", "1"); localStorage.setItem("lifeos_nb_wf_step", "1"); localStorage.removeItem("lifeos_active_runner"); setTimeout(() => window.openSystemRunners(), 500); }
+        if (name === "gdoc_sync_existing") { localStorage.setItem("lifeos_nb_wf_step", "2"); setTimeout(() => window.openSystemRunners(), 400); }
+        if (name === "save_brand_config" && d.brandConfig) { window.BRAND_CONFIG = d.brandConfig; localStorage.setItem("lifeos_brand_wf_step", "4"); localStorage.removeItem("lifeos_active_runner"); setTimeout(() => window.openSystemRunners(), 400); }
       } else log("❌ " + d.error);
     } catch (e) { log("❌ " + e.message); }
   }
