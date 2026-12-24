@@ -1841,7 +1841,7 @@ window.openSystemRunners = function() {
   const bindBtn = document.getElementById("btnBindDoc");
   if (bindBtn) bindBtn.onclick = () => execRunner("bind_gdoc_and_sync", { gdocUrl: "" });
   const nbBtn = document.getElementById("btnRunNotebookLm");
-  if (nbBtn && ok) nbBtn.onclick = async () => { await execRunner("gdoc_sync_existing"); window.open("https://notebooklm.google.com/", "_blank", "noopener"); };
+  if (nbBtn && ok) nbBtn.onclick = async () => { await execRunner("gdoc_sync_existing"); window.open("https://notebooklm.google.com/", "notebooklm_popup", "width=860,height=640,left=15,top=30"); };
 };
 setInterval(() => {
   const s = document.getElementById("gSide"); if (!s) return;
