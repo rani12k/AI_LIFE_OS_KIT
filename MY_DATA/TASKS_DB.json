@@ -7,8 +7,8 @@
     "description": "גיבוי תקופתי ומיידי (Snapshot) של MY_DATA, הגדרות משתמש, משימות, ו-Workflows עם אימות תקינות (Checksum) ושמירה מרובת-מיקומים (GitHub / Drive / Local).",
     "priority": "קריטי",
     "date": "2026-12-24",
-    "status": "ממתין",
-    "ownerRole": "ARCH",
+    "status": "בתהליך",
+    "ownerRole": "QA",
     "dependsOn": "ללא תלות"
   },
   {
