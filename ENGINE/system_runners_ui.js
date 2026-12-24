@@ -83,7 +83,7 @@ window.openSystemRunners = function() {
     if (navigator.clipboard) navigator.clipboard.writeText(saEmail).catch(()=>{});
     const g = document.getElementById("docShareGuide"); if (g) g.style.display = "block";
     log("📋 Service Account email copied! Opening floating Google Doc...");
-    window.open("https://docs.google.com/document/create?title=AI_LIFE_OS_MASTER_CONTEXT", "gdoc_share_popup", "width=1050,height=740,left=120,top=60");
+    window.open("https://docs.google.com/document/create?title=AI_LIFE_OS_MASTER_CONTEXT", "gdoc_share_popup", "width=620,height=560,left=20,top=40");
   };
   const bindBtn = document.getElementById("btnBindDoc");
   if (bindBtn) bindBtn.onclick = () => execRunner("bind_gdoc_and_sync", { gdocUrl: document.getElementById("gdocLinkInp").value });
