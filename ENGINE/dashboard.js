@@ -265,8 +265,7 @@ function applyFilters() {
   box.innerHTML = bar + `<table style="width:100%;border-collapse:collapse;text-align:right;font-size:0.88rem;">
     <thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;">
       <th style="padding:6px;">🤖 טייס</th><th style="padding:6px;">מזהה</th><th style="padding:6px;">תחום</th>
-      <th style="padding:6px;">משימה</th><th style="padding:6px;">תעדוף</th><th style="padding:6px;">בעל תפקיד ו-WF</th><th style="padding:6px;">ממתין למשימה</th>
-      <th style="padding:6px;">סטטוס</th>
+      <th style="padding:6px;">משימה</th><th style="padding:6px;">תעדוף</th><th style="padding:6px;">בעלים (Owner)</th><th style="padding:6px;">תהליך עבודה (WF)</th><th style="padding:6px;">סטטוס</th>
     </tr></thead><tbody>` + filtered.map(t => {
       const nSt = window.normTaskStatus ? window.normTaskStatus(t.status) : (t.status || 'ממתין');
       const nPri = window.normTaskPriority ? window.normTaskPriority(t.priority) : (t.priority || 'בינוני');
@@ -283,7 +282,13 @@ function applyFilters() {
         <td style="padding:6px;">${t.domain || '-'}</td>
         <td style="padding:6px;">${t.title}${blocked ? ` <span style="background:#78350f;color:#fde68a;padding:2px 6px;border-radius:4px;font-size:0.75rem;">⏳ ממתין ל-${t.dependsOn}</span>` : ''}</td>
         <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{priority:this.value})" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:4px;padding:2px 6px;">${priOpts}</select></td>
-        <td style="padding:6px;min-width:190px;">${(() => {
+        <td style="padding:6px;white-space:nowrap;">${(() => {
+          const cur = nSt === 'הושלם' ? 'DONE' : (t.ownerRole || 'DEV');
+          const stages = window.TASK_ROLE_WF || [];
+          const opts = stages.map(s => '<option value="' + s.key + '" ' + (cur === s.key ? 'selected' : '') + '>' + s.label + '</option>').join('');
+          return '<select onchange="updateTaskMeta(\'' + t.id + '\',{ownerRole:this.value})" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;font-weight:600;font-size:0.78rem;">' + opts + '</select>';
+        })()}</td>
+        <td style="padding:6px;min-width:210px;">${(() => {
           const cur = nSt === 'הושלם' ? 'DONE' : (t.ownerRole || 'DEV');
           const stages = window.TASK_ROLE_WF || [];
           const cIdx = stages.findIndex(s => s.key === cur);
@@ -292,28 +297,11 @@ function applyFilters() {
             const active = i === cIdx;
             const done = i < cIdx || cur === 'DONE';
             const col = active ? '#38bdf8' : (done ? '#10b981' : '#475569');
-            return '<span title="' + s.label + '" style="font-size:0.68rem;padding:1px 5px;border-radius:4px;border:1px solid ' + col + ';color:' + col + ';font-weight:' + (active ? '700' : '400') + ';">' + s.key + '</span>';
+            return '<span style="font-size:0.68rem;padding:1px 5px;border-radius:4px;border:1px solid ' + col + ';color:' + col + ';font-weight:' + (active ? '700' : '400') + ';">' + s.key + '</span>';
           }).join('<span style="color:#334155;font-size:0.65rem;">➔</span>');
-          const curLbl = (stages[cIdx] && stages[cIdx].label) || '💻 DEV';
           const btn = nextSt ? '<button type="button" onclick="window.advanceTaskRole(\'' + t.id + '\',\'' + cur + '\')" style="margin-top:4px;background:#1e293b;border:1px solid #38bdf8;color:#93c5fd;border-radius:6px;padding:2px 8px;font-size:0.72rem;cursor:pointer;">העבר ל-' + nextSt.label + ' ➔</button>' : '';
-          return '<div style="display:flex;flex-direction:column;gap:3px;"><div style="font-weight:700;font-size:0.78rem;color:#f8fafc;">' + curLbl + '</div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">' + pills + '</div>' + btn + '</div>';
+          return '<div style="display:flex;flex-direction:column;gap:3px;"><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">' + pills + '</div>' + btn + '</div>';
         })()}</td>
-        <td style="padding:6px;min-width:190px;">${(() => {
-          const cur = nSt === 'הושלם' ? 'DONE' : (t.ownerRole || 'DEV');
-          const stages = window.TASK_ROLE_WF || [];
-          const cIdx = stages.findIndex(s => s.key === cur);
-          const nextSt = (cIdx >= 0 && cIdx < stages.length - 1) ? stages[cIdx + 1] : null;
-          const pills = stages.slice(0, 5).map((s, i) => {
-            const active = i === cIdx;
-            const done = i < cIdx || cur === 'DONE';
-            const col = active ? '#38bdf8' : (done ? '#10b981' : '#475569');
-            return '<span title="' + s.label + '" style="font-size:0.68rem;padding:1px 5px;border-radius:4px;border:1px solid ' + col + ';color:' + col + ';font-weight:' + (active ? '700' : '400') + ';">' + s.key + '</span>';
-          }).join('<span style="color:#334155;font-size:0.65rem;">➔</span>');
-          const curLbl = (stages[cIdx] && stages[cIdx].label) || '💻 DEV';
-          const btn = nextSt ? '<button type="button" onclick="window.advanceTaskRole(\'' + t.id + '\',\'' + cur + '\')" style="margin-top:4px;background:#1e293b;border:1px solid #38bdf8;color:#93c5fd;border-radius:6px;padding:2px 8px;font-size:0.72rem;cursor:pointer;">העבר ל-' + nextSt.label + ' ➔</button>' : '';
-          return '<div style="display:flex;flex-direction:column;gap:3px;"><div style="font-weight:700;font-size:0.78rem;color:#f8fafc;">' + curLbl + '</div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">' + pills + '</div>' + btn + '</div>';
-        })()}</td>
-        <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{dependsOn:this.value})" style="background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:4px;padding:2px 6px;max-width:115px;">${depOpts}</select></td>
         <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{status:this.value})" style="background:#0f172a;color:#6ee7b7;border:1px solid #334155;border-radius:4px;padding:2px 6px;">${stOpts}</select></td>
       </tr>`;
     }).join('') + `</tbody></table>`;
