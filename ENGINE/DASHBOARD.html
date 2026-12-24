@@ -1819,7 +1819,7 @@ window.openSystemRunners = function() {
     document.getElementById("gMBody").appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy");
     document.getElementById("gMBody").removeChild(ta);
     if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(()=>{});
-    const csG = document.getElementById("cloudShellGuide"); if (csG) csG.style.display = "block";
+    const csG = document.getElementById("cloudShellGuide"); if (csG) { csG.innerHTML = "✅ <b>הפקודה הועתקה ללוח!</b> בחלון הצף שבצד שמאל:<br><b>1.</b> לחץ בתוך המסוף השחור, הדבק (<b>Ctrl+V</b>) והקש <b>Enter</b>:<div style=\"background:#000;color:#4ade80;font-family:monospace;font-size:0.74rem;padding:5px 8px;border-radius:6px;margin:4px 0;direction:ltr;border:1px solid #334155;\">rani12k@cloudshell:~$ <span style=\"background:#38bdf8;color:#000;padding:0 4px;font-weight:bold;\">Ctrl+V + Enter</span></div><b>2.</b> כשתקפוץ חלונית ההורדה, לחץ <b>Download</b> ואז טען ב-<b>1ב</b>:<div style=\"background:#f8fafc;color:#1e293b;border-radius:6px;padding:4px 8px;margin-top:4px;display:flex;justify-content:space-between;align-items:center;\"><span style=\"background:#2563eb;color:#fff;padding:2px 8px;border-radius:6px;font-weight:bold;font-size:0.74rem;\">Download</span><span style=\"font-family:monospace;font-size:0.74rem;\">📄 nblm-key.json</span></div>"; csG.style.display = "block"; }
     log("📋 Cloud Shell command copied! Opening floating terminal...");
     window.open("https://shell.cloud.google.com/?show=terminal", "cloudshell_popup", "width=620,height=560,left=20,top=40");
   };
