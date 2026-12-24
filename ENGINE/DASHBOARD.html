@@ -910,32 +910,27 @@ if(i){
   // מנוע UI לגיבוי והתאוששות מאסון (SYS-200 / SYS-201)
   
   
+  
+
+
   setTimeout(() => {
-    const hdr = document.querySelector('header, .g-hdr, #gHdr') || document.body;
     if (!document.getElementById('gEnvSwitchBtn')) {
       const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
-      const btn = document.createElement('button');
-      btn.id = 'gEnvSwitchBtn'; btn.type = 'button';
-      btn.style.cssText = 'margin-right:8px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:3px 10px;font-size:0.74rem;font-weight:bold;cursor:pointer;vertical-align:middle;';
-      btn.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD' : '💻 עבור ל-LOCAL';
-      btn.style.pointerEvents = 'auto';
-      btn.style.position = 'relative';
-      btn.style.zIndex = '10001';
-      btn.onclick = (e) => {
-        if (e) { e.preventDefault(); e.stopPropagation(); }
-        if (isLoc) {
-          btn.textContent = '⏳ מסנכרן...';
-          fetch('/api/env/sync', { method: 'POST' }).catch(()=>{}).finally(() => {
-            btn.textContent = '☁️ סנכרן ועבור ל-CLOUD';
-            window.open('https://onrender.com', '_blank');
-          });
-        } else {
-          window.open('http://localhost:3456', '_blank');
-        }
-      };
-      const badge = Array.from(document.querySelectorAll('span,div,a')).find(el => el.children.length === 0 && /^(CLOUD|LOCAL)$/i.test(el.textContent.trim())); if (badge && badge.parentElement) badge.parentElement.appendChild(btn); else document.body.appendChild(btn);
+      const a = document.createElement('a');
+      a.id = 'gEnvSwitchBtn';
+      a.href = isLoc ? 'https://onrender.com' : 'http://localhost:3456';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-right:10px;background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:3px 11px;font-size:0.74rem;font-weight:bold;text-decoration:none;cursor:pointer;position:relative;z-index:99999;pointer-events:auto;';
+      a.textContent = isLoc ? '☁️ סנכרן ועבור ל-CLOUD' : '💻 עבור ל-LOCAL';
+      a.addEventListener('click', () => {
+        if (isLoc && navigator.sendBeacon) navigator.sendBeacon('/api/env/sync');
+      });
+      const badge = Array.from(document.querySelectorAll('span,div,a')).find(el => el.children.length === 0 && /^(CLOUD|LOCAL)$/i.test(el.textContent.trim()));
+      if (badge && badge.parentElement) badge.parentElement.appendChild(a);
+      else document.body.appendChild(a);
     }
-  }, 600);
+  }, 500);
 
 window.openAutoTestsModal = async function() {
     document.getElementById('gSide')?.classList.remove('open');
