@@ -298,6 +298,21 @@ function applyFilters() {
           const btn = nextSt ? '<button type="button" onclick="window.advanceTaskRole(\'' + t.id + '\',\'' + cur + '\')" style="margin-top:4px;background:#1e293b;border:1px solid #38bdf8;color:#93c5fd;border-radius:6px;padding:2px 8px;font-size:0.72rem;cursor:pointer;">העבר ל-' + nextSt.label + ' ➔</button>' : '';
           return '<div style="display:flex;flex-direction:column;gap:3px;"><div style="font-weight:700;font-size:0.78rem;color:#f8fafc;">' + curLbl + '</div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">' + pills + '</div>' + btn + '</div>';
         })()}</td>
+        <td style="padding:6px;min-width:190px;">${(() => {
+          const cur = nSt === 'הושלם' ? 'DONE' : (t.ownerRole || 'DEV');
+          const stages = window.TASK_ROLE_WF || [];
+          const cIdx = stages.findIndex(s => s.key === cur);
+          const nextSt = (cIdx >= 0 && cIdx < stages.length - 1) ? stages[cIdx + 1] : null;
+          const pills = stages.slice(0, 5).map((s, i) => {
+            const active = i === cIdx;
+            const done = i < cIdx || cur === 'DONE';
+            const col = active ? '#38bdf8' : (done ? '#10b981' : '#475569');
+            return '<span title="' + s.label + '" style="font-size:0.68rem;padding:1px 5px;border-radius:4px;border:1px solid ' + col + ';color:' + col + ';font-weight:' + (active ? '700' : '400') + ';">' + s.key + '</span>';
+          }).join('<span style="color:#334155;font-size:0.65rem;">➔</span>');
+          const curLbl = (stages[cIdx] && stages[cIdx].label) || '💻 DEV';
+          const btn = nextSt ? '<button type="button" onclick="window.advanceTaskRole(\'' + t.id + '\',\'' + cur + '\')" style="margin-top:4px;background:#1e293b;border:1px solid #38bdf8;color:#93c5fd;border-radius:6px;padding:2px 8px;font-size:0.72rem;cursor:pointer;">העבר ל-' + nextSt.label + ' ➔</button>' : '';
+          return '<div style="display:flex;flex-direction:column;gap:3px;"><div style="font-weight:700;font-size:0.78rem;color:#f8fafc;">' + curLbl + '</div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">' + pills + '</div>' + btn + '</div>';
+        })()}</td>
         <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{dependsOn:this.value})" style="background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:4px;padding:2px 6px;max-width:115px;">${depOpts}</select></td>
         <td style="padding:6px;"><select onchange="updateTaskMeta('${t.id}',{status:this.value})" style="background:#0f172a;color:#6ee7b7;border:1px solid #334155;border-radius:4px;padding:2px 6px;">${stOpts}</select></td>
       </tr>`;
