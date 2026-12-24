@@ -233,8 +233,22 @@ window._resetRunner = function(type, e) {
     brand: ["⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"]
   };
   const item = map[type] || map.drive;
-  window.LifeOSConfirm(item[0], item[1]).then(ok => {
-    if (!ok) return;
+  const wrap = document.getElementById("runListWrap") || document.getElementById("gMBody");
+  document.getElementById("inlineConfirmBox")?.remove();
+  const box = document.createElement("div");
+  box.id = "inlineConfirmBox";
+  box.style.cssText = "background:#1e1b1e;border:2px solid #ef4444;border-radius:12px;padding:16px 20px;margin-bottom:10px;color:#f8fafc;direction:rtl;box-shadow:0 10px 25px rgba(0,0,0,0.5);";
+  box.innerHTML = '<div style="font-weight:700;color:#f87171;font-size:1rem;margin-bottom:6px;">' + item[0] + '</div>' +
+    '<div style="font-size:0.86rem;color:#e2e8f0;margin-bottom:14px;line-height:1.5;">' + item[1] + '</div>' +
+    '<div style="display:flex;gap:10px;justify-content:flex-end;">' +
+      '<button type="button" id="btnCancelInline" style="padding:7px 16px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;cursor:pointer;">ביטול</button>' +
+      '<button type="button" id="btnConfirmInline" style="padding:7px 18px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:700;cursor:pointer;">אישור וניתוק</button>' +
+    '</div>';
+  wrap.prepend(box);
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  box.querySelector("#btnCancelInline").onclick = () => box.remove();
+  box.querySelector("#btnConfirmInline").onclick = () => {
+    box.remove();
     if (type === "drive") ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
     if (type === "nb") ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
     if (type === "brand") {
@@ -243,32 +257,25 @@ window._resetRunner = function(type, e) {
       return;
     }
     window.openSystemRunners();
-  });
+  };
 };
 
 window._copyLiveDocUrl = function(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   const btn = document.getElementById("btnCopyDocUrl2");
-  const dHost = ["docs","google","com"].join(".");
-  const doCopy = (url) => {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(()=>{});
-    const inp = document.createElement("input");
-    inp.value = url;
-    inp.style.cssText = "position:fixed;top:0;left:0;width:120px;height:30px;opacity:0.01;z-index:999999;";
-    (document.getElementById("gMod") || document.body).appendChild(inp);
-    inp.focus(); inp.select(); inp.setSelectionRange(0, 99999);
-    document.execCommand("copy");
-    inp.remove();
-    if (btn) { btn.textContent = "✅ הקישור הועתק!"; setTimeout(() => { btn.textContent = "📋 העתק קישור מקור"; }, 2500); }
-    const c = document.getElementById("runnerConsole");
-    if (c) { c.style.display = "block"; c.textContent += "\n📋 Copied URL: " + url; }
-  };
   const u = window._cachedLiveDocUrl || localStorage.getItem("lifeos_gdoc_url") || "";
-  if (u.includes("/document/d/")) return doCopy(u);
-  if (btn) btn.textContent = "⏳ שולף...";
-  fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) })
-    .then(r => r.json()).then(d => {
-      if (d.docId) { window._cachedLiveDocUrl = "https://" + dHost + "/document/d/" + d.docId + "/edit"; localStorage.setItem("lifeos_gdoc_url", window._cachedLiveDocUrl); doCopy(window._cachedLiveDocUrl); }
-      else if (btn) btn.textContent = "📋 העתק קישור מקור";
-    }).catch(() => { if (btn) btn.textContent = "📋 העתק קישור מקור"; });
+  if (!u.includes("/document/d/")) {
+    if (btn) btn.textContent = "⚠️ הרץ סנכרון תחילה";
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).catch(()=>{});
+  const ta = document.createElement("textarea");
+  ta.value = u; ta.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;opacity:0.01;";
+  (btn ? btn.parentElement : document.body).appendChild(ta);
+  ta.focus(); ta.select();
+  document.execCommand("copy");
+  ta.remove();
+  if (btn) { btn.textContent = "✅ הקישור הועתק!"; setTimeout(() => { btn.textContent = "📋 העתק קישור מקור"; }, 2500); }
+  const c = document.getElementById("runnerConsole");
+  if (c) { c.style.display = "block"; c.textContent = "📋 Copied URL: " + u; }
 };
