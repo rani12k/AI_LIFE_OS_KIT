@@ -747,7 +747,7 @@ if(i){
     const tEl = document.getElementById('gMTit'), bEl = document.getElementById('gMBody'), mEl = document.getElementById('gMod');
     if (!tEl || !bEl || !mEl) return;
     tEl.textContent = '\u26a1 Patch Runner & Diagnostics (1-Click)'; bEl.innerHTML = '';
-    const wrap = document.createElement('div'); wrap.style.cssText = 'display:inline-flex;align-items:center;gap:10px;margin:0 16px;padding:3px 0;position:relative;z-index:99999;white-space:nowrap;flex-shrink:0;';
+    const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 10px 12px 10px;padding:8px 10px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;';
     const top = document.createElement('div'); top.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0b1120;padding:10px;border-radius:12px;border:1px solid #334155;';
     const rSel = document.createElement('select'); rSel.style.cssText = 'padding:7px 10px;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:8px;font-size:0.85rem;';
     ROLES.forEach(r => { const o = document.createElement('option'); o.value = r.id; o.textContent = r.label; rSel.appendChild(o); });
@@ -992,9 +992,7 @@ if(i){
       });
 
       wrap.append(a, appBtn, syncBadge);
-      const badge = Array.from(document.querySelectorAll('span,div,a')).find(el => el.children.length === 0 && /^(CLOUD|LOCAL)$/i.test(el.textContent.trim()));
-      if (badge && badge.parentElement) badge.parentElement.appendChild(wrap);
-      else document.body.appendChild(wrap);
+      const side = document.getElementById('gSide'); if (side) side.insertBefore(wrap, side.children[1] || null); else document.body.appendChild(wrap);
     }
   }, 500);
 
