@@ -24,7 +24,7 @@ module.exports = function handleRunnerExec(req, res) {
         return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, logs }));
       }
 
-      if (p.runner === 'save_json_key') {
+      if (p.runner === 'save_json_key' || p.runner === 'gdoc_connect') {
         const creds = JSON.parse(p.credsJson || '{}');
         if (!creds.client_email || !creds.private_key) throw new Error('Invalid JSON key file');
         sec.GDRIVE_CREDENTIALS_JSON = p.credsJson;
