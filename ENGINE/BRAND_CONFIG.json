@@ -1,7 +1,7 @@
 {
   "appName": "AI Life OS",
   "logoText": "AI OS",
-  "primaryColor": "#3b82f6",
+  "primaryColor": "#2563eb",
   "bgColor": "#0f172a",
   "faviconUrl": "/icon-192.png",
   "icon192": "/icon-192.png",
@@ -14,5 +14,6 @@
     "cloud": "☁️"
   },
   "workspaceMode": "dual",
-  "gdocId": "1bmX3noCk2IWFx8aarhu5DNaxDz0D9ECgcZyQ6rPYEEU"
+  "gdocId": "1bmX3noCk2IWFx8aarhu5DNaxDz0D9ECgcZyQ6rPYEEU",
+  "appIcon": "🧠"
 }
