@@ -272,25 +272,39 @@ const _srv = http.createServer((req, res) => {
     const cleanUrl = (req.url || '').split('?')[0];
   if (req.method === 'POST' && cleanUrl === '/api/ai-diag') {
     let b = ''; req.on('data', c => b += c);
-    req.on('end', () => {
+    req.on('end', async () => {
       try {
         const { taskId = '', query = '', currentText = '', mode = 'node' } = JSON.parse(b || '{}');
-        const userIntent = (query || currentText || taskId || 'system health check').trim();
+        const q = (query || currentText || taskId || 'system health check').trim();
         const isPs = mode === 'ps';
+        const isTaskQ = /משימ|באג|תקל|task|bug|status|נשאר/i.test(q);
+        const smartNodeFallback = isTaskQ
+          ? '// NODE\nconst fs = require("fs");\nconst list = JSON.parse(fs.readFileSync("MY_DATA/TASKS_DB.json","utf8").replace(/^\uFEFF/,""));\nconst open = list.filter(t => t.status !== "הושלם" && t.status !== "בוטלה");\nconsole.log("=== OPEN TASKS & BUGS (" + open.length + ") ===");\nopen.forEach(t => console.log(t.id + " | [" + (t.ownerRole||"DEV") + "] | " + t.status + " | " + t.title));'
+          : '// NODE\nconst fs = require("fs");\nconsole.log("ENGINE:", fs.readdirSync("ENGINE"));\nconsole.log("MY_DATA:", fs.readdirSync("MY_DATA"));';
         const fallbackCmd = isPs
           ? 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime'
-          : '// NODE\nconst fs = require("fs");\nconsole.log("ENGINE:", fs.readdirSync("ENGINE"));\nconsole.log("MY_DATA:", fs.readdirSync("MY_DATA"));';
+          : smartNodeFallback;
         const key = getKey();
-        if (!key) { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify({ ok: true, cmd: fallbackCmd })); return; }
+        if (!key) { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); return res.end(JSON.stringify({ ok: true, cmd: fallbackCmd })); }
         const prompt = isPs
-          ? 'Write ONLY a clean, read-only PowerShell script (no backticks, no explanations) to inspect ENGINE/ or MY_DATA/ for: ' + userIntent
-          : 'Write ONLY a clean, read-only Node.js diagnostic script starting with "// NODE" on line 1 (no backticks, no explanations, use console.log) to inspect ENGINE/ or MY_DATA/ for: ' + userIntent;
-        ai.callGemini(key, prompt, 'Output raw executable diagnostic code only. Read-only inspection only.', 'lite', (r, err) => {
-          let cleanCmd = (!err && r) ? String(r).replace(/^```[a-z]*\r?\n?|```$/g, '').trim() : fallbackCmd;
-          if (!isPs && !cleanCmd.startsWith('// NODE')) cleanCmd = '// NODE\n' + cleanCmd;
-          res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
-          res.end(JSON.stringify({ ok: true, cmd: cleanCmd }));
-        });
+          ? 'Write ONLY a clean, read-only PowerShell script (no backticks, no explanations) to inspect ENGINE/ or MY_DATA/ for: ' + q
+          : 'Write ONLY a clean, read-only Node.js script starting with "// NODE" on line 1 (no backticks, no explanations, use console.log) to inspect ENGINE/ or MY_DATA/TASKS_DB.json for: ' + q;
+        let aiOut = '';
+        try {
+          const maybePromise = ai.callGemini(key, prompt, 'Output raw executable code only. Read-only inspection only.', 'lite', (r, err) => {
+            if (!err && r) aiOut = typeof r === 'string' ? r : (r.reply || r.text || r.content || '');
+          });
+          if (maybePromise && typeof maybePromise.then === 'function') {
+            const awaited = await maybePromise;
+            if (awaited) aiOut = typeof awaited === 'string' ? awaited : (awaited.reply || awaited.text || awaited.content || '');
+          }
+        } catch (_) {}
+        let cleanCmd = (aiOut && typeof aiOut === 'string' && !aiOut.includes('[object Object]'))
+          ? aiOut.replace(/^```[a-z]*\r?\n?|```$/g, '').trim()
+          : fallbackCmd;
+        if (!isPs && !cleanCmd.startsWith('// NODE')) cleanCmd = '// NODE\n' + cleanCmd;
+        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: true, cmd: cleanCmd }));
       } catch (e) { res.writeHead(400); res.end(JSON.stringify({ ok: false, error: e.message })); }
     });
     return;
