@@ -186,16 +186,18 @@
 </script>
 
 
+
 <script id="g-unified-env-colors">
-  (function applyUnifiedEnvPalette() {
+  (function applyCentralEnvSystem() {
     const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
     const activeCol = isLoc ? '#f59e0b' : '#38bdf8';   // LOCAL = כתום, CLOUD = כחול
-    const activeBg  = isLoc ? '#d97706' : '#2563eb';
-    const targetCol = isLoc ? '#38bdf8' : '#f59e0b';   // כפתור המעבר (Alt+S) בצבע היעד!
+    const targetCol = isLoc ? '#38bdf8' : '#f59e0b';   // כפתור המעבר (Alt+S) בצבע היעד
+    const ctaGreen  = '#10b981';                       // כפתור ההרצה תמיד ירוק (Action CTA)
 
     document.documentElement.style.setProperty('--env-frame-color', activeCol);
 
-    const paintAll = () => {
+    const enforceDesignSystem = () => {
+      // א. מעטפת סביבה בלבד: תווית CLOUD / LOCAL
       document.querySelectorAll('span, div').forEach(el => {
         if (el.children.length === 0 && /^(CLOUD|LOCAL)$/i.test(el.textContent.trim())) {
           el.style.color = activeCol;
@@ -204,24 +206,26 @@
         }
       });
 
-      document.querySelectorAll('button').forEach(btn => {
-        if (btn.textContent.includes('Apply Patch')) {
-          btn.style.background = activeBg;
-          btn.style.borderColor = activeCol;
-          btn.style.color = '#ffffff';
-        }
-      });
-
+      // ב. מעטפת סביבה בלבד: כפתור המעבר (Alt+S) בצבע סביבת היעד
       const swWrap = document.getElementById('gEnvSwitchWrap');
       if (swWrap && swWrap.firstElementChild) {
         const sw = swWrap.firstElementChild;
         sw.style.borderColor = targetCol;
         sw.style.color = targetCol;
       }
+
+      // ג. כפתור ההרצה (Apply Patch / Run Diagnostic) מוחרג ממעטפת הסביבה ונשאר תמיד ירוק
+      document.querySelectorAll('button').forEach(btn => {
+        if (btn.textContent.includes('Apply Patch')) {
+          btn.style.background = ctaGreen;
+          btn.style.borderColor = ctaGreen;
+          btn.style.color = '#ffffff';
+        }
+      });
     };
 
-    paintAll();
-    new MutationObserver(paintAll).observe(document.documentElement, { childList: true, subtree: true });
+    enforceDesignSystem();
+    new MutationObserver(enforceDesignSystem).observe(document.documentElement, { childList: true, subtree: true });
   })();
 </script>
 </head>
