@@ -30,7 +30,7 @@ module.exports = function handleRunnerExec(req, res) {
         logs.push('LIVE_CONTEXT built: ' + info.lines + ' lines');
         const sync = await require('./adapters/github_api_sync').pushFilesToGitHub(['ENGINE/BRAND_CONFIG.json', 'DOCS/AI_LIFE_OS_LIVE_CONTEXT.md'], 'New User Setup Runner');
         logs.push('GitHub Sync: ' + (sync.ok ? '200 OK' : 'Local'));
-        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, logs }));
+        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, docId: sec.GDOC_ID || '', docUrl: sec.GDOC_ID ? ('https:/' + '/docs.google.com/document/d/' + sec.GDOC_ID + '/edit') : '', logs }));
       }
 
       if (p.runner === 'save_json_key' || p.runner === 'gdoc_connect') {
