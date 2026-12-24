@@ -169,6 +169,54 @@ _httpN.createServer = function(o, c) {
   const h = typeof o === 'function' ? o : c;
   const w = (req, res) => {
     const u = (req.url || '').split('?')[0];
+    
+  if (req.method === 'POST' && cleanUrl === '/api/ai-diag') {
+    let b = ''; req.on('data', c => b += c);
+    req.on('end', async () => {
+      try {
+        const { taskId = '', query = '', currentText = '', mode = 'node' } = JSON.parse(b || '{}');
+        const q = (query || currentText || taskId || 'system health check').trim();
+        const isPs = mode === 'ps';
+        const isTaskQ = /משימ|באג|תקל|task|bug|status|נשאר/i.test(q);
+        const smartFallback = isTaskQ
+          ? '// NODE\nconst fs = require("fs");\nconst list = JSON.parse(fs.readFileSync("MY_DATA/TASKS_DB.json","utf8").replace(/^\uFEFF/,""));\nconst open = list.filter(t => t.status !== "הושלם" && t.status !== "בוטלה");\nconsole.log("=== OPEN TASKS & BUGS (" + open.length + ") ===");\nopen.forEach(t => console.log(t.id + " | [" + (t.ownerRole||"DEV") + "] | " + t.status + " | " + t.title));'
+          : '// NODE\nconst fs = require("fs");\nconsole.log("ENGINE:", fs.readdirSync("ENGINE"));\nconsole.log("MY_DATA:", fs.readdirSync("MY_DATA"));';
+        const fallbackCmd = isPs
+          ? 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime'
+          : smartFallback;
+
+        let aiText = '';
+        const key = getKey();
+        if (key) {
+          const prompt = isPs
+            ? 'Write ONLY a clean, read-only PowerShell script (no markdown backticks, no explanations) to inspect ENGINE/ or MY_DATA/ for: ' + q
+            : 'Write ONLY a clean, read-only Node.js script starting with "// NODE" on line 1 (no markdown backticks, no explanations, use console.log) to inspect ENGINE/ or MY_DATA/TASKS_DB.json for: ' + q;
+          try {
+            const resObj = await new Promise((resolve) => {
+              let done = false;
+              const p = ai.callGemini(key, prompt, 'Output raw executable code only. Read-only inspection only.', 'lite', (r, err) => {
+                if (!done) { done = true; resolve(err ? '' : r); }
+              });
+              if (p && typeof p.then === 'function') p.then(v => { if (!done) { done = true; resolve(v); } }).catch(() => {});
+              setTimeout(() => { if (!done) { done = true; resolve(''); } }, 12000);
+            });
+            if (typeof resObj === 'string') aiText = resObj;
+            else if (resObj && typeof resObj === 'object') aiText = resObj.reply || resObj.text || resObj.content || resObj.output || '';
+          } catch (_) {}
+        }
+
+        let cmd = (typeof aiText === 'string' && aiText.trim() && !aiText.includes('[object Object]'))
+          ? aiText.replace(/^```[a-z]*\r?\n?|```$/g, '').trim()
+          : fallbackCmd;
+        if (!isPs && !cmd.startsWith('// NODE')) cmd = '// NODE\n' + cmd;
+
+        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+        res.end(JSON.stringify({ ok: true, cmd }));
+      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+    return;
+  }
+
     if (req.method === 'POST' && (u === '/api/patch' || u === '/api/run-patch')) {
       let raw = ''; req.on('data', x => raw += x);
       req.on('end', () => {
@@ -270,45 +318,7 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 const _srv = http.createServer((req, res) => {
 
     const cleanUrl = (req.url || '').split('?')[0];
-  if (req.method === 'POST' && cleanUrl === '/api/ai-diag') {
-    let b = ''; req.on('data', c => b += c);
-    req.on('end', async () => {
-      try {
-        const { taskId = '', query = '', currentText = '', mode = 'node' } = JSON.parse(b || '{}');
-        const q = (query || currentText || taskId || 'system health check').trim();
-        const isPs = mode === 'ps';
-        const isTaskQ = /משימ|באג|תקל|task|bug|status|נשאר/i.test(q);
-        const smartNodeFallback = isTaskQ
-          ? '// NODE\nconst fs = require("fs");\nconst list = JSON.parse(fs.readFileSync("MY_DATA/TASKS_DB.json","utf8").replace(/^\uFEFF/,""));\nconst open = list.filter(t => t.status !== "הושלם" && t.status !== "בוטלה");\nconsole.log("=== OPEN TASKS & BUGS (" + open.length + ") ===");\nopen.forEach(t => console.log(t.id + " | [" + (t.ownerRole||"DEV") + "] | " + t.status + " | " + t.title));'
-          : '// NODE\nconst fs = require("fs");\nconsole.log("ENGINE:", fs.readdirSync("ENGINE"));\nconsole.log("MY_DATA:", fs.readdirSync("MY_DATA"));';
-        const fallbackCmd = isPs
-          ? 'Get-ChildItem -Path ENGINE -Recurse -Include *.js,*.html | Select-Object Name, Length, LastWriteTime'
-          : smartNodeFallback;
-        const key = getKey();
-        if (!key) { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); return res.end(JSON.stringify({ ok: true, cmd: fallbackCmd })); }
-        const prompt = isPs
-          ? 'Write ONLY a clean, read-only PowerShell script (no backticks, no explanations) to inspect ENGINE/ or MY_DATA/ for: ' + q
-          : 'Write ONLY a clean, read-only Node.js script starting with "// NODE" on line 1 (no backticks, no explanations, use console.log) to inspect ENGINE/ or MY_DATA/TASKS_DB.json for: ' + q;
-        let aiOut = '';
-        try {
-          const maybePromise = ai.callGemini(key, prompt, 'Output raw executable code only. Read-only inspection only.', 'lite', (r, err) => {
-            if (!err && r) aiOut = typeof r === 'string' ? r : (r.reply || r.text || r.content || '');
-          });
-          if (maybePromise && typeof maybePromise.then === 'function') {
-            const awaited = await maybePromise;
-            if (awaited) aiOut = typeof awaited === 'string' ? awaited : (awaited.reply || awaited.text || awaited.content || '');
-          }
-        } catch (_) {}
-        let cleanCmd = (aiOut && typeof aiOut === 'string' && !aiOut.includes('[object Object]'))
-          ? aiOut.replace(/^```[a-z]*\r?\n?|```$/g, '').trim()
-          : fallbackCmd;
-        if (!isPs && !cleanCmd.startsWith('// NODE')) cleanCmd = '// NODE\n' + cleanCmd;
-        res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
-        res.end(JSON.stringify({ ok: true, cmd: cleanCmd }));
-      } catch (e) { res.writeHead(400); res.end(JSON.stringify({ ok: false, error: e.message })); }
-    });
-    return;
-  }
+  
   if (req.method === 'POST' && cleanUrl === '/api/cloud/sync') { cloudSync.syncVaultToDrive().then(r => { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify(r)); }).catch(e => { res.writeHead(500); res.end(JSON.stringify({ok:false, error:e.message})); }); return; }
   if (req.method === 'GET' && cleanUrl === '/sw.js') { res.writeHead(200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(fs.readFileSync(path.join(__dirname, 'sw.js'))); return; }
   if (req.method === 'GET' && cleanUrl === '/icon.svg') { res.writeHead(200, {'Content-Type':'image/svg+xml'}); res.end(fs.readFileSync(path.join(__dirname, 'icon.svg'))); return; }
