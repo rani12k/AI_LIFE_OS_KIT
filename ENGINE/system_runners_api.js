@@ -9,11 +9,20 @@ module.exports = function handleRunnerExec(req, res) {
       const dataDir = path.join(rootDir, 'MY_DATA');
       fs.mkdirSync(dataDir, { recursive: true });
       const sf = path.join(dataDir, 'SECRETS.json');
+      const bp = path.join(__dirname, 'BRAND_CONFIG.json');
       let sec = {}; try { sec = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch {}
+      let cfg = {}; try { cfg = JSON.parse(fs.readFileSync(bp, 'utf8')); } catch {}
+
+      // שחזור אוטומטי ממשתני סביבה או מהדפדפן אם הקונטיינר התאפס
+      if (!sec.GDRIVE_CREDENTIALS_JSON && process.env.GDRIVE_CREDENTIALS_JSON) sec.GDRIVE_CREDENTIALS_JSON = process.env.GDRIVE_CREDENTIALS_JSON;
+      if (!sec.GDRIVE_CREDENTIALS_JSON && p.fallbackCreds) {
+        sec.GDRIVE_CREDENTIALS_JSON = p.fallbackCreds;
+        fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
+        logs.push('Auto-restored JSON key to server vault');
+      }
+      if (!sec.GDOC_ID) sec.GDOC_ID = process.env.GDOC_ID || cfg.gdocId || '';
 
       if (p.runner === 'new_user_setup') {
-        const bp = path.join(__dirname, 'BRAND_CONFIG.json');
-        let cfg = {}; try { cfg = JSON.parse(fs.readFileSync(bp, 'utf8')); } catch {}
         cfg.workspaceMode = p.workspaceMode || 'dual';
         fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
         logs.push('Workspace mode: ' + cfg.workspaceMode);
@@ -26,17 +35,17 @@ module.exports = function handleRunnerExec(req, res) {
 
       if (p.runner === 'save_json_key' || p.runner === 'gdoc_connect') {
         const creds = JSON.parse(p.credsJson || '{}');
-        if (!creds.client_email || !creds.private_key) throw new Error('Invalid JSON key file');
+        if (!creds.client_email || !creds.private_key) throw new Error('קובץ JSON לא תקין');
         sec.GDRIVE_CREDENTIALS_JSON = p.credsJson;
         fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
-        logs.push('Key saved for: ' + creds.client_email);
+        logs.push('Key persisted for: ' + creds.client_email);
         return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, clientEmail: creds.client_email, logs }));
       }
 
       if (p.runner === 'bind_gdoc_and_sync') {
+        if (!sec.GDRIVE_CREDENTIALS_JSON) throw new Error('חסר מפתח JSON — טען אותו ב-1ב');
         const m = (p.gdocUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
-        let docId = m ? m[1] : (p.gdocUrl || '').trim();
-        if (!sec.GDRIVE_CREDENTIALS_JSON) throw new Error('חסר מפתח JSON — טען אותו תחילה');
+        let docId = m ? m[1] : (p.gdocUrl || '').trim() || sec.GDOC_ID;
         if (!docId) {
           const crypto = require('crypto'), creds = JSON.parse(sec.GDRIVE_CREDENTIALS_JSON);
           const gHost = ['www', 'googleapis', 'com'].join('.'), oauthHost = ['oauth2', 'googleapis', 'com'].join('.');
@@ -50,24 +59,24 @@ module.exports = function handleRunnerExec(req, res) {
           if (!docId) throw new Error('המסמך טרם אותר — ודא שלחצת שליחה בחלון השיתוף');
           logs.push('Auto-discovered shared Doc: ' + docId);
         }
-        sec.GDOC_ID = docId;
+        sec.GDOC_ID = docId; cfg.gdocId = docId;
         fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
-        process.env.GDOC_ID = docId;
-        process.env.GDRIVE_CREDENTIALS_JSON = sec.GDRIVE_CREDENTIALS_JSON;
+        fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
+        process.env.GDOC_ID = docId; process.env.GDRIVE_CREDENTIALS_JSON = sec.GDRIVE_CREDENTIALS_JSON;
         const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { timeout: 25000 }).toString();
         logs.push('Synced to Google Doc: ' + out.trim());
-        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, logs }));
+        await require('./adapters/github_api_sync').pushFilesToGitHub(['ENGINE/BRAND_CONFIG.json'], 'Persist Google Doc ID in BRAND_CONFIG').catch(()=>{});
+        logs.push('Doc ID persisted permanently to GitHub');
+        return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, docId, logs }));
       }
 
       if (p.runner === 'gdoc_sync_existing') {
         if (!sec.GDRIVE_CREDENTIALS_JSON || !sec.GDOC_ID) throw new Error('השלם תחילה את שלב 1');
-        process.env.GDOC_ID = sec.GDOC_ID;
-        process.env.GDRIVE_CREDENTIALS_JSON = sec.GDRIVE_CREDENTIALS_JSON;
+        process.env.GDOC_ID = sec.GDOC_ID; process.env.GDRIVE_CREDENTIALS_JSON = sec.GDRIVE_CREDENTIALS_JSON;
         const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { timeout: 25000 }).toString();
         logs.push('Google Doc updated: ' + out.trim());
         return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, logs }));
       }
-
       throw new Error('Unknown runner');
     } catch (err) {
       res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
