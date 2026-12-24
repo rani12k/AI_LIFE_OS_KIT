@@ -36,7 +36,7 @@ module.exports = function handleRunnerExec(req, res) {
       if (p.runner === 'save_json_key' || p.runner === 'gdoc_connect') {
         const creds = JSON.parse(p.credsJson || '{}');
         if (!creds.client_email || !creds.private_key) throw new Error('קובץ JSON לא תקין');
-        sec.GDRIVE_CREDENTIALS_JSON = p.credsJson;
+        sec.GDRIVE_CREDENTIALS_JSON = p.credsJson; delete sec.GDOC_ID; delete cfg.gdocId; fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
         fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
         logs.push('Key persisted for: ' + creds.client_email);
         return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }), res.end(JSON.stringify({ ok: true, clientEmail: creds.client_email, logs }));
