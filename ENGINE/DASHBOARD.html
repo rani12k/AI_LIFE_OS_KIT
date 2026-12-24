@@ -1798,7 +1798,7 @@ setInterval(() => {
       }
       const anchor = document.getElementById('gMBody') || document.body;
       const r = anchor.getBoundingClientRect();
-      const w = Math.min(880, Math.max(680, Math.round(r.width * 0.85)));
+      const w = Math.min(1160, Math.max(1060, Math.round(window.innerWidth * 0.82)));
       const h = 430;
       const left = Math.max(20, Math.round(window.screenX + r.left + (r.width - w) / 2));
       const top = Math.max(280, Math.round(window.screenY + window.outerHeight - h - 24));
@@ -1868,7 +1868,7 @@ window.openSystemRunners = function() {
   const nbWf = window.LifeOSWorkflowEngine.render({
     currentStep: wfNb, allowBackStep: true, backBtnId: "btnNbBack",
     steps: [{ n: 1, id: "btnNb1", lbl: "1. סנכרן מוח ל-Doc" }, { n: 2, id: "btnNb2", lbl: "2. פתח NotebookLM" }, { n: 3, id: "btnNb3", lbl: "3. רענן מקור" }],
-    subFlows: { 0: [{ l: "🔒 ממתין להשלמת Google Drive Setup" }], 1: [{ l: "1.1 דחיפת 9,770+ שורות למסמך", a: true }], 2: [{ l: "1.1 מסמך מעודכן", d: true }, { l: "2.1 פתיחת NotebookLM (הקישור הועתק)", a: true }], 3: [{ l: "2.1 NotebookLM פתוח", d: true }, { l: "3.1 Drive ← Ctrl+V ← הוספה", a: true }], 4: [{ l: "✓ סנכרון מל�� הושלם", d: true }] }
+    subFlows: { 0: [{ l: "🔒 ממתין להשלמת Google Drive Setup" }], 1: [{ l: "1.1 דחיפת 9,770+ שורות למסמך", a: true }], 2: [{ l: "1.1 מסמך מעודכן", d: true }, { l: "2.1 פתיחת NotebookLM (הקישור הועתק)", a: true }], 3: [{ l: "2.1 NotebookLM פתוח", d: true }, { l: "3.1 Drive ← Ctrl+V בחיפוש ← הוספה", a: true }], 4: [{ l: "✓ סנכרון מל�� הושלם", d: true }] }
   });
 
   const brandWf = window.LifeOSWorkflowEngine.render({
