@@ -142,20 +142,60 @@ window.openSystemRunners = function() {
   document.getElementById("btnNb2")?.addEventListener("click", () => { const u = localStorage.getItem("lifeos_gdoc_url") || ""; if (u) copySync(u); window.open("https://notebooklm.google.com/notebook/3bb17c68-4059-4c74-80e4-f8ed7967db86?addSource=true", "notebooklm_popup"); setNbWf(3); });
   document.getElementById("btnNb3")?.addEventListener("click", () => { localStorage.setItem("lifeos_nb_wf_step", "4"); window.openSystemRunners(); setTimeout(() => { localStorage.removeItem("lifeos_active_runner"); window.openSystemRunners(); }, 650); });
 
-  document.getElementById("btnCopyDocUrl2").onclick = async (e) => {
-    e.stopPropagation(); const b2 = document.getElementById("btnCopyDocUrl2");
-    let u = localStorage.getItem("lifeos_gdoc_url") || "";
-    if (!u || !u.startsWith("http")) {
-      if (b2) b2.textContent = "⏳ שולף...";
-      try { const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) }); const d = JSON.parse(await res.text()); if (d.docUrl) { u = d.docUrl; localStorage.setItem("lifeos_gdoc_url", u); } } catch {}
+  
+  b.onclick = async (e) => {
+    const btnResetDrive = e.target.closest("#btnResetDrive");
+    if (btnResetDrive) {
+      e.stopPropagation();
+      if (!(await window.LifeOSConfirm("⚠️ ניתוק חיבור Google Drive", "פעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף מהמערכת ותחזיר את האשף לשלב 1. להמשיך?"))) return;
+      log("⏏️ מנתק את חיבור Google Drive...");
+      ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+      window.openSystemRunners();
+      return;
     }
-    if (!u || !u.startsWith("http")) { if (b2) b2.textContent = "📋 העתק קישור מקור"; return log("⚠️ הרץ תחילה סנכרון"); }
-    copySync(u); if (b2) { b2.textContent = "✅ הקישור הועתק!"; setTimeout(() => { b2.textContent = "📋 העתק קישור מקור"; }, 2500); } log("📋 URL: " + u);
+    const btnResetNb = e.target.closest("#btnResetNb");
+    if (btnResetNb) {
+      e.stopPropagation();
+      if (!(await window.LifeOSConfirm("⚠️ איפוס סנכרון קונטקסט", "פעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש). להמשיך?"))) return;
+      log("⏏️ מאפס את מצב סנכרון הקונטקסט...");
+      ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+      window.openSystemRunners();
+      return;
+    }
+    const btnResetBr = e.target.closest("#btnResetBr");
+    if (btnResetBr) {
+      e.stopPropagation();
+      if (!(await window.LifeOSConfirm("⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"))) return;
+      log("⏏️ מאפס מיתוג לברירת מחדל...");
+      localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner");
+      execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" });
+      return;
+    }
+    const btnCopy = e.target.closest("#btnCopyDocUrl2");
+    if (btnCopy) {
+      e.stopPropagation();
+      const dHost = ['docs', 'google', 'com'].join('.');
+      let u = localStorage.getItem("lifeos_gdoc_url") || "";
+      if (!u || !u.includes(dHost + "/document/d/")) {
+        btnCopy.textContent = "⏳ שולף קישור...";
+        try {
+          const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) });
+          const d = JSON.parse(await res.text());
+          if (d.docId) { u = "https://" + dHost + "/document/d/" + d.docId + "/edit"; localStorage.setItem("lifeos_gdoc_url", u); }
+        } catch {}
+      }
+      if (!u || !u.includes(dHost + "/document/d/")) {
+        btnCopy.textContent = "📋 העתק קישור מקור";
+        return log("⚠️ לא נמצא מזהה מסמך — בצע תחילה חיבור ב-Google Drive");
+      }
+      copySync(u);
+      btnCopy.textContent = "✅ הקישור הועתק!";
+      setTimeout(() => { btnCopy.textContent = "📋 העתק קישור מקור"; }, 2500);
+      log("📋 Universal Context URL copied: " + u);
+      return;
+    }
   };
 
-  document.getElementById("btnResetDrive").onclick = async (e) => { e.stopPropagation(); if (!(await window.LifeOSConfirm("⚠️ ניתוק חיבור Google Drive", "פעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף ותחזיר את האשף לשלב 1. להמשיך?"))) return; ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k)); window.openSystemRunners(); };
-  document.getElementById("btnResetNb").onclick = async (e) => { e.stopPropagation(); if (!(await window.LifeOSConfirm("⚠️ איפוס סנכרון קונטקסט", "פעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש). להמשיך?"))) return; ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k)); window.openSystemRunners(); };
-  document.getElementById("btnResetBr").onclick = async (e) => { e.stopPropagation(); if (!(await window.LifeOSConfirm("⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"))) return; localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner"); execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" }); };
 
   const setBrWf = (n) => { localStorage.setItem("lifeos_brand_wf_step", String(n)); localStorage.setItem("lifeos_active_runner", "brand"); window.openSystemRunners(); };
   document.getElementById("btnBrBack")?.addEventListener("click", () => setBrWf(Math.max(1, wfBrand - 1)));
@@ -165,7 +205,7 @@ window.openSystemRunners = function() {
 
   fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) }).then(r => r.json()).then(d => {
     if (d.docUrl) localStorage.setItem("lifeos_gdoc_url", d.docUrl);
-    const m = (d.logs || []).join(" ").match(/(\d+)\s+lines/);
+    const dHost = ["docs","google","com"].join("."); if (d.docId) localStorage.setItem("lifeos_gdoc_url", "https://" + dHost + "/document/d/" + d.docId + "/edit"); const m = (d.logs || []).join(" ").match(/(\d+)\s+lines/);
     if (m) { const fmt = Number(m[1]).toLocaleString(); localStorage.setItem("lifeos_live_lines", fmt); const el = document.getElementById("liveBrainLines"); if (el) el.textContent = fmt; }
   }).catch(()=>{});
   if (af) setFocus(af);
