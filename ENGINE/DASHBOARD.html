@@ -153,7 +153,7 @@
         <div id="connStatus" class="status-badge">טוען...</div>
     </header>
     <div id="wizard" class="card">
-        <div class="step-pills"><div id="p1" class="pill active"></div><div id="p2" class="pill"></div><div id="p3" class="pill"></div></div>
+        <div class="step-pills"><div id="p1" class="pill active"></div><div style="display:none !important;"></div><div id="p3" class="pill"></div></div>
         
         <!-- שלב 1: יצירת מפתח -->
         <div id="s1" class="wizard-step active" style="display:none !important;">
@@ -1461,7 +1461,7 @@ window.openBackupDrModal = async function() {
       pan.style.cssText='background:#020617;border:1px solid #0d9488;border-radius:10px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px;';
       if(!r.backups||!r.backups.length){
         pan.innerHTML='<div style="font-size:.86rem;color:#5eead4;">לא נמצאו גיבויי Supervisor ישירים — ניתן לנהל ולשחזר גיבויים ישירות במסך הגיבויים של Home Assistant:</div>';
-        if(r.fallbackUrl){const a=document.createElement('a');a.href=r.fallbackUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='g-btn';a.style.cssText='background:#0d9488;color:#fff;align-self:flex-start;text-decoration:none;padding:6px 12px;';a.textContent='🔗 פתח מסך גיבויים ושחזור ב-HA';pan.appendChild(a);}
+        if(r.fallbackUrl){const a=document.createElement('a');a.href=r.fallbackUrl;a.target = '_self';a.rel='noopener noreferrer';a.className='g-btn';a.style.cssText='background:#0d9488;color:#fff;align-self:flex-start;text-decoration:none;padding:6px 12px;';a.textContent='🔗 פתח מסך גיבויים ושחזור ב-HA';pan.appendChild(a);}
       } else {
         pan.innerHTML='<strong style="color:#5eead4;font-size:.9rem;">♻️ בחר נקודת שחזור מלאה (Home Assistant):</strong>';
         r.backups.forEach(bk=>{
