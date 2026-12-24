@@ -177,6 +177,16 @@ const _srv = http.createServer((req, res) => {
     const cleanUrl = (req.url || '').split('?')[0];
   /* DIRECT_CLOUD_ROUTES */
 
+  if (req.method === 'POST' && cleanUrl === '/api/env/sync') {
+    const { exec } = require('child_process');
+    exec('git fetch origin stable-v2-org && git reset --hard origin/stable-v2-org', { cwd: process.cwd() }, (err, out, stderr) => {
+      res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
+      res.end(JSON.stringify({ ok: !err, out: (out || stderr || 'Synced').trim() }));
+    });
+    return;
+  }
+
+
   if ((req.method === 'GET' || req.method === 'POST') && cleanUrl === '/api/tests/run') {
     require('./test_runner').runFullTestSuite(process.cwd()).then(report => {
       res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
