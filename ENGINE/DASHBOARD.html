@@ -181,9 +181,18 @@
 <script>
   document.documentElement.style.setProperty('--env-frame-color', ['localhost', '127.0.0.1'].includes(location.hostname) ? '#38bdf8' : '#10b981');
 </script>
+<style id="SAFE_LEGACY_HIDE">#wizard, body > header, #connStatus, [data-mode="legacy"], #gLegacyBtn { display:none !important; }</style>
 </head>
 <body>
-<div id="main"></div>
+
+<div id="main" style="display:flex;flex-direction:column;height:100vh;">
+  <div id="gStage" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;">
+    <div id="gChat" style="width:100%;max-width:860px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;">
+      <div style="margin:auto;text-align:center;color:#e2e8f0;font-size:1.1rem;font-weight:600;">היי רני, מצב מייסד מוכן לעבודה</div>
+    </div>
+  </div>
+</div>
+
 <script src="/dashboard.js?v=1797513298476"></script><script>fetch('/api/key').then(r=>r.json()).then(d=>{if(d.hasKey){document.getElementById('wizard')?.classList.add('hidden');document.getElementById('main')?.classList.remove('hidden');}}).catch(()=>{});</script><style>#gHero{display:none!important}#gHero h2{display:none!important}#gStage{flex:1!important;min-height:0!important;padding-bottom:86px!important}#gPill{position:fixed!important;bottom:14px!important;left:50%!important;transform:translateX(-50%)!important;width:min(860px,94vw)!important;z-index:950!important;display:flex!important;box-shadow:0 8px 32px rgba(0,0,0,.65)!important  
 }
 </style><script>
