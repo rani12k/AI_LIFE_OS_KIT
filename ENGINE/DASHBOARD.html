@@ -2,17 +2,22 @@
 <html lang="he" dir="rtl">
 <head>
 
-<style id="g-atomic-css">html.g-loading { opacity: 0 !important; }</style>
+
+<style id="g-atomic-css">
+  html, body { background: #0f172a !important; color: #f8fafc; }
+  body > header, #connStatus, #wizard { display: none !important; }
+  #gHdr, #gSide, #gMain, #gHdr *, #gSide * { transition: none !important; animation: none !important; }
+  #gSide button[data-mode="legacy"], #gLegacyBtn { display: none !important; }
+</style>
 <script id="g-atomic-reveal">
-  document.documentElement.classList.add('g-loading');
-  const revealReady = () => {
+  const cleanLegacy = () => {
     document.querySelectorAll('#gSide button, #gSide a').forEach(el => {
-      if (el.textContent.trim() === 'Legacy') el.remove();
+      if (/legacy/i.test(el.textContent.trim())) el.remove();
     });
-    document.documentElement.classList.remove('g-loading');
   };
-  window.addEventListener('load', () => setTimeout(revealReady, 150));
-  setTimeout(revealReady, 1200);
+  document.addEventListener('DOMContentLoaded', cleanLegacy);
+  window.addEventListener('load', cleanLegacy);
+  new MutationObserver(cleanLegacy).observe(document.documentElement, { childList: true, subtree: true });
 </script>
 
 <link rel="apple-touch-icon" href="/icon-192.png">
