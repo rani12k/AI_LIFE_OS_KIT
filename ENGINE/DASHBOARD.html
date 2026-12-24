@@ -1888,9 +1888,6 @@ window.openSystemRunners = function() {
     '<div id="runFilterBar" style="background:#151d2e;border:1px solid #1e293b;border-radius:999px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;"><input id="runSearch" placeholder="🔍 סינון ראנרים..." style="background:transparent;border:none;color:#e2e8f0;font-size:0.84rem;outline:none;flex:1;"><select id="runWsMode" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;border-radius:999px;padding:4px 10px;font-size:0.78rem;"><option value="dual"' + (cfg.workspaceMode==='dual'?' selected':'') + '>פרטי + ארגוני</option><option value="personal"' + (cfg.workspaceMode==='personal'?' selected':'') + '>פרטי בלבד</option><option value="enterprise"' + (cfg.workspaceMode==='enterprise'?' selected':'') + '>ארגוני בלבד</option></select></div>' +
     '<div class="runner-row" data-r="qa" style="' + row + 'border-color:#065f46;"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🩺</span><div><div style="font-size:0.9rem;font-weight:600;color:#6ee7b7;">System Runners Health & QA</div><div style="font-size:0.76rem;color:#64748b;">בדיקת תקינות מלאה לכל הראנרים, הכספות והקונטקסט</div></div></div><button type="button" id="btnRunQa" style="' + play + 'color:#34d399;border-color:#10b981;">▶</button></div></div>' +
     '<div class="runner-row" data-r="setup" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🚀</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">New User Setup Runner</div><div style="font-size:0.76rem;color:#64748b;">הקמת סביבות, אימות כספות וסנכרון ל-GitHub</div></div></div><button type="button" id="btnRunNewUser" style="' + play + '">▶</button></div></div>' +
-    '<div class="runner-row" data-r="drive" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🔑</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Google Drive & Key Setup <span style="font-size:0.72rem;margin-right:6px;color:' + (ok ? '#34d399' : '#fbbf24') + ';">' + (ok ? '● מחובר' : '● שלב ' + wfDrive + '/4') + '</span></div><div style="font-size:0.76rem;color:#64748b;">הגדרת מפתח JSON וחיבור מסמך קבוע</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnResetDrive" title="נתק ואפס" style="' + rst + '">⏏️</button><button type="button" id="btnToggleDriveCfg" style="' + play + '">▶</button></div></div><div id="driveCfgDrawer" style="display:' + (!ok || af === 'drive' ? 'block' : 'none') + ';">' + driveWf + '</div></div>' +
-    '<div class="runner-row" data-r="nb" style="' + row + 'opacity:' + (ok ? '1' : '0.55') + ';"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🌐</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Universal Live Context Sync (NotebookLM / AI) ' + nbBadge + '</div><div style="font-size:0.76rem;color:#64748b;">סנכרון <span id="liveBrainLines">' + liveLines + '</span> שורות לקישור מקור גנרי (מתאים ל-NotebookLM, Claude, ChatGPT ועוד)</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnCopyDocUrl2" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#93c5fd;font-size:0.76rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">📋 העתק קישור מקור</button><button type="button" id="btnResetNb" title="נתק ואפס" style="' + rst + '">⏏️</button><button type="button" id="btnToggleNbCfg" ' + (ok ? '' : 'disabled ') + 'style="' + play + 'color:#c084fc;border-color:#6b21a8;">▶</button></div></div><div id="nbCfgDrawer" style="display:' + (af === 'nb' ? 'block' : 'none') + ';">' + nbWf + '</div></div>' +
-    '<div class="runner-row" data-r="brand" style="' + row + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.1rem;">🎨</span><div><div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">White-Label Branding Wizard <span style="font-size:0.72rem;margin-right:6px;color:' + (wfBrand >= 4 ? '#34d399' : '#38bdf8') + ';">' + (wfBrand >= 4 ? '● מוגדר' : '● שלב ' + wfBrand + '/3') + '</span></div><div style="font-size:0.76rem;color:#64748b;">מיתוג מוצר מדף: שם אפליקציה, אייקון וצבע מותג ראשי</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" id="btnResetBr" title="אפס מיתוג" style="' + rst + '">⏏️</button><button type="button" id="btnToggleBrCfg" style="' + play + 'color:#38bdf8;">▶</button></div></div><div id="brCfgDrawer" style="display:' + (af === 'brand' ? 'flex' : 'none') + ';flex-direction:column;gap:8px;"><div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #1e293b;"><input id="brIconInp" value="' + (cfg.appIcon || '🧠') + '" style="width:48px;text-align:center;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:8px;padding:6px;"><input id="brNameInp" value="' + (cfg.appName || 'AI Life OS') + '" style="flex:1;min-width:140px;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:8px;padding:6px 10px;font-size:0.82rem;"><input id="brColorInp" type="color" value="' + (cfg.primaryColor || '#2563eb') + '" style="width:44px;height:34px;border:none;background:transparent;cursor:pointer;"></div>' + brandWf + '</div></div>' +
     '<pre id="runnerConsole" style="display:none;background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:10px 14px;color:#34d399;font-size:0.76rem;max-height:140px;overflow:auto;direction:ltr;text-align:left;margin-top:4px;"></pre>' +
   '</div>';
 
@@ -1964,8 +1961,6 @@ window.openSystemRunners = function() {
 
   
   b.onclick = async (e) => {
-    const btnResetDrive = e.target.closest("#btnResetDrive");
-    if (btnResetDrive) {
       e.stopPropagation();
       if (!(await window.LifeOSConfirm("⚠️ ניתוק חיבור Google Drive", "פעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף מהמערכת ותחזיר את האשף לשלב 1. להמשיך?"))) return;
       log("⏏️ מנתק את חיבור Google Drive...");
@@ -1973,8 +1968,6 @@ window.openSystemRunners = function() {
       window.openSystemRunners();
       return;
     }
-    const btnResetNb = e.target.closest("#btnResetNb");
-    if (btnResetNb) {
       e.stopPropagation();
       if (!(await window.LifeOSConfirm("⚠️ איפוס סנכרון קונטקסט", "פעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש). להמשיך?"))) return;
       log("⏏️ מאפס את מצב סנכרון הקונטקסט...");
@@ -1982,8 +1975,6 @@ window.openSystemRunners = function() {
       window.openSystemRunners();
       return;
     }
-    const btnResetBr = e.target.closest("#btnResetBr");
-    if (btnResetBr) {
       e.stopPropagation();
       if (!(await window.LifeOSConfirm("⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"))) return;
       log("⏏️ מאפס מיתוג לברירת מחדל...");
@@ -1991,7 +1982,6 @@ window.openSystemRunners = function() {
       execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" });
       return;
     }
-    const btnCopy = e.target.closest("#btnCopyDocUrl2");
     if (btnCopy) {
       e.stopPropagation();
       const dHost = ['docs', 'google', 'com'].join('.');
@@ -2028,6 +2018,60 @@ window.openSystemRunners = function() {
     const dHost = ["docs","google","com"].join("."); if (d.docId) localStorage.setItem("lifeos_gdoc_url", "https://" + dHost + "/document/d/" + d.docId + "/edit"); const m = (d.logs || []).join(" ").match(/(\d+)\s+lines/);
     if (m) { const fmt = Number(m[1]).toLocaleString(); localStorage.setItem("lifeos_live_lines", fmt); const el = document.getElementById("liveBrainLines"); if (el) el.textContent = fmt; }
   }).catch(()=>{});
+  
+  window.LifeOSConfirm = (title, msg) => new Promise((resolve) => {
+    document.getElementById("lifeosSysConfirm")?.remove();
+    const ov = document.createElement("div"); ov.id = "lifeosSysConfirm";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:system-ui,sans-serif;";
+    ov.innerHTML = '<div style="background:#111827;border:1px solid #334155;border-radius:14px;padding:20px 24px;max-width:420px;width:90%;box-shadow:0 20px 40px rgba(0,0,0,0.65);color:#f1f5f9;">' +
+      '<div style="font-size:1rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
+      '<div style="font-size:0.84rem;color:#cbd5e1;line-height:1.55;margin-bottom:18px;">' + msg + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;"><button type="button" id="sysConfCancel" style="padding:7px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:0.82rem;">ביטול</button><button type="button" id="sysConfOk" style="padding:7px 16px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;font-size:0.82rem;">אישור וניתוק</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("#sysConfCancel").onclick = () => { ov.remove(); resolve(false); };
+    ov.querySelector("#sysConfOk").onclick = () => { ov.remove(); resolve(true); };
+  });
+
+  b.onclick = async (e) => {
+    if (e.target.closest("#btnResetDrive")) {
+      e.stopPropagation();
+      if (!(await window.LifeOSConfirm("⚠️ ניתוק חיבור Google Drive", "פעולה זו תנתק את מפתח השירות (JSON) ואת הקישור למסמך המשותף מהמערכת ותחזיר את האשף לשלב 1. להמשיך?"))) return;
+      ["lifeos_nblm_key_ok","lifeos_sa_email","lifeos_json_generated","lifeos_drive_wf_step","lifeos_nblm_creds","lifeos_gdoc_url","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+      return window.openSystemRunners();
+    }
+    if (e.target.closest("#btnResetNb")) {
+      e.stopPropagation();
+      if (!(await window.LifeOSConfirm("⚠️ איפוס סנכרון קונטקסט", "פעולה זו תאפס את מצב הסנכרון של ה-Workflow (הקובץ בדרייב יישמר אך תידרש הרצת סנכרון מחדש). להמשיך?"))) return;
+      ["lifeos_nb_wf_step","lifeos_active_runner"].forEach(k => localStorage.removeItem(k));
+      return window.openSystemRunners();
+    }
+    if (e.target.closest("#btnResetBr")) {
+      e.stopPropagation();
+      if (!(await window.LifeOSConfirm("⚠️ איפוס מיתוג (White-Label)", "פעולה זו תחזיר את שם האפליקציה, האייקון והצבעים לברירת המחדל (AI Life OS). להמשיך?"))) return;
+      localStorage.removeItem("lifeos_brand_wf_step"); localStorage.removeItem("lifeos_active_runner");
+      return execRunner("save_brand_config", { appIcon: "🧠", appName: "AI Life OS", primaryColor: "#2563eb" });
+    }
+    const btnCopy = e.target.closest("#btnCopyDocUrl2");
+    if (btnCopy) {
+      e.stopPropagation();
+      const dHost = ["docs","google","com"].join(".");
+      let u = localStorage.getItem("lifeos_gdoc_url") || "";
+      if (!u.includes("/document/d/")) {
+        btnCopy.textContent = "⏳ שולף...";
+        try {
+          const res = await fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) });
+          const d = JSON.parse(await res.text());
+          if (d.docId) { u = "https://" + dHost + "/document/d/" + d.docId + "/edit"; localStorage.setItem("lifeos_gdoc_url", u); }
+        } catch {}
+      }
+      if (!u.includes("/document/d/")) { btnCopy.textContent = "📋 העתק קישור מקור"; return log("⚠️ לא נמצא מסמך מחובר — בצע חיבור ב-Drive"); }
+      copySync(u);
+      btnCopy.textContent = "✅ הקישור הועתק!";
+      setTimeout(() => { btnCopy.textContent = "📋 העתק קישור מקור"; }, 2500);
+      log("📋 Universal Context URL copied: " + u);
+    }
+  };
+
   if (af) setFocus(af);
 };
 setInterval(() => {
