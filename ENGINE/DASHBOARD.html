@@ -2091,51 +2091,35 @@ window._resetRunner = function(type, e) {
 };
 
 window._copyLiveDocUrl = function(e) {
-  if (e) { e.preventDefault(); e.stopPropagation(); }
+  if (e) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
   const btn = document.getElementById("btnCopyDocUrl2");
   const dHost = ["docs","google","com"].join(".");
   const fallbackId = "1bmX3noCk2IWFx8aarhu5DNaxDz0D9ECgcZyQ6rPYEEU";
-  
-  const showUrl = (id) => {
-    const url = "https://" + dHost + "/document/d/" + id + "/edit";
-    const wrap = document.getElementById("runListWrap") || document.getElementById("gMBody");
-    document.getElementById("inlineUrlBox")?.remove();
-    
-    const box = document.createElement("div");
-    box.id = "inlineUrlBox";
-    box.style.cssText = "background:#0f172a;border:2px solid #38bdf8;border-radius:12px;padding:12px 16px;margin-bottom:10px;color:#f8fafc;direction:rtl;display:flex;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,0.4);";
-    box.innerHTML = '<span style="font-size:0.85rem;font-weight:600;color:#93c5fd;white-space:nowrap;">🔗 קישור קונטקסט:</span>' +
-      '<input id="inpLiveDocUrl" readonly value="' + url + '" onclick="this.select()" style="flex:1;background:#020617;border:1px solid #334155;color:#34d399;padding:7px 10px;border-radius:8px;font-size:0.82rem;direction:ltr;outline:none;">' +
-      '<button type="button" id="btnDoCopyNow" style="padding:7px 14px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;font-size:0.82rem;">העתק</button>' +
-      '<button type="button" id="btnCloseUrlBox" style="padding:7px 10px;border-radius:8px;border:1px solid #334155;background:transparent;color:#94a3b8;cursor:pointer;">✕</button>';
-    wrap.prepend(box);
-    
-    const inp = box.querySelector("#inpLiveDocUrl");
-    inp.focus(); inp.select();
-    
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).catch(()=>{});
-    } else {
-      document.execCommand("copy");
-    }
-    
-    if (btn) { btn.textContent = "✅ הוצג למעלה"; setTimeout(() => { btn.textContent = "📋 העתק קישור מקור"; }, 2500); }
-    
-    box.querySelector("#btnDoCopyNow").onclick = () => {
-      inp.focus(); inp.select();
-      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{});
-      document.execCommand("copy");
-      box.querySelector("#btnDoCopyNow").textContent = "✅ הועתק!";
-    };
-    box.querySelector("#btnCloseUrlBox").onclick = () => box.remove();
-  };
-
-  let savedUrl = window._cachedLiveDocUrl || localStorage.getItem("lifeos_gdoc_url") || "";
+  const savedUrl = window._cachedLiveDocUrl || localStorage.getItem("lifeos_gdoc_url") || "";
   const match = savedUrl.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
-  if (match && match[1]) {
-    showUrl(match[1]);
-  } else {
-    showUrl(fallbackId);
+  const docId = (match && match[1]) ? match[1] : fallbackId;
+  const url = "https://" + dHost + "/document/d/" + docId + "/edit";
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).catch(()=>{});
+  }
+  const ta = document.createElement("textarea");
+  ta.value = url;
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+  (btn ? btn.parentElement : document.body).appendChild(ta);
+  ta.focus(); ta.select();
+  document.execCommand("copy");
+  ta.remove();
+
+  if (btn) {
+    btn.textContent = "✅ הקישור הועתק!";
+    btn.style.borderColor = "#10b981";
+    btn.style.color = "#34d399";
+    setTimeout(() => {
+      btn.textContent = "📋 העתק קישור מקור";
+      btn.style.borderColor = "#334155";
+      btn.style.color = "#93c5fd";
+    }, 2500);
   }
 };
 
