@@ -19,7 +19,7 @@ window.openReportBugModal = async function(defaultParentId = '') {
 // CORE REUSABLE COMPONENT: LifeOS Slim Row List Engine (Standardized Lean UI)
 window.LifeOSSlimList = {
   renderRow: function({ id, badge, domain, title, metaRight, controlsHtml, bgTint }) {
-    return '<div class="slim-row" data-id="' + id + '" style="background:' + (bgTint || '#151d2e') + ';border:1px solid #1e293b;border-radius:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;transition:border-color .15s;">' +
+    return '<div class="slim-row" data-id="' + id + '" style="background:' + (bgTint || '#151d2e') + ';border:1px solid #1e293b;border-radius:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;transition:none;">' +
       '<div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">' +
         (badge || '') +
         '<span style="font-size:0.74rem;color:#64748b;white-space:nowrap;">' + (domain || '') + '</span>' +
@@ -500,7 +500,7 @@ function renderProviderRow(t, priIdx, totalLen, allowReorder) {
         '<button onclick="moveProvider(' + priIdx + ',\'down\')" ' + (priIdx >= totalLen - 1 ? 'disabled' : '') + ' title="הורד עדיפות" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:4px;">⬇️</button>'
       : '');
   const idxBadge = isCore ? ('📌 #' + (priIdx + 1)) : ((canDrag ? '⋮⋮ ' : '') + '#' + (priIdx + 1));
-  return '<tr data-pri="' + priIdx + '" ' + dragAttrs + ' style="border-bottom:1px solid #334155;transition:background 0.15s;cursor:' + (canDrag ? 'grab' : 'default') + ';opacity:' + (isOff ? '0.55' : '1') + ';' + (isCore ? 'background:rgba(30,58,138,0.22);' : '') + '">' +
+  return '<tr data-pri="' + priIdx + '" ' + dragAttrs + ' style="border-bottom:1px solid #334155;transition:none;cursor:' + (canDrag ? 'grab' : 'default') + ';opacity:' + (isOff ? '0.55' : '1') + ';' + (isCore ? 'background:rgba(30,58,138,0.22);' : '') + '">' +
     '<td style="font-family:monospace;color:#93c5fd;white-space:nowrap;">' + idxBadge + ' <span style="color:#64748b;font-size:0.75rem;">(' + t.id + ')</span></td>' +
     '<td style="font-weight:bold;">' + nameHtml + '</td>' +
     '<td style="white-space:nowrap;"><span style="background:rgba(167,139,250,0.2);color:#c4b5fd;padding:2px 7px;border-radius:6px;font-size:0.78rem;">' + t.category + '</span></td>' +
@@ -775,7 +775,7 @@ setInterval(async()=>{const st=document.getElementById('connStatus');if(!st)retu
       if (txt.length < 4) return;
       var btn = document.createElement('button');
       btn.textContent = '💬 ' + txt;
-      btn.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin:5px 0;cursor:pointer;font-size:0.86rem;transition:0.15s;';
+      btn.style.cssText = 'display:block;width:100%;text-align:right;background:#1e293b;color:#93c5fd;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;margin:5px 0;cursor:pointer;font-size:0.86rem;transition:none;';
       btn.onmouseover = function() { btn.style.background = '#1e3a8a'; };
       btn.onmouseout = function() { btn.style.background = '#1e293b'; };
       btn.onclick = function(e) {
@@ -1376,7 +1376,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       b.type = 'button';
       b.textContent = ch.label;
       b.title = ch.prompt;
-      b.style.cssText = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:99px;padding:3px 10px;font-size:0.78rem;cursor:pointer;transition:0.15s;';
+      b.style.cssText = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:99px;padding:3px 10px;font-size:0.78rem;cursor:pointer;transition:none;';
       b.onmouseenter = () => { b.style.borderColor = '#38bdf8'; b.style.color = '#38bdf8'; };
       b.onmouseleave = () => { b.style.borderColor = '#475569'; b.style.color = '#e2e8f0'; };
       b.onclick = () => {
