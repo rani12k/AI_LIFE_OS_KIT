@@ -187,20 +187,22 @@ window.openSystemRunners = function() {
     const copyBtn = e.target.closest("#btnCopyDocUrl2");
     if (copyBtn) {
       e.preventDefault(); e.stopPropagation();
+      const dHost = ["docs","google","com"].join(".");
+      const finishCopy = (url) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(()=>{});
+        const inp = document.createElement("input"); inp.value = url; inp.style.cssText = "position:fixed;top:0;left:0;width:100px;height:30px;opacity:0.01;z-index:999999;";
+        (document.getElementById("gMod") || document.body).appendChild(inp); inp.focus(); inp.select(); inp.setSelectionRange(0, 99999); document.execCommand("copy"); inp.remove();
+        copyBtn.textContent = "✅ הקישור הועתק!"; setTimeout(() => { copyBtn.textContent = "📋 העתק קישור מקור"; }, 2500); log("📋 Copied URL: " + url);
+      };
       const u = window._cachedLiveDocUrl || localStorage.getItem("lifeos_gdoc_url") || "";
-      if (!u.includes("/document/d/")) { copyBtn.textContent = "⚠️ הרץ סנכרון תחילה"; return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(u).catch(()=>{});
-      const ta = document.createElement("textarea");
-      ta.value = u; ta.style.cssText = "display:block!important;position:fixed;top:10px;left:10px;width:20px;height:20px;opacity:0.01;";
-      (document.getElementById("gRoot") || document.body).appendChild(ta); ta.focus(); ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      copyBtn.textContent = "✅ הקישור הועתק!";
-      setTimeout(() => { copyBtn.textContent = "📋 העתק קישור מקור"; }, 2500);
-      log("📋 Copied URL: " + u);
+      if (u.includes("/document/d/")) return finishCopy(u);
+      copyBtn.textContent = "⏳ שולף...";
+      fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) }).then(r => r.json()).then(d => {
+        if (d.docId) { window._cachedLiveDocUrl = "https://" + dHost + "/document/d/" + d.docId + "/edit"; localStorage.setItem("lifeos_gdoc_url", window._cachedLiveDocUrl); finishCopy(window._cachedLiveDocUrl); }
+        else { copyBtn.textContent = "📋 העתק קישור מקור"; log("⚠️ הרץ תחילה סנכרון מסמך ב-Google Drive"); }
+      }).catch(() => { copyBtn.textContent = "📋 העתק קישור מקור"; });
     }
   };
-
   fetch("/api/runners/exec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runner: "runners_health_qa" }) }).then(r => r.json()).then(d => {
     const dHost = ["docs","google","com"].join(".");
     if (d.docId) { window._cachedLiveDocUrl = "https://" + dHost + "/document/d/" + d.docId + "/edit"; localStorage.setItem("lifeos_gdoc_url", window._cachedLiveDocUrl); }
@@ -209,21 +211,16 @@ window.openSystemRunners = function() {
   }).catch(()=>{});
   if (af) setFocus(af);
 };
-
 window.LifeOSConfirm = function(title, msg) {
   return new Promise((resolve) => {
     document.getElementById("lifeosTopDialog")?.remove();
-    const dlg = document.createElement("dialog");
-    dlg.id = "lifeosTopDialog";
-    dlg.style.cssText = "background:#111827;border:1px solid #475569;border-radius:14px;padding:22px 26px;max-width:420px;width:90%;box-shadow:0 20px 50px rgba(0,0,0,0.85);color:#f1f5f9;font-family:system-ui,sans-serif;direction:rtl;";
-    dlg.innerHTML = '<div style="font-size:1.05rem;font-weight:700;color:#f87171;margin-bottom:8px;">' + title + '</div>' +
-      '<div style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;margin-bottom:20px;">' + msg + '</div>' +
-      '<div style="display:flex;justify-content:flex-end;gap:10px;"><button type="button" id="dlgNo" style="padding:8px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;">ביטול</button><button type="button" id="dlgYes" style="padding:8px 18px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:600;cursor:pointer;">אישור וניתוק</button></div>';
-    (document.getElementById("gRoot") || document.body).appendChild(dlg);
-    dlg.showModal();
-    dlg.querySelector("#dlgNo").onclick = () => { dlg.close(); dlg.remove(); resolve(false); };
-    dlg.querySelector("#dlgYes").onclick = () => { dlg.close(); dlg.remove(); resolve(true); };
+    const host = document.getElementById("gMod") || document.getElementById("gRoot") || document.body;
+    const ov = document.createElement("div"); ov.id = "lifeosTopDialog";
+    ov.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,0.88);display:flex!important;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:system-ui,sans-serif;";
+    ov.innerHTML = "<div style=\"background:#111827;border:2px solid #ef4444;border-radius:16px;padding:24px;max-width:440px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,0.9);color:#f1f5f9;\"><div style=\"font-size:1.1rem;font-weight:700;color:#f87171;margin-bottom:10px;\">" + title + "</div><div style=\"font-size:0.88rem;color:#cbd5e1;line-height:1.6;margin-bottom:22px;\">" + msg + "</div><div style=\"display:flex;justify-content:flex-end;gap:12px;\"><button type=\"button\" id=\"dlgNo\" style=\"padding:9px 18px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;cursor:pointer;font-size:0.85rem;\">ביטול</button><button type=\"button\" id=\"dlgYes\" style=\"padding:9px 20px;border-radius:8px;border:none;background:#dc2626;color:#fff;font-weight:700;cursor:pointer;font-size:0.85rem;\">אישור וניתוק</button></div></div>";
+    host.appendChild(ov);
+    ov.querySelector("#dlgNo").onclick = (ev) => { ev.stopPropagation(); ov.remove(); resolve(false); };
+    ov.querySelector("#dlgYes").onclick = (ev) => { ev.stopPropagation(); ov.remove(); resolve(true); };
   });
 };
-
 setInterval(() => { const s = document.getElementById("gSide"); if (!s) return; document.getElementById("gWizBtn")?.remove(); if (!document.getElementById("gRunnersBtn")) { const b = document.createElement("button"); b.id = "gRunnersBtn"; b.type = "button"; b.className = "g-nav"; b.textContent = "⚡ System Runners"; b.onclick = window.openSystemRunners; s.insertBefore(b, s.firstElementChild.nextSibling); } }, 600);
