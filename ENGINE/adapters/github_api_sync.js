@@ -2,6 +2,13 @@ const fs = require('fs');
 const path = require('path');
 
 async function pushFilesToGitHub(relPaths, message = 'Cloud Patch Sync') {
+/* PRE_DEPLOY_SYNTAX_GATE */
+  for (const rel of (arguments[0] || [])) {
+    if (rel.endsWith('.js')) {
+      const full = require('path').join(process.cwd(), rel);
+      if (require('fs').existsSync(full)) new Function(require('fs').readFileSync(full, 'utf8'));
+    }
+  }
   const tok = process.env.GITHUB_TOKEN || '';
   if (!tok) return { ok: false, error: 'Missing GITHUB_TOKEN' };
   const owner = 'rani12k', repo = 'AI_LIFE_OS_KIT', branch = 'stable-v2-org';
