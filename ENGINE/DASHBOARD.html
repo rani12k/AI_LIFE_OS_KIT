@@ -931,7 +931,7 @@ if(i){
     if (side && !document.getElementById('gEnvSwitchWrap')) {
       const isLoc = ['localhost', '127.0.0.1'].includes(location.hostname);
       const cloudUrl = 'https://' + ['ai-life-os-kit', 'onrender', 'com'].join('.');
-      const targetUrl = isLoc ? cloudUrl : 'http://localhost:3456';
+      const targetUrl = isLoc ? cloudUrl : 'http://127.0.0.1:3456';
 
       const wrap = document.createElement('div');
       wrap.id = 'gEnvSwitchWrap';
@@ -1195,7 +1195,7 @@ window.openBackupDrModal = async function() {
       pr.onclick=()=>window.open((u.value.trim()||'http://homeassistant.local:8123').replace(/\/+$/,'')+'/profile/security','_blank');
       const sv=h('button','background:#10b981;color:#fff;font-weight:700;justify-content:center;padding:10px;','💾 3. אמת ושמור',{type:'button',class:'g-btn'});
       sv.onclick=async()=>{await fetch('/api/ha/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({HA_URL:u.value.trim(),HA_TOKEN:tk.value.trim()})});const c=await(await fetch('/api/ha/states')).json();if(c.ok){window.gToast&&window.gToast('✅ חובר!');card();window.openGHa();}else window.gToast&&window.gToast('שגיאת חיבור',true);};
-      const oauthB=h('button','background:#10b981;border-color:#10b981;color:#fff;font-weight:700;justify-content:center;padding:12px;font-size:.96rem;','🔐 התחבר ל-Home Assistant בלחיצה אחת (מומלץ)',{type:'button',class:'g-btn'});oauthB.onclick=()=>{const base=(u.value.trim()||'http://homeassistant.local:8123').replace(/\/+$/,'');const authU=base+'/auth/authorize?client_id='+encodeURIComponent('http://localhost:3456')+'&redirect_uri='+encodeURIComponent('http://localhost:3456/api/ha/callback?state='+encodeURIComponent(base));window.open(authU,'haOAuth','width=520,height=640');};window.addEventListener('message',ev=>{if(ev.data&&ev.data.haConnected){window.gToast&&window.gToast('✅ חובר אוטומטית!');card();window.openGHa();}},{once:true});bx.append(h('h3','margin:0;color:#fff;','✨ אשף חיבור Home Assistant'),sc,u,oauthB);b.innerHTML='';b.appendChild(bx);return;
+      const oauthB=h('button','background:#10b981;border-color:#10b981;color:#fff;font-weight:700;justify-content:center;padding:12px;font-size:.96rem;','🔐 התחבר ל-Home Assistant בלחיצה אחת (מומלץ)',{type:'button',class:'g-btn'});oauthB.onclick=()=>{const base=(u.value.trim()||'http://homeassistant.local:8123').replace(/\/+$/,'');const authU=base+'/auth/authorize?client_id='+encodeURIComponent('http://127.0.0.1:3456')+'&redirect_uri='+encodeURIComponent('http://127.0.0.1:3456/api/ha/callback?state='+encodeURIComponent(base));window.open(authU,'haOAuth','width=520,height=640');};window.addEventListener('message',ev=>{if(ev.data&&ev.data.haConnected){window.gToast&&window.gToast('✅ חובר אוטומטית!');card();window.openGHa();}},{once:true});bx.append(h('h3','margin:0;color:#fff;','✨ אשף חיבור Home Assistant'),sc,u,oauthB);b.innerHTML='';b.appendChild(bx);return;
     }
     const all=(d.states||[]),w=h('div','max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:10px;');let cat='all', area='all', showTechEntities=false;
     const areaBar=h('div','display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0b1120;padding:8px 12px;border-radius:10px;border:1px solid #1e293b;',null,{id:'haAreaBar'});
