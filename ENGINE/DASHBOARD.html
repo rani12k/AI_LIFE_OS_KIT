@@ -1836,7 +1836,7 @@ window.openSystemRunners = function() {
   ];
   const wfHtml = steps.map((s, idx) => {
     const done = wfStep > s.n, active = wfStep === s.n, locked = wfStep < s.n;
-    const st = done ? "background:rgba(16,185,129,0.12);border:1px solid #065f46;color:#34d399;opacity:0.75;cursor:default;"
+    const st = canReGen ? "background:rgba(16,185,129,0.16);border:1px solid #10b981;color:#34d399;cursor:pointer;" : done ? "background:rgba(16,185,129,0.12);border:1px solid #065f46;color:#34d399;opacity:0.75;cursor:default;"
       : active ? "background:#2563eb;border:1px solid #60a5fa;color:#fff;font-weight:700;box-shadow:0 0 0 2px rgba(59,130,246,0.35);cursor:pointer;"
       : "background:#0f172a;border:1px solid #1e293b;color:#475569;opacity:0.55;cursor:not-allowed;";
     const arrow = idx > 0 ? '<span style="color:#475569;font-size:0.8rem;">←</span>' : '';
@@ -1934,7 +1934,7 @@ window.openSystemRunners = function() {
     copySync('PID="ai-life-os-$RANDOM" && gcloud projects create $PID --quiet && gcloud config set project $PID && gcloud services enable drive.googleapis.com && gcloud iam service-accounts create nblm-sync --display-name="NotebookLM Sync" && SA="nblm-sync@' + '$' + '{PID}.iam.gserviceaccount.com" && sleep 3 && gcloud iam service-accounts keys create ~/nblm-key.json --iam-account=$SA && cloudshell download ~/nblm-key.json');
     log("📋 Step 1 done: Cloud Shell command copied.");
     window.open("https://shell.cloud.google.com/?show=terminal", "cloudshell_popup", "width=860,height=640,left=15,top=30");
-    const sb = document.getElementById("wfSubBar"); if (sb) sb.innerHTML = renderSubWf(1, 1); document.getElementById("btnWf2")?.removeAttribute("disabled"); const inp2 = document.getElementById("runJsonInp"); if (inp2) inp2.disabled = false;
+    localStorage.setItem("lifeos_json_generated", "1"); if (wfStep === 1) { setWf(2); return; } const sb = document.getElementById("wfSubBar"); if (sb) sb.innerHTML = renderSubWf(1, 1); const inp2 = document.getElementById("runJsonInp"); if (inp2) inp2.disabled = false;
   };
   document.getElementById("runJsonInp").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
