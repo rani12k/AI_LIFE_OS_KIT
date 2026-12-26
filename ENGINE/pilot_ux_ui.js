@@ -51,7 +51,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
         <div style="display:flex;align-items:center;gap:8px;"><strong style="color:#38bdf8;font-size:1rem;">🎛️ מרכז שליטה ובקרה — טייס אוטונומי</strong><span style="background:#1e293b;border:1px solid #475569;padding:2px 10px;border-radius:999px;font-size:0.8rem;color:#fbbf24;">בתור: ${q.length}</span></div>
         <div style="display:flex;gap:6px;">
-          <button type="button" data-pm="single" style="padding:5px 11px;border-radius:8px;border:1px solid #3b82f6;background:${mode==='single'?'#2563eb':'#1e293b'};color:#fff;font-size:0.8rem;font-weight:600;cursor:pointer;">🎯 הרצה בודדת</button>
+          <button type="button" id="pRunNowBtn" style="padding:5px 13px;border-radius:8px;border:none;background:#8b5cf6;color:#fff;font-size:0.82rem;font-weight:800;cursor:pointer;">▶️ הפעל תור (${q.length})</button><button type="button" data-pm="single" style="padding:5px 11px;border-radius:8px;border:1px solid #3b82f6;background:${mode==='single'?'#2563eb':'#1e293b'};color:#fff;font-size:0.8rem;font-weight:600;cursor:pointer;">🎯 הרצה בודדת</button>
           <button type="button" data-pm="continuous" style="padding:5px 11px;border-radius:8px;border:1px solid #10b981;background:${mode==='continuous'?'#059669':'#1e293b'};color:#fff;font-size:0.8rem;font-weight:600;cursor:pointer;">♾️ רציף (Auto-Run)</button>
           <button type="button" data-pm="paused" style="padding:5px 11px;border-radius:8px;border:1px solid #f59e0b;background:${mode==='paused'?'#d97706':'#1e293b'};color:#fff;font-size:0.8rem;font-weight:600;cursor:pointer;">⏸️ השהיה</button>
         </div>
@@ -77,7 +77,7 @@
     `;
     box.querySelectorAll("[data-pm]").forEach(b => b.onclick = () => {
       mode = b.getAttribute("data-pm"); clearInterval(timer);
-      if (mode === "continuous") timer = setInterval(() => { if (mode === "continuous") Array.from(document.querySelectorAll("button")).find(x => (x.textContent || "").includes("הפעל תור טייס"))?.click(); }, 8000);
+      if (mode === "continuous") timer = setInterval(() => { if (mode === "continuous") window.triggerPilotRunNow && window.triggerPilotRunNow(); }, 8000);
       window.gToast && window.gToast("מצב טייס: " + (mode === "continuous" ? "רציף ♾️" : mode === "paused" ? "השהיה ⏸️" : "בודדת 🎯"));
       mountPilotCockpit();
     });
@@ -87,6 +87,15 @@
       await fetch("/api/pilot/queue-task", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title }) });
       window.gToast && window.gToast("✅ המשימה נוספה לתור הטייס!"); mountPilotCockpit();
     };
+    window.triggerPilotRunNow = async () => {
+      window.gToast && window.gToast("🚀 הטייס האוטומטי מריץ משימה...");
+      const res = await (await fetch("/api/pilot/run", { method: "POST" })).json();
+      if (res.empty) { window.gToast && window.gToast("ℹ️ התור ריק"); return; }
+      window.gToast && window.gToast("✅ הושלמה משימה [" + res.executed + "]!");
+      Array.from(document.querySelectorAll("button")).find(x => (x.textContent || "").includes("רענן לוג"))?.click();
+      mountPilotCockpit();
+    };
+    const rNow = box.querySelector("#pRunNowBtn"); if (rNow) rNow.onclick = window.triggerPilotRunNow;
     box.querySelector("#pQAdd").onclick = add;
     box.querySelector("#pQInp").onkeydown = e => { if (e.key === "Enter") add(); };
     box.querySelectorAll("[data-qt]").forEach(b => b.onclick = async () => {
