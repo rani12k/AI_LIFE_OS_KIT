@@ -66,8 +66,10 @@
     "description": "ממצא PT-1: Snapshot ראשוני כלל SECRETS.json. נמחק לחלוטין ונוצר גיבוי מסונן חדש. מועבר ל-QA לאימות.",
     "priority": "קריטי",
     "date": "2026-12-24",
-    "status": "בתהליך",
-    "ownerRole": "OPS"
+    "status": "הושלם",
+    "ownerRole": "OPS",
+    "autoPilot": false,
+    "completedAt": "2026-12-26T18:19:02.319Z"
   },
   {
     "id": "SYS-202",
