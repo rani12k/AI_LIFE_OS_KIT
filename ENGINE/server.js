@@ -74,12 +74,36 @@ _httpN.createServer = function(o, c) {
   const h = typeof o === 'function' ? o : c;
   const w = (req, res) => {
     const u = (req.url || '').split('?')[0];
+    if (req.method === 'GET' && u === '/api/system/transverse-health') {
+      const gate = require('./atomic_patch_gate').getGateHealth();
+      const os = require('os');
+      res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
+      return res.end(JSON.stringify({
+        ok: true,
+        timestamp: new Date().toISOString(),
+        runtime: process.env.RENDER ? 'CLOUD (Render)' : 'LOCAL (' + process.platform + ')',
+        uptimeSec: Math.round(process.uptime()),
+        memMB: Math.round(process.memoryUsage().rss / 1024 / 1024),
+        gate,
+        branchesSynced: ['stable-v2-org', 'main']
+      }));
+    }
+    if (req.method === 'POST' && u === '/api/patch/reset-breaker') {
+      const st = require('./atomic_patch_gate').resetCircuitBreaker();
+      res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
+      return res.end(JSON.stringify({ ok: true, state: st }));
+    }
     if (req.method === 'POST' && (u === '/api/patch' || u === '/api/run-patch')) {
       let raw = ''; req.on('data', x => raw += x);
       req.on('end', () => {
         try {
           const p = JSON.parse(raw || '{}');
           const code = String(p.script || p.code || p.cmd || '');
+          const gateRes = require('./atomic_patch_gate').evaluatePatch(code, { forceReset: Boolean(p.forceReset) });
+          if (!gateRes.ok) {
+            res.writeHead(409, {'Content-Type': 'application/json; charset=utf-8'});
+            return res.end(JSON.stringify({ ok: false, circuitBreakerOpen: Boolean(gateRes.circuitBreakerOpen), error: gateRes.error }));
+          }
           if (/^\s*\/\/\s*NODE/i.test(code) || (process.platform !== 'win32' && !/^\s*\$/.test(code))) {
             const rootDir = require('path').resolve(__dirname, '..');
             const tmpJs = require('path').join(require('os').tmpdir(), 'patch_' + Date.now() + '.js');
