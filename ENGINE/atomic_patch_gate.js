@@ -78,6 +78,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
     try { fs.unlinkSync(tmpJs); } catch (_) {}
     if (err) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: (stderr || err.message || '').trim(), stdout }); }
     try { verifyEngineSyntax(cwd); } catch (ve) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'Post-Patch Syntax Rollback: ' + ve.message, stdout }); }
+    if (script.includes('// ASSERT:') && !stdout.includes('[ASSERT_PASS]')) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'POST-PATCH ASSERT FAILED: הסקריפט לא הדפיס [ASSERT_PASS]', stdout }); }
     const guard = runTransverseGuards(cwd);
     if (!guard.ok) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: guard.error, stdout }); }
     global._githubSyncInProgress = true;
@@ -96,7 +97,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
       const sig = changed.join(','), now = Date.now();
       const churn = (prev.lastSig === sig && (now - (prev.lastTs || 0)) < 180000) ? (prev.churn || 0) + 1 : 1;
       fs.writeFileSync(lp, JSON.stringify({ streak: 0, lastSig: sig, lastTs: now, churn }), 'utf8');
-      if (churn >= 3) syncNote += ' | ⚠️ CHURN_GUARD: 3 עריכות רצופות על ' + sig;
+      if (churn >= 3) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); global._githubSyncInProgress = false; return cb(null, { ok: false, error: 'ANTI-LOOP CHURN BREAKER: 3 עריכות רצופות על ' + sig + '! עצור ובדוק את הקוד.' }); }
       const newMods = changed.filter(k => k.startsWith('ENGINE/') && k.endsWith('.js'));
       if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
         try {
