@@ -397,7 +397,7 @@
     <script src="/dashboard.js?v=1797513298476"></script><script>fetch('/api/key').then(r=>r.json()).then(d=>{if(d.hasKey){document.getElementById('wizard')?.classList.add('hidden');document.getElementById('main')?.classList.remove('hidden');}}).catch(()=>{});</script><style>#gHero{display:none!important}#gHero h2{display:none!important}#gStage{flex:1!important;min-height:0!important;padding-bottom:86px!important}#gPill{position:fixed!important;bottom:14px!important;left:50%!important;transform:translateX(-50%)!important;width:min(860px,94vw)!important;z-index:950!important;display:flex!important;box-shadow:0 8px 32px rgba(0,0,0,.65)!important  
 }
 </style><script>
-(function(){const st=document.createElement("style");st.textContent="body>*:not(#gRoot){display:none!important}#gRoot{display:flex!important;flex-direction:column;height:100vh!important;max-height:100vh!important;overflow:hidden!important;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;direction:rtl}#gHead{position:sticky;top:0;z-index:900;height:56px;background:rgba(15,23,42,.95);border-bottom:1px solid #1e293b;padding:0 20px;display:flex;align-items:center;justify-content:space-between}.g-btn{background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:7px 14px;border-radius:999px;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}.g-badge{background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.45);color:#93c5fd;padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer}";document.head.appendChild(st);const st2=document.createElement("style");st2.textContent="#gSide{position:fixed;top:0;right:0;bottom:0;width:280px;z-index:1200;background:#0b1120;border-left:1px solid #334155;padding:16px;display:flex;flex-direction:column;gap:8px;transform:translateX(100%);transition:transform .25s}#gSide.open{transform:translateX(0)}.g-nav{width:100%;text-align:right;background:#1e293b;border:1px solid #334155;color:#f1f5f9;padding:11px 14px;border-radius:10px;font-size:.92rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-decoration:none}#gMod{position:fixed;inset:0;z-index:1100;background:rgba(2,6,23,.88);display:none;align-items:center;justify-content:center;padding:10px}#gMod.open{display:flex}#gCard{background:#0f172a;border:1px solid #334155;border-radius:14px;width:98vw;height:95vh;max-width:none;max-height:95vh;display:flex;flex-direction:column;overflow:hidden}#gMHead{padding:14px 20px;background:#0b1120;border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:space-between}#gMBody{padding:18px;overflow-y:auto;flex:1}#gMBody>*{display:block!important}#gHero{max-width:960px;width:100%;margin:10px auto 6px;text-align:center;padding:0 16px;flex-shrink:0}#gHero h2{font-size:1.45rem;font-weight:500;margin-bottom:10px}.g-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#gStage{max-width:960px;width:100%;flex:1;min-height:0;margin:0 auto;padding:0 16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}#gStage #chatThread{flex:1;min-height:0;overflow-y:auto;padding-bottom:96px!important;display:flex;flex-direction:column;gap:10px;background:rgba(15,23,42,.6);border-radius:14px;padding:8px}#gPill{position:fixed!important;bottom:16px!important;left:50%!important;transform:translateX(-50%)!important;width:min(860px,94vw)!important;z-index:850!important;display:flex!important;box-shadow:0 8px 32px rgba(0,0,0,0.6)!important;align-items:center;gap:8px;background:#1e293b;border:1px solid #475569;border-radius:26px;padding:8px 14px}#gPill #taskInput{flex:1;background:transparent!important;border:none!important;color:#f8fafc!important;font-size:1.05rem!important;outline:none!important;padding:6px 8px!important;height:38px!important;resize:none!important;display:block!important}#gPill #runBtn{background:#3b82f6!important;color:#fff!important;border:none!important;border-radius:20px!important;padding:8px 18px!important;font-weight:600!important;cursor:pointer!important;display:inline-block!important}#gToast{position:fixed;bottom:24px;left:24px;z-index:2000;background:#10b981;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;display:none}";document.head.appendChild(st2);let mEl=null,mPar=null;const el=(t,a,c)=>{const n=document.createElement(t);Object.entries(a||{}).forEach(([k,v])=>{if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(k==="onclick")n.onclick=v;else n.setAttribute(k,v)});(c||[]).forEach(x=>n.appendChild(typeof x==="string"?document.createTextNode(x):x));return n};window.gToast=(m,e)=>{const t=document.getElementById("gToast");if(!t)return;t.textContent=m;t.style.background=e?"#ef4444":"#10b981";t.style.display="block";clearTimeout(window._gtm);window._gtm=setTimeout(()=>t.style.display="none",3200)};window.toggleGNav=()=>document.getElementById("gSide")?.classList.toggle("open");window.closeGModal=()=>{document.getElementById("gMod")?.classList.remove("open");if(mEl&&mPar){mEl.style.display="";mPar.appendChild(mEl);mEl=null}};window.openGSection=(id,ti)=>{document.getElementById("gSide")?.classList.remove("open");window.closeGModal();const tg=document.getElementById(id);if(!tg){window.gToast("רכיב לא נמצא: "+id,true);return}mEl=tg;mPar=tg.parentNode;document.getElementById("gMTit").textContent=ti;const b=document.getElementById("gMBody");b.replaceChildren(tg);tg.style.display="block";document.getElementById("gMod").classList.add("open");if(id==="boardPanel"&&typeof refreshBoard==="function")refreshBoard()};window.restartGSystem = async () => {
+(function(){const st=document.createElement("style");st.textContent="body>*:not(#gRoot){display:none!important}#gRoot{display:flex!important;flex-direction:column;height:100vh!important;max-height:100vh!important;overflow:hidden!important;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;direction:rtl}#gHead{position:sticky;top:0;z-index:900;height:56px;background:rgba(15,23,42,.95);border-bottom:1px solid #1e293b;padding:0 20px;display:flex;align-items:center;justify-content:space-between}.g-btn{background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:7px 14px;border-radius:999px;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}.g-badge{background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.45);color:#93c5fd;padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer}";document.head.appendChild(st);const st2=document.createElement("style");st2.textContent="#gSide{position:fixed;top:0;right:0;bottom:0;width:280px;z-index:1200;background:#0b1120;border-left:1px solid #334155;padding:16px;display:flex;flex-direction:column;gap:8px;transform:translateX(100%);transition:transform .25s}#gSide.open{transform:translateX(0)}.g-nav{width:100%;text-align:right;background:#1e293b;border:1px solid #334155;color:#f1f5f9;padding:11px 14px;border-radius:10px;font-size:.92rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-decoration:none}#gMod{position:fixed;inset:0;z-index:1100;background:rgba(2,6,23,.88);display:none;align-items:center;justify-content:center;padding:10px}#gMod.open{display:flex}#gCard{background:#0f172a;border:1px solid #334155;border-radius:14px;width:98vw;height:95vh;max-width:none;max-height:95vh;display:flex;flex-direction:column;overflow:hidden}#gMHead{padding:14px 20px;background:#0b1120;border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:space-between}#gMBody{padding:18px;overflow-y:auto;flex:1}#gMBody>*{display:block!important}#gHero{max-width:960px;width:100%;margin:10px auto 6px;text-align:center;padding:0 16px;flex-shrink:0}#gHero h2{font-size:1.45rem;font-weight:500;margin-bottom:10px}.g-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#gStage{max-width:960px;width:100%;flex:1;min-height:0;margin:0 auto;padding:0 16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}#gStage #chatThread{flex:1;min-height:0;overflow-y:auto;padding-bottom:96px!important;display:flex;flex-direction:column;gap:10px;background:rgba(15,23,42,.6);border-radius:14px;padding:8px}#gPill{position:fixed!important;bottom:16px!important;left:50%!important;transform:translateX(-50%)!important;width:min(860px,94vw)!important;z-index:850!important;display:flex!important;box-shadow:0 8px 32px rgba(0,0,0,0.6)!important;align-items:center;gap:8px;background:#1e293b;border:1px solid #475569;border-radius:26px;padding:8px 14px}#gPill #taskInput{flex:1;background:transparent!important;border:none!important;color:#f8fafc!important;font-size:1.05rem!important;outline:none!important;padding:6px 8px!important;height:38px!important;resize:none!important;display:block!important}#gPill #runBtn{background:#3b82f6!important;color:#fff!important;border:none!important;border-radius:20px!important;padding:8px 18px!important;font-weight:600!important;cursor:pointer!important;display:inline-block!important}#gToast{position:fixed;bottom:24px;left:24px;z-index:2000;background:#10b981;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;display:none}";document.head.appendChild(st2);let mEl=null,mPar=null;const el=(t,a,c)=>{const n=document.createElement(t);Object.entries(a||{}).forEach(([k,v])=>{if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(k==="onclick")n.onclick=v;else n.setAttribute(k,v)});(c||[]).forEach(x=>n.appendChild(typeof x==="string"?document.createTextNode(x):x));return n};window.gToast=(m,e)=>{const t=document.getElementById("gToast");if(!t)return;t.textContent=m;t.style.background=e?"#ef4444":"#10b981";t.style.display="block";clearTimeout(window._gtm);window._gtm=setTimeout(()=>t.style.display="none",3200)};window.toggleGNav=()=>document.getElementById("gSide")?.classList.toggle("open");window.closeGModal=()=>{document.getElementById("gMod")?.classList.remove("open");if(mEl&&mPar){mEl.style.display="";mPar.appendChild(mEl);mEl=null}};window.openGSection=(id,ti)=>{document.getElementById("gSide")?.classList.remove("open");window.closeGModal();const tg=document.getElementById(id);if(!tg){window.gToast("רכיב לא נמצא: "+id,true);return}mEl=tg;mPar=tg.parentNode;document.getElementById("gMTit").textContent=ti;const b=document.getElementById("gMBody");b.replaceChildren(tg);tg.style.display="block";document.getElementById("gMod").classList.add("open");if(id==="boardPanel"&&typeof refreshBoard==="function")refreshBoard();if(id==="govKpiStrip"&&typeof window._mountPilotV2==="function")window._mountPilotV2()};window.restartGSystem = async () => {
     window.gToast && window.gToast("⏳ מסנכרן לענן ומאתחל מערכת...");
     try {
       const r = await (await fetch("/api/restart", { method: "POST" })).json();
@@ -2462,44 +2462,7 @@ window._copyLiveDocUrl = function(e) {
 
 
 
-<script id="g-organize-menus">
-(function() {
-  function organize() {
-    const head = document.getElementById('gHead');
-    const omni = document.getElementById('gMainOmniNav');
-    if (head && omni) {
-      // הסרת כפילויות מימין (משימות / כלים שכבר קיימים ב-omni) והשארת תגית הסביבה בלבד
-      const rightGroup = head.lastElementChild;
-      if (rightGroup && rightGroup !== omni) {
-        rightGroup.querySelectorAll('button').forEach(b => {
-          if (/משימות|כלים/.test(b.textContent)) b.remove();
-        });
-      }
-      // העברת דיאגנוסטיקה, ניקוי והתאוששות לסרגל המרכזי מסודר בסוף
-      ['📊 דיאגנוסטיקה', '🧹 ניקוי', '🆘 התאוששות'].forEach(lbl => {
-        const btns = Array.from(head.querySelectorAll('button')).filter(b => b.textContent.trim() === lbl);
-        if (btns.length > 1) btns.slice(1).forEach(x => x.remove());
-        if (btns[0] && btns[0].parentElement !== omni) {
-          omni.appendChild(btns[0]);
-        }
-      });
-    }
 
-    // סידור וניקוי כפילויות בתפריט הצד (#gSide)
-    const side = document.getElementById('gSide');
-    if (side) {
-      const seen = new Set();
-      Array.from(side.querySelectorAll('button, a')).forEach(el => {
-        const key = el.textContent.replace(/\s+/g, ' ').trim();
-        if (!key) return;
-        if (seen.has(key)) el.remove();
-        else seen.add(key);
-      });
-    }
-  }
-  setInterval(organize, 400);
-})();
-</script>
 
 
 <style id="gCloudExactMatch">
@@ -2549,3 +2512,73 @@ window._copyLiveDocUrl = function(e) {
   }
 })();
 </script>
+
+<script id="g-organize-menus">
+(function() {
+  const SIDE_ORDER = [
+    'חזרה לצאט',
+    'לוח משימות ומסננים',
+    'קטלוג יכולות המערכת',
+    'Patch Runner',
+    'ספריית מדיה וקבצים',
+    'טייס אוטונומי ומשילות',
+    'ספקים וחיבור כלי',
+    'בניית ארגון וצוותים',
+    'Home Assistant',
+    'כספת וניהול מפתחות',
+    'גיבוי והתאוששות (DR)',
+    'פריסה מהירה לענן',
+    'NotebookLM',
+    'אתחול מערכת'
+  ];
+
+  function cleanAndOrderMenus() {
+    const head = document.getElementById('gHead');
+    const omni = document.getElementById('gMainOmniNav');
+    if (head && omni) {
+      const seenLabels = new Set();
+      Array.from(head.querySelectorAll('button')).forEach(b => {
+        const cleanText = b.textContent.replace(/\s+/g, ' ').trim();
+        if (!cleanText) return;
+        if (seenLabels.has(cleanText)) {
+          b.remove();
+        } else {
+          seenLabels.add(cleanText);
+        }
+      });
+
+      ['📊 דיאגנוסטיקה', '🧹 ניקוי', '🆘 התאוששות'].forEach(lbl => {
+        const btn = Array.from(head.querySelectorAll('button')).find(b => b.textContent.trim() === lbl);
+        if (btn && btn.parentElement !== omni) omni.appendChild(btn);
+      });
+    }
+
+    const side = document.getElementById('gSide');
+    if (side) {
+      const seenSide = new Set();
+      const items = [];
+      Array.from(side.querySelectorAll('button.g-nav, a.g-nav')).forEach(el => {
+        const txt = el.textContent.replace(/\s+/g, ' ').trim();
+        if (seenSide.has(txt)) {
+          el.remove();
+        } else {
+          seenSide.add(txt);
+          items.push(el);
+        }
+      });
+
+      items.sort((a, b) => {
+        const ta = a.textContent, tb = b.textContent;
+        const ia = SIDE_ORDER.findIndex(k => ta.includes(k));
+        const ib = SIDE_ORDER.findIndex(k => tb.includes(k));
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+
+      items.forEach(el => side.appendChild(el));
+    }
+  }
+
+  setInterval(cleanAndOrderMenus, 500);
+})();
+</script>
+<script src="/api/ui-bundle.js" defer></script>
