@@ -106,3 +106,15 @@ setTimeout(() => {
     s.insertBefore(nb, s.firstElementChild.nextSibling);
   }
 }, 400);
+
+setTimeout(() => {
+  const s = document.getElementById("gSide");
+  if (!s || document.getElementById("btnPrNav")) return;
+  const b = document.createElement("button");
+  b.id = "btnPrNav"; b.type = "button"; b.className = "g-nav";
+  b.textContent = "⚡ Patch Runner & Diagnostics";
+  b.onclick = () => window.openPatchRunnerModal && window.openPatchRunnerModal();
+  const cat = document.getElementById("btnPrCatalog");
+  if (cat && cat.nextSibling) s.insertBefore(b, cat.nextSibling);
+  else s.insertBefore(b, s.children[2] || null);
+}, 450);

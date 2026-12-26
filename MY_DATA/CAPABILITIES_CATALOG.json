@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T11:55:01.691Z",
-  "totalCapabilities": 214,
+  "updatedAt": "2026-12-26T12:52:30.533Z",
+  "totalCapabilities": 213,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -1523,20 +1523,13 @@
       },
       {
         "id": "MOD-28",
-        "title": "restore_missing_4.js",
-        "what": "מודול מערכת פעיל: ENGINE/restore_missing_4.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד"
-      },
-      {
-        "id": "MOD-29",
         "title": "capabilities_registry.js",
         "what": "מודול מערכת פעיל: ENGINE/capabilities_registry.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
         "use": "נטען אוטומטית ע\"י השרת והדשבורד"
       },
       {
-        "id": "MOD-30",
+        "id": "MOD-29",
         "title": "living_brain_engine.js",
         "what": "מודול מערכת פעיל: ENGINE/living_brain_engine.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",

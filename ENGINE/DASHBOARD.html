@@ -276,7 +276,17 @@
     box.append(hdr, body); ov.appendChild(box); (document.getElementById("gRoot") || document.body).appendChild(ov);
     try {
       const r = await (await fetch("/api/cleanup/audit")).json();
-      body.textContent = r.ok ? ("✅ נסרקו " + (r.scanned || 0) + " קבצים | מועמדים לניקוי: " + (r.candidates?.length || 0)) : ("⚠️ " + (r.error || "שגיאה"));
+      if (r.ok) {
+        const histHtml = (r.history && r.history.length) ? ("<div style='margin-top:12px;border-top:1px solid #334155;padding-top:8px;'><strong style='color:#93c5fd;'>📜 היסטוריית ניקויים אחרונה:</strong>" + r.history.slice(0,5).map(h => "<div style='font-size:0.8rem;color:#94a3b8;margin-top:4px;'>• " + new Date(h.timestamp).toLocaleString("he-IL") + " — הוסרו " + h.deleted + " קבצים (נשמרו " + h.keptBackups + " גיבויים)</div>").join("") + "</div>") : "";
+        const listHtml = (r.candidates && r.candidates.length) ? ("<div style='max-height:110px;overflow-y:auto;background:#020617;padding:8px;border-radius:8px;margin-top:8px;font-family:monospace;font-size:0.76rem;color:#94a3b8;direction:ltr;'>" + r.candidates.slice(0,25).join("<br>") + (r.candidates.length > 25 ? "<br>...ועוד " + (r.candidates.length - 25) : "") + "</div>") : "";
+        body.innerHTML = "<div>✅ נסרקו <strong>" + (r.scanned || 0) + "</strong> קבצים | מועמדים לניקוי (גיבויים ישנים וקבצים זמניים): <strong>" + (r.candidates?.length || 0) + "</strong></div>" + listHtml + histHtml;
+        if (r.candidates && r.candidates.length) {
+          const btn = document.createElement("button"); btn.type = "button"; btn.textContent = "🗑️ בצע ניקוי אוטומטי עכשיו (" + r.candidates.length + ")";
+          btn.style.cssText = "margin-top:12px;background:#ef4444;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;";
+          btn.onclick = async () => { btn.disabled = true; btn.textContent = "⏳ מנקה..."; const cr = await (await fetch("/api/cleanup/execute", { method: "POST" })).json(); if (cr.ok) window.openCleanupAudit(); else body.textContent = "⚠️ " + (cr.error || "שגיאה"); };
+          body.appendChild(btn);
+        }
+      } else { body.textContent = "⚠️ " + (r.error || "שגיאה"); }
     } catch (e) { body.textContent = "❌ שגיאה: " + e.message; }
   };
 </script>
@@ -2130,7 +2140,7 @@ setInterval(() => {
 })();
 
 </script>
-<script id="runners-menu-guard">setInterval(()=>{const s=document.getElementById("gSide");if(s&&!document.getElementById("gRunnersBtn")){const b=document.createElement("button");b.id="gRunnersBtn";b.type="button";b.className="g-nav";b.textContent="⚡ System Runners";b.onclick=()=>window.openSystemRunners&&window.openSystemRunners();s.insertBefore(b,s.firstElementChild.nextSibling);}},500);</script>
+
 <script id="system-runners-inline">
 
 window.LifeOSConfirm = function(title, msg) {
@@ -2366,7 +2376,7 @@ window.LifeOSConfirm = function(title, msg) {
     ov.querySelector("#dlgYes").onclick = (ev) => { ev.stopPropagation(); ov.remove(); resolve(true); };
   });
 };
-setInterval(() => { const s = document.getElementById("gSide"); if (!s) return; document.getElementById("gWizBtn")?.remove(); if (!document.getElementById("gRunnersBtn")) { const b = document.createElement("button"); b.id = "gRunnersBtn"; b.type = "button"; b.className = "g-nav"; b.textContent = "⚡ System Runners"; b.onclick = window.openSystemRunners; s.insertBefore(b, s.firstElementChild.nextSibling); } }, 600);
+
 
 window._resetRunner = function(type, e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -2438,7 +2448,7 @@ window._copyLiveDocUrl = function(e) {
 
 </script>
 
-<style id="gHeadTopFix">#gHead{z-index:2147483000!important;pointer-events:auto!important;}#gHead *{pointer-events:auto!important;}#gMod{top:56px!important;}</style>
+
 <script src="/patch_runner_ui.js"></script>
 
 
@@ -2480,5 +2490,36 @@ window._copyLiveDocUrl = function(e) {
     }
   }
   setInterval(organize, 400);
+})();
+</script>
+
+
+<style id="gCloudExactMatch">
+#gHead { z-index: 2147483000 !important; pointer-events: auto !important; }
+#gHead * { pointer-events: auto !important; }
+#gMod { top: 56px !important; }
+</style>
+<script id="gCloudExactSync">
+(function(){
+  if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+  const cleanBars = () => {
+    const hd = document.getElementById("gHead");
+    if (hd) {
+      Array.from(hd.querySelectorAll("button,a")).forEach(el => {
+        const t = (el.textContent || "").trim();
+        if (t.includes("AI Drive") || t.includes("HA") || t.includes("טייס")) el.remove();
+      });
+    }
+    const sb = document.getElementById("gSide");
+    if (sb) {
+      Array.from(sb.querySelectorAll("button,a")).forEach(el => {
+        const t = (el.textContent || "").trim();
+        if (t.includes("בדיקות מערכת אוטומטיות") || t.includes("פריסה מהירה לענן") || t.includes("NotebookLM") || t.includes("כספת וניהול מפתחות") || t.includes("AI Drive")) el.remove();
+      });
+    }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", cleanBars);
+  else cleanBars();
+  const alignTop = () => { cleanBars(); const hd = document.getElementById("gHead"); if (!hd) return; const leftGrp = hd.children[1], fld = Array.from(hd.querySelectorAll("button")).find(b => (b.textContent||"").includes("תיקים")); if (leftGrp && fld && fld.parentElement !== leftGrp) leftGrp.appendChild(fld); }; setTimeout(alignTop, 150); setTimeout(alignTop, 750); setTimeout(alignTop, 1800);
 })();
 </script>

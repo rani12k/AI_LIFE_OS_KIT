@@ -701,7 +701,7 @@ const _srv = http.createServer((req, res) => {
       const tmpFiles = fs.existsSync(path.join(process.cwd(), 'ENGINE')) ? fs.readdirSync(path.join(process.cwd(), 'ENGINE')).filter(f => f.endsWith('.part1') || f.endsWith('.bak') || f.endsWith('.tmp')) : [];
       const candidates = [...bFiles.slice(0, Math.max(0, bFiles.length - 10)).map(f => 'ENGINE/BACKUP/' + f), ...tmpFiles.map(f => 'ENGINE/' + f)];
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify({ ok: true, scanned: bFiles.length + tmpFiles.length, candidates }));
+      const logPath = path.join(process.cwd(), 'MY_DATA/CLEANUP_HISTORY.json'); const history = fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, 'utf8')) : []; return res.end(JSON.stringify({ ok: true, scanned: bFiles.length + tmpFiles.length, candidates, history }));
     } catch (e) {
       res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
       return res.end(JSON.stringify({ ok: false, error: e.message }));
