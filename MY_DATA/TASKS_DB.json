@@ -24,10 +24,12 @@
     "title": "מנוע ניקוי מערכת תשתיתי (System Cleaner) להסרת קבצים זמניים, אשף Legacy ורכיבים מתים",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "ממתין",
+    "status": "הושלם",
     "ownerRole": "QA",
     "dependsOn": "SYS-203",
-    "autopilot": true
+    "autopilot": true,
+    "autoPilot": false,
+    "completedAt": "2026-12-26T18:15:20.828Z"
   },
   {
     "id": "SYS-204",
@@ -47,9 +49,10 @@
     "title": "מנוע בדיקות רגרסיה אוטומטיות לכל המערכת ובדיקות פיצ׳רים ייעודיות (Automated QA Suite)",
     "priority": "קריטי",
     "date": "2026-12-24",
-    "status": "בתהליך",
+    "status": "ממתין לטייס",
     "ownerRole": "OPS",
-    "dependsOn": "SYS-202"
+    "dependsOn": "SYS-202",
+    "autoPilot": true
   },
   {
     "id": "BUG-003",
