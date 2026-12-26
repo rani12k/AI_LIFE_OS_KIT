@@ -694,7 +694,7 @@ const _srv = http.createServer((req, res) => {
   const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
   if (req.method === 'GET' && u.pathname === '/patch_runner_ui.js') return fs.readFile(path.join(__dirname, 'patch_runner_ui.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
   if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
-  if (req.method === 'GET' && cleanUrl === '/api/cleanup/audit') {
+  if (req.method === 'GET' && u.pathname === '/api/cleanup/audit') {
     try {
       const bDir = path.join(process.cwd(), 'ENGINE', 'BACKUP');
       const bFiles = fs.existsSync(bDir) ? fs.readdirSync(bDir) : [];
@@ -707,7 +707,7 @@ const _srv = http.createServer((req, res) => {
       return res.end(JSON.stringify({ ok: false, error: e.message }));
     }
   }
-  if (req.method === 'POST' && cleanUrl === '/api/diagnostics/models') {
+  if (req.method === 'POST' && u.pathname === '/api/diagnostics/models') {
     try {
       const provPath = path.join(process.cwd(), 'MY_DATA/PROVIDERS.json');
       const provs = fs.existsSync(provPath) ? JSON.parse(fs.readFileSync(provPath, 'utf8').replace(/^\uFEFF/, '')) : {};

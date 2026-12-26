@@ -2442,30 +2442,43 @@ window._copyLiveDocUrl = function(e) {
 <script src="/patch_runner_ui.js"></script>
 
 
-<script id="g-dedup-controls">
+
+
+<script id="g-organize-menus">
 (function() {
-  function dedup() {
+  function organize() {
     const head = document.getElementById('gHead');
-    if (head) {
-      const seenH = new Set();
-      head.querySelectorAll('button').forEach(b => {
-        const key = b.textContent.replace(/[\s\u26a1\ud83d\udccb\ud83d\udd0c]/g, '').trim();
-        if (!key) return;
-        if (seenH.has(key)) b.remove();
-        else seenH.add(key);
+    const omni = document.getElementById('gMainOmniNav');
+    if (head && omni) {
+      // הסרת כפילויות מימין (משימות / כלים שכבר קיימים ב-omni) והשארת תגית הסביבה בלבד
+      const rightGroup = head.lastElementChild;
+      if (rightGroup && rightGroup !== omni) {
+        rightGroup.querySelectorAll('button').forEach(b => {
+          if (/משימות|כלים/.test(b.textContent)) b.remove();
+        });
+      }
+      // העברת דיאגנוסטיקה, ניקוי והתאוששות לסרגל המרכזי מסודר בסוף
+      ['📊 דיאגנוסטיקה', '🧹 ניקוי', '🆘 התאוששות'].forEach(lbl => {
+        const btns = Array.from(head.querySelectorAll('button')).filter(b => b.textContent.trim() === lbl);
+        if (btns.length > 1) btns.slice(1).forEach(x => x.remove());
+        if (btns[0] && btns[0].parentElement !== omni) {
+          omni.appendChild(btns[0]);
+        }
       });
     }
+
+    // סידור וניקוי כפילויות בתפריט הצד (#gSide)
     const side = document.getElementById('gSide');
     if (side) {
-      const seenS = new Set();
-      side.querySelectorAll('button, a').forEach(b => {
-        const key = b.textContent.trim();
+      const seen = new Set();
+      Array.from(side.querySelectorAll('button, a')).forEach(el => {
+        const key = el.textContent.replace(/\s+/g, ' ').trim();
         if (!key) return;
-        if (seenS.has(key)) b.remove();
-        else seenS.add(key);
+        if (seen.has(key)) el.remove();
+        else seen.add(key);
       });
     }
   }
-  setInterval(dedup, 500);
+  setInterval(organize, 400);
 })();
 </script>
