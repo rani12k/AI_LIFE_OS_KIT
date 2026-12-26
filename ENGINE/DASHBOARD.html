@@ -1148,9 +1148,7 @@ window.openBackupDrModal = async function() {
     { id: 'drive', label: '\ud83d\udcc1 AI Drive', action: () => { if (window.openAiDriveModal) window.openAiDriveModal(false); setActiveNav('drive'); } },
     { id: 'tools', label: '\ud83d\udd0c \u05db\u05dc\u05d9\u05dd', action: () => { if (window.openGSection) window.openGSection('provPanel', '\ud83d\udd0c \u05e1\u05e4\u05e7\u05d9\u05dd \u05d5\u05d7\u05d9\u05d1\u05d5\u05e8 \u05db\u05dc\u05d9'); setActiveNav('tools'); } },
     { id: 'pilot', label: '\ud83e\udd16 \u05d8\u05d9\u05d9\u05e1', action: () => { if (window.openGSection) window.openGSection('govKpiStrip', '\ud83e\udd16 \u05d8\u05d9\u05d9\u05e1 \u05d0\u05d5\u05d8\u05d5\u05e0\u05d5\u05de\u05d9 \u05d5\u05de\u05e9\u05d9\u05dc\u05d5\u05ea'); setActiveNav('pilot'); } },
-    { id: 'ha',    label: '\ud83c\udfe0 HA', action: () => { if (window.openGHa) window.openGHa(); setActiveNav('ha'); } },
-    { id: 'diag',  label: '📊 דיאגנוסטיקה', action: () => { window.openDiagnosticsScreen(); setActiveNav('diag'); } },
-    { id: 'rec',   label: '🆘 התאוששות', action: () => { window.triggerEmergencyRecovery(); } }
+    { id: 'ha',    label: '\ud83c\udfe0 HA', action: () => { if (window.openGHa) window.openGHa(); setActiveNav('ha'); } }
   ];
 
   window.setActiveNav = function(activeId) {
@@ -2434,6 +2432,42 @@ window._copyLiveDocUrl = function(e) {
 
 
 
+
+<script id="exactUiPlacementV2">
+(function() {
+  function ensureSingleHeaderRecovery() {
+    const headRight = document.querySelector('#gHead > div:last-child');
+    if (!headRight) return;
+    document.querySelectorAll('#gExactRecoveryBtn').forEach((el, i) => { if (i > 0) el.remove(); });
+    if (!document.getElementById('gExactRecoveryBtn')) {
+      const b = document.createElement('button');
+      b.id = 'gExactRecoveryBtn'; b.type = 'button'; b.className = 'g-btn';
+      b.style.cssText = 'display:inline-flex !important;border-color:#f59e0b;color:#fbbf24;padding:5px 11px;font-size:0.82rem;font-weight:600;';
+      b.textContent = '🆘 התאוששות';
+      b.onclick = () => window.triggerEmergencyRecovery && window.triggerEmergencyRecovery();
+      headRight.appendChild(b);
+    }
+  }
+
+  function ensureDiagnosticsNav() {
+    const s = document.getElementById('gSide');
+    if (!s) return;
+    const all = Array.from(s.querySelectorAll('button')).filter(x => (x.textContent || '').includes('דיאגנוסטיקה'));
+    if (all.length > 1) all.slice(1).forEach(x => x.remove());
+    if (!all.length) {
+      const db = document.createElement('button');
+      db.id = 'gExactDiagBtn'; db.type = 'button'; db.className = 'g-nav';
+      db.textContent = '📊 דיאגנוסטיקה';
+      db.onclick = () => window.openDiagnosticsScreen && window.openDiagnosticsScreen();
+      const patchBtn = document.getElementById('gSidePatchBtn');
+      s.insertBefore(db, patchBtn ? patchBtn.nextSibling : s.children[3]);
+    }
+  }
+
+  setTimeout(() => { ensureSingleHeaderRecovery(); ensureDiagnosticsNav(); }, 350);
+  setTimeout(() => { ensureSingleHeaderRecovery(); ensureDiagnosticsNav(); }, 1000);
+})();
+</script>
 <script src="/patch_runner_ui.js?v=1798285593672"></script>
 
 <style id="gHeadTopFix">#gHead{z-index:2147483000!important;pointer-events:auto!important;}#gHead *{pointer-events:auto!important;}#gMod{top:56px!important;}</style>
