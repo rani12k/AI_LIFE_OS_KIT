@@ -134,6 +134,16 @@ function runAtomicPatch(rawScript, cwd, cb) {
       syncNote += synced ? ' | 🚀 GitHub Auto-Synced (' + changed.length + ')' : ' | ⚠️ GITHUB SYNC FAILED (LOCAL ONLY)';
     }
     setTimeout(() => { global._githubSyncInProgress = false; }, 4000);
+    if (typeof changed !== 'undefined' && changed.length) {
+      try {
+        const ghMod = path.join(cwd, 'ENGINE/adapters/github_api_sync.js');
+        if (fs.existsSync(ghMod) && process.env.GITHUB_TOKEN) {
+          delete require.cache[require.resolve(ghMod)];
+          const sr = await require(ghMod).pushFilesToGitHub(changed, 'Blocking Auto-Sync (' + changed.length + ' files)', { immediate: true });
+          if (sr && sr.ok) stdout = (stdout || '') + '\n🚀 [SYNC_PASS] GitHub (' + changed.length + ' files)';
+        }
+      } catch (se) { stdout = (stdout || '') + '\n⚠️ GITHUB_SYNC_WARN: ' + se.message; }
+    }
     cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + '\n[GUARD] 0 Conflicts | 18/18 Contracts PASS' + syncNote });
   });
 }
