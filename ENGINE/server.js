@@ -197,6 +197,25 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 }
 
 const _srv = http.createServer((req, res) => {
+  if (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/pilot/queue-task') {
+    let body = ''; req.on('data', c => body += c);
+    return req.on('end', () => {
+      try {
+        const d = JSON.parse(body || '{}'), tp = path.join(process.cwd(), 'MY_DATA/TASKS_DB.json');
+        const raw = JSON.parse(fs.readFileSync(tp, 'utf8'));
+        const list = Array.isArray(raw) ? raw : (raw.tasks || []);
+        if (d.taskId) {
+          const t = list.find(x => x.id === d.taskId);
+          if (t) { t.autoPilot = true; t.status = 'ממתין לטייס'; t.wfStage = 'QUEUED'; }
+        } else if (d.title) {
+          const maxNum = list.reduce((m, x) => Math.max(m, parseInt(String(x.id || '').replace(/\D/g, ''), 10) || 0), 200);
+          list.unshift({ id: 'SYS-' + (maxNum + 1), title: d.title, status: 'ממתין לטייס', wfStage: 'QUEUED', autoPilot: true, priority: 'גבוה', date: new Date().toISOString().slice(0,10) });
+        }
+        fs.writeFileSync(tp, JSON.stringify(Array.isArray(raw) ? list : { ...raw, tasks: list }, null, 2), 'utf8');
+        res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
+      } catch (e) { res.writeHead(500); return res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+  }
   if (req.method === 'GET' && (req.url || '').split('?')[0] === '/api/local-sync/status') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     return res.end(JSON.stringify({ ok: true, notice: global._localSyncNotice || null }));
