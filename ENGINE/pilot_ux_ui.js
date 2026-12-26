@@ -1,3 +1,35 @@
+
+(function(){
+  const st = document.getElementById("gSideZeroFlickerCss") || document.createElement("style");
+  st.id = "gSideZeroFlickerCss";
+  st.textContent = `
+    #gSide { transition: none !important; overflow-y: auto !important; }
+    #gSide button { transition: background 0.15s ease !important; }
+    #gSideTestBtn { display: none !important; }
+  `;
+  if (!st.parentElement) (document.head || document.documentElement).appendChild(st);
+
+  const instantClean = () => {
+    const sb = document.getElementById("gSide");
+    if (!sb) return;
+    sb.querySelectorAll("button, a").forEach(el => {
+      const t = (el.textContent || "").trim();
+      if (t.includes("אשף חיבורים") || /legacy/i.test(t)) {
+        el.style.display = "none";
+      }
+    });
+  };
+  instantClean();
+  const sbObs = new MutationObserver(instantClean);
+  const attachObs = () => {
+    const sb = document.getElementById("gSide");
+    if (sb) { instantClean(); sbObs.observe(sb, { childList: true, subtree: true }); }
+    else requestAnimationFrame(attachObs);
+  };
+  attachObs();
+})();
+
+
 (function(){
   let mode = "single", timer = null;
   async function mountPilotCockpit() {
@@ -93,4 +125,57 @@
       }
     } catch (_) {}
   }, 5000);
+})();
+
+(function(){
+  const origRestart = window.restartGSystem;
+  window.restartGSystem = async function() {
+    let ov = document.getElementById("gRestartOverlay");
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "gRestartOverlay";
+      ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.88);z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f8fafc;direction:rtl;font-family:sans-serif;gap:12px;";
+      ov.innerHTML = "<div style='font-size:2rem;'>🔄</div><div style='font-size:1.2rem;font-weight:800;color:#fbbf24;'>מאתחל את השרת...</div><div style='font-size:0.9rem;color:#94a3b8;'>המסך יתרענן אוטומטית מיד עם עליית השרת</div>";
+      document.body.appendChild(ov);
+    }
+    try { await fetch("/api/restart", { method: "POST" }); } catch (_) {}
+    const poll = setInterval(async () => {
+      try {
+        const r = await fetch("/api/tasks", { cache: "no-store" });
+        if (r.ok) { clearInterval(poll); location.reload(); }
+      } catch (_) {}
+    }, 1000);
+  };
+})();
+
+
+
+(function(){
+  async function runCleanRestart() {
+    const host = document.getElementById("gRoot") || document.body;
+    let ov = document.getElementById("gRestartOverlayV2");
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "gRestartOverlayV2";
+      ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.95);z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f8fafc;direction:rtl;font-family:system-ui,sans-serif;gap:14px;text-align:center;";
+      ov.innerHTML = "<div style='font-size:3rem;'>🔄</div><div style='font-size:1.4rem;font-weight:800;color:#fbbf24;'>מאתחל את השרת כעת...</div><div id='gRestartSub' style='font-size:1rem;color:#cbd5e1;'>ממתין לעליית השרת מחדש (המסך יתרענן אוטומטית)</div><button onclick='location.reload()' style='margin-top:12px;background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer;'>רענן ידנית עכשיו</button>";
+      host.appendChild(ov);
+    }
+    try { await fetch("/api/restart", { method: "POST" }); } catch (_) {}
+    let tries = 0;
+    const poll = setInterval(async () => {
+      tries++;
+      const sub = document.getElementById("gRestartSub");
+      if (sub) sub.textContent = "בודק זמינות שרת... (ניסיון " + tries + ")";
+      try {
+        const r = await fetch("/api/tasks?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) { clearInterval(poll); if (sub) sub.textContent = "✅ השרת עלה! מרענן מסך..."; setTimeout(() => location.reload(), 400); }
+      } catch (_) {}
+    }, 700);
+  }
+  window.restartGSystem = runCleanRestart;
+  const bindBtn = () => {
+    const btn = Array.from(document.querySelectorAll("#gSide button")).find(b => (b.textContent || "").includes("אתחול מערכת"));
+    if (btn) btn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); runCleanRestart(); };
+  };
+  bindBtn();
+  setTimeout(bindBtn, 500);
 })();
