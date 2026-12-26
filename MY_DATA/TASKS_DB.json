@@ -1,5 +1,24 @@
 [
   {
+    "id": "SYS-1755",
+    "title": "003",
+    "status": "הושלם",
+    "wfStage": "DONE",
+    "autoPilot": false,
+    "priority": "גבוה",
+    "date": "2026-12-26",
+    "completedAt": "2026-12-26T18:04:57.694Z"
+  },
+  {
+    "id": "SYS-1754",
+    "title": "203",
+    "status": "ממתין לטייס",
+    "wfStage": "QUEUED",
+    "autoPilot": true,
+    "priority": "גבוה",
+    "date": "2026-12-26"
+  },
+  {
     "id": "SYS-205",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
