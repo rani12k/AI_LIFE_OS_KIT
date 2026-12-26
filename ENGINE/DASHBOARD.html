@@ -2523,3 +2523,21 @@ window._copyLiveDocUrl = function(e) {
   const alignTop = () => { cleanBars(); const hd = document.getElementById("gHead"); if (!hd) return; const leftGrp = hd.children[1], fld = Array.from(hd.querySelectorAll("button")).find(b => (b.textContent||"").includes("תיקים")); if (leftGrp && fld && fld.parentElement !== leftGrp) leftGrp.appendChild(fld); }; setTimeout(alignTop, 150); setTimeout(alignTop, 750); setTimeout(alignTop, 1800);
 })();
 </script>
+<script id="gLocalRestartStyle">
+(function(){
+  if (/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
+    const paintLocalBtn = () => {
+      const btn = Array.from(document.querySelectorAll("#gSide button")).find(b => (b.textContent || "").includes("אתחול מערכת"));
+      if (btn) {
+        btn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
+        btn.style.borderColor = "#f59e0b";
+        btn.style.color = "#fffbeb";
+        btn.style.fontWeight = "700";
+        if (!btn.textContent.includes("(LOCAL)")) btn.textContent = "🔄 אתחול מערכת (LOCAL)";
+      }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(paintLocalBtn, 200));
+    else setTimeout(paintLocalBtn, 200);
+  }
+})();
+</script>

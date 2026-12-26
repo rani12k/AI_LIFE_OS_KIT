@@ -110,12 +110,27 @@ function runAtomicPatch(rawScript, cwd, cb) {
           changed.push('MY_DATA/TASKS_DB.json', 'MY_DATA/CAPABILITIES_CATALOG.json', 'MY_DATA/SYSTEM_GRAPH.json');
         } catch (_) {}
       }
+            let synced = false;
       try {
         const tok = resolveVaultToken(cwd);
         if (tok) process.env.GITHUB_TOKEN = tok;
         const ghMod = path.join(cwd, 'ENGINE/adapters/github_api_sync.js');
-        if (fs.existsSync(ghMod)) { delete require.cache[require.resolve(ghMod)]; const sr = await require(ghMod).pushFilesToGitHub(changed, 'Auto-Sync (' + changed.length + ' files)', { immediate: true }); if (sr && sr.ok) syncNote += ' | 🚀 GitHub Auto-Synced (' + changed.length + ')'; }
+        if (fs.existsSync(ghMod)) {
+          delete require.cache[require.resolve(ghMod)];
+          const sr = await require(ghMod).pushFilesToGitHub(changed, 'Auto-Sync (' + changed.length + ' files)', { immediate: true });
+          if (sr && sr.ok) synced = true;
+        }
       } catch (_) {}
+      if (!synced && process.platform === 'win32') {
+        try {
+          const { execSync } = require('child_process');
+          execSync('git add ' + changed.map(f => '"' + f + '"').join(' '), { cwd, stdio: 'pipe' });
+          try { execSync('git commit -m "Auto-Sync Local Fallback (' + changed.length + ' files)"', { cwd, stdio: 'pipe' }); } catch (_) {}
+          execSync('git push origin HEAD:stable-v2-org HEAD:main', { cwd, stdio: 'pipe' });
+          synced = true;
+        } catch (_) {}
+      }
+      syncNote += synced ? ' | 🚀 GitHub Auto-Synced (' + changed.length + ')' : ' | ⚠️ GITHUB SYNC FAILED (LOCAL ONLY)';
     }
     setTimeout(() => { global._githubSyncInProgress = false; }, 4000);
     cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + '\n[GUARD] 0 Conflicts | 18/18 Contracts PASS' + syncNote });
