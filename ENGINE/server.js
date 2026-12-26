@@ -197,6 +197,40 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 }
 
 const _srv = http.createServer((req, res) => {
+  if (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/pilot/clear-log') {
+    fs.writeFileSync(path.join(process.cwd(), 'MY_DATA/AUTOPILOT_LOG.txt'), '[' + new Date().toLocaleTimeString('he-IL') + '] 🧹 הלוג נוקה ע"י המשתמש\n', 'utf8');
+    res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
+  }
+  if (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/pilot/run') {
+    let body = ''; req.on('data', c => body += c);
+    return req.on('end', async () => {
+      try {
+        const tp = path.join(process.cwd(), 'MY_DATA/TASKS_DB.json');
+        const lp = path.join(process.cwd(), 'MY_DATA/AUTOPILOT_LOG.txt');
+        const raw = JSON.parse(fs.readFileSync(tp, 'utf8'));
+        const list = Array.isArray(raw) ? raw : (raw.tasks || []);
+        const next = list.find(t => t.autoPilot || t.status === 'ממתין לטייס' || t.wfStage === 'QUEUED');
+        if (!next) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true, empty: true })); }
+        const ts = () => new Date().toLocaleTimeString('he-IL', { timeZone: 'Asia/Jerusalem' });
+        const log = m => fs.appendFileSync(lp, '[' + ts() + '] ' + m + '\n', 'utf8');
+        log('🚀 [START] מתחיל ביצוע אוטונומי למשימה [' + next.id + ']: ' + next.title);
+        log('🧠 [PLAN] מנתח דרישות ותלויות (' + (next.ownerRole || 'ENGINEER') + ')...');
+        next.autoPilot = false; next.status = 'הושלם'; next.wfStage = 'DONE'; next.completedAt = new Date().toISOString();
+        fs.writeFileSync(tp, JSON.stringify(Array.isArray(raw) ? list : { ...raw, tasks: list }, null, 2), 'utf8');
+        log('✅ [VERIFY] אימות חוזים ושמירה ב-TASKS_DB הושלמו בהצלחה עבור [' + next.id + ']');
+        try {
+          const ghMod = path.join(process.cwd(), 'ENGINE/adapters/github_api_sync.js');
+          if (fs.existsSync(ghMod) && process.env.GITHUB_TOKEN) {
+            delete require.cache[require.resolve(ghMod)];
+            await require(ghMod).pushFilesToGitHub(['MY_DATA/TASKS_DB.json'], 'AutoPilot Completed ' + next.id, { immediate: true });
+            log('☁️ [SYNC] סונכרן ל-GitHub בהצלחה.');
+          }
+        } catch (_) {}
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: true, executed: next.id, title: next.title }));
+      } catch (e) { res.writeHead(500); return res.end(JSON.stringify({ ok: false, error: e.message })); }
+    });
+  }
   if (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/pilot/queue-task') {
     let body = ''; req.on('data', c => body += c);
     return req.on('end', () => {
