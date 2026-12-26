@@ -2,9 +2,8 @@
   let mode = "single", timer = null;
 
   async function mountPilotCockpit() {
-    const body = document.getElementById("gMBody");
-    const strip = document.getElementById("govKpiStrip");
-    if (!body || !strip || !body.contains(strip)) return;
+    const body = document.getElementById("gMBody"), tit = document.getElementById("gMTit");
+    if (!body || !tit || !(tit.textContent || "").includes("טייס אוטונומי")) return;
 
     Array.from(strip.children).forEach(el => {
       if ((el.textContent || "").includes("Auto-Pilot Cockpit") && el.id !== "pilotEnhancedCockpit") {
@@ -17,7 +16,7 @@
       box = document.createElement("div");
       box.id = "pilotEnhancedCockpit";
       box.style.cssText = "margin-bottom:14px;background:#0b1120;border:1px solid #38bdf8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;direction:rtl;color:#f8fafc;";
-      body.insertBefore(box, strip);
+      body.insertBefore(box, body.firstChild);
     }
 
     let tasks = [];
@@ -103,10 +102,10 @@
   const mBody = document.getElementById("gMBody");
   if (mBody) {
     new MutationObserver(() => {
-      if (document.getElementById("govKpiStrip") && !document.getElementById("pilotEnhancedCockpit")) {
+      if ((document.getElementById("gMTit")?.textContent || "").includes("טייס אוטונומי") && !document.getElementById("pilotEnhancedCockpit")) {
         mountPilotCockpit();
       }
     }).observe(mBody, { childList: true });
   }
-  if (document.getElementById("govKpiStrip")) mountPilotCockpit();
+  if ((document.getElementById("gMTit")?.textContent || "").includes("טייס אוטונומי")) mountPilotCockpit();
 })();
