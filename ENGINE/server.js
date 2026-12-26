@@ -692,6 +692,7 @@ const _srv = http.createServer((req, res) => {
 
   const u = new URL(req.url, `http://${req.headers.host}`);
   const jRes = (code, obj) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
+  if (req.method === 'GET' && u.pathname === '/patch_runner_ui.js') return fs.readFile(path.join(__dirname, 'patch_runner_ui.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
   if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
   if (req.method === 'GET' && u.pathname === '/') return fs.readFile(path.join(__dirname, 'DASHBOARD.html'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'text/html; charset=utf-8'}); res.end(e?'Not found':d); });
       // === SYS-175: Home Assistant Generic Tool Integration ===
