@@ -201,7 +201,7 @@ const _srv = http.createServer((req, res) => {
     fs.writeFileSync(path.join(process.cwd(), 'MY_DATA/AUTOPILOT_LOG.txt'), '[' + new Date().toLocaleTimeString('he-IL') + '] 🧹 הלוג נוקה ע"י המשתמש\n', 'utf8');
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
   }
-  if (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/pilot/run') {
+  if (req.method === 'POST' && ['/api/pilot/run', '/api/autopilot/run'].includes((req.url || '').split('?')[0])) {
     let body = ''; req.on('data', c => body += c);
     return req.on('end', async () => {
       try {
@@ -215,7 +215,7 @@ const _srv = http.createServer((req, res) => {
         const log = m => fs.appendFileSync(lp, '[' + ts() + '] ' + m + '\n', 'utf8');
         log('🚀 [START] מתחיל ביצוע אוטונומי למשימה [' + next.id + ']: ' + next.title);
         log('🧠 [PLAN] מנתח דרישות ותלויות (' + (next.ownerRole || 'ENGINEER') + ')...');
-        next.autoPilot = false; next.status = 'הושלם'; next.wfStage = 'DONE'; next.completedAt = new Date().toISOString();
+        next.autoPilot = false; next.status = 'הושלם';  next.completedAt = new Date().toISOString();
         fs.writeFileSync(tp, JSON.stringify(Array.isArray(raw) ? list : { ...raw, tasks: list }, null, 2), 'utf8');
         log('✅ [VERIFY] אימות חוזים ושמירה ב-TASKS_DB הושלמו בהצלחה עבור [' + next.id + ']');
         try {
@@ -240,10 +240,10 @@ const _srv = http.createServer((req, res) => {
         const list = Array.isArray(raw) ? raw : (raw.tasks || []);
         if (d.taskId) {
           const t = list.find(x => x.id === d.taskId);
-          if (t) { t.autoPilot = true; t.status = 'ממתין לטייס'; t.wfStage = 'QUEUED'; }
+          if (t) { t.autoPilot = true; t.status = 'ממתין לטייס';  }
         } else if (d.title) {
           const maxNum = list.reduce((m, x) => Math.max(m, parseInt(String(x.id || '').replace(/\D/g, ''), 10) || 0), 200);
-          list.unshift({ id: 'SYS-' + (maxNum + 1), title: d.title, status: 'ממתין לטייס', wfStage: 'QUEUED', autoPilot: true, priority: 'גבוה', date: new Date().toISOString().slice(0,10) });
+          list.unshift({ id: 'SYS-' + (maxNum + 1), title: d.title, status: 'ממתין לטייס',  autoPilot: true, priority: 'גבוה', date: new Date().toISOString().slice(0,10) });
         }
         fs.writeFileSync(tp, JSON.stringify(Array.isArray(raw) ? list : { ...raw, tasks: list }, null, 2), 'utf8');
         res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
