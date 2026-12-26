@@ -197,6 +197,15 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 }
 
 const _srv = http.createServer((req, res) => {
+  if (req.method === 'GET' && (req.url || '').split('?')[0] === '/api/ui-bundle.js') {
+    try {
+      const engDir = path.join(process.cwd(), 'ENGINE');
+      const mods = fs.readdirSync(engDir).filter(f => f.endsWith('_ui.js') && !f.includes('patch_runner_ui')).sort();
+      const code = mods.map(f => '\n/* === ' + f + ' === */\n' + fs.readFileSync(path.join(engDir, f), 'utf8')).join('\n');
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate' });
+      return res.end(code);
+    } catch (e) { res.writeHead(500); return res.end('console.error(' + JSON.stringify(e.message) + ');'); }
+  }
 
     const cleanUrl = (req.url || '').split('?')[0];
   /* DIRECT_CLOUD_ROUTES */
