@@ -38,9 +38,11 @@
     "title": "כפתור מעבר מהיר ומסונכרן בין סביבת LOCAL לסביבת CLOUD למניעת התנגשויות גרסה",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "בתהליך",
+    "status": "הושלם",
     "ownerRole": "QA",
-    "dependsOn": "SYS-200"
+    "dependsOn": "SYS-200",
+    "autoPilot": false,
+    "completedAt": "2026-12-26T18:16:15.778Z"
   },
   {
     "id": "SYS-203",
