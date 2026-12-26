@@ -75,7 +75,7 @@ _httpN.createServer = function(o, c) {
   const w = (req, res) => {
     const u = (req.url || '').split('?')[0];
     if (req.method === 'GET' && u === '/api/system/transverse-health') {
-      const gate = require('./atomic_patch_gate').getGateHealth();
+      const gate = (delete require.cache[require.resolve('./atomic_patch_gate')], require('./atomic_patch_gate')).getGateHealth();
       const os = require('os');
       res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
       return res.end(JSON.stringify({
@@ -89,7 +89,7 @@ _httpN.createServer = function(o, c) {
       }));
     }
     if (req.method === 'POST' && u === '/api/patch/reset-breaker') {
-      const st = require('./atomic_patch_gate').resetCircuitBreaker();
+      const st = (delete require.cache[require.resolve('./atomic_patch_gate')], require('./atomic_patch_gate')).resetCircuitBreaker();
       res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
       return res.end(JSON.stringify({ ok: true, state: st }));
     }
@@ -99,7 +99,7 @@ _httpN.createServer = function(o, c) {
         try {
           const p = JSON.parse(raw || '{}');
           const code = String(p.script || p.code || p.cmd || '');
-          const gateRes = require('./atomic_patch_gate').evaluatePatch(code, { forceReset: Boolean(p.forceReset) });
+          const gateRes = (delete require.cache[require.resolve('./atomic_patch_gate')], require('./atomic_patch_gate')).evaluatePatch(code, { forceReset: Boolean(p.forceReset) });
           if (!gateRes.ok) {
             res.writeHead(409, {'Content-Type': 'application/json; charset=utf-8'});
             return res.end(JSON.stringify({ ok: false, circuitBreakerOpen: Boolean(gateRes.circuitBreakerOpen), error: gateRes.error }));
