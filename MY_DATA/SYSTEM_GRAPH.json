@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-12-26T11:55:01.730Z",
+  "branches": [
+    "stable-v2-org",
+    "main"
+  ],
+  "nodeCount": 32,
+  "nodes": [
+    "server.js",
+    "DASHBOARD.html",
+    "dashboard.js",
+    "ai_drive_ui.js",
+    "dev_memory.js",
+    "dev_agent.js",
+    "live_proxy.js",
+    "DASHBOARD_LEGACY.html",
+    "backup_manager.js",
+    "deterministic_runner.js",
+    "gdoc_wizard_api.js",
+    "google_ai_mode.js",
+    "key_vault_ui.js",
+    "omni_nav_ui.js",
+    "patch_runner_ui.js",
+    "rag.js",
+    "safe_mode_server.js",
+    "setup_wizard_ui.js",
+    "slim_list_ui.js",
+    "sw.js",
+    "system_runners_api.js",
+    "system_runners_ui.js",
+    "test_runner.js",
+    "verify_all.js",
+    "workflow_engine.js",
+    "system_cleaner.js",
+    "env_theme_config.js",
+    "conflict_scanner.js",
+    "atomic_patch_gate.js",
+    "restore_missing_4.js",
+    "capabilities_registry.js",
+    "living_brain_engine.js"
+  ]
+}

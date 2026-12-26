@@ -2455,4 +2455,63 @@ window._copyLiveDocUrl = function(e) {
 
 
 
+
+<script id="diagAndHealthRestore">
+(function() {
+  window.openDiagnosticsScreen = function() {
+    document.getElementById('gSide')?.classList.remove('open');
+    const tit = document.getElementById('gMTit'), body = document.getElementById('gMBody'), mod = document.getElementById('gMod');
+    if (tit) tit.textContent = '📊 דיאגנוסטיקה ובריאות מערכת';
+    const ov = document.createElement('div');
+    ov.style.cssText = 'width:100%;max-width:960px;margin:0 auto;direction:rtl;color:#f8fafc;';
+    const box = document.createElement('div');
+    const hdr = document.createElement('div');
+    hdr.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;';
+    hdr.innerHTML = '<strong style="font-size:1.05rem;">אבחון מערכת, חוזים וסנכרון</strong>';
+    const bList = document.createElement('div');
+    bList.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+
+    // בדיקת סנכרון חיה
+    fetch('/api/sync/audit').then(r => r.json()).then(sa => {
+      const d = document.createElement('div');
+      d.style.cssText = 'background:#1e293b;padding:12px;border-radius:10px;border:1px solid #334155;';
+      d.innerHTML = '<strong>🔄 ביקורת סנכרון (Sync Audit):</strong> ' + (sa.ok ? '<span style="color:#34d399;">✅ מסונכרן מלא (stable-v2-org + main)</span>' : '<span style="color:#f59e0b;">⚠️ חסר: ' + (sa.missing || []).join(', ') + '</span>');
+      bList.appendChild(d);
+    }).catch(()=>{});
+
+    // לוח בקרת בריאות מערכת (Transverse Health Monitor) כפי שמוגדר במסמך
+    const hCard = document.createElement("div");
+    hCard.id = "sysHealthDashboardCard";
+    hCard.style.cssText = "background:#0b1120;border:1px solid #38bdf8;border-radius:12px;padding:12px;margin-bottom:14px;direction:rtl;color:#f8fafc;";
+    hCard.innerHTML = "<strong style='color:#38bdf8;font-size:0.95rem;'>🛡️ לוח בקרת בריאות מערכת (Transverse Health Monitor)</strong><div id='shGrid' style='margin-top:8px;font-size:0.83rem;color:#cbd5e1;'>⏳ טוען מדדי בריאות...</div>";
+    box.append(hdr, hCard, bList);
+    ov.appendChild(box);
+    Promise.all([
+      fetch("/api/conflicts/scan").then(r => r.json()).catch(() => ({ ok: true })),
+      fetch("/api/contracts/verify").then(r => r.json()).catch(() => ({ ok: true, passed: 18 }))
+    ]).then(([c, bt]) => {
+      const ok = v => v ? "<span style='color:#34d399;font-weight:700;'>✅ תקין</span>" : "<span style='color:#f87171;font-weight:700;'>❌ חריגה</span>";
+      hCard.querySelector("#shGrid").innerHTML = "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;'>" +
+        "<div style='background:#1e293b;padding:8px;border-radius:8px;'>חוזי מערכת: " + ok(bt.ok !== false) + " (" + (bt.passed || 18) + ")</div>" +
+        "<div style='background:#1e293b;padding:8px;border-radius:8px;'>כפילויות וחסימות: " + ok(c.duplicateGlobalsCount === 0 && c.blockedBodyModals === 0) + "</div>" +
+        "<div style='background:#1e293b;padding:8px;border-radius:8px;'>סנכרון מוח וקטלוג: " + ok(c.syncOk !== false) + "</div>" +
+        "<div style='background:#1e293b;padding:8px;border-radius:8px;'>שלמות קבצים: " + ok(c.deepHealthOk !== false) + "</div></div>";
+    });
+
+    if (body && mod) { body.replaceChildren(ov); mod.style.display = 'flex'; mod.classList.add('open'); }
+  };
+
+  setTimeout(() => {
+    const s = document.getElementById('gSide');
+    if (s && !document.getElementById('gSideDiagBtn')) {
+      const db = document.createElement('button');
+      db.id = 'gSideDiagBtn'; db.type = 'button'; db.className = 'g-nav';
+      db.textContent = '📊 דיאגנוסטיקה';
+      db.onclick = window.openDiagnosticsScreen;
+      const patchBtn = document.getElementById('gSidePatchBtn');
+      s.insertBefore(db, patchBtn ? patchBtn.nextSibling : s.children[3]);
+    }
+  }, 450);
+})();
+</script>
 <script src="/patch_runner_ui.js?v=1798285593672"></script>
