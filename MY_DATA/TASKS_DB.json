@@ -49,10 +49,11 @@
     "title": "מנוע בדיקות רגרסיה אוטומטיות לכל המערכת ובדיקות פיצ׳רים ייעודיות (Automated QA Suite)",
     "priority": "קריטי",
     "date": "2026-12-24",
-    "status": "ממתין לטייס",
+    "status": "הושלם",
     "ownerRole": "OPS",
     "dependsOn": "SYS-202",
-    "autoPilot": true
+    "autoPilot": false,
+    "completedAt": "2026-12-26T18:15:28.291Z"
   },
   {
     "id": "BUG-003",
