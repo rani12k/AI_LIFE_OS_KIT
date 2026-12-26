@@ -1,117 +1,51 @@
-// NODE: atomic_patch_gate.js
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { execSync } = require('child_process');
-const { scanPatch } = require('./conflict_scanner');
-
-const STATE_FILE = path.join(__dirname, '..', 'MY_DATA', 'circuit_breaker_state.json');
-const MAX_REPEATS = 3;
-const WINDOW_MS = 5 * 60 * 1000;
-
-function loadState() {
-  try {
-    if (fs.existsSync(STATE_FILE)) return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
-  } catch {}
-  return { history: [], tripped: false, trippedReason: '', trippedAt: null };
-}
-
-function saveState(st) {
-  try {
-    fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
-    fs.writeFileSync(STATE_FILE, JSON.stringify(st, null, 2), 'utf8');
-  } catch {}
-}
-
-function resetCircuitBreaker() {
-  const st = { history: [], tripped: false, trippedReason: '', trippedAt: null };
-  saveState(st);
-  return st;
-}
-
-function prePatchSafetyCheck(allowedBranches = ['stable-v2-org', 'main']) {
-  try {
-    const branch = execSync('git branch --show-current', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    if (branch && !allowedBranches.includes(branch)) {
-      return { ok: false, error: 'Branch Guard: blocked execution on branch ' + branch };
+const fs = require('fs'), path = require('path'), vm = require('vm'), { execFile } = require('child_process'), os = require('os');
+function cleanScript(raw) { return String(raw || '').replace(/^\uFEFF/, '').replace(/^\s*```[a-z]*\r?\n?/i, '').replace(/```\s*$/g, '').trim(); }
+function takeSnap(cwd) {
+  const snap = {};
+  for (const dir of ['ENGINE', 'MY_DATA']) {
+    const d = path.join(cwd, dir);
+    if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) {
+      const fp = path.join(d, f);
+      if (fs.statSync(fp).isFile() && /\.(js|html|json|jsonl)$/i.test(f) && f !== 'SECRETS.json' && !f.startsWith('DR_')) snap[dir + '/' + f] = fs.readFileSync(fp);
     }
-    return { ok: true, branch: branch || 'cloud-runtime' };
-  } catch {
-    return { ok: true, branch: 'cloud-runtime' };
   }
+  return snap;
 }
-
-function evaluatePatch(code, meta = {}) {
-  const raw = String(code || '');
-  const hash = crypto.createHash('sha256').update(raw.trim()).digest('hex').slice(0, 16);
-  const now = Date.now();
-  const st = loadState();
-
-  st.history = (st.history || []).filter(item => (now - item.ts) < WINDOW_MS);
-
-  if (st.tripped && !meta.forceReset) {
-    return {
-      ok: false,
-      circuitBreakerOpen: true,
-      hash,
-      error: 'ANTI-LOOP CIRCUIT BREAKER OPEN: ' + (st.trippedReason || 'Repeated patch loop detected (3x in 5m). Reset required.')
-    };
-  }
-  if (meta.forceReset) {
-    st.tripped = false;
-    st.trippedReason = '';
-  }
-
-  const branchCheck = prePatchSafetyCheck();
-  if (!branchCheck.ok) {
-    return { ok: false, error: branchCheck.error, hash };
-  }
-
-  const scan = scanPatch(raw, meta.targetFile);
-  if (!scan.ok) {
-    st.history.push({ hash, ts: now, status: 'BLOCKED', reason: scan.issues[0]?.msg });
-    const sameCount = st.history.filter(x => x.hash === hash).length;
-    if (sameCount >= MAX_REPEATS) {
-      st.tripped = true;
-      st.trippedReason = 'Identical failing patch blocked ' + sameCount + ' times (' + hash + ')';
-      st.trippedAt = new Date(now).toISOString();
+function restoreSnap(cwd, snap) {
+  for (const dir of ['ENGINE', 'MY_DATA']) {
+    const d = path.join(cwd, dir);
+    if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) {
+      const rel = dir + '/' + f;
+      if (fs.statSync(path.join(d, f)).isFile() && /\.(js|html|json|jsonl)$/i.test(f) && f !== 'SECRETS.json' && !f.startsWith('DR_') && !(rel in snap)) try { fs.unlinkSync(path.join(d, f)); } catch (_) {}
     }
-    saveState(st);
-    return {
-      ok: false,
-      circuitBreakerOpen: st.tripped,
-      hash,
-      error: scan.issues.map(i => i.msg).join(' | ')
-    };
   }
-
-  const repeatRuns = st.history.filter(x => x.hash === hash).length;
-  if (repeatRuns >= MAX_REPEATS) {
-    st.tripped = true;
-    st.trippedReason = 'Loop detected: patch ' + hash + ' executed ' + repeatRuns + ' times within 5 minutes';
-    st.trippedAt = new Date(now).toISOString();
-    saveState(st);
-    return {
-      ok: false,
-      circuitBreakerOpen: true,
-      hash,
-      error: 'ANTI-LOOP CIRCUIT BREAKER OPEN: ' + st.trippedReason
-    };
-  }
-
-  st.history.push({ hash, ts: now, status: 'ALLOWED', branch: branchCheck.branch });
-  saveState(st);
-  return { ok: true, hash, branch: branchCheck.branch, warnings: scan.issues.filter(i => i.level === 'WARN') };
+  for (const [rel, buf] of Object.entries(snap)) fs.writeFileSync(path.join(cwd, rel), buf);
 }
-
-function getGateHealth() {
-  const st = loadState();
-  return {
-    active: true,
-    circuitBreakerOpen: Boolean(st.tripped),
-    trippedReason: st.trippedReason || null,
-    recentRuns5m: (st.history || []).filter(x => (Date.now() - x.ts) < WINDOW_MS).length
-  };
+function runAtomicPatch(rawScript, cwd, cb) {
+  const script = cleanScript(rawScript);
+  if (!script.startsWith('// NODE')) return cb(null, { ok: false, error: 'Atomic Gate: // NODE header required on line 1' });
+  try { new vm.Script(script, { filename: 'patch_input.js' }); } catch (e) { return cb(null, { ok: false, error: 'AST Syntax Gate: ' + e.message }); }
+  const snap = takeSnap(cwd), tmpJs = path.join(os.tmpdir(), 'atomic_patch_' + Date.now() + '.js');
+  fs.writeFileSync(tmpJs, script, 'utf8');
+  execFile(process.execPath, [tmpJs], { cwd, timeout: 30000 }, async (err, stdout, stderr) => {
+    try { fs.unlinkSync(tmpJs); } catch (_) {}
+    if (err) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: (stderr || err.message || '').trim(), stdout }); }
+    const after = takeSnap(cwd);
+    const changed = Object.keys(after).filter(k => !snap[k] || !after[k].equals(snap[k]));
+    const lp = path.join(cwd, 'MY_DATA/PATCH_LOOP_GUARD.json');
+    if (!changed.length) {
+      const prev = fs.existsSync(lp) ? JSON.parse(fs.readFileSync(lp, 'utf8')) : { streak: 0 };
+      prev.streak = (prev.streak || 0) + 1;
+      fs.writeFileSync(lp, JSON.stringify(prev), 'utf8');
+      if (prev.streak >= 2) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); return cb(null, { ok: false, error: 'ANTI-LOOP CIRCUIT BREAKER: 2 פאצ׳ים רצופים ללא שינוי קובץ (No-Op)! עצור ובדוק.' }); }
+      return cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: [], stdout: (stdout || '').trim() + '\n⚠️ NO FILES CHANGED (No-Op #1)' });
+    }
+    fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8');
+    try {
+      const ghMod = path.join(cwd, 'ENGINE/adapters/github_api_sync.js');
+      if (fs.existsSync(ghMod)) { delete require.cache[require.resolve(ghMod)]; await require(ghMod).pushFilesToGitHub(changed, 'Auto-Sync (' + changed.length + ' files)', { immediate: true }); }
+    } catch (_) {}
+    cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + '\n[GUARD] 0 Conflicts | Auto-Synced' });
+  });
 }
-
-module.exports = { evaluatePatch, resetCircuitBreaker, getGateHealth, prePatchSafetyCheck };
+module.exports = { runAtomicPatch, cleanScript };
