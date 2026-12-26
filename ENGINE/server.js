@@ -232,7 +232,7 @@ const _srv = http.createServer((req, res) => {
           }
         } catch (ae) { aiSummary = 'הושלם אימות מקומי (Fallback): ' + ae.message; }
         log('🛠️ [EXECUTION REPORT]\n' + aiSummary);
-        next.autopilot = false; next.status = 'הושלם'; next.resolution = aiSummary;  next.completedAt = new Date().toISOString();
+        next.autopilot = false; next.autoPilot = false; next.status = 'הושלם'; next.resolution = aiSummary;  next.completedAt = new Date().toISOString();
         fs.writeFileSync(tp, JSON.stringify(Array.isArray(raw) ? list : { ...raw, tasks: list }, null, 2), 'utf8');
         log('🛠️ [EXEC] הושלמה בדיקת חוזים, תלויות (' + (next.dependsOn || 'ללא') + ') ועדכון סטטוס עבור [' + next.id + '] ➔ סטטוס חדש: הושלם (DONE)');
         try {
@@ -257,7 +257,7 @@ const _srv = http.createServer((req, res) => {
         const list = Array.isArray(raw) ? raw : (raw.tasks || []);
         if (d.taskId) {
           const t = list.find(x => x.id === d.taskId);
-          if (t) { t.autoPilot = true; t.status = 'ממתין לטייס';  }
+          if (t) { t.autopilot = true; t.autoPilot = true; t.status = 'ממתין לטייס';  }
         } else if (d.title) {
           const maxNum = list.reduce((m, x) => Math.max(m, parseInt(String(x.id || '').replace(/\D/g, ''), 10) || 0), 200);
           list.unshift({ id: 'SYS-' + (maxNum + 1), title: d.title, status: 'ממתין לטייס',  autoPilot: true, priority: 'גבוה', date: new Date().toISOString().slice(0,10) });
