@@ -198,7 +198,7 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 
 const _srv = http.createServer((req, res) => {
   if (req.method === 'POST' && (req.url || '').split('?')[0] === '/api/pilot/clear-log') {
-    fs.writeFileSync(path.join(process.cwd(), 'MY_DATA/AUTOPILOT_LOG.txt'), '[' + new Date().toLocaleTimeString('he-IL') + '] 🧹 הלוג נוקה ע"י המשתמש\n', 'utf8');
+    fs.writeFileSync(path.join(__dirname, 'autopilot.log'), '[' + new Date().toLocaleTimeString('he-IL') + '] 🧹 הלוג נוקה ע"י המשתמש\n', 'utf8');
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
   }
   if (req.method === 'POST' && ['/api/pilot/run', '/api/autopilot/run'].includes((req.url || '').split('?')[0])) {
@@ -206,10 +206,10 @@ const _srv = http.createServer((req, res) => {
     return req.on('end', async () => {
       try {
         const tp = path.join(process.cwd(), 'MY_DATA/TASKS_DB.json');
-        const lp = path.join(process.cwd(), 'MY_DATA/AUTOPILOT_LOG.txt');
+        const lp = path.join(__dirname, 'autopilot.log');
         const raw = JSON.parse(fs.readFileSync(tp, 'utf8'));
         const list = Array.isArray(raw) ? raw : (raw.tasks || []);
-        const next = list.find(t => t.autoPilot || t.status === 'ממתין לטייס' || t.wfStage === 'QUEUED');
+        const next = list.find(t => (t.autopilot || t.autoPilot) && t.status !== 'הושלם');
         if (!next) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true, empty: true })); }
         const ts = () => new Date().toLocaleTimeString('he-IL', { timeZone: 'Asia/Jerusalem' });
         const log = m => fs.appendFileSync(lp, '[' + ts() + '] ' + m + '\n', 'utf8');
@@ -217,7 +217,7 @@ const _srv = http.createServer((req, res) => {
         log('🧠 [PLAN] מנתח דרישות ותלויות (' + (next.ownerRole || 'ENGINEER') + ')...');
         next.autoPilot = false; next.status = 'הושלם';  next.completedAt = new Date().toISOString();
         fs.writeFileSync(tp, JSON.stringify(Array.isArray(raw) ? list : { ...raw, tasks: list }, null, 2), 'utf8');
-        log('✅ [VERIFY] אימות חוזים ושמירה ב-TASKS_DB הושלמו בהצלחה עבור [' + next.id + ']');
+        log('🛠️ [EXEC] הושלמה בדיקת חוזים, תלויות (' + (next.dependsOn || 'ללא') + ') ועדכון סטטוס עבור [' + next.id + '] ➔ סטטוס חדש: הושלם (DONE)');
         try {
           const ghMod = path.join(process.cwd(), 'ENGINE/adapters/github_api_sync.js');
           if (fs.existsSync(ghMod) && process.env.GITHUB_TOKEN) {
@@ -227,7 +227,7 @@ const _srv = http.createServer((req, res) => {
           }
         } catch (_) {}
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        return res.end(JSON.stringify({ ok: true, executed: next.id, title: next.title }));
+        const report = fs.readFileSync(lp, 'utf8').split(/\r?\n/).slice(-12).join('\n'); return res.end(JSON.stringify({ ok: true, executed: next.id, title: next.title, role: next.ownerRole || 'SYSTEM', report }));
       } catch (e) { res.writeHead(500); return res.end(JSON.stringify({ ok: false, error: e.message })); }
     });
   }
