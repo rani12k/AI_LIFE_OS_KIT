@@ -91,6 +91,16 @@ function runAtomicPatch(rawScript, cwd, cb) {
     try { verifyEngineSyntax(cwd); } catch (ve) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'Post-Patch Syntax Rollback: ' + ve.message, stdout }); }
     if (script.includes('// ASSERT:') && !stdout.includes('[ASSERT_PASS]')) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'POST-PATCH ASSERT FAILED: הסקריפט לא הדפיס [ASSERT_PASS]', stdout }); }
     const guard = runTransverseGuards(cwd);
+    if (process.platform === 'win32' && typeof changed !== 'undefined' && changed.length) {
+      // WIN32_AUTO_GIT_PUSH
+      try {
+        const { execSync } = require('child_process');
+        execSync('git add ' + changed.map(f => '"' + f + '"').join(' '), { cwd, stdio: 'pipe' });
+        try { execSync('git commit -m "Auto-Sync Local Patch (' + changed.length + ' files)"', { cwd, stdio: 'pipe' }); } catch (_) {}
+        execSync('git push origin HEAD:stable-v2-org HEAD:main', { cwd, stdio: 'pipe' });
+        syncNote += ' | 🚀 [SYNC_PASS] Dual-Branch GitHub';
+      } catch (ge) { syncNote += ' | ⚠️ GIT_PUSH_WARN: ' + ge.message; }
+    }
     if (!guard.ok) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: guard.error, stdout }); }
     global._githubSyncInProgress = true;
     const after = takeSnap(cwd);
