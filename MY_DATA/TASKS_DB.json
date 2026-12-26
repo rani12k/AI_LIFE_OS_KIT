@@ -6,9 +6,12 @@
     "title": "מנוע ניקוי מערכת תשתיתי (System Cleaner) להסרת קבצים זמניים, אשף Legacy ורכיבים מתים",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "בתהליך",
+    "status": "הושלם",
     "ownerRole": "QA",
-    "dependsOn": "SYS-203"
+    "dependsOn": "SYS-203",
+    "autoPilot": false,
+    "wfStage": "DONE",
+    "completedAt": "2026-12-26T18:03:39.546Z"
   },
   {
     "id": "SYS-204",
