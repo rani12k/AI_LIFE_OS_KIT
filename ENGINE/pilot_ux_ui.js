@@ -5,7 +5,7 @@
   st.textContent = `
     #gSide { transition: none !important; overflow-y: auto !important; }
     #gSide button { transition: background 0.15s ease !important; }
-    #gSideTestBtn, #govKpiStrip > *:not(#pilotEnhancedCockpit), #gMBody > *:not(#govKpiStrip) { display: none !important; }
+    #gSideTestBtn { display: none !important; }
   `;
   if (!st.parentElement) (document.head || document.documentElement).appendChild(st);
 
