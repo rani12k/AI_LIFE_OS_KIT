@@ -197,6 +197,10 @@ function saveResponse(taskText, toolUsed, tokens, ms, raw) {
 }
 
 const _srv = http.createServer((req, res) => {
+  if (req.method === 'GET' && (req.url || '').split('?')[0] === '/api/local-sync/status') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ ok: true, notice: global._localSyncNotice || null }));
+  }
   if (req.method === 'GET' && (req.url || '').split('?')[0] === '/api/ui-bundle.js') {
     try {
       const engDir = path.join(process.cwd(), 'ENGINE');
@@ -1563,4 +1567,26 @@ if (process.platform === 'win32') {
       }
     } catch (_) {}
   }, 60000);
+}
+
+
+// LOCAL_AUTO_PULL_SYNC_V2: משיכה אוטומטית מהענן + התראת דפדפן + אתחול עצמי בלוקאל
+if (process.platform === 'win32') {
+  global._localSyncNotice = null;
+  setInterval(() => {
+    try {
+      const { execSync, spawn } = require('child_process');
+      execSync('git fetch origin stable-v2-org', { cwd: process.cwd(), stdio: 'ignore' });
+      const behind = parseInt(execSync('git rev-list --count HEAD..origin/stable-v2-org', { cwd: process.cwd(), encoding: 'utf8' }).trim(), 10) || 0;
+      if (behind > 0 && !global._localSyncNotice) {
+        execSync('git reset --hard origin/stable-v2-org', { cwd: process.cwd(), stdio: 'ignore' });
+        global._localSyncNotice = { behind, at: Date.now() };
+        console.log('[LOCAL_AUTO_PULL_V2] Synced ' + behind + ' commit(s) from Cloud. Auto-restarting in 4s...');
+        setTimeout(() => {
+          try { spawn(process.execPath, ['ENGINE/server.js'], { cwd: process.cwd(), detached: true, stdio: 'ignore' }).unref(); } catch (_) {}
+          process.exit(0);
+        }, 4000);
+      }
+    } catch (_) {}
+  }, 30000);
 }

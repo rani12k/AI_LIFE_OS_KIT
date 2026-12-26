@@ -72,3 +72,25 @@
   }).observe(document.body, { childList: true, subtree: true });
   mountPilotCockpit();
 })();
+
+(function(){
+  if (!/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
+  let reloading = false;
+  setInterval(async () => {
+    if (reloading) return;
+    try {
+      const r = await (await fetch("/api/local-sync/status")).json();
+      if (r && r.notice) {
+        reloading = true;
+        let b = document.getElementById("localAutoSyncBanner");
+        if (!b) {
+          b = document.createElement("div"); b.id = "localAutoSyncBanner";
+          b.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;border:2px solid #f59e0b;color:#fbbf24;padding:14px 24px;border-radius:12px;font-weight:800;font-size:0.95rem;z-index:2147483647;box-shadow:0 15px 40px rgba(0,0,0,0.8);direction:rtl;";
+          document.body.appendChild(b);
+        }
+        b.textContent = "🔄 התקבלו " + r.notice.behind + " עדכונים חדשים מהענן! השרת המקומי מאתחל ומרענן כעת אוטומטית...";
+        setTimeout(() => location.reload(), 5500);
+      }
+    } catch (_) {}
+  }, 5000);
+})();
