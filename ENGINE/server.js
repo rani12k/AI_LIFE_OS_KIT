@@ -201,7 +201,7 @@ const _srv = http.createServer((req, res) => {
     try {
       const engDir = path.join(process.cwd(), 'ENGINE');
       const mods = fs.readdirSync(engDir).filter(f => f.endsWith('_ui.js') && !f.includes('patch_runner_ui')).sort();
-      const code = mods.map(f => '\n/* === ' + f + ' === */\n' + fs.readFileSync(path.join(engDir, f), 'utf8')).join('\n');
+      const code = mods.map(f => '\ntry {\n/* === ' + f + ' === */\n' + fs.readFileSync(path.join(engDir, f), 'utf8') + '\n} catch (e) { console.error("[UI_BUNDLE]", ' + JSON.stringify(f) + ', e); }\n').join('\n');
       res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate' });
       return res.end(code);
     } catch (e) { res.writeHead(500); return res.end('console.error(' + JSON.stringify(e.message) + ');'); }
