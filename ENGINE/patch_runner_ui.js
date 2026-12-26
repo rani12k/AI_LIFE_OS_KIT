@@ -153,4 +153,28 @@
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(() => { boot(); if (sessionStorage.getItem('gReopenPatchRunner')) { sessionStorage.removeItem('gReopenPatchRunner'); window.openPatchRunnerModal(''); } }, 180)); else setTimeout(() => { boot(); if (sessionStorage.getItem('gReopenPatchRunner')) { sessionStorage.removeItem('gReopenPatchRunner'); window.openPatchRunnerModal(''); } }, 180);
+
+  (function injectLoopBannerWatcher(){
+    setInterval(() => {
+      const mTit = document.getElementById('gMTit');
+      const mBody = document.getElementById('gMBody');
+      if (!mTit || !mBody || !/Patch Runner/i.test(mTit.textContent)) return;
+      if (!document.getElementById('gLoopAlertBanner')) {
+        const b = document.createElement('div');
+        b.id = 'gLoopAlertBanner';
+        b.style.cssText = 'display:none;background:rgba(239,68,68,0.18);border:1px solid #ef4444;color:#fecaca;padding:10px 14px;border-radius:10px;margin-bottom:10px;font-size:0.86rem;justify-content:space-between;align-items:center;';
+        b.innerHTML = '<span>🚨 <b>ANTI-LOOP CIRCUIT BREAKER:</b> זוהה לופ חוזר והרצת הפאץ׳ נחסמה להגנה על המערכת.</span><button type="button" id="gBannerResetBtn" class="g-btn" style="background:#ef4444;color:#fff;border:none;padding:4px 10px;font-size:0.8rem;">אפס חסימה</button>';
+        mBody.prepend(b);
+        b.querySelector('#gBannerResetBtn').onclick = async () => {
+          await fetch('/api/patch/reset-breaker', { method: 'POST' });
+          b.style.display = 'none';
+          window.gToast && window.gToast('✅ Circuit Breaker אופס');
+        };
+      }
+      fetch('/api/system/transverse-health').then(r => r.json()).then(d => {
+        const el = document.getElementById('gLoopAlertBanner');
+        if (el) el.style.display = (d.gate && d.gate.circuitBreakerOpen) ? 'flex' : 'none';
+      }).catch(()=>{});
+    }, 1200);
+  })();
 })();
