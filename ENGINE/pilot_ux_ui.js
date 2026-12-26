@@ -88,12 +88,8 @@
       window.gToast && window.gToast("✅ המשימה נוספה לתור הטייס!"); mountPilotCockpit();
     };
     window.triggerPilotRunNow = async () => {
-      window.gToast && window.gToast("🚀 הטייס האוטומטי מריץ משימה...");
-      const res = await (await fetch("/api/pilot/run", { method: "POST" })).json();
-      if (res.empty) { window.gToast && window.gToast("ℹ️ התור ריק"); return; }
-      window.gToast && window.gToast("✅ הושלמה משימה [" + res.executed + "]!");
-      Array.from(document.querySelectorAll("button")).find(x => (x.textContent || "").includes("רענן לוג"))?.click();
-      mountPilotCockpit();
+      if (typeof window.dispatchAutopilotQueue === "function") await window.dispatchAutopilotQueue();
+      setTimeout(mountPilotCockpit, 500);
     };
     const rNow = box.querySelector("#pRunNowBtn"); if (rNow) rNow.onclick = window.triggerPilotRunNow;
     box.querySelector("#pQAdd").onclick = add;
