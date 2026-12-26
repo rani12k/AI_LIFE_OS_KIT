@@ -72,6 +72,17 @@ function runAtomicPatch(rawScript, cwd, cb) {
   const script = cleanScript(rawScript);
   if (!script.startsWith('// NODE')) return cb(null, { ok: false, error: 'Atomic Gate: // NODE header required on line 1' });
   try { new vm.Script(script, { filename: 'patch_input.js' }); } catch (e) { return cb(null, { ok: false, error: 'AST Syntax Gate: ' + e.message }); }
+  const lp = path.join(cwd, 'MY_DATA/PATCH_LOOP_GUARD.json');
+  const guardState = fs.existsSync(lp) ? JSON.parse(fs.readFileSync(lp, 'utf8')) : {};
+  const isReadOnly = script.includes('// READ_ONLY');
+  if (isReadOnly) {
+    fs.writeFileSync(lp, JSON.stringify({ ...guardState, diagDone: true }), 'utf8');
+  } else if (guardState.requireDiag) {
+    return cb(null, { ok: false, error: 'ANTI-LOOP READ-BEFORE-WRITE LOCK: זוהתה עריכה חוזרת על ' + (guardState.lastSig || 'קובץ') + '! הרץ תחילה סקריפט אבחון (// READ_ONLY) לפני עריכה נוספת.' });
+  }
+  if (!isReadOnly && !script.includes('// ASSERT:')) {
+    return cb(null, { ok: false, error: 'MANDATORY ASSERT GATE: כל פאץ׳ שמשנה קוד חייב לכלול הערת // ASSERT: ובדיקת אימות שמדפיסה [ASSERT_PASS].' });
+  }
   const snap = takeSnap(cwd), tmpJs = path.join(os.tmpdir(), 'atomic_patch_' + Date.now() + '.js');
   fs.writeFileSync(tmpJs, script, 'utf8');
   execFile(process.execPath, [tmpJs], { cwd, timeout: 30000 }, async (err, stdout, stderr) => {
