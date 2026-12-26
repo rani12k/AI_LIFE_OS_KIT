@@ -1583,7 +1583,7 @@ if (process.platform === 'win32') {
         global._localSyncNotice = { behind, at: Date.now() };
         console.log('[LOCAL_AUTO_PULL_V2] Synced ' + behind + ' commit(s) from Cloud. Auto-restarting in 4s...');
         setTimeout(() => {
-          try { spawn(process.execPath, ['ENGINE/server.js'], { cwd: process.cwd(), detached: true, stdio: 'ignore' }).unref(); } catch (_) {}
+          try { spawn('cmd.exe', ['/c', 'start', '/min', '""', process.execPath, 'ENGINE\\server.js'], { cwd: process.cwd(), detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (_) {}
           process.exit(0);
         }, 4000);
       }
