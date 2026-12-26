@@ -6,3 +6,4 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.pathname === '/mcp' || url.pathname.startsWith('/oauth/')) return;
   e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
 });
+// CACHE_BUST_20261226131314
