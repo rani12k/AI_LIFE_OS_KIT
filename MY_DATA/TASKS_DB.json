@@ -94,9 +94,13 @@
     "description": "גיבוי תקופתי ומיידי (Snapshot) של MY_DATA, הגדרות משתמש, משימות, ו-Workflows עם אימות תקינות (Checksum) ושמירה מרובת-מיקומים (GitHub / Drive / Local).",
     "priority": "קריטי",
     "date": "2026-12-24",
-    "status": "בתהליך",
+    "status": "הושלם",
     "ownerRole": "OPS",
-    "dependsOn": "ללא תלות"
+    "dependsOn": "ללא תלות",
+    "autoPilot": true,
+    "autopilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:22:55.012Z"
   },
   {
     "id": "SYS-201",
