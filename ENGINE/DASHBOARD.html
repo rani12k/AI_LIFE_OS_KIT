@@ -2473,23 +2473,8 @@ window._copyLiveDocUrl = function(e) {
 <script id="gCloudExactSync">
 (function(){
   if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
-  const cleanBars = () => {
-    const hd = document.getElementById("gHead");
-    if (hd) {
-      Array.from(hd.querySelectorAll("button,a")).forEach(el => {
-        const t = (el.textContent || "").trim();
-        if (t.includes("AI Drive") || t.includes("HA") || t.includes("טייס")) el.remove();
-      });
-    }
-    const sb = document.getElementById("gSide");
-    if (sb) {
-      Array.from(sb.querySelectorAll("button,a")).forEach(el => {
-        const t = (el.textContent || "").trim();
-        if (t.includes("בדיקות מערכת אוטומטיות") || t.includes("פריסה מהירה לענן") || t.includes("NotebookLM") || t.includes("כספת וניהול מפתחות") || t.includes("AI Drive")) el.remove();
-      });
-    }
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", cleanBars);
+  const cleanBars = () => {};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", cleanBars);
   else cleanBars();
   const alignTop = () => { cleanBars(); const hd = document.getElementById("gHead"); if (!hd) return; const leftGrp = hd.children[1], fld = Array.from(hd.querySelectorAll("button")).find(b => (b.textContent||"").includes("תיקים")); if (leftGrp && fld && fld.parentElement !== leftGrp) leftGrp.appendChild(fld); }; setTimeout(alignTop, 150); setTimeout(alignTop, 750); setTimeout(alignTop, 1800);
 })();
