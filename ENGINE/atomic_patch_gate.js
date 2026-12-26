@@ -38,7 +38,8 @@ function runAtomicPatch(rawScript, cwd, cb) {
       const prev = fs.existsSync(lp) ? JSON.parse(fs.readFileSync(lp, 'utf8')) : { streak: 0 };
       prev.streak = (prev.streak || 0) + 1;
       fs.writeFileSync(lp, JSON.stringify(prev), 'utf8');
-      if (prev.streak >= 2) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); return cb(null, { ok: false, error: 'ANTI-LOOP CIRCUIT BREAKER: 2 פאצ׳ים רצופים ללא שינוי קובץ (No-Op)! עצור ובדוק.' }); }
+      if (prev.streak >= 2) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8');
+    try { require('./capabilities_registry').buildCapabilitiesCatalog(cwd); require('./living_brain_engine').syncLivingBrain(cwd); } catch (_) {} return cb(null, { ok: false, error: 'ANTI-LOOP CIRCUIT BREAKER: 2 פאצ׳ים רצופים ללא שינוי קובץ (No-Op)! עצור ובדוק.' }); }
       return global._githubSyncInProgress = false;
     cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: [], stdout: (stdout || '').trim() + '\n⚠️ NO FILES CHANGED (No-Op #1)' });
     }
