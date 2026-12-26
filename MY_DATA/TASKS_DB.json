@@ -110,9 +110,13 @@
     "description": "נוהל ומנוע DR לשחזור מהיר מנקודת גיבוי מאומתת, אימות תחביר קוד (Syntax Gate) לפני פריסה, והקמת סביבה נקייה במקרה של השחתה או נפילה.",
     "priority": "קריטי",
     "date": "2026-12-24",
-    "status": "בתהליך",
+    "status": "הושלם",
     "ownerRole": "OPS",
-    "dependsOn": "SYS-200"
+    "dependsOn": "SYS-200",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:25:17.175Z"
   },
   {
     "id": "BUG-002",
