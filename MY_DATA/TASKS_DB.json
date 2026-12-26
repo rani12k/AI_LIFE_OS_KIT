@@ -3,21 +3,19 @@
     "id": "SYS-1755",
     "title": "003",
     "status": "הושלם",
-    "wfStage": "DONE",
-    "autoPilot": false,
     "priority": "גבוה",
     "date": "2026-12-26",
-    "completedAt": "2026-12-26T18:04:57.694Z"
+    "completedAt": "2026-12-26T18:04:57.694Z",
+    "autopilot": false
   },
   {
     "id": "SYS-1754",
     "title": "203",
     "status": "הושלם",
-    "wfStage": "DONE",
-    "autoPilot": false,
     "priority": "גבוה",
     "date": "2026-12-26",
-    "completedAt": "2026-12-26T18:05:11.671Z"
+    "completedAt": "2026-12-26T18:05:11.671Z",
+    "autopilot": false
   },
   {
     "id": "SYS-205",
@@ -26,12 +24,10 @@
     "title": "מנוע ניקוי מערכת תשתיתי (System Cleaner) להסרת קבצים זמניים, אשף Legacy ורכיבים מתים",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "הושלם",
+    "status": "ממתין",
     "ownerRole": "QA",
     "dependsOn": "SYS-203",
-    "autoPilot": false,
-    "wfStage": "DONE",
-    "completedAt": "2026-12-26T18:03:39.546Z"
+    "autopilot": true
   },
   {
     "id": "SYS-204",
