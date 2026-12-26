@@ -30,6 +30,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
   execFile(process.execPath, [tmpJs], { cwd, timeout: 30000 }, async (err, stdout, stderr) => {
     try { fs.unlinkSync(tmpJs); } catch (_) {}
     if (err) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: (stderr || err.message || '').trim(), stdout }); }
+    global._githubSyncInProgress = true;
     const after = takeSnap(cwd);
     const changed = Object.keys(after).filter(k => !snap[k] || !after[k].equals(snap[k]));
     const lp = path.join(cwd, 'MY_DATA/PATCH_LOOP_GUARD.json');
@@ -38,7 +39,8 @@ function runAtomicPatch(rawScript, cwd, cb) {
       prev.streak = (prev.streak || 0) + 1;
       fs.writeFileSync(lp, JSON.stringify(prev), 'utf8');
       if (prev.streak >= 2) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); return cb(null, { ok: false, error: 'ANTI-LOOP CIRCUIT BREAKER: 2 פאצ׳ים רצופים ללא שינוי קובץ (No-Op)! עצור ובדוק.' }); }
-      return cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: [], stdout: (stdout || '').trim() + '\n⚠️ NO FILES CHANGED (No-Op #1)' });
+      return global._githubSyncInProgress = false;
+    cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: [], stdout: (stdout || '').trim() + '\n⚠️ NO FILES CHANGED (No-Op #1)' });
     }
     fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8');
     try {
