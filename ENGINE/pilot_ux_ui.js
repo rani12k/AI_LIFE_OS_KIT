@@ -70,7 +70,7 @@
           <div style="display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto;">${bl.length ? bl.map(t => `<div style="background:#0f172a;border:1px solid #1e293b;padding:7px 10px;border-radius:8px;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>[${t.id}]</strong> ${t.title}</span><button type="button" data-qt="${t.id}" style="background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;border-radius:6px;padding:3px 9px;font-size:0.76rem;font-weight:700;cursor:pointer;">➕ לתור</button></div>`).join("") : '<span style="color:#64748b;font-size:0.82rem;">כל המשימות הושלמו!</span>'}</div>
         </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:#94a3b8;">
+      <div style="background:#020617;border:1px solid #334155;border-radius:10px;padding:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#34d399;font-size:0.86rem;">📜 יומן ביצוע חי ושקיפות מלאה (Live Execution Log)</strong><span id="pExecStatus" style="font-size:0.78rem;color:#94a3b8;">מוכן להרצה</span></div><pre id="pLiveFeed" style="margin:0;white-space:pre-wrap;font-family:monospace;font-size:0.8rem;color:#e2e8f0;max-height:140px;overflow-y:auto;line-height:1.45;">טוען יומן הרצות...</pre></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:#94a3b8;">
         <span>שלבי ביצוע: <strong style="color:#cbd5e1;">1. תכנון ➔ 2. ביצוע אטומי ➔ 3. אימות חוזים ➔ 4. סנכרון לענן</strong></span>
         <button id="pClrLog" type="button" style="background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:8px;padding:5px 12px;cursor:pointer;">🧹 נקה לוג</button>
       </div>
@@ -88,6 +88,18 @@
       window.gToast && window.gToast("✅ המשימה נוספה לתור הטייס!"); mountPilotCockpit();
     };
     window.triggerPilotRunNow = async () => {
+      const st = document.getElementById("pExecStatus"), feed = document.getElementById("pLiveFeed");
+      if (st) { st.textContent = "⏳ מריץ משימה כעת..."; st.style.color = "#fbbf24"; }
+      if (feed) feed.textContent = "🚀 משגר משימה לטייס האוטומטי ומבצע אימות חוזים...\n" + (feed.textContent || "");
+      try {
+        const res = await (await fetch("/api/autopilot/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).json();
+        if (res.empty) { if (st) st.textContent = "ℹ️ התור ריק"; window.gToast && window.gToast("ℹ️ אין משימות ממתינות בתור"); return; }
+        if (st) { st.textContent = "✅ הושלמה: [" + res.executed + "]"; st.style.color = "#34d399"; }
+        if (feed && res.report) feed.textContent = res.report;
+        window.gToast && window.gToast("✅ הטייס השלים את [" + res.executed + "]: " + res.title);
+      } catch (e) { if (st) st.textContent = "❌ שגיאה בהרצה"; }
+      mountPilotCockpit();
+      return;
       if (typeof window.dispatchAutopilotQueue === "function") await window.dispatchAutopilotQueue();
       setTimeout(mountPilotCockpit, 500);
     };
@@ -98,6 +110,7 @@
       await fetch("/api/pilot/queue-task", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taskId: b.getAttribute("data-qt") }) });
       window.gToast && window.gToast("✅ הוכנס לתור!"); mountPilotCockpit();
     });
+    fetch("/api/autopilot-log").then(r => r.json()).then(d => { const f = box.querySelector("#pLiveFeed"); if (f) f.textContent = d.log || d.text || "הטייס האוטומטי מוכן וממתין למשימות."; }).catch(() => {});
     box.querySelector("#pClrLog").onclick = async () => {
       await fetch("/api/pilot/clear-log", { method: "POST" });
       Array.from(document.querySelectorAll("button")).find(x => (x.textContent || "").includes("רענן לוג"))?.click();
