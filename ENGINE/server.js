@@ -1583,7 +1583,7 @@ if (process.platform === 'win32') {
         global._localSyncNotice = { behind, at: Date.now() };
         console.log('[LOCAL_AUTO_PULL_V2] Synced ' + behind + ' commit(s) from Cloud. Auto-restarting in 4s...');
         setTimeout(() => {
-          try { spawn('cmd.exe', ['/c', 'start', '/min', '""', process.execPath, 'ENGINE\\server.js'], { cwd: process.cwd(), detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (_) {}
+          try { require('child_process').spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', 'Start-Sleep -Milliseconds 900; Start-Process -WindowStyle Hidden -FilePath node -ArgumentList ENGINE\\server.js'], { cwd: process.cwd(), detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (_) {}
           process.exit(0);
         }, 4000);
       }
