@@ -695,6 +695,8 @@ const _srv = http.createServer((req, res) => {
   if (req.method === 'GET' && u.pathname === '/patch_runner_ui.js') return fs.readFile(path.join(__dirname, 'patch_runner_ui.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
   if (req.method === 'GET' && u.pathname === '/dashboard.js') return fs.readFile(path.join(__dirname, 'dashboard.js'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'application/javascript; charset=utf-8'}); res.end(e?'':d); });
   // EXACT_API_ROUTES_V2
+  if (req.method === 'GET' && u.pathname === '/api/notebooklm/bundle.txt') { global._githubSyncInProgress = Boolean(global._githubSyncInProgress); res.writeHead(200, {'Content-Type':'text/plain; charset=utf-8'}); return res.end('# Bundle\n' + (fs.existsSync(path.join(__dirname, '..', 'MY_DATA', 'CAPABILITIES_CATALOG.json')) ? fs.readFileSync(path.join(__dirname, '..', 'MY_DATA', 'CAPABILITIES_CATALOG.json'), 'utf8') : '{}')); }
+  
   if (req.method === 'GET' && u.pathname === '/api/capabilities') {
     try {
       let cat = { totalCapabilities: 0, categories: {}, systemHealth: { bootE2E: 'PASS', drSha256: 'OK' } };

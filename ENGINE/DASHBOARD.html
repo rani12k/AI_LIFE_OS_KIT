@@ -2386,72 +2386,7 @@ window._copyLiveDocUrl = function(e) {
 
 </script>
 
-<script id="TRANSVERSE_HEALTH_AND_RECOVERY_V2">
-(function() {
-  function ensureSingleRecoveryButton() {
-    const headRight = document.querySelector('#gHead > div:last-child') || document.querySelector('#gHdr > div:last-child');
-    if (!headRight) return;
-    document.querySelectorAll('#gTopRecoveryBtn').forEach((el, idx) => { if (idx > 0) el.remove(); });
-    if (!document.getElementById('gTopRecoveryBtn')) {
-      const btn = document.createElement('button');
-      btn.id = 'gTopRecoveryBtn';
-      btn.type = 'button';
-      btn.className = 'g-btn';
-      btn.style.cssText = 'border-color:#ef4444;color:#fca5a5;background:rgba(239,68,68,0.16);font-weight:700;';
-      btn.textContent = '🆘 התאוששות';
-      btn.onclick = () => {
-        if (typeof window.openBackupDrModal === 'function') window.openBackupDrModal();
-        else if (document.getElementById('gSideDrBtn')) document.getElementById('gSideDrBtn').click();
-        else window.restartGSystem && window.restartGSystem();
-      };
-      headRight.appendChild(btn);
-    }
-  }
 
-  window.renderTransverseHealthMonitor = async function(container) {
-    if (!container) return;
-    let box = document.getElementById('transverseHealthBox');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'transverseHealthBox';
-      box.style.cssText = 'background:#0b1120;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-bottom:12px;direction:rtl;';
-      container.prepend(box);
-    }
-    try {
-      const res = await fetch('/api/system/transverse-health');
-      const d = await res.json();
-      const cbOpen = d.gate && d.gate.circuitBreakerOpen;
-      box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-        '<strong style="color:#38bdf8;">🩺 לוח בקרת בריאות מערכת (Transverse Health Monitor)</strong>' +
-        '<span style="font-size:0.8rem;color:' + (cbOpen ? '#ef4444' : '#34d399') + ';">' +
-        (cbOpen ? '🚨 CIRCUIT BREAKER פתוח (לופ נחסם)' : '✅ Gate & Anti-Loop פעיל') + '</span></div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:0.82rem;color:#cbd5e1;">' +
-        '<div style="background:#1e293b;padding:8px;border-radius:8px;">סביבה: <b>' + (d.runtime || '-') + '</b></div>' +
-        '<div style="background:#1e293b;padding:8px;border-radius:8px;">זיכרון: <b>' + (d.memMB || 0) + ' MB</b></div>' +
-        '<div style="background:#1e293b;padding:8px;border-radius:8px;">ריצות ב-5 דק׳: <b>' + ((d.gate && d.gate.recentRuns5m) || 0) + '/3</b></div>' +
-        '<div style="background:#1e293b;padding:8px;border-radius:8px;">סנכרון: <b>stable-v2-org + main</b></div></div>' +
-        (cbOpen ? '<button type="button" id="btnResetCb" class="g-btn" style="margin-top:8px;background:#ef4444;color:#fff;border:none;">🔄 אפס Circuit Breaker</button>' : '');
-      const rb = document.getElementById('btnResetCb');
-      if (rb) rb.onclick = async () => {
-        await fetch('/api/patch/reset-breaker', { method: 'POST' });
-        window.gToast && window.gToast('✅ Circuit Breaker אופס בהצלחה');
-        window.renderTransverseHealthMonitor(container);
-      };
-    } catch {
-      box.innerHTML = '<div style="color:#f59e0b;font-size:0.85rem;">⚠️ טוען נתוני בריאות מערכת...</div>';
-    }
-  };
-
-  setInterval(() => {
-    ensureSingleRecoveryButton();
-    const mTit = document.getElementById('gMTit');
-    const mBody = document.getElementById('gMBody');
-    if (mTit && mBody && /Patch Runner|Diagnostics|דיאגנוסטיקה/i.test(mTit.textContent) && !document.getElementById('transverseHealthBox')) {
-      window.renderTransverseHealthMonitor(mBody);
-    }
-  }, 500);
-})();
-</script>
 
 
 
