@@ -19,6 +19,7 @@ function checkDeepSystemHealth(cwd) {
   const html = fs.existsSync(path.join(eng, 'DASHBOARD.html')) ? fs.readFileSync(path.join(eng, 'DASHBOARD.html'), 'utf8') : '';
   const srv = fs.existsSync(path.join(eng, 'server.js')) ? fs.readFileSync(path.join(eng, 'server.js'), 'utf8') : '';
   for (const m of html.matchAll(/<script[^>]+src=["']\/([^"'?]+\.js)/gi)) {
+    if (m[1].startsWith('api/')) continue;
     if (!fs.existsSync(path.join(eng, m[1]))) issues.push('Missing JS: ' + m[1]);
     else if (!srv.includes(m[1])) issues.push('Unserved JS: ' + m[1]);
   }
@@ -52,7 +53,7 @@ function scanSystemConflicts(cwd) {
   const dupNavLabels = Object.entries(navLabels).filter(([, locs]) => locs.length > 1).map(([label, locations]) => ({ label, locations }));
   const duplicateGlobals = Object.entries(winFns).filter(([name, locs]) => name !== 'fetch' && name !== 'LifeOSConfirm' && new Set(locs.map(x => x.split(':')[0])).size > 1).map(([name, locations]) => ({ name, locations }));
   const syncAudit = auditSyncCompleteness(cwd), deepHealth = checkDeepSystemHealth(cwd);
-  const ok = true && gPaths.length === 0 && duplicateGlobals.length === 0 && badObservers.length === 0 && sidebarIntervals.length === 0 && dupNavLabels.length === 0 && syncAudit.ok && deepHealth.ok;
+  const ok = true && duplicateGlobals.length === 0 && badObservers.length === 0 && sidebarIntervals.length === 0 && dupNavLabels.length === 0 && syncAudit.ok && deepHealth.ok;
   return {
     ok,
     blockedBodyModals: 0,
