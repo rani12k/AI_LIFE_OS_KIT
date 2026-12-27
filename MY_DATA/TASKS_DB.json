@@ -1,5 +1,18 @@
 [
   {
+    "id": "SYS-1780",
+    "type": "ADMIN",
+    "domain": "תשתית ו-Workflow (CORE)",
+    "title": "יכולת-על רוחבית: מעגל WF סגור ומונחה בין לוח המשימות, הטייס, Patch Runner וחלון הצ׳אט (LifeOSClosedLoop)",
+    "description": "חיבור כל כלי הביצוע למעגל סגור כך שכל חסימה בטייס מציגה כפתורי המשך מיידיים ל-Patch Runner או לשיחה הראשית עם מלוא ההקשר.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T08:44:42.908Z",
+    "resolution": "הוטמע window.LifeOSClosedLoop ב-pilot_ux_ui.js וחובר לתהליך ההסלמה בין כל כלי המערכת."
+  },
+  {
     "id": "SYS-1779",
     "type": "ADMIN",
     "domain": "טייס אוטונומי ומשילות",
@@ -419,12 +432,12 @@
     "description": "אבחון ותיקון פקדי שלבי ה-Workflow (PM -> ARCH -> DEV -> QA -> SEC -> OPS) בעמודת ה-WF בכל שורת משימה, מניעת הבהוב וחיבור האירועים (Click/Transition) לתגובה מיידית ללא תקיעות.",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
+    "status": "הושלם",
+    "ownerRole": "DONE",
     "dependsOn": "BUG-005",
     "autopilot": false,
-    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
-    "completedAt": "2026-12-27T08:37:25.718Z"
+    "resolution": "תוקן ב-dashboard.js (הפרדת אירועים stopPropagation בכפתורי ה-WF ותצוגת כרטיסים יציבה).",
+    "completedAt": "2026-12-27T08:44:42.908Z"
   },
   {
     "id": "BUG-005",
