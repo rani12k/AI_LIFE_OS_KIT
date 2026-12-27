@@ -97,7 +97,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
     try { verifyEngineSyntax(cwd); } catch (ve) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'Post-Patch Syntax Rollback: ' + ve.message, stdout }); }
     if (script.includes('// ASSERT:') && !stdout.includes('[ASSERT_PASS]')) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'POST-PATCH ASSERT FAILED: הסקריפט לא הדפיס [ASSERT_PASS]', stdout }); }
     const guard = runTransverseGuards(cwd);
-    if (process.platform === 'win32' && typeof changed !== 'undefined' && changed.length) {
+    if (false) {
       // WIN32_AUTO_GIT_PUSH
       try {
         const { execSync } = require('child_process');
