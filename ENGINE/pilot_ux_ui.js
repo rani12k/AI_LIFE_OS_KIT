@@ -41,6 +41,10 @@
     if (!box) {
       box = document.createElement("div"); box.id = "pilotEnhancedCockpit";
       box.style.cssText = "margin-bottom:14px;background:#0b1120;border:2px solid #38bdf8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;direction:rtl;color:#f8fafc;width:100%;box-sizing:border-box;";
+      const pSt = document.getElementById("pilotSingleCockpitCss") || document.createElement("style");
+    pSt.id = "pilotSingleCockpitCss";
+    pSt.textContent = "#govKpiStrip > *:not(#pilotEnhancedCockpit) { display: none !important; }";
+    if (!pSt.parentElement) (document.head || document.documentElement).appendChild(pSt);
       container.insertBefore(box, container.firstChild);
       Array.from(container.children).forEach(ch => { if (ch.id !== "pilotEnhancedCockpit") ch.style.display = "none"; });
     }
@@ -75,6 +79,21 @@
         <button id="pClrLog" type="button" style="background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:8px;padding:5px 12px;cursor:pointer;">🧹 נקה לוג</button>
       </div>
     `;
+    const renderPilotOutcome = (res) => {
+          const st = document.getElementById("pExecStatus"), feed = document.getElementById("pLiveFeed"), bnr = document.getElementById("pLastTaskBanner");
+          const rep = String(res.report || "");
+          const isBlocked = res.blocked === true || res.ok === false || rep.includes("[BLOCKED]") || rep.includes("לא סומן כהושלם");
+          if (feed && rep) feed.textContent = rep;
+          if (isBlocked) {
+            if (st) { st.textContent = "🛑 נחסם: [" + (res.executed || "") + "] (נשאר פתוח)"; st.style.color = "#f87171"; }
+            if (bnr) { bnr.style.borderRightColor = "#ef4444"; bnr.innerHTML = "🛑 <strong>נחסם לביטחונך [" + (res.executed || "") + "]:</strong> " + (res.title || "") + "<br><span style='color:#fca5a5;font-size:0.82rem;'>המשימה לא סומנה כהושלם ונשארה פתוחה לטיפול (לא הופק תיקון מאומת).</span>"; }
+            window.gToast && window.gToast("🛑 משימה [" + (res.executed || "") + "] נחסמה ולא סומנה כהושלם", true);
+          } else {
+            if (st) { st.textContent = "✅ הושלמה: [" + (res.executed || "") + "]"; st.style.color = "#34d399"; }
+            if (bnr) { bnr.style.borderRightColor = "#10b981"; bnr.innerHTML = "✅ <strong>בוצעה ואומתה [" + (res.executed || "") + "]:</strong> " + (res.title || "") + " ➔ <span style='color:#34d399'>הושלם וסונכרן (DONE)</span>"; }
+            window.gToast && window.gToast("✅ הושלמה ואומתה משימה [" + (res.executed || "") + "]!");
+          }
+        };
     const runOne = async () => {
       const st = document.getElementById("pExecStatus"), feed = document.getElementById("pLiveFeed");
       if (st) { st.textContent = "⏳ מריץ כעת משימה..."; st.style.color = "#fbbf24"; }
@@ -85,9 +104,7 @@
           if (st) { st.textContent = "✅ התור הושלם במלואו"; st.style.color = "#34d399"; }
           mountPilotCockpit(); return;
         }
-        if (st) { st.textContent = "✅ הושלמה: [" + res.executed + "]"; st.style.color = "#34d399"; } const bnr = document.getElementById("pLastTaskBanner"); if (bnr) bnr.innerHTML = "✅ <strong>בוצעה משימה [" + res.executed + "]:</strong> " + (res.title || "") + " ➔ <span style='color:#34d399'>סטטוס: הושלם (DONE)</span>";
-        if (feed && res.report) feed.textContent = res.report;
-        window.gToast && window.gToast("✅ הושלמה משימה [" + res.executed + "]!");
+        renderPilotOutcome(res);
         await mountPilotCockpit();
         if (mode === "continuous") setTimeout(runOne, 1500);
       } catch (e) { if (st) st.textContent = "❌ שגיאת הרצה"; }
@@ -99,9 +116,7 @@
       try {
         const res = await (await fetch("/api/autopilot/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).json();
         if (res.empty) { mode = "single"; if (st) { st.textContent = "✅ התור הושלם"; st.style.color = "#34d399"; } mountPilotCockpit(); return; }
-        if (st) { st.textContent = "✅ הושלמה: [" + res.executed + "]"; st.style.color = "#34d399"; }
-        if (feed && res.report) feed.textContent = res.report;
-        window.gToast && window.gToast("✅ הושלמה משימה [" + res.executed + "]!");
+        renderPilotOutcome(res);
         await mountPilotCockpit();
         if (mode === "continuous") setTimeout(() => document.getElementById("pRunNextBtn")?.click(), 1200);
       } catch (e) { if (st) st.textContent = "❌ שגיאה בהרצה"; }
