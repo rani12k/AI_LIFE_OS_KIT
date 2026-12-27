@@ -305,7 +305,21 @@
 #chatThread { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; }
 #chatThread > div { max-width: 100% !important; overflow-x: auto !important; box-sizing: border-box !important; }
 #chatThread pre, #chatThread code { direction: ltr !important; text-align: left !important; white-space: pre !important; overflow-x: auto !important; max-width: 100% !important; display: block !important; box-sizing: border-box !important; }
-</style></head>
+</style><style id="g-hide-top-pills">
+#gHead button:not(:first-child), #gHead .g-badge, #gHead a, #gMainOmniNav, .g-omni-bar, [id*="Omni"] { display: none !important; }
+#gHead > div:nth-child(2) { display: none !important; }
+</style>
+<script id="g-wf-global-delegation">
+document.addEventListener("click", function(e) {
+  const btn = e.target && e.target.closest("button, a, .g-nav");
+  if (btn && (btn.id === "gSideWfCenterBtn" || (btn.textContent || "").includes("מרכז בקרת WF"))) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    document.getElementById("gSide")?.classList.remove("open");
+    if (typeof window.openFullWFCenter === "function") { window.openFullWFCenter(); }
+    else { alert("טוען מרכז בקרה..."); }
+  }
+}, true);
+</script></head>
 <body>
     <header style="text-align: center; margin-bottom: 1rem;">
         <h1>AI Life OS</h1>
