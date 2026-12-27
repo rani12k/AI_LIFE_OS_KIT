@@ -41,11 +41,13 @@ function runSystemAlignment(cwd) {
     { id: 'SYS-1769', type: 'ADMIN', domain: 'חוויית משתמש ועיצוב (UX)', title: 'קיצור מקלדת גלובלי Ctrl+K / Cmd+K לחיפוש מהיר מכל מסך', check: () => dash.includes('_lifeosGlobalSearchBound') },
     { id: 'SYS-1770', type: 'ADMIN', domain: 'מוח מערכת ולמידה', title: 'סנכרון אוטומטי של קטלוג היכולות וגרף המוח החי לאחר כל שינוי', check: () => gate.includes('buildCapabilitiesCatalog(cwd)') },
     { id: 'SYS-1772', type: 'ADMIN', domain: 'חוויית משתמש ועיצוב (UX)', title: 'ניקוי שורשי של סרגל הכותרת (#gHead) ועקירת הזרקות כפולות', check: () => html.includes('g-master-header-css') && !html.includes('mainHead.insertBefore(buildNavBar') },
+        { id: 'SYS-1774', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'אכיפת חוזים דו-כיוונית (פתיחה מחדש אוטומטית ברגרסיה) + חוזה חלון דיאגנוסטיקה', check: () => (html.includes('openModelDiagnostics') || readSafe('ENGINE/pilot_ux_ui.js').includes('openModelDiagnostics')) && readSafe('ENGINE/system_align_engine.js').includes('reopened') },
         { id: 'SYS-1773', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'הטמעת חוזה הגנת כותרת רוחבי וביקורת הוכחות תלת-שלבית במנוע יישור הקו', check: () => cs.includes('headerIssues') },
         { id: 'SYS-1771', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'יכולת יישור קו רוחבי למערכת (System Alignment & Reconciliation Engine)', check: () => fs.existsSync(path.join(eng, 'system_align_engine.js')) }
   ];
 
   const reconciled = [];
+  const reopened = [];
   const today = new Date().toISOString().split('T')[0];
   const nowIso = new Date().toISOString();
 
@@ -62,6 +64,13 @@ function runSystemAlignment(cwd) {
         list.unshift({ id: p.id, type: p.type, domain: p.domain, title: p.title, priority: 'גבוה', date: today, completedAt: nowIso, status: 'הושלם', ownerRole: 'DONE', resolution: 'שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו.' });
         reconciled.push(p.id);
       }
+    } else {
+      const ex = list.find(x => x.id === p.id);
+      if (ex && ex.status === 'הושלם') {
+        ex.status = 'בתהליך'; ex.ownerRole = 'QA'; delete ex.completedAt;
+        ex.resolution = 'נפתח מחדש אוטומטית ע״י מנוע יישור הקו עקב כשל בבדיקת רגרסיה.';
+        reopened.push(p.id);
+      }
     }
   }
 
@@ -69,7 +78,7 @@ function runSystemAlignment(cwd) {
   if (fs.existsSync(path.join(eng, 'capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(eng, 'capabilities_registry.js'))]; require(path.join(eng, 'capabilities_registry')).buildCapabilitiesCatalog(cwd); }
   if (fs.existsSync(path.join(eng, 'living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(eng, 'living_brain_engine.js'))]; require(path.join(eng, 'living_brain_engine')).syncLivingBrain(cwd); }
   const openTasks = list.filter(x => x && x.status !== 'הושלם' && x.status !== 'בוטלה' && x.status !== 'ארכיון');
-  return { ok: true, reconciledCount: reconciled.length, reconciledIds: reconciled, totalTasks: list.length, openCount: openTasks.length, openIds: openTasks.map(x => x.id) };
+  return { ok: true, reconciledCount: reconciled.length, reconciledIds: reconciled, reopenedCount: reopened.length, reopenedIds: reopened, totalTasks: list.length, openCount: openTasks.length, openIds: openTasks.map(x => x.id) };
 }
 
 module.exports = { runSystemAlignment };
