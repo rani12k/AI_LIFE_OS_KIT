@@ -1,15 +1,40 @@
 [
   {
-    "id": "SYS-1778",
+    "id": "SYS-1759",
     "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/system_align_engine.js",
+    "domain": "Patch Runner",
+    "title": "צילום מסך מלא במובייל (כולל גלילה) ופקד צילום+תוצאות בראנר",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "completedAt": "2026-12-27T08:34:23.103Z",
+    "completedAt": "2026-12-27T08:35:15.898Z",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+  },
+  {
+    "id": "BUG-013",
+    "type": "BUG",
+    "domain": "Patch Runner",
+    "title": "תיקון העתקת תמונת צילום מסך במובייל (Share Sheet + תצוגה מקדימה + שמירת PNG)",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T08:35:15.898Z",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+  },
+  {
+    "id": "SYS-1778",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "איחוד מנוע הביצוע והאיכות של הטייס האוטומטי וה-Patch Runner (unified_code_executor.js)",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T08:35:15.800Z",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "resolution": "הוקם ENGINE/unified_code_executor.js וחובר ל-/api/autopilot/run ולחוזה האיכות ב-system_align_engine.js."
   },
   {
     "id": "SYS-1777",
