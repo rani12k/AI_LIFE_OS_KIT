@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), { execFile } = require('child_process'), os = require('os');
-function cleanScript(raw) { return String(raw || '').replace(/^\uFEFF/, '').replace(/^\s*```[a-z]*()?\n?/i, '').replace(/```\s*$/g, '').trim(); }
+function cleanScript(raw) { return String(raw || '').replace(/^\uFEFF/, '').split('```').join('').trim(); }
 function takeSnap(cwd) { const snap = {}; for (const dir of ['ENGINE', 'MY_DATA']) { const d = path.join(cwd, dir); if (fs.existsSync(d)) { for (const f of fs.readdirSync(d)) { const fp = path.join(d, f); if (fs.statSync(fp).isFile() && /\.(js|html|json|jsonl)$/i.test(f) && f !== 'SECRETS.json' && !f.startsWith('DR_')) snap[dir + '/' + f] = fs.readFileSync(fp); } } } return snap; }
 function restoreSnap(cwd, snap) { for (const [rel, buf] of Object.entries(snap)) fs.writeFileSync(path.join(cwd, rel), buf); }
 function verifyEngineSyntax(cwd) { const eng = path.join(cwd, 'ENGINE'); for (const f of fs.readdirSync(eng)) { if (f.endsWith('.js')) new vm.Script(fs.readFileSync(path.join(eng, f), 'utf8'), { filename: f }); } }
