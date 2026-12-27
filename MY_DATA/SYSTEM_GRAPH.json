@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-27T16:13:44.159Z",
+  "updatedAt": "2026-12-27T17:08:32.759Z",
   "branches": [
     "stable-v2-org",
     "main"
   ],
-  "nodeCount": 35,
+  "nodeCount": 36,
   "nodes": [
     "server.js",
     "DASHBOARD.html",
@@ -40,6 +40,7 @@
     "event_bus_dr.js",
     "pilot_ux_ui.js",
     "system_align_engine.js",
-    "unified_code_executor.js"
+    "unified_code_executor.js",
+    "gfs_snapshot_manager.js"
   ]
 }

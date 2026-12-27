@@ -3401,5 +3401,29 @@
     "status": "בתהליך",
     "ownerRole": "QA",
     "wfStage": "QA"
+  },
+  {
+    "id": "SYS-227",
+    "type": "ADMIN",
+    "domain": "אבטחת מידע, גיבוי וסנכרון ענן",
+    "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
+    "id": "SYS-228",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   }
 ]

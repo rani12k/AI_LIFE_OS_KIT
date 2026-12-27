@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T16:13:47.193Z",
-  "totalCapabilities": 259,
+  "updatedAt": "2026-12-27T17:08:32.721Z",
+  "totalCapabilities": 262,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -2097,6 +2097,26 @@
         "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-228",
+        "title": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
+        "what": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בתהליך)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "אבטחת מידע, גיבוי וסנכרון ענן": [
+      {
+        "id": "SYS-227",
+        "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+        "what": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בתהליך)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
     ],
     "מודולי ליבה (ENGINE)": [
@@ -2392,6 +2412,15 @@
         "id": "MOD-33",
         "title": "unified_code_executor.js",
         "what": "מודול מערכת פעיל: ENGINE/unified_code_executor.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-34",
+        "title": "gfs_snapshot_manager.js",
+        "what": "מודול מערכת פעיל: ENGINE/gfs_snapshot_manager.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
         "use": "נטען אוטומטית ע\"י השרת והדשבורד",
         "exposure": "INTERNAL_CORE",
