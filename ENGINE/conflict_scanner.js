@@ -68,7 +68,8 @@ function scanSystemConflicts(cwd) {
     syncMissing: syncAudit.missing,
     deepHealthOk: deepHealth.ok,
     deepHealthIssues: deepHealth.issues,
-    headerIssues
+    headerIssues,
+    uiDuplicates: typeof scanUiPanelDuplicates === "function" ? scanUiPanelDuplicates(cwd) : []
   };
 }
 
