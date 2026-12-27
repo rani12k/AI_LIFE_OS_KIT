@@ -19,19 +19,37 @@ window._renderLoopAlertBanner = function(outEl, text) {
   } else if (ban) { ban.remove(); }
 };
 
-window.executeGovernedPatch = async function(c, btn, out) {
-  c = String(c || "").trim(); if (!c) { if (out) out.textContent = "⚠️ אין קוד להרצה."; return; }
-  const orig = btn ? btn.textContent : "Apply Patch / Run Diagnostic ⚡"; let s = 0;
-  if (btn) { btn.disabled = true; btn.textContent = "⏳ מריץ... (0s)"; }
-  if (out) { out.textContent = "⏳ מריץ פאץ׳ אטומי ומאמת חוזים..."; window._renderLoopAlertBanner(out, ""); }
-  const tm = setInterval(() => { s++; if (btn) btn.textContent = "⏳ מריץ... (" + s + "s)"; }, 1000);
+window.executeGovernedPatch = async function(c, btn, out, retryAttempt = 0) {
+  c = String(c || "").trim(); if (!c) { if (out) out.textContent = "\u26A0\uFE0F אין קוד להרצה."; return; }
+  const orig = btn ? btn.textContent : "Apply Patch / Run Diagnostic \u26A1"; let s = 0;
+  if (btn) { btn.disabled = true; btn.textContent = "\u23F3 מריץ... (0s)"; }
+  if (out) { out.textContent = (retryAttempt ? ("\uD83D\uDD04 ניסיון תיקון עצמי #" + retryAttempt + "...\n") : "") + "\u23F3 מריץ פאץ׳ אטומי ומאמת חוזים..."; window._renderLoopAlertBanner(out, ""); }
+  const tm = setInterval(() => { s++; if (btn) btn.textContent = "\u23F3 מריץ... (" + s + "s)"; }, 1000);
   try {
     const r = await (await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) })).json();
     const isRo = /^\/\/\s*NODE[\s\S]*?\/\/\s*READ_ONLY/m.test(c);
-        const filesArr = Array.isArray(r.changedFiles) ? r.changedFiles : [];
-        const verBadge = !r.ok ? "FAILED" : (isRo ? "READ_ONLY_DIAG" : (filesArr.length ? ("VERIFIED_FILES (" + filesArr.length + "): " + filesArr.join(", ")) : "WARNING: EXECUTED_NO_FILE_CHANGES (0 files modified!)"));
-        const msg = r.ok ? ("[" + verBadge + "] | Backup: " + (r.backup || "ATOMIC") + "\n\n" + (r.stdout || "")) : ("ERROR:\n" + (r.error || "Failed") + (r.stdout ? "\n\n" + r.stdout : ""));
+    const filesArr = Array.isArray(r.changedFiles) ? r.changedFiles : [];
+    const isNoOp = r.ok && !isRo && filesArr.length === 0;
+    const verBadge = !r.ok ? "FAILED" : (isRo ? "READ_ONLY_DIAG" : (filesArr.length ? ("VERIFIED_FILES (" + filesArr.length + "): " + filesArr.join(", ")) : "WARNING: EXECUTED_NO_FILE_CHANGES (0 files modified!)"));
+    const msg = r.ok ? ("[" + verBadge + "] | Backup: " + (r.backup || "ATOMIC") + "\n\n" + (r.stdout || "")) : ("ERROR:\n" + (r.error || "Failed") + (r.stdout ? "\n\n" + r.stdout : ""));
     if (out) { out.textContent = msg; window._renderLoopAlertBanner(out, msg); }
+    if ((!r.ok || isNoOp) && retryAttempt < 2) {
+      const subLog = document.getElementById("prSubLog");
+      const txtEl = document.getElementById("patchScript");
+      if (subLog) subLog.textContent = "\uD83E\uDD16 מנוע Self-Healing מזהה כשל/No-Op — מפעיל מוח קטן לתיקון אוטומטי (ניסיון " + (retryAttempt + 1) + "/2)...";
+      try {
+        const fixRes = await (await fetch("/api/dev-task", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: "תקן אוטומטית את סקריפט ה-NODE הבא שנכשל או לא ביצע שינוי קובץ (No-Op). החזר קוד מתוקן בשדה code:\nError/Status: " + (r.error || "0 files modified") + "\nCode:\n" + c }) })).json();
+        const fixedCode = (fixRes && (fixRes.code || fixRes.patch || "")).trim();
+        if (fixedCode && fixedCode.startsWith("// NODE") && fixedCode !== c) {
+          if (txtEl) txtEl.value = fixedCode;
+          if (subLog) subLog.textContent = "\u2705 המוח הקטן הפיק תיקון — מריץ מחדש אוטומטית...";
+          clearInterval(tm);
+          return window.executeGovernedPatch(fixedCode, btn, out, retryAttempt + 1);
+        } else if (subLog) {
+          subLog.textContent = "\u26A0\uFE0F " + (fixRes.summary || fixRes.error || "נדרשת התערבות ידנית בתת-השיחה.");
+        }
+      } catch (fe) { if (subLog) subLog.textContent = "\u274C שגיאת Self-Healing: " + fe.message; }
+    }
   } catch (e) { if (out) out.textContent = "ERROR: " + e.message; }
   finally { clearInterval(tm); if (btn) { btn.disabled = false; btn.textContent = orig; } }
 };
