@@ -16,7 +16,9 @@ function buildCapabilitiesCatalog(cwd) {
       title: t.title || t.id,
       what: t.description || t.title || '',
       why: 'אוטומציה, יציבות ומשילות מערכת (' + (t.type || 'SYS') + ')',
-      use: 'פעיל במערכת (' + (t.status || 'פעיל') + ')'
+      use: 'פעיל במערכת (' + (t.status || 'פעיל') + ')',
+      exposure: /\/api\/|UI|מודאל|לוח|צ׳אט|קולי|תפריט|כפתור|אשף|יישור קו|דיאגנוסטיקה|ניקוי|Patch Runner|System Runners/i.test((t.title||'') + ' ' + (t.description||'')) ? 'USER_FACING' : 'INTERNAL_CORE',
+      exposureLabel: /\/api\/|UI|מודאל|לוח|צ׳אט|קולי|תפריט|כפתור|אשף|יישור קו|דיאגנוסטיקה|ניקוי|Patch Runner|System Runners/i.test((t.title||'') + ' ' + (t.description||'')) ? '\uD83D\uDDA5\uFE0F יכולת קצה למשתמש' : '\u2699\uFE0F תשתית ומנוע פנימי'
     });
     total++;
   }
@@ -30,7 +32,9 @@ function buildCapabilitiesCatalog(cwd) {
       title: m,
       what: 'מודול מערכת פעיל: ENGINE/' + m,
       why: 'ארכיטקטורה מודולרית של AI Life OS',
-      use: 'נטען אוטומטית ע"י השרת והדשבורד'
+      use: 'נטען אוטומטית ע"י השרת והדשבורד',
+      exposure: m.endsWith('_ui.js') ? 'USER_FACING' : 'INTERNAL_CORE',
+      exposureLabel: m.endsWith('_ui.js') ? '\uD83D\uDDA5\uFE0F יכולת קצה למשתמש' : '\u2699\uFE0F תשתית ומנוע פנימי'
     }));
     total += mods.length;
   }
