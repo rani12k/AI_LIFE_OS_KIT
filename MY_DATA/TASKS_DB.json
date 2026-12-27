@@ -207,8 +207,10 @@
     "description": "אינטגרציה בשער האטומי (atomic_patch_gate.js) כך שאם מורץ פאץ׳ כתיבה שאינו מזכיר מזהה משימה קיים (SYS-/BUG-), תיווצר אוטומטית משימה מתועדת בטבלה.",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "ממתין",
-    "ownerRole": "ARCH"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T07:35:10.907Z",
+    "resolution": "הושלם ב-atomic_patch_gate.js: כל שינוי בקובצי ENGINE או שורש המערכת יוצר אוטומטית משימת SYS ב-TASKS_DB.json ומסנכרן את קטלוג היכולות וגרף המוח החי."
   },
   {
     "id": "SYS-207",
