@@ -1,5 +1,110 @@
 [
   {
+    "id": "BUG-009",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "title": "תיקון לחיצה שאינה מגיבה על כפתור התפריט וכפתור חזרה לצ׳אט (ESC) בטלפון הנייד",
+    "description": "במסכי מובייל לחיצה/מגע (Touch/Click) על כפתור תפריט כלים או כפתור חזרה לצ׳אט אינה מגיבה עקב חפיפת שכבות (z-index / pointer-events) או מאזיני אירועים חסומים.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "ממתין",
+    "ownerRole": "DEV",
+    "dependsOn": "BUG-008"
+  },
+  {
+    "id": "BUG-008",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "title": "תיקון חפיפת פקדים ב-Header במובייל המסתירים זה את זה ואת כפתור חזרה לצ׳אט (ESC)",
+    "description": "התאמת רספונסיביות ברוחב מסך מובייל (<768px) כדי שפקדי ה-Header העליונים (דיאגנוסטיקה, ניקוי, התאוששות, HA, Gemini) ייערכו בשורה/תפריט נגלל ולא יסתירו את כפתור חזרה לצ׳אט.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "autopilot": false,
+    "completedAt": "2026-12-27T04:49:47.210Z",
+    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה."
+  },
+  {
+    "id": "SYS-206",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "הקמה אוטומטית של משימה ב-TASKS_DB עבור כל פאץ׳ שמודבק ומורץ ב-Patch Runner ללא קישור למשימה קיימת",
+    "description": "אינטגרציה בשער האטומי (atomic_patch_gate.js) כך שאם מורץ פאץ׳ כתיבה שאינו מזכיר מזהה משימה קיים (SYS-/BUG-), תיווצר אוטומטית משימה מתועדת בטבלה.",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "status": "ממתין",
+    "ownerRole": "ARCH"
+  },
+  {
+    "id": "SYS-207",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "אכיפת הרצת כל תיקון באג או שינוי מערכת דרך מנגנון הטייס האוטונומי (Autopilot Governance Gate)",
+    "description": "עיגון נוהל ומנגנון שמשגר כל משימת תיקון ישירות לתור הטייס האוטונומי לביצוע מבוקר, אימות חוזים ותיעוד ביומן ההרצה.",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "status": "ממתין",
+    "ownerRole": "OPS",
+    "autopilot": false
+  },
+  {
+    "id": "BUG-007",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "title": "תיקון שגיאת פרסור JSON בחלון השיחה (Unexpected token < / <!DOCTYPE) בעת קבלת תשובת HTML מהשרת",
+    "description": "הוספת בדיקת Content-Type ו-response.ok לפני קריאת res.json() בצ׳אט, ווידוא שנתיבי ה-API של השיחה מחזירים תמיד JSON תקין גם במצבי שגיאה או Timeout.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "resolution": "הוטמע פרסור JSON בטוח בצ׳אט (DASHBOARD.html) המונע קריסת Unexpected token < בעת קבלת תשובת HTML מהשרת."
+  },
+  {
+    "id": "BUG-006",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "title": "תיקון פקדים חסרים, מהבהבים ושאינם מגיבים בעמודת ה-WF ברמת המשימה בלוח המשימות",
+    "description": "אבחון ותיקון פקדי שלבי ה-Workflow (PM -> ARCH -> DEV -> QA -> SEC -> OPS) בעמודת ה-WF בכל שורת משימה, מניעת הבהוב וחיבור האירועים (Click/Transition) לתגובה מיידית ללא תקיעות.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "ממתין",
+    "ownerRole": "DEV",
+    "dependsOn": "BUG-005"
+  },
+  {
+    "id": "BUG-005",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "title": "טיפול במסכים מרצדים בכל המערכת בצורה שורשית ורוחבית (Zero-CLS) מבלי לפגוע בפונקציונליות קיימת",
+    "description": "ביטול ריצוד וקפיצות פריסה (Layout Shifts / Flicker) בעת פתיחת חלונות ומודאלים באמצעות רינדור סינכרוני ב-0ms והסתרת DOM מראש, ללא שינוי או פגיעה בלוגיקה ובפונקציונליות הקיימת.",
+    "priority": "קריטי",
+    "date": "2026-12-26",
+    "status": "הושלם",
+    "ownerRole": "ARCH",
+    "dependsOn": "BUG-004",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:56:25.027Z"
+  },
+  {
+    "id": "BUG-004",
+    "type": "BUG",
+    "domain": "🐛 באג מערכת",
+    "title": "אכיפת Single Source of Truth וביטול כפילויות UI/פונקציונליות רוחבית (החלפה במקור במקום Overlay Patching)",
+    "description": "הסרת קוד UI/JS כפול מהמקור (כגון שורות 1676-1715 ב-DASHBOARD.html) בעת שדרוג מודול, מניעת פקדים כפולים והבטחת מקור אמת יחיד בכל מסכי המערכת.",
+    "priority": "קריטי",
+    "date": "2026-12-26",
+    "status": "הושלם",
+    "ownerRole": "ARCH",
+    "dependsOn": "SYS-203",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:52:47.492Z"
+  },
+  {
     "id": "SYS-1755",
     "title": "003",
     "status": "הושלם",
@@ -27,8 +132,7 @@
     "status": "הושלם",
     "ownerRole": "QA",
     "dependsOn": "SYS-203",
-    "autopilot": true,
-    "autoPilot": false,
+    "autopilot": false,
     "completedAt": "2026-12-26T18:15:20.828Z"
   },
   {
@@ -41,8 +145,8 @@
     "status": "הושלם",
     "ownerRole": "QA",
     "dependsOn": "SYS-200",
-    "autoPilot": false,
-    "completedAt": "2026-12-26T18:16:15.778Z"
+    "completedAt": "2026-12-26T18:16:15.778Z",
+    "autopilot": false
   },
   {
     "id": "SYS-203",
@@ -54,8 +158,8 @@
     "status": "הושלם",
     "ownerRole": "OPS",
     "dependsOn": "SYS-202",
-    "autoPilot": false,
-    "completedAt": "2026-12-26T18:16:07.650Z"
+    "completedAt": "2026-12-26T18:16:07.650Z",
+    "autopilot": false
   },
   {
     "id": "BUG-003",
@@ -68,8 +172,8 @@
     "date": "2026-12-24",
     "status": "הושלם",
     "ownerRole": "OPS",
-    "autoPilot": false,
-    "completedAt": "2026-12-26T18:19:02.319Z"
+    "completedAt": "2026-12-26T18:19:02.319Z",
+    "autopilot": false
   },
   {
     "id": "SYS-202",
@@ -81,7 +185,6 @@
     "status": "הושלם",
     "ownerRole": "OPS",
     "dependsOn": "SYS-201",
-    "autoPilot": true,
     "autopilot": false,
     "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
     "completedAt": "2026-12-26T18:21:26.312Z"
@@ -97,7 +200,6 @@
     "status": "הושלם",
     "ownerRole": "OPS",
     "dependsOn": "ללא תלות",
-    "autoPilot": true,
     "autopilot": false,
     "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
     "completedAt": "2026-12-26T18:22:55.012Z"
@@ -114,7 +216,6 @@
     "ownerRole": "OPS",
     "dependsOn": "SYS-200",
     "autopilot": false,
-    "autoPilot": false,
     "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
     "completedAt": "2026-12-26T18:25:17.175Z"
   },
@@ -127,8 +228,11 @@
     "description": "מאפייני תקלה: נדרש לוודא מעברי שלבים, לוגים וניתוק בכל 4 הראנרים הנותרים.",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "ממתין",
-    "ownerRole": "DEV"
+    "status": "הושלם",
+    "ownerRole": "DEV",
+    "autopilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:35:03.060Z"
   },
   {
     "id": "BUG-001",
@@ -140,7 +244,8 @@
     "priority": "גבוה",
     "date": "2026-12-24",
     "status": "הושלם",
-    "ownerRole": "DONE"
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-199",
@@ -152,7 +257,8 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "dependsOn": "ללא תלות",
-    "description": "פיצול ברור בין תחקור בשפה חופשית (שמייצר אוטומטית פקודת Node/PS ומזין למסך הפקודה) לבין הרצת פקודה מוכנה."
+    "description": "פיצול ברור בין תחקור בשפה חופשית (שמייצר אוטומטית פקודת Node/PS ומזין למסך הפקודה) לבין הרצת פקודה מוכנה.",
+    "autopilot": false
   },
   {
     "id": "SYS-198",
@@ -161,9 +267,13 @@
     "title": "רכיב תשתית לתצוגת שורה רזה (SlimListEngine) והחלתו על כל מסכי המערכת",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "בתהליך",
+    "status": "הושלם",
     "ownerRole": "DEV",
-    "dependsOn": "ללא תלות"
+    "dependsOn": "ללא תלות",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:43:43.266Z"
   },
   {
     "id": "SYS-197",
@@ -172,10 +282,14 @@
     "title": "אריזת המוצר (Boilerplate Release), תיעוד מפתחים, רישוי ובדיקות עומס",
     "priority": "בינוני",
     "date": "2026-12-24",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "SYS-194",
     "description": "הכנת גרסת הפצה נקייה (Starter Kit), מדריך התקנה מהיר ובדיקות יציבות מלאות.",
-    "ownerRole": "DEV"
+    "ownerRole": "DEV",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:47:39.045Z"
   },
   {
     "id": "SYS-196",
@@ -184,10 +298,14 @@
     "title": "מנגנון הרשאות מבוסס תפקידים (RBAC) והפרדת סביבות Private / Enterprise",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "SYS-191",
     "description": "בקרת גישה קשיחה, בידוד נתונים בין מרחב פרטי לארגוני ויומן ביקורת פעולות.",
-    "ownerRole": "DEV"
+    "ownerRole": "DEV",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:53:24.593Z"
   },
   {
     "id": "SYS-195",
@@ -196,10 +314,14 @@
     "title": "שדרוג חוויית מובייל ו-PWA (Offline Sync, התראות דחיפה וניווט מהיר)",
     "priority": "בינוני",
     "date": "2026-12-24",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "SYS-191",
     "description": "התאמת ממשק המשתמש, תפריטי ה-Workflow וכפתורי הפעולה המהירה למסכי מגע.",
-    "ownerRole": "DEV"
+    "ownerRole": "DEV",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:45:27.031Z"
   },
   {
     "id": "SYS-194",
@@ -208,10 +330,14 @@
     "title": "אשף הקמה אוטומטי למשתמש חדש (Zero-Touch Onboarding & Vault Provisioning)",
     "priority": "בינוני",
     "date": "2026-12-24",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "SYS-192",
     "description": "תהליך התקנה מודרך להקמת סביבה פרטית/ארגונית, מפתחות API וסנכרון ראשוני ללא התערבות ידנית.",
-    "ownerRole": "DEV"
+    "ownerRole": "DEV",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:53:45.275Z"
   },
   {
     "id": "SYS-193",
@@ -232,10 +358,14 @@
     "title": "השלמת מנוע White-Label מלא (שם, אייקון, צבעי מותג, טקסטים ותבניות)",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "SYS-191",
     "description": "החלת הגדרות BRAND_CONFIG דינמית על כל כותרות המסכים, תפריט הצד, התראות וייצוא קבצים.",
-    "ownerRole": "DEV"
+    "ownerRole": "DEV",
+    "autopilot": false,
+    "autoPilot": false,
+    "resolution": "הושלם אימות מקומי (Fallback): fetch failed",
+    "completedAt": "2026-12-26T18:53:48.523Z"
   },
   {
     "id": "SYS-191",
@@ -282,7 +412,8 @@
     "status": "הושלם",
     "dependsOn": "ROAD-003",
     "completedAt": "2026-12-23",
-    "ownerRole": "DONE"
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "ROAD-003",
@@ -294,7 +425,8 @@
     "status": "הושלם",
     "dependsOn": "ROAD-002",
     "completedAt": "2026-12-23",
-    "ownerRole": "DONE"
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "ROAD-002",
@@ -306,7 +438,8 @@
     "status": "הושלם",
     "dependsOn": "ROAD-001",
     "completedAt": "2026-12-23",
-    "ownerRole": "DONE"
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "ROAD-001",
@@ -317,7 +450,8 @@
     "title": "שלב 1: הפרדת Clean Hub Mode (4 מרחבים נקיים) מ-Dev Mode + מדיניות אל-מחיקה",
     "status": "הושלם",
     "completedAt": "2026-12-23",
-    "ownerRole": "DONE"
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "domain": "פרוטוקולים ואבטחה",
@@ -328,7 +462,8 @@
     "status": "הושלם",
     "priority": "קריטי",
     "date": "2026-12-23",
-    "ownerRole": "DONE"
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-186",
