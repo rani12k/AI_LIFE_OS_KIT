@@ -17,10 +17,13 @@
     "title": "הגנת סנכרון דו-כיוונית: git pull --rebase אוטומטי בלוקל + התראת ענן ב-Patch Runner",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA",
-    "updatedAt": "2026-12-27T19:04:57.301Z"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "updatedAt": "2026-12-27T19:11:49.941Z",
+    "stage": "DONE",
+    "verified": true,
+    "completedAt": "2026-12-27T19:11:49.941Z"
   },
   {
     "id": "TASK-GFS-CLOUD-PARITY",

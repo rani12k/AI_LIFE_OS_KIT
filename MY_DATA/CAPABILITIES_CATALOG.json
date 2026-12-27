@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T19:05:24.216Z",
+  "updatedAt": "2026-12-27T19:11:50.602Z",
   "totalCapabilities": 274,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -22,7 +22,7 @@
         "title": "הגנת סנכרון דו-כיוונית: git pull --rebase אוטומטי בלוקל + התראת ענן ב-Patch Runner",
         "what": "הגנת סנכרון דו-כיוונית: git pull --rebase אוטומטי בלוקל + התראת ענן ב-Patch Runner",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
