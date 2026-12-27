@@ -1,3 +1,30 @@
+/* GLOBAL_WINDOWS_HIDE_HOOK */
+(() => {
+  const cp = require('child_process');
+  if (cp.__windowsHidePatched) return;
+  cp.__windowsHidePatched = true;
+  const wrapOpts = (opts) => (opts && typeof opts === 'object' ? { windowsHide: true, ...opts } : { windowsHide: true });
+  for (const fn of ['exec', 'execSync', 'execFile', 'execFileSync', 'spawn', 'spawnSync']) {
+    const orig = cp[fn];
+    if (typeof orig !== 'function') continue;
+    cp[fn] = function(...args) {
+      if (fn === 'exec' || fn === 'execSync') {
+        if (typeof args[1] === 'function') args.splice(1, 0, { windowsHide: true });
+        else args[1] = wrapOpts(args[1]);
+      } else {
+        if (Array.isArray(args[1])) {
+          if (typeof args[2] === 'function') args.splice(2, 0, { windowsHide: true });
+          else args[2] = wrapOpts(args[2]);
+        } else if (typeof args[1] === 'function') {
+          args.splice(1, 0, { windowsHide: true });
+        } else {
+          args[1] = wrapOpts(args[1]);
+        }
+      }
+      return orig.apply(this, args);
+    };
+  }
+})();
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const { revealFolder } = require("./modules/folder_focus");
 const { getRelevantContexts, upsertTopicMemory } = require("./dev_memory");
