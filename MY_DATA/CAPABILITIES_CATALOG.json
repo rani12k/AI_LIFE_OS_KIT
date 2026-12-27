@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T17:23:41.588Z",
+  "updatedAt": "2026-12-27T17:28:08.917Z",
   "totalCapabilities": 265,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -40,7 +40,7 @@
         "title": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
         "what": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
@@ -2121,7 +2121,7 @@
         "title": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
         "what": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
@@ -2132,7 +2132,7 @@
         "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
         "what": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -2141,7 +2141,7 @@
         "title": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
         "what": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }

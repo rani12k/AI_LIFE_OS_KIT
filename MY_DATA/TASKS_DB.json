@@ -3410,9 +3410,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-1781",
@@ -3434,9 +3434,9 @@
     "priority": "קריטי",
     "date": "2026-12-27",
     "completedAt": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-228",
@@ -3446,9 +3446,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-229",
@@ -3458,8 +3458,8 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE"
   }
 ]

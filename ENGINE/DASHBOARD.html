@@ -1020,7 +1020,9 @@ if(i){
       box = document.createElement("div");
       box.id = "gfsDrContainer";
       box.style.cssText = "background:#0b1120;border:1px solid #38bdf8;border-radius:14px;padding:16px;margin-bottom:16px;direction:rtl;";
+      Array.from(body.children).forEach(ch => { if (ch.id !== "gfsDrContainer") ch.style.display = "none"; });
       body.prepend(box);
+      /* gfsDedupLegacy */
     }
     box.innerHTML = "<div style=\"color:#38bdf8;font-weight:700;\">⏳ טוען מנוע גיבוי GFS ב-7 שכבות וממליץ שחזור חכם...</div>";
     try {
