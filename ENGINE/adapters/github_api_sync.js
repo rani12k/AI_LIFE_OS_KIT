@@ -19,7 +19,7 @@ for (const rel of (arguments[0] || [])) {
   }
   const tok = process.env.GITHUB_TOKEN || '';
   if (!tok) return { ok: false, error: 'Missing GITHUB_TOKEN' };
-  const owner = 'rani12k', repo = 'AI_LIFE_OS_KIT', branch = 'stable-v2-org';
+  const owner = 'rani12k', repo = 'AI_LIFE_OS_KIT', branch = (process.env.GITHUB_BRANCH || 'main');
   const host = ['api', 'github', 'com'].join('.');
   const headers = { Authorization: 'Bearer ' + tok, 'User-Agent': 'AI-Life-OS', 'Content-Type': 'application/json' };
   const results = [];
