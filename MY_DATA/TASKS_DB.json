@@ -1,5 +1,18 @@
 [
   {
+    "id": "SYS-1772",
+    "type": "ADMIN",
+    "domain": "חוויית משתמש ועיצוב (UX)",
+    "title": "ניקוי שורשי של סרגל הכותרת (#gHead) ועקירת הזרקות כפולות (gMainOmniNav, gWsSwitcher, alignTop)",
+    "description": "ביטול כל ההזרקות המיותרות לתוך #gHead ב-ENGINE/DASHBOARD.html והגדרת כלל CSS מאסטר יחיד למובייל ולדסקטופ.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T07:54:40.708Z",
+    "resolution": "עוקרו כל ההזרקות לתוך #gHead והוטמע g-master-header-css רספונסיבי למובייל ולדסקטופ."
+  },
+  {
     "id": "SYS-1771",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
