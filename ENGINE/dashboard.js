@@ -1,3 +1,18 @@
+window.runTaskAutonomous = async function(id, btn) {
+  const t = (typeof boardData !== "undefined" && Array.isArray(boardData.tasks)) ? boardData.tasks.find(x => x.id === id) : null;
+  if (!t) return;
+  const orig = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "\u23F3 מבצע..."; }
+  if (window.gToast) window.gToast("\uD83E\uDD16 משגר משימה [" + id + "] למוח הפיתוח...");
+  try {
+    const r = await (await fetch("/api/dev-task", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taskId: id, prompt: "בצע את המשימה [" + id + "]: " + t.title + "\nתיאור: " + (t.description || t.title) }) })).json();
+    if (r.success) {
+      if (window.saveTaskRoleDirect) await window.saveTaskRoleDirect(id, { ownerRole: "QA", status: "בתהליך" });
+      if (window.gToast) window.gToast("\u2705 בוצע ועבר לשלב QA: " + (r.summary || id));
+    } else { if (window.gToast) window.gToast("\u274C " + (r.error || "שגיאה"), true); }
+  } catch (e) { if (window.gToast) window.gToast("\u274C " + e.message, true); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = orig; } }
+};
 
 window.openReportBugModal = async function(defaultParentId = '') {
   const title = prompt('🐛 תיאור התקלה / הבאג:');
@@ -338,7 +353,7 @@ function applyFilters() {
           pills +
           (nextSt ? '<button type="button" title="העבר ל-' + nextSt.label + '" onclick="window.stepTaskRole(\'' + t.id + '\',\'' + cur + '\',1)" style="background:transparent;border:none;color:#38bdf8;cursor:pointer;font-size:0.75rem;font-weight:700;padding:0 3px;">➔</button>' : '') +
         '</div>' +
-        '<select title="תעדוף" onchange="updateTaskMeta(\'' + t.id + '\',{priority:this.value})" style="background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;">' + priOpts + '</select>' +
+        '<button type="button" title="ביצוע אוטונומי" onclick="event.stopPropagation();window.runTaskAutonomous(\'' + t.id + '\',this)" style="background:#1e1b4b;color:#a78bfa;border:1px solid #6366f1;border-radius:999px;padding:2px 8px;font-size:0.74rem;font-weight:700;cursor:pointer;">\u26A1 בצע</button><select title="תעדוף" onchange="updateTaskMeta(\'' + t.id + '\',{priority:this.value})" style="background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;">' + priOpts + '</select>' +
         '<select title="סטטוס" onchange="updateTaskMeta(\'' + t.id + '\',{status:this.value})" style="background:#0f172a;color:#6ee7b7;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;">' + stOpts + '</select>';
 
       return window.LifeOSSlimList.renderRow({ id: t.id, badge, domain: t.domain || '', title: t.title, metaRight, controlsHtml, bgTint: bg });
