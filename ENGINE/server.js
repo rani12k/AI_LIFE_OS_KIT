@@ -19,7 +19,7 @@ function _syncCloudGit() {
   if (!tok || !process.env.RENDER) return;
   const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
   const rootDir = _path.resolve(__dirname, '..');
-  _origExec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Patch Sync" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: process.cwd() }, () => {});
+  _origExec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Patch Sync" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: process.cwd(), windowsHide: true }, () => {});
 }
 
 const _origSpawn = _cp.spawn;
@@ -118,7 +118,7 @@ _httpN.createServer = function(o, c) {
               const tok = process.env.GITHUB_TOKEN || require('./adapters/storage').readJson('SECRETS.json', {}).GITHUB_TOKEN;
               if (tok && process.env.RENDER && !err) {
                 const repo = ['https:/', tok + '@github.com', 'rani12k', 'AI_LIFE_OS_KIT.git'].join('/');
-                require('child_process').exec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Node Patch" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: process.cwd() }, () => {});
+                require('child_process').exec('git config user.email "bot@ailifeos.local" && git config user.name "AI Life OS Cloud" && git add ENGINE DOCS Dockerfile render.yaml && git commit -m "Cloud Node Patch" && git push ' + repo + ' HEAD:stable-v2-org', { cwd: process.cwd(), windowsHide: true }, () => {});
               }
               res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
               res.end(JSON.stringify({ ok: !err, success: !err, output: 'OK! (Node Cross-Platform)\n' + outText, result: outText }));
@@ -293,7 +293,7 @@ const _srv = http.createServer((req, res) => {
 
   if (req.method === 'POST' && cleanUrl === '/api/env/sync') {
     const { exec } = require('child_process');
-    exec('git fetch origin stable-v2-org && git reset --hard origin/stable-v2-org', { cwd: process.cwd() }, (err, out, stderr) => {
+    exec('git fetch origin stable-v2-org && git reset --hard origin/stable-v2-org', { cwd: process.cwd(), windowsHide: true }, (err, out, stderr) => {
       res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
       res.end(JSON.stringify({ ok: !err, out: (out || stderr || 'Synced').trim() }));
     });
@@ -1683,4 +1683,16 @@ if (process.platform === "win32" && !global._autoGitWatcherStarted) {
   for (const dir of ["ENGINE", "MY_DATA"]) {
     try { require("fs").watch(require("path").join(process.cwd(), dir), (ev, fn) => { if (!fn || fn.startsWith("_tmp") || fn.endsWith(".log") || fn.endsWith(".jsonl") || fn.startsWith("DR_")) return; clearTimeout(_gitTimer); _gitTimer = setTimeout(() => { require("child_process").exec("git add ENGINE/ MY_DATA/TASKS_DB.json MY_DATA/CAPABILITIES_CATALOG.json MY_DATA/LESSONS_LEARNED.json MY_DATA/SYSTEM_GRAPH.json && git commit -m \"Auto-Sync VS Code Save\" && git push origin HEAD:main HEAD:stable-v2-org", { cwd: process.cwd(), windowsHide: true }, () => {}); }, 8000); }); } catch (_) {}
   }
+}
+
+/* SELF_RESPAWN_LOCAL */
+if (process.platform === "win32" && !process.env.RENDER) {
+  const _origExit = process.exit;
+  process.exit = function(code) {
+    if (!global._respawnTriggered && code === 0) {
+      global._respawnTriggered = true;
+      try { const cp = require("child_process").spawn(process.execPath, [require("path").join(__dirname, "server.js")], { cwd: process.cwd(), detached: true, stdio: "ignore", windowsHide: true }); cp.unref(); } catch (_) {}
+    }
+    return _origExit.call(process, code);
+  };
 }
