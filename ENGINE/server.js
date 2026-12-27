@@ -668,7 +668,7 @@ const _srv = http.createServer((req, res) => {
     }, 200);
     return;
   }
-  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
+  if (false && req.method === 'POST' && cleanUrl === '/api/dev-task') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       try {
         const body = JSON.parse(b || '{}');
@@ -774,7 +774,7 @@ const _srv = http.createServer((req, res) => {
   if (req.method === 'POST' && cleanUrl === '/api/exec-warning/clear') { const wp = path.join(__dirname, '_TMP', 'last_warning.txt'); if (fs.existsSync(wp)) fs.unlinkSync(wp); res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
     if (req.method === 'GET' && cleanUrl === '/api/archive-search') { const q = (new URL(req.url, 'http://localhost')).searchParams.get('q') || ''; res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(searchArchive(q))); return; }
   if (req.method === 'POST' && cleanUrl === '/api/remote-tunnel') { startRemoteTunnel(); res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:true})); return; }
-  if (req.method === 'POST' && cleanUrl === '/api/dev-task') {
+  if (false && req.method === 'POST' && cleanUrl === '/api/dev-task') {
     let rawBody = '';
     req.on('data', chunk => { rawBody += chunk; });
     req.on('end', async () => {
@@ -1325,9 +1325,10 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
         const fullSrv = fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/server.js'), 'utf8'); const idxDev = Math.max(0, fullSrv.indexOf('DEV_CONSTITUTION_INJECTED') - 200); const srvSnippet = fullSrv.slice(idxDev, idxDev + 5500);
         const mcpCode = fs.existsSync(path.join(ROOT_DIR, 'ENGINE/adapters/mcp_tools.js')) ? fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/adapters/mcp_tools.js'), 'utf8').slice(0, 3000) : '';
         const dashTail = fs.existsSync(path.join(ROOT_DIR, 'ENGINE/dashboard.js')) ? fs.readFileSync(path.join(ROOT_DIR, 'ENGINE/dashboard.js'), 'utf8').slice(-6000) : '';
+        const mentioned = [...new Set((String(body.prompt||'').match(/ENGINE\/[a-zA-Z0-9_.-]+|MY_DATA\/[a-zA-Z0-9_.-]+/g) || []))]; const extraCtx = mentioned.map(rel => { const fp = path.join(ROOT_DIR, rel); return fs.existsSync(fp) ? ('\n--- ' + rel + ' ---\n' + fs.readFileSync(fp, 'utf8').slice(0, 7000)) : ''; }).join('');
         const devSys = 'קובצי מקור רלוונטיים מהדיסק:\n--- server.js (head) ---\n' + srvSnippet + '\n--- mcp_tools.js ---\n' + mcpCode + '\n--- dashboard.js (tail) ---\n' + dashTail + '\n\nאתה מהנדס פיתוח וארכיטקט ראשי של AI Life OS. חובה ליישם אך ורק פתרונות רוחביים וגנריים (איסור מוחלט על פתרון נקודתי ללא אישור מפורש). חובה עליך לפעול לפי חוקת הפיתוח הבאה:\n' + rules + '\n\nאפיון המערכת:\n' + bible + '\n\nהנחיות קריטיות: 1) אל תנחש — תחקור את המבנה הקיים לפני עריכה. 2) שמור על RTL, Look & Feel אחיד, ותחביר JavaScript תקין לחלוטין (בלי שורות חדשות לא מוברחות בתוך מחרוזות). 3) החזר JSON תקני בלבד עם מפתחות: summary (תיאור בעברית מה בוצע) ו-files (מערך של {path, append} להוספת מודול חדש ומבודד לסוף הקובץ ללא שינוי קוד קיים, או {path, search, replace} לעריכה נקודתית).';
         const provs = store.readJson('PROVIDERS.json', []);
-        router.routeTask({ key: getKey(), task: '[משימת פיתוח אוטונומית - מודל דגל]\n' + (body.prompt || ''), sysCtx: devSys, providers: provs }, (r, err) => {
+        router.routeTask({ key: getKey(), task: '[משימת פיתוח אוטונומית - מודל דגל]\n' + (body.prompt || ''), sysCtx: devSys + extraCtx, providers: provs }, (r, err) => {
           if (err) return jRes(200, { success: false, error: err });
           try {
             const cleanJson = r.text.replace(/^```json|```$/g, '').trim();
