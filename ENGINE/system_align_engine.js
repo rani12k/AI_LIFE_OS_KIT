@@ -18,7 +18,7 @@ function runSystemAlignment(cwd) {
   const cs = readSafe('ENGINE/conflict_scanner.js');
 
   const proofs = [
-    { id: 'BUG-010', type: 'BUG', domain: 'באג מערכת', title: 'מניעת הפעלה אוטומטית של שיחה קולית ונעילה לחלון שיחה בלבד', check: () => html.includes('window._wakeEnabled = false') },
+    { id: 'BUG-010', type: 'BUG', domain: 'באג מערכת', title: 'מניעת הפעלה אוטומטית של שיחה קולית ונעילה לחלון שיחה בלבד', check: () => html.includes('window._wakeEnabled = false') && !html.includes('startWakeListener(); }, 400)') },
     { id: 'BUG-011', type: 'BUG', domain: 'באג מערכת', title: 'תיקון חפיפות בסרגל העליון ובכפתורים הצפים של תפריט הצד במובייל', check: () => html.includes('g-clean-shell-lock') },
     { id: 'BUG-012', type: 'BUG', domain: 'באג מערכת', title: 'תיקון כפתור חזרה לצאט האדום (closeGModal) והטמעת System Runners בתפריט הצד', check: () => html.includes('md.style.display="none"') && html.includes('gSideRunnersBtn') },
     { id: 'BUG-013', type: 'BUG', domain: 'Patch Runner', title: 'תיקון העתקת תמונת צילום מסך במובייל (Share Sheet + תצוגה מקדימה + שמירת PNG)', check: () => pr.includes('_exportRunnerShot') },
@@ -41,7 +41,8 @@ function runSystemAlignment(cwd) {
     { id: 'SYS-1769', type: 'ADMIN', domain: 'חוויית משתמש ועיצוב (UX)', title: 'קיצור מקלדת גלובלי Ctrl+K / Cmd+K לחיפוש מהיר מכל מסך', check: () => dash.includes('_lifeosGlobalSearchBound') },
     { id: 'SYS-1770', type: 'ADMIN', domain: 'מוח מערכת ולמידה', title: 'סנכרון אוטומטי של קטלוג היכולות וגרף המוח החי לאחר כל שינוי', check: () => gate.includes('buildCapabilitiesCatalog(cwd)') },
     { id: 'SYS-1772', type: 'ADMIN', domain: 'חוויית משתמש ועיצוב (UX)', title: 'ניקוי שורשי של סרגל הכותרת (#gHead) ועקירת הזרקות כפולות', check: () => html.includes('g-master-header-css') && !html.includes('mainHead.insertBefore(buildNavBar') },
-        { id: 'SYS-1774', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'אכיפת חוזים דו-כיוונית (פתיחה מחדש אוטומטית ברגרסיה) + חוזה חלון דיאגנוסטיקה', check: () => (html.includes('openModelDiagnostics') || readSafe('ENGINE/pilot_ux_ui.js').includes('openModelDiagnostics')) && readSafe('ENGINE/system_align_engine.js').includes('reopened') },
+        { id: 'SYS-1775', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'סיווג יכולות קצה מול תשתית + השבתת קול אוטומטי + החזרת כל כלי הניהול לתפריט הצד', check: () => html.includes('gSideAlignBtn') && html.includes('gSideDiagBtn') && srv.includes('/api/system/align') },
+    { id: 'SYS-1774', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'אכיפת חוזים דו-כיוונית (פתיחה מחדש אוטומטית ברגרסיה) + חוזה חלון דיאגנוסטיקה', check: () => (html.includes('openModelDiagnostics') || readSafe('ENGINE/pilot_ux_ui.js').includes('openModelDiagnostics')) && readSafe('ENGINE/system_align_engine.js').includes('reopened') },
         { id: 'SYS-1773', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'הטמעת חוזה הגנת כותרת רוחבי וביקורת הוכחות תלת-שלבית במנוע יישור הקו', check: () => cs.includes('headerIssues') },
         { id: 'SYS-1771', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'יכולת יישור קו רוחבי למערכת (System Alignment & Reconciliation Engine)', check: () => fs.existsSync(path.join(eng, 'system_align_engine.js')) }
   ];
