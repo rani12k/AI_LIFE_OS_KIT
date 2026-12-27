@@ -8,7 +8,7 @@ function getBrowserExe() {
   return ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'].find(p => fs.existsSync(p));
 }
 function releaseProfileLock() {
-  try { require('child_process').execSync('powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \'Name=\\\"chrome.exe\\\"\' | Where-Object { $_.CommandLine -like \'*AI_LIFE_OS_DEPS*\' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"', { stdio: 'ignore' }); } catch {}
+  try { require('child_process').execSync('powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \'Name=\\\"chrome.exe\\\"\' | Where-Object { $_.CommandLine -like \'*AI_LIFE_OS_DEPS*\' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"', { windowsHide: true, stdio: 'ignore' }); } catch {}
   for (const f of ['SingletonLock', 'SingletonCookie', 'SingletonSocket']) { try { fs.unlinkSync(path.join(profileDir, f)); } catch {} }
 }
 
