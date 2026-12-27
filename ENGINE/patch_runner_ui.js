@@ -21,7 +21,7 @@ window._exportRunnerShot = async function(btn, code, outTxt, withTxt) {
   let prev = document.getElementById("prShotPreviewBox");
   if (!prev) { prev = document.createElement("div"); prev.id = "prShotPreviewBox"; btn.parentElement.parentElement.insertBefore(prev, btn.parentElement.nextSibling); }
   prev.style.cssText = "background:#0f172a;border:1px solid #38bdf8;border-radius:10px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;";
-  prev.innerHTML = "<div style=\"font-size:0.8rem;color:#38bdf8;font-weight:700;\">צילום מלא הופק (לחיצה ארוכה להעתקה או הורד):</div><img src=\"" + cv.toDataURL("image/png") + "\" style=\"max-height:150px;max-width:100%;border-radius:6px;border:1px solid #334155;\"/>";
+  prev.innerHTML = "<div style=\"display:flex;justify-content:space-between;align-items:center;width:100%;\"><span style=\"font-size:0.8rem;color:#38bdf8;font-weight:700;\">צילום מלא הופק:</span><button type=\"button\" onclick=\"this.closest('#prShotPreviewBox').remove()\" style=\"background:#334155;color:#fff;border:none;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:0.75rem;\">✕ סגור</button></div><img src=\"" + cv.toDataURL("image/png") + "\" style=\"max-height:150px;max-width:100%;border-radius:6px;border:1px solid #334155;\"/>";
   const dlBtn = document.createElement("a"); dlBtn.href = URL.createObjectURL(blob); dlBtn.download = fname; dlBtn.textContent = "\u2B07\uFE0F שמור PNG לגלריה";
   dlBtn.style.cssText = "background:#2563eb;color:#fff;padding:6px 14px;border-radius:8px;font-size:0.8rem;font-weight:700;text-decoration:none;";
   prev.appendChild(dlBtn);
@@ -171,3 +171,4 @@ setTimeout(() => {
   if (cat && cat.nextSibling) s.insertBefore(b, cat.nextSibling);
   else s.insertBefore(b, s.children[2] || null);
 }, 450);
+document.addEventListener("click", function(e) { const b = e.target.closest("button"); if (b && b.textContent.includes("חזרה לצאט")) { const m = document.getElementById("gMod"); if (m) { m.classList.remove("open"); m.style.setProperty("display", "none", "important"); } document.getElementById("prShotPreviewBox")?.remove(); } }, true);
