@@ -221,35 +221,10 @@ const _srv = http.createServer((req, res) => {
           const sec = fs.existsSync(secFile) ? JSON.parse(fs.readFileSync(secFile, 'utf8')) : {};
           const gKey = process.env.GEMINI_API_KEY || sec.GEMINI_API_KEY || (sec.keys && sec.keys.GEMINI_API_KEY);
           if (!gKey) throw new Error('חסר GEMINI_API_KEY בכספת');
-          const dashSnippet = fs.readFileSync(path.join(process.cwd(), 'ENGINE/DASHBOARD.html'), 'utf8').slice(0, 3500);
-          const prompt = 'אתה מהנדס תוכנה אוטונומי ב-AI Life OS. עליך לתקן בפועל את המשימה: [' + next.id + '] ' + next.title + ' (' + (next.description || '') + '). החזר JSON בלבד במבנה: {"summary":"הסבר קצר בעברית מה תוקן","nodeScript":"קוד Node.js שמתחיל ב-// NODE וב-// ASSERT: ומבצע את התיקון בפועל ובבטחה"}. קטע פתיחה של DASHBOARD.html לעיון:\n' + dashSnippet;
-          const gr = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(gKey), {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
-          });
-          const gj = await gr.json();
-          const rawTxt = gj?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-          const parsed = JSON.parse(rawTxt);
-          aiSummary = parsed.summary || 'הופק פאץ׳ תיקון';
-          if (parsed.nodeScript && parsed.nodeScript.includes('// ASSERT:')) {
-            log('⚙️ [EXEC] מריץ פאץ׳ אטומי מאומת עבור [' + next.id + ']...');
-            const gateMod = require(path.join(process.cwd(), 'ENGINE/atomic_patch_gate.js'));
-            const runFn = gateMod.runAtomicPatch || gateMod.executePatch;
-            if (typeof runFn === 'function') {
-              const pr = await runFn(parsed.nodeScript, { cwd: process.cwd(), taskId: next.id });
-              execOk = Boolean(pr && pr.ok);
-              aiSummary += execOk ? ' | ✅ אומת והוטמע בקוד' : ' | ❌ אימות נכשל: ' + (pr?.error || '');
-            } else {
-              const tmp = path.join(require('os').tmpdir(), 'ap_' + Date.now() + '.js');
-              fs.writeFileSync(tmp, parsed.nodeScript, 'utf8');
-              const out = require('child_process').execFileSync(process.execPath, [tmp], { cwd: process.cwd(), encoding: 'utf8', timeout: 15000 });
-              fs.unlinkSync(tmp);
-              execOk = out.includes('[ASSERT_PASS]');
-              aiSummary += execOk ? ' | ✅ אומת והוטמע בקוד (' + out.trim().split('\n').pop() + ')' : ' | ❌ חסר ASSERT_PASS';
-            }
-          } else {
-            aiSummary = '⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.';
-          }
+          const uExec = require(path.join(process.cwd(), 'ENGINE/unified_code_executor.js'));
+          const uRes = await uExec.executeAutonomousTaskWithSelfHealing({ cwd: process.cwd(), task: next, apiKey: gKey, logFn: log });
+          execOk = Boolean(uRes && uRes.ok);
+          aiSummary = uRes.summary || (execOk ? '✅ אומת והוטמע בקוד' : '❌ נחסם');
         } catch (ae) {
           execOk = false;
           aiSummary = '❌ ביצוע נכשל: ' + (ae.cause?.message || ae.message);
