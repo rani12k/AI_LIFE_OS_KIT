@@ -27,7 +27,10 @@ window.executeGovernedPatch = async function(c, btn, out) {
   const tm = setInterval(() => { s++; if (btn) btn.textContent = "⏳ מריץ... (" + s + "s)"; }, 1000);
   try {
     const r = await (await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) })).json();
-    const msg = r.ok ? ("OK! Backup: " + (r.backup || "ATOMIC") + "\n\n" + (r.stdout || "")) : ("ERROR:\n" + (r.error || "Failed") + (r.stdout ? "\n\n" + r.stdout : ""));
+    const isRo = /^\/\/\s*NODE[\s\S]*?\/\/\s*READ_ONLY/m.test(c);
+        const filesArr = Array.isArray(r.changedFiles) ? r.changedFiles : [];
+        const verBadge = !r.ok ? "FAILED" : (isRo ? "READ_ONLY_DIAG" : (filesArr.length ? ("VERIFIED_FILES (" + filesArr.length + "): " + filesArr.join(", ")) : "WARNING: EXECUTED_NO_FILE_CHANGES (0 files modified!)"));
+        const msg = r.ok ? ("[" + verBadge + "] | Backup: " + (r.backup || "ATOMIC") + "\n\n" + (r.stdout || "")) : ("ERROR:\n" + (r.error || "Failed") + (r.stdout ? "\n\n" + r.stdout : ""));
     if (out) { out.textContent = msg; window._renderLoopAlertBanner(out, msg); }
   } catch (e) { if (out) out.textContent = "ERROR: " + e.message; }
   finally { clearInterval(tm); if (btn) { btn.disabled = false; btn.textContent = orig; } }
