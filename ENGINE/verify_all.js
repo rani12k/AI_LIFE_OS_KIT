@@ -6,7 +6,7 @@ async function runGatekeeper() {
   console.log('🔍 [GATEKEEPER 1/4] Checking JS syntax across ENGINE...');
   const files = ['ENGINE/server.js', 'ENGINE/dashboard.js', 'ENGINE/adapters/router.js', 'ENGINE/adapters/web_agent.js'];
   for (const f of files) {
-    if (fs.existsSync(f)) execSync(`node --check "${f}"`);
+    if (fs.existsSync(f)) execSync(`node --check "${f}"`, { windowsHide: true });
   }
 
   console.log('🔍 [GATEKEEPER 2/4] Verifying Server API health on port 3456...');

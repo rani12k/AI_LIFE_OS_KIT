@@ -87,9 +87,9 @@ function writeAuditLog(entry) {
 
 function syncToGitHub() {
   try {
-    execSync("git add -A", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
-    execSync('git commit -m "Dev Agent Verified Sync"', { cwd: ROOT, stdio: "ignore", timeout: 15000 });
-    execSync("git push origin HEAD:local-sync", { cwd: ROOT, stdio: "ignore", timeout: 15000 });
+    execSync("git add -A", { windowsHide: true, cwd: ROOT, stdio: "ignore", timeout: 15000 });
+    execSync('git commit -m "Dev Agent Verified Sync"', { windowsHide: true, cwd: ROOT, stdio: "ignore", timeout: 15000 });
+    execSync("git push origin HEAD:local-sync", { windowsHide: true, cwd: ROOT, stdio: "ignore", timeout: 15000 });
     return true;
   } catch { return false; }
 }
@@ -147,7 +147,7 @@ async function runAutonomousDevTask(taskPrompt, callAiFn, attachments = [], hist
         const b = backupFile(tp); if (b) baks.push({ tp, b });
         fs.writeFileSync(tp, upd, "utf8");
         revealFolder(tp);
-        if (tp.endsWith(".js")) execSync(`node --check "${tp}"`, { timeout: 10000 });
+        if (tp.endsWith(".js")) execSync(`node --check "${tp}"`, { windowsHide: true, timeout: 10000 });
         applied.push(rel);
       }
       break;

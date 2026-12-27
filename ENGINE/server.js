@@ -478,7 +478,7 @@ const _srv = http.createServer((req, res) => {
 
                       // AUTO_GIT_VERSION_HOOK
             if (!err) {
-              require('child_process').exec('git add . && git commit -m "Auto-patch: ' + (taskId || 'update') + '" && git push', { cwd: process.cwd(), windowsHide: true }, () => {});
+              require('child_process').exec('git add . && git commit -m "Auto-patch: ' + (taskId || 'update', { windowsHide: true }) + '" && git push', { cwd: process.cwd(), windowsHide: true }, () => {});
             }
           if (!err && autoRestart) {
             setTimeout(() => {
@@ -556,10 +556,7 @@ const _srv = http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
     res.end(JSON.stringify({ ok: true, msg: 'Installing Ollama & pulling local model in background' }));
     const cmd = 'if (!(Get-Command ollama -ErrorAction SilentlyContinue)) { winget install -e --id Ollama.Ollama --silent --accept-package-agreements --accept-source-agreements }; Start-Sleep -Seconds 3; ollama pull gemma2:2b';
-    require('child_process').spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', cmd], { windowsHide: true, 
-      detached: true,
-      stdio: 'ignore'
-    }).unref();
+    require('child_process').spawn(process.execPath, [require('path').join(__dirname, 'server.js')], { cwd: process.cwd(), detached: true, stdio: 'ignore', windowsHide: true }).unref();
     return;
   }
 
@@ -604,7 +601,7 @@ const _srv = http.createServer((req, res) => {
           const raw = buf.toString('latin1');
           const re = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
           let m, parts = [];
-          while ((m = re.exec(raw)) !== null) {
+          while ((m = re.exec(raw, { windowsHide: true })) !== null) {
             try {
               const inf = zlib.inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1');
               const ops = inf.match(/\(([^()]{1,300})\)\s*Tj|<([0-9A-Fa-f]{4,})>\s*Tj|\[([\s\S]*?)\]\s*TJ/g) || [];
@@ -654,7 +651,7 @@ const _srv = http.createServer((req, res) => {
         // כאן ניתן לשלב את קריאת סוכן הפיתוח / ביקורת קוד
         let syntaxOk = true;
         try {
-          require('child_process').execSync('node -c ENGINE/server.js', { cwd: ROOT_DIR, timeout: 5000 });
+          require('child_process').execSync('node -c ENGINE/server.js', { windowsHide: true, cwd: ROOT_DIR, timeout: 5000 });
         } catch { syntaxOk = false; }
         
         const reviewSummary = syntaxOk ? 'APPROVED: Syntax & rules verified' : 'REJECTED: Syntax error detected';
@@ -1147,7 +1144,7 @@ const _srv = http.createServer((req, res) => {
     }
     if (u.pathname === '/api/clipboard') {
   if (req.method === 'GET') {
-    return exec('powershell -NoProfile -WindowStyle Hidden -Command "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Get-Clipboard -Raw"', { encoding: 'utf8' }, (_, out) => jRes(200, { ok: true, text: (out || '').trim() }));
+    return exec('powershell -NoProfile -WindowStyle Hidden -Command "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Get-Clipboard -Raw"', { windowsHide: true, encoding: 'utf8' }, (_, out) => jRes(200, { ok: true, text: (out || '').trim() }));
   }
   if (req.method === 'POST') {
     let b = ''; req.on('data', c => b += c);

@@ -1,5 +1,17 @@
 [
   {
+    "id": "SYS-1788",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T18:13:40.412Z",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1787",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",

@@ -101,9 +101,9 @@ function runAtomicPatch(rawScript, cwd, cb) {
       // WIN32_AUTO_GIT_PUSH
       try {
         const { execSync } = require('child_process');
-        execSync('git add ' + changed.map(f => '"' + f + '"').join(' '), { cwd, stdio: 'pipe' });
-        try { execSync('git commit -m "Auto-Sync Local Patch (' + changed.length + ' files)"', { cwd, stdio: 'pipe' }); } catch (_) {}
-        execSync('git push origin HEAD:stable-v2-org HEAD:main', { cwd, stdio: 'pipe' });
+        execSync('git add ' + changed.map(f => '"' + f + '"', { windowsHide: true }).join(' '), { cwd, stdio: 'pipe' });
+        try { execSync('git commit -m "Auto-Sync Local Patch (' + changed.length + ' files, { windowsHide: true })"', { cwd, stdio: 'pipe' }); } catch (_) {}
+        execSync('git push origin HEAD:stable-v2-org HEAD:main', { windowsHide: true, cwd, stdio: 'pipe' });
         syncNote += ' | 🚀 [SYNC_PASS] Dual-Branch GitHub';
       } catch (ge) { syncNote += ' | ⚠️ GIT_PUSH_WARN: ' + ge.message; }
     }
@@ -158,9 +158,9 @@ function runAtomicPatch(rawScript, cwd, cb) {
       if (!synced && process.platform === 'win32') {
         try {
           const { execSync } = require('child_process');
-          execSync('git add ' + changed.map(f => '"' + f + '"').join(' '), { cwd, stdio: 'pipe' });
-          try { execSync('git commit -m "Auto-Sync Local Fallback (' + changed.length + ' files)"', { cwd, stdio: 'pipe' }); } catch (_) {}
-          execSync('git push origin HEAD:stable-v2-org HEAD:main', { cwd, stdio: 'pipe' });
+          execSync('git add ' + changed.map(f => '"' + f + '"', { windowsHide: true }).join(' '), { cwd, stdio: 'pipe' });
+          try { execSync('git commit -m "Auto-Sync Local Fallback (' + changed.length + ' files, { windowsHide: true })"', { cwd, stdio: 'pipe' }); } catch (_) {}
+          execSync('git push origin HEAD:stable-v2-org HEAD:main', { windowsHide: true, cwd, stdio: 'pipe' });
           synced = true;
         } catch (_) {}
       }
