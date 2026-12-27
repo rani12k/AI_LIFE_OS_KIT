@@ -6,9 +6,11 @@
     "title": "הסרת נתיב כפול /api/apply-patch ב-server.js והפעלת לולאת Self-Healing אוטומטית דרך תת-שיחת Runner והמוח הקטן",
     "description": "ביטול המטפל הכפול בשורה 360 של server.js כדי שכל הרצה תעבור דרך atomic_patch_gate.js, והוספת מנגנון Auto-Retry המפעיל אוטומטית את /api/dev-task בעת שגיאה או No-Op.",
     "priority": "קריטי",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "date": "2026-12-27"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:09:49.900Z",
+    "resolution": "אומת ב-QA חי: conflict_scanner.js עודכן, atomic_patch_gate.js פעיל ומאמת שינויים וסנכרון GitHub."
   },
   {
     "id": "BUG-009",
