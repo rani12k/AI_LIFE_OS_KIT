@@ -1,12 +1,23 @@
 {
-  "updatedAt": "2026-12-27T08:27:58.705Z",
-  "totalCapabilities": 249,
+  "updatedAt": "2026-12-27T08:34:23.108Z",
+  "totalCapabilities": 250,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
+    "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1778",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/system_align_engine.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/system_align_engine.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      }
+    ],
     "טייס אוטונומי ומשילות": [
       {
         "id": "SYS-1777",
