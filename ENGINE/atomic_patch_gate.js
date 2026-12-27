@@ -111,14 +111,14 @@ function runAtomicPatch(rawScript, cwd, cb) {
     global._githubSyncInProgress = true;
     const after = takeSnap(cwd);
     /* WF_STRICT_QA_GATE */
-    if (!code.includes('// USER_CONFIRMED_DONE') && fs.existsSync(path.join(cwd, 'MY_DATA/TASKS_DB.json'))) {
+    if (!script.includes('// USER_CONFIRMED_DONE') && fs.existsSync(path.join(cwd, 'MY_DATA/TASKS_DB.json'))) {
       try {
         const tpGate = path.join(cwd, 'MY_DATA/TASKS_DB.json');
         const rawGate = JSON.parse(fs.readFileSync(tpGate, 'utf8').replace(/^\uFEFF/, ''));
         const listGate = Array.isArray(rawGate) ? rawGate : (rawGate.tasks || []);
         let reverted = false;
         for (const t of listGate) {
-          if (t && t.id && code.includes(t.id) && (t.status === 'DONE' || t.status === 'הושלם' || t.ownerRole === 'DONE' || t.wfStage === 'DONE')) {
+          if (t && t.id && script.includes(t.id) && (t.status === 'DONE' || t.status === 'הושלם' || t.ownerRole === 'DONE' || t.wfStage === 'DONE')) {
             t.status = 'בבדיקת QA';
             t.ownerRole = 'QA';
             t.wfStage = 'QA';
