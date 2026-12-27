@@ -40,7 +40,9 @@ function runSystemAlignment(cwd) {
     { id: 'SYS-1768', type: 'ADMIN', domain: 'חוויית משתמש ועיצוב (UX)', title: 'תצוגת רשת דו-עמודתית בדסקטופ (lifeos-board-grid) לכרטיסי המשימות', check: () => dash.includes('lifeos-board-grid') },
     { id: 'SYS-1769', type: 'ADMIN', domain: 'חוויית משתמש ועיצוב (UX)', title: 'קיצור מקלדת גלובלי Ctrl+K / Cmd+K לחיפוש מהיר מכל מסך', check: () => dash.includes('_lifeosGlobalSearchBound') },
     { id: 'SYS-1770', type: 'ADMIN', domain: 'מוח מערכת ולמידה', title: 'סנכרון אוטומטי של קטלוג היכולות וגרף המוח החי לאחר כל שינוי', check: () => gate.includes('buildCapabilitiesCatalog(cwd)') },
-    { id: 'SYS-1771', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'יכולת יישור קו רוחבי למערכת (System Alignment & Reconciliation Engine)', check: () => fs.existsSync(path.join(eng, 'system_align_engine.js')) }
+    { id: 'SYS-1772', type: 'ADMIN', domain: 'חוויית משתמש ועיצוב (UX)', title: 'ניקוי שורשי של סרגל הכותרת (#gHead) ועקירת הזרקות כפולות', check: () => html.includes('g-master-header-css') && !html.includes('mainHead.insertBefore(buildNavBar') },
+        { id: 'SYS-1773', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'הטמעת חוזה הגנת כותרת רוחבי וביקורת הוכחות תלת-שלבית במנוע יישור הקו', check: () => cs.includes('headerIssues') },
+        { id: 'SYS-1771', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'יכולת יישור קו רוחבי למערכת (System Alignment & Reconciliation Engine)', check: () => fs.existsSync(path.join(eng, 'system_align_engine.js')) }
   ];
 
   const reconciled = [];
