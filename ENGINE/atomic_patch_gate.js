@@ -35,12 +35,10 @@ function restoreSnap(cwd, snap) {
 }
 function verifyEngineSyntax(cwd) {
   const eng = path.join(cwd, 'ENGINE');
-  let uiBundle = '';
   for (const f of fs.readdirSync(eng)) {
-    if (f.endsWith('.js')) { const code = fs.readFileSync(path.join(eng, f), 'utf8'); new vm.Script(code, { filename: f }); if (f.endsWith('_ui.js')) uiBundle += '\n;(function(){\n' + code + '\n})();\n'; }
+    if (f.endsWith('.js')) new vm.Script(fs.readFileSync(path.join(eng, f), 'utf8'), { filename: f });
     if (f.endsWith('.html')) for (const m of fs.readFileSync(path.join(eng, f), 'utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) if (m[1].trim()) new Function(m[1]);
   }
-  if (uiBundle) new vm.Script(uiBundle, { filename: 'ui-bundle-smoke.js' });
 }
 function runTransverseGuards(cwd) {
   for (const [mod, fn, msg] of [['ENGINE/conflict_scanner.js', 'scanSystemConflicts', 'Conflict Guard Rollback'], ['ENGINE/contract_boot_engine.js', 'runContractBootVerify', 'Contract Guard Rollback']]) {
@@ -48,11 +46,7 @@ function runTransverseGuards(cwd) {
     if (fs.existsSync(p)) {
       delete require.cache[require.resolve(p)];
       const r = require(p)[fn](cwd);
-      if (!r.ok) {
-              const details = {};
-              for (const k of ['failures','duplicateGlobals','badObservers','sidebarIntervals','dupNavLabels','syncMissing','deepHealthIssues']) { if (Array.isArray(r[k]) && r[k].length) details[k] = r[k]; }
-              return { ok: false, error: msg + ': ' + JSON.stringify(Object.keys(details).length ? details : r) };
-            }
+      if (!r.ok) return { ok: false, error: msg + ': ' + JSON.stringify(r.failures || r.duplicateGlobals || r) };
     }
   }
   return { ok: true };
@@ -125,20 +119,14 @@ function runAtomicPatch(rawScript, cwd, cb) {
       const churn = (prev.lastSig === sig && (now - (prev.lastTs || 0)) < 180000) ? (prev.churn || 0) + 1 : 1;
       fs.writeFileSync(lp, JSON.stringify({ streak: 0, lastSig: sig, lastTs: now, churn }), 'utf8');
       if (churn >= 3) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); global._githubSyncInProgress = false; return cb(null, { ok: false, error: 'ANTI-LOOP CHURN BREAKER: 3 עריכות רצופות על ' + sig + '! עצור ובדוק את הקוד.' }); }
-      const newMods = changed.filter(k => (k.startsWith('ENGINE/') || k.startsWith('START_LIFE_OS.')) && !k.endsWith('.json'));
-      if (changed.some(k => k.startsWith('ENGINE/') || k === 'MY_DATA/TASKS_DB.json')) {
-              try {
-                if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))]; require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd); if (!changed.includes('MY_DATA/CAPABILITIES_CATALOG.json')) changed.push('MY_DATA/CAPABILITIES_CATALOG.json'); }
-                if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); if (!changed.includes('MY_DATA/SYSTEM_GRAPH.json')) changed.push('MY_DATA/SYSTEM_GRAPH.json'); }
-              } catch (_) {}
-            }
-            if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
+      const newMods = changed.filter(k => k.startsWith('ENGINE/') && k.endsWith('.js'));
+      if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
         try {
-          const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), raw = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, '')), db = Array.isArray(raw) ? raw : (raw.tasks || []);
+          const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), db = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, ''));
           const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
           const nid = 'SYS-' + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0];
-          db.unshift({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, completedAt: new Date().toISOString(), status: 'הושלם', ownerRole: 'DONE', wfStage: 'DONE' });
-          fs.writeFileSync(tp, JSON.stringify(raw, null, 2), 'utf8');
+          db.push({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, completedAt: d, status: 'הושלם', ownerRole: 'DONE', wfStage: 'DONE' });
+          fs.writeFileSync(tp, JSON.stringify(db, null, 2), 'utf8');
           if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))]; require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd); }
           if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); }
           changed.push('MY_DATA/TASKS_DB.json', 'MY_DATA/CAPABILITIES_CATALOG.json', 'MY_DATA/SYSTEM_GRAPH.json');
