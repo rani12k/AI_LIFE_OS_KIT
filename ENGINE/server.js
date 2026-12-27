@@ -1351,7 +1351,7 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
               }
             }
             if (body.taskId) {
-              const tList = store.readJson('TASKS_DB.json', []).filter(t => t && t.status !== 'הושלם' && t.status !== 'בוטלה').slice(0, 20);
+              const tList = store.readJson('TASKS_DB.json', []);
               const tItem = tList.find(x => x.id === body.taskId);
               if (tItem) { tItem.status = 'הושלם'; tItem.completedAt = new Date().toISOString(); store.writeJson('TASKS_DB.json', tList); }
             }
@@ -1368,7 +1368,7 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
       if (req.method === 'POST' && u.pathname === '/api/tasks/set-status') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id, status } = JSON.parse(b || '{}');
-      const list = store.readJson('TASKS_DB.json', []).filter(t => t && t.status !== 'הושלם' && t.status !== 'בוטלה').slice(0, 20);
+      const list = store.readJson('TASKS_DB.json', []);
       const item = list.find(x => x.id === id);
       if (item && status) {
         item.status = status;
@@ -1382,7 +1382,7 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
   if (req.method === 'POST' && u.pathname === '/api/tasks/complete') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id } = JSON.parse(b || '{}');
-      const list = store.readJson('TASKS_DB.json', []).filter(t => t && t.status !== 'הושלם' && t.status !== 'בוטלה').slice(0, 20);
+      const list = store.readJson('TASKS_DB.json', []);
       const item = list.find(x => x.id === id);
       if (item) { item.status = 'הושלם'; item.completedAt = new Date().toISOString(); store.writeJson('TASKS_DB.json', list); }
       jRes(200, list);
