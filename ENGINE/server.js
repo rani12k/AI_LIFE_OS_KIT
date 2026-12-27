@@ -1,3 +1,4 @@
+/* GLOBAL_WINDOWS_HIDE_HOOK */(()=>{const cp=require('child_process');if(cp.__wh)return;cp.__wh=1;for(const f of['exec','execSync','execFile','execFileSync','spawn','spawnSync']){const o=cp[f];if(typeof o!=='function')continue;cp[f]=function(...a){let idx=1;if(Array.isArray(a[1]))idx=2;if(typeof a[idx]==='function')a.splice(idx,0,{windowsHide:true});else if(a[idx]&&typeof a[idx]==='object')a[idx]={windowsHide:true,...a[idx]};else a[idx]={windowsHide:true};return o.apply(this,a);};}})();
 /* FULL_CROSS_PLATFORM_SHIM */
 const _cp = require('child_process');
 const _fs = require('fs');
