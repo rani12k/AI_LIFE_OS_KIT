@@ -1,5 +1,17 @@
 [
   {
+    "id": "BUG-018",
+    "type": "BUG",
+    "domain": "טייס אוטונומי ומשילות",
+    "title": "תיקון כפתור נקה לוג (הוספת /api/pilot/clear-log בשרת), כפתור העתק לוג והסרת כפילות pLiveFeed",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T08:55:17.399Z",
+    "resolution": "נוסף נתיב /api/pilot/clear-log ב-server.js וחוברו מאזינים ייעודיים ל-pCopyLog ול-pClrLog ב-pilot_ux_ui.js."
+  },
+  {
     "id": "BUG-016",
     "type": "BUG",
     "domain": "Patch Runner",
