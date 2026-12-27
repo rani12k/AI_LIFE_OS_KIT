@@ -1,0 +1,17 @@
+[
+  {
+    "id": "LESSON-1236",
+    "date": "2026-12-27",
+    "rule": "כל פאץ׳ שמשנה קוד חייב לכלול // ASSERT: ולהיכנס לשלב QA לפני סגירה ל-DONE."
+  },
+  {
+    "id": "LESSON-1237",
+    "date": "2026-12-27",
+    "rule": "מניעת לופים: חסימת 2 הרצות No-Op רצופות ואכיפת שימור מלא של קטלוג היכולות."
+  },
+  {
+    "date": "2026-12-27T15:46:54.774Z",
+    "type": "AUTO_FAILURE_INCIDENT_LOGGER",
+    "error": "C:\\Users\\user\\AppData\\Local\\Temp\\atomic_patch_1798386414005.js:25\r\nif (!ok) throw new Error('Failed to inject /safe route');\r\n         ^\r\n\r\nError: Failed to inject /safe route\r\n    at Object.<anonymous> (C:\\Users\\user\\AppData\\Local\\Temp\\atomic_patch_"
+  }
+]

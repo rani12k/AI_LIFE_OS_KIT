@@ -23,10 +23,19 @@ function runAtomicPatch(rawScript, cwd, cb) {
     if (!guard.ok) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: guard.error, stdout }); }
     const after = takeSnap(cwd);
     const changed = Object.keys(after).filter(k => (k.startsWith('ENGINE/') || k === 'MY_DATA/TASKS_DB.json') && (!snap[k] || !after[k].equals(snap[k])));
+    // CAPABILITY_PRESERVATION_GUARD
+    let prevCapCount = 0;
+    try { const cp = path.join(cwd, 'MY_DATA/CAPABILITIES_CATALOG.json'); if (fs.existsSync(cp)) prevCapCount = JSON.parse(fs.readFileSync(cp, 'utf8')).totalCapabilities || 0; } catch (_) {}
     if (changed.length) {
       const newMods = changed.filter(k => k.startsWith('ENGINE/') && k.endsWith('.js'));
       if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
-        try { const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), db = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, '')); const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0); const nid = 'SYS-' + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0]; db.push({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, completedAt: d, status: 'בתהליך', ownerRole: 'QA', wfStage: 'QA' }); fs.writeFileSync(tp, JSON.stringify(db, null, 2), 'utf8'); changed.push('MY_DATA/TASKS_DB.json'); } catch (_) {}
+        try { const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), db = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, '')); const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0); const nid = 'SYS-' + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0]; db.push({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, completedAt: d, status: 'בתהליך', ownerRole: 'QA', wfStage: 'QA' }); fs.writeFileSync(tp, JSON.stringify(db, null, 2), 'utf8');           if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) {
+            delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))];
+            const cat = require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd);
+            if (prevCapCount > 0 && cat && cat.totalCapabilities < prevCapCount) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'CAPABILITY_PRESERVATION_GUARD: מספר היכולות ירד מ-' + prevCapCount + ' ל-' + cat.totalCapabilities, stdout }); }
+          }
+          if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); }
+          changed.push('MY_DATA/TASKS_DB.json', 'MY_DATA/CAPABILITIES_CATALOG.json', 'MY_DATA/SYSTEM_GRAPH.json'); } catch (_) {}
       }
       const ghMod = path.join(cwd, 'ENGINE/adapters/github_api_sync.js');
       if (fs.existsSync(ghMod)) { const tok = resolveVaultToken(cwd); if (tok) process.env.GITHUB_TOKEN = tok; delete require.cache[require.resolve(ghMod)]; require(ghMod).pushFilesToGitHub(changed, 'Auto-Sync (' + changed.length + ' files)', { immediate: true }).catch(() => {}); }

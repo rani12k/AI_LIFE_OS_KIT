@@ -3377,5 +3377,29 @@
     "dependsOn": "",
     "autopilot": false,
     "ownerRole": "DONE"
+  },
+  {
+    "id": "SYS-225",
+    "type": "ADMIN",
+    "domain": "ממשל, בקרה וארכיטקטורה",
+    "title": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
+    "id": "SYS-1781",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון תשתית: ENGINE/server.js",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   }
 ]
