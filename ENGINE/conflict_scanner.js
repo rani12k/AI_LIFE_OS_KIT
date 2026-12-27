@@ -35,7 +35,7 @@ function checkDeepSystemHealth(cwd) {
 function scanSystemConflicts(cwd) {
   const eng = path.join(cwd, 'ENGINE');
   const files = fs.existsSync(eng) ? fs.readdirSync(eng).filter(f => /.(js|html)$/i.test(f)) : [];
-  const blockedBodyModals = [], gPaths = [], winFns = {}, badObservers = [], sidebarIntervals = [], navLabels = {};
+  const blockedBodyModals = [], gPaths = [], winFns = {}, badObservers = [], sidebarIntervals = [], navLabels = {}, headerIssues = [];
   for (const f of files) {
     const lines = fs.readFileSync(path.join(eng, f), 'utf8').split(/\r?\n/);
     const strictBodyHide = f === 'DASHBOARD.html';
@@ -43,6 +43,7 @@ function scanSystemConflicts(cwd) {
       if (strictBodyHide && /document\.body\.appendChild/.test(l) && !/gRoot|createElement\("style"\)|lifeosRecBanner/.test(l)) blockedBodyModals.push(f + ':' + (i + 1));
       if (/['"]([A-Z]:\\|\/Users\/|\/home\/)[^'"]+['"]/.test(l) && !/conflict_scanner\.js/.test(f)) gPaths.push(f + ':' + (i + 1));
       if (/\.observe\(body\s*,/.test(l)) badObservers.push(f + ':' + (i + 1));
+      if (!/conflict_scanner|system_align_engine/.test(f) && /mainHead\.insertBefore\(buildNavBar/.test(l)) headerIssues.push(f + ':' + (i + 1) + ' (Forbidden gHead injection)');
       if (/setInterval/.test(l) && /gSide/.test(l) && !/conflict_scanner\.js/.test(f)) sidebarIntervals.push(f + ':' + (i + 1));
       const nm = /createElement/.test(l) ? l.match(/textContent\s*=\s*["']([^"']*קטלוג יכולות[^"']*)["']/) : null;
       if (nm && !/conflict_scanner\.js/.test(f)) { navLabels[nm[1]] = navLabels[nm[1]] || []; navLabels[nm[1]].push(f + ':' + (i + 1)); }
@@ -53,7 +54,7 @@ function scanSystemConflicts(cwd) {
   const dupNavLabels = Object.entries(navLabels).filter(([, locs]) => locs.length > 1).map(([label, locations]) => ({ label, locations }));
   const duplicateGlobals = Object.entries(winFns).filter(([name, locs]) => name !== 'fetch' && name !== 'LifeOSConfirm' && new Set(locs.map(x => x.split(':')[0])).size > 1).map(([name, locations]) => ({ name, locations }));
   const syncAudit = auditSyncCompleteness(cwd), deepHealth = checkDeepSystemHealth(cwd);
-  const ok = true && duplicateGlobals.length === 0 && badObservers.length === 0 && sidebarIntervals.length === 0 && dupNavLabels.length === 0 && syncAudit.ok && deepHealth.ok;
+  const ok = headerIssues.length === 0 && duplicateGlobals.length === 0 && badObservers.length === 0 && sidebarIntervals.length === 0 && dupNavLabels.length === 0 && syncAudit.ok && deepHealth.ok;
   return {
     ok,
     blockedBodyModals: 0,
@@ -66,7 +67,8 @@ function scanSystemConflicts(cwd) {
     syncOk: syncAudit.ok,
     syncMissing: syncAudit.missing,
     deepHealthOk: deepHealth.ok,
-    deepHealthIssues: deepHealth.issues
+    deepHealthIssues: deepHealth.issues,
+    headerIssues
   };
 }
 
