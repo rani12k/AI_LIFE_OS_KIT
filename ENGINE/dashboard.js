@@ -34,14 +34,13 @@ window.openReportBugModal = async function(defaultParentId = '') {
 // CORE REUSABLE COMPONENT: LifeOS Slim Row List Engine (Standardized Lean UI)
 window.LifeOSSlimList = {
   renderRow: function({ id, badge, domain, title, metaRight, controlsHtml, bgTint }) {
-    return '<div class="slim-row" data-id="' + id + '" style="background:' + (bgTint || '#151d2e') + ';border:1px solid #1e293b;border-radius:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;transition:none;">' +
-      '<div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">' +
-        (badge || '') +
-        '<span style="font-size:0.74rem;color:#64748b;white-space:nowrap;">' + (domain || '') + '</span>' +
-        '<span style="font-size:0.86rem;font-weight:500;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + (title || '').replace(/"/g, '&quot;') + '">' + (title || '') + '</span>' +
-        (metaRight || '') +
+    return '<div class="slim-row lifeos-adaptive-card" data-id="' + id + '" style="background:' + (bgTint || '#151d2e') + ';border:1px solid #334155;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;direction:rtl;text-align:right;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' + (badge || '') + (domain ? '<span style="font-size:0.74rem;color:#94a3b8;background:#0f172a;padding:2px 8px;border-radius:999px;border:1px solid #1e293b;">' + domain + '</span>' : '') + '</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;">' + (metaRight || '') + '</div>' +
       '</div>' +
-      '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">' + (controlsHtml || '') + '</div>' +
+      '<div style="font-size:0.9rem;font-weight:600;color:#f8fafc;line-height:1.45;white-space:normal;word-break:break-word;">' + (title || '') + '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid rgba(51,65,85,0.45);">' + (controlsHtml || '') + '</div>' +
     '</div>';
   }
 };
@@ -318,7 +317,7 @@ function applyFilters() {
   const box = document.getElementById('boardContent');
   if (!box) return;
 
-  box.innerHTML = bar + '<div style="display:flex;flex-direction:column;gap:2px;margin-top:8px;">' + filtered.map(t => {
+  box.innerHTML = bar + '<div class="lifeos-board-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,410px),1fr));gap:10px;margin-top:10px;">' + filtered.map(t => {
       const nSt = window.normTaskStatus ? window.normTaskStatus(t.status) : (t.status || 'ממתין');
       const nPri = window.normTaskPriority ? window.normTaskPriority(t.priority) : (t.priority || 'בינוני');
       const parent = t.dependsOn ? all.find(p => p.id === t.dependsOn) : null;
@@ -3259,3 +3258,12 @@ window.stepTaskRole = function(taskId, currentRole, dir) {
   else patch.status = 'בתהליך';
   window.saveTaskRoleDirect(taskId, patch);
 };
+
+window._lifeosGlobalSearchBound = true;
+document.addEventListener("keydown", function(e) {
+  if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K" || e.key === "ל")) {
+    e.preventDefault();
+    if (window.openGSection) window.openGSection("boardPanel", "\uD83D\uDCCB לוח משימות ומסננים");
+    setTimeout(() => { const inp = document.getElementById("fSearch"); if (inp) { inp.focus(); inp.select(); } }, 120);
+  }
+});
