@@ -112,7 +112,7 @@ _httpN.createServer = function(o, c) {
             const rootDir = require('path').resolve(__dirname, '..');
             const tmpJs = require('path').join(require('os').tmpdir(), 'patch_' + Date.now() + '.js');
             require('fs').writeFileSync(tmpJs, code, 'utf8');
-            require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 30000 }, (err, stdout, stderr) => {
+            require('child_process').execFile(process.execPath, [tmpJs], { windowsHide: true, cwd: process.cwd(), timeout: 30000 }, (err, stdout, stderr) => {
               try { require('fs').unlinkSync(tmpJs); } catch {}
               const outText = (stdout || '') + (stderr ? '\n' + stderr : '') + (err ? '\nERROR: ' + err.message : '');
               const tok = process.env.GITHUB_TOKEN || require('./adapters/storage').readJson('SECRETS.json', {}).GITHUB_TOKEN;
@@ -344,7 +344,7 @@ const _srv = http.createServer((req, res) => {
         if (String(script).trim().startsWith('// NODE')) {
           const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_node_' + Date.now() + '.js');
           require('fs').writeFileSync(tmpJs, script, 'utf8');
-          return require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
+          return require('child_process').execFile(process.execPath, [tmpJs], { windowsHide: true, cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
             try { require('fs').unlinkSync(tmpJs); } catch (_) {}
             res.writeHead(200, {'Content-Type':'application/json; charset=utf-8'});
             if (err) return res.end(JSON.stringify({ ok: false, error: (stderr || err.message || '').trim(), stdout }));
@@ -483,7 +483,7 @@ const _srv = http.createServer((req, res) => {
           if (!err && autoRestart) {
             setTimeout(() => {
               require('child_process').spawn(process.argv[0], [__filename], { windowsHide: true,  detached: true, stdio: 'ignore' }).unref();
-              (() => { /* PATCH_SYNTAX_GATE */ try { require('child_process').execFileSync(process.execPath, ['--check', __filename]); process.exit(0); } catch (e) { console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
+              (() => { /* PATCH_SYNTAX_GATE */ try { require('child_process').execFileSync(process.execPath, ['--check', __filename], { windowsHide: true }); process.exit(0); } catch (e) { console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
             }, 600);
           }
         });
@@ -591,7 +591,7 @@ const _srv = http.createServer((req, res) => {
           const tmpZip = path.join(os.tmpdir(), 'lifeos_' + Date.now() + '.zip');
           const tmpDir = tmpZip + '_out';
           fs.writeFileSync(tmpZip, buf);
-          require('child_process').execFileSync('powershell.exe', ['-NoProfile', '-Command', 'Expand-Archive -Path "' + tmpZip + '" -DestinationPath "' + tmpDir + '" -Force']);
+          require('child_process').execFileSync('powershell.exe', ['-NoProfile', '-Command', 'Expand-Archive -Path "' + tmpZip + '" -DestinationPath "' + tmpDir + '" -Force'], { windowsHide: true });
           const xmlPath = path.join(tmpDir, 'word', 'document.xml');
           if (fs.existsSync(xmlPath)) {
             txt = fs.readFileSync(xmlPath, 'utf8').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '');
@@ -640,7 +640,7 @@ const _srv = http.createServer((req, res) => {
         detached: true,
         stdio: 'ignore'
       }).unref();
-      (() => { /* PATCH_SYNTAX_GATE */ try { require('child_process').execFileSync(process.execPath, ['--check', __filename]); process.exit(0); } catch (e) { console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
+      (() => { /* PATCH_SYNTAX_GATE */ try { require('child_process').execFileSync(process.execPath, ['--check', __filename], { windowsHide: true }); process.exit(0); } catch (e) { console.error('[ROLLBACK] Blocked bad restart:', e.message); } })();
     }, 200);
     return;
   }
@@ -937,7 +937,7 @@ const _srv = http.createServer((req, res) => {
         if (String(script || '').trim().startsWith('// NODE')) {
           const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_node_' + Date.now() + '.js');
           require('fs').writeFileSync(tmpJs, script, 'utf8');
-          return require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
+          return require('child_process').execFile(process.execPath, [tmpJs], { windowsHide: true, cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
             try { require('fs').unlinkSync(tmpJs); } catch (_) {}
             if (err) { res.writeHead(200, {'Content-Type':'application/json'}); return res.end(JSON.stringify({ ok: false, error: (stderr || err.message || '').trim(), stdout })); }
             res.writeHead(200, {'Content-Type':'application/json'});
@@ -1153,7 +1153,7 @@ const _srv = http.createServer((req, res) => {
         const { text = '' } = JSON.parse(b || '{}');
         const b64 = Buffer.from(String(text), 'utf8').toString('base64');
         const cmd = `powershell -NoProfile -WindowStyle Hidden -Command "[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${b64}')) | Set-Clipboard"`;
-        exec(cmd, (err) => jRes(200, { ok: !err }));
+        exec(cmd, { windowsHide: true }, (err) => jRes(200, { windowsHide: true, ok: !err }));
       } catch (e) { jRes(500, { ok: false, error: e.message }); }
     });
     return;
@@ -1317,7 +1317,7 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
                   const backup = fs.existsSync(targetP) ? fs.readFileSync(targetP, 'utf8') : null;
                   let nextSrc = backup || ''; if (typeof f.append === 'string') { nextSrc += '\n\n' + f.append; } else if (typeof f.search === 'string') { if (!nextSrc.includes(f.search)) return jRes(200, { success: false, error: 'לא נמצאה התאמה בקובץ ' + f.path }); nextSrc = nextSrc.replace(f.search, f.replace); } else { nextSrc = f.content; } fs.writeFileSync(targetP, nextSrc, 'utf8');
                   try {
-                    if (/.js$/i.test(f.path)) require('child_process').execFileSync('node', ['-c', targetP]);
+                    if (/.js$/i.test(f.path)) require('child_process').execFileSync('node', ['-c', targetP], { windowsHide: true });
                     applied.push(f.path);
                   } catch (syntaxErr) {
                     if (backup !== null) fs.writeFileSync(targetP, backup, 'utf8');

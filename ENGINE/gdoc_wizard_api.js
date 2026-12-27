@@ -12,7 +12,7 @@ module.exports = function handleGdocConnect(req, res) {
       fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
       process.env.GDRIVE_CREDENTIALS_JSON = cj;
       if (sec.GDOC_ID) process.env.GDOC_ID = sec.GDOC_ID;
-      const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { timeout: 25000 }).toString();
+      const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { windowsHide: true, timeout: 25000 }).toString();
       const m = out.match(/GDOC_READY_ID=([a-zA-Z0-9_-]+)/);
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: true, docId: m ? m[1] : '' }));

@@ -91,7 +91,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
   }
   const snap = takeSnap(cwd), tmpJs = path.join(os.tmpdir(), 'atomic_patch_' + Date.now() + '.js');
   fs.writeFileSync(tmpJs, script, 'utf8');
-  execFile(process.execPath, [tmpJs], { cwd, timeout: 30000 }, async (err, stdout, stderr) => {
+  execFile(process.execPath, [tmpJs], { windowsHide: true, cwd, timeout: 30000 }, async (err, stdout, stderr) => {
     try { fs.unlinkSync(tmpJs); } catch (_) {}
     if (err) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: (stderr || err.message || '').trim(), stdout }); }
     try { verifyEngineSyntax(cwd); } catch (ve) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'Post-Patch Syntax Rollback: ' + ve.message, stdout }); }
@@ -110,6 +110,27 @@ function runAtomicPatch(rawScript, cwd, cb) {
     if (!guard.ok) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: guard.error, stdout }); }
     global._githubSyncInProgress = true;
     const after = takeSnap(cwd);
+    /* WF_STRICT_QA_GATE */
+    if (!code.includes('// USER_CONFIRMED_DONE') && fs.existsSync(path.join(cwd, 'MY_DATA/TASKS_DB.json'))) {
+      try {
+        const tpGate = path.join(cwd, 'MY_DATA/TASKS_DB.json');
+        const rawGate = JSON.parse(fs.readFileSync(tpGate, 'utf8').replace(/^\uFEFF/, ''));
+        const listGate = Array.isArray(rawGate) ? rawGate : (rawGate.tasks || []);
+        let reverted = false;
+        for (const t of listGate) {
+          if (t && t.id && code.includes(t.id) && (t.status === 'DONE' || t.status === 'הושלם' || t.ownerRole === 'DONE' || t.wfStage === 'DONE')) {
+            t.status = 'בבדיקת QA';
+            t.ownerRole = 'QA';
+            t.wfStage = 'QA';
+            delete t.completedAt;
+            reverted = true;
+          }
+        }
+        if (reverted) {
+          fs.writeFileSync(tpGate, JSON.stringify(rawGate, null, 2), 'utf8');
+        }
+      } catch (_) {}
+    }
     const changed = Object.keys(after).filter(k => (k.startsWith('ENGINE/') || k === 'MY_DATA/TASKS_DB.json' || k === 'MY_DATA/TASKS_DB_ENTERPRISE.json' || k === 'START_LIFE_OS.bat' || k === 'START_LIFE_OS.ps1') && (!snap[k] || !after[k].equals(snap[k])));
     let syncNote = '';
     const lp = path.join(cwd, 'MY_DATA/PATCH_LOOP_GUARD.json');

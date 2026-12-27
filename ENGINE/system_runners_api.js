@@ -84,7 +84,7 @@ module.exports = function handleRunnerExec(req, res) {
         sec.GDOC_ID = docId; cfg.gdocId = docId;
         fs.writeFileSync(sf, JSON.stringify(sec, null, 2), 'utf8');
         fs.writeFileSync(bp, JSON.stringify(cfg, null, 2), 'utf8');
-        const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { env: { ...process.env, GDOC_ID: docId, GDRIVE_CREDENTIALS_JSON: sec.GDRIVE_CREDENTIALS_JSON }, timeout: 25000 }).toString();
+        const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { windowsHide: true, env: { ...process.env, GDOC_ID: docId, GDRIVE_CREDENTIALS_JSON: sec.GDRIVE_CREDENTIALS_JSON }, timeout: 25000 }).toString();
         logs.push('Synced: ' + out.trim());
         await require('./adapters/github_api_sync').pushFilesToGitHub(['ENGINE/BRAND_CONFIG.json'], 'Persist discovered Google Doc ID').catch(()=>{});
         return replyOk();
@@ -92,7 +92,7 @@ module.exports = function handleRunnerExec(req, res) {
 
       if (p.runner === 'gdoc_sync_existing') {
         if (!sec.GDRIVE_CREDENTIALS_JSON || !sec.GDOC_ID) throw new Error('השלם תחילה את הגדרת החיבור');
-        const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { env: { ...process.env, GDOC_ID: sec.GDOC_ID, GDRIVE_CREDENTIALS_JSON: sec.GDRIVE_CREDENTIALS_JSON }, timeout: 25000 }).toString();
+        const out = execFileSync(process.execPath, [path.join(__dirname, 'scripts', 'push_to_gdoc.js')], { windowsHide: true, env: { ...process.env, GDOC_ID: sec.GDOC_ID, GDRIVE_CREDENTIALS_JSON: sec.GDRIVE_CREDENTIALS_JSON }, timeout: 25000 }).toString();
         logs.push('Updated: ' + out.trim());
         return replyOk();
       }

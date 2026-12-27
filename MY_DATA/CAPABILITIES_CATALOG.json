@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:20:15.996Z",
+  "updatedAt": "2026-12-27T18:23:20.520Z",
   "totalCapabilities": 271,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -548,7 +548,7 @@
         "title": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
         "what": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (DONE)",
+        "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "ARCHIVED_OBSOLETE",
         "exposureLabel": "📦 הוחלפה / ארכיון"
       }
