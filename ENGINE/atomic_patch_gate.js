@@ -35,10 +35,12 @@ function restoreSnap(cwd, snap) {
 }
 function verifyEngineSyntax(cwd) {
   const eng = path.join(cwd, 'ENGINE');
+  let uiBundle = '';
   for (const f of fs.readdirSync(eng)) {
-    if (f.endsWith('.js')) new vm.Script(fs.readFileSync(path.join(eng, f), 'utf8'), { filename: f });
+    if (f.endsWith('.js')) { const code = fs.readFileSync(path.join(eng, f), 'utf8'); new vm.Script(code, { filename: f }); if (f.endsWith('_ui.js')) uiBundle += '\n;(function(){\n' + code + '\n})();\n'; }
     if (f.endsWith('.html')) for (const m of fs.readFileSync(path.join(eng, f), 'utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) if (m[1].trim()) new Function(m[1]);
   }
+  if (uiBundle) new vm.Script(uiBundle, { filename: 'ui-bundle-smoke.js' });
 }
 function runTransverseGuards(cwd) {
   for (const [mod, fn, msg] of [['ENGINE/conflict_scanner.js', 'scanSystemConflicts', 'Conflict Guard Rollback'], ['ENGINE/contract_boot_engine.js', 'runContractBootVerify', 'Contract Guard Rollback']]) {
