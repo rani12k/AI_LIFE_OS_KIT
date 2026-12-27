@@ -126,7 +126,13 @@ function runAtomicPatch(rawScript, cwd, cb) {
       fs.writeFileSync(lp, JSON.stringify({ streak: 0, lastSig: sig, lastTs: now, churn }), 'utf8');
       if (churn >= 3) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); global._githubSyncInProgress = false; return cb(null, { ok: false, error: 'ANTI-LOOP CHURN BREAKER: 3 עריכות רצופות על ' + sig + '! עצור ובדוק את הקוד.' }); }
       const newMods = changed.filter(k => k.startsWith('ENGINE/') && k.endsWith('.js'));
-      if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
+      if (changed.some(k => k.startsWith('ENGINE/') || k === 'MY_DATA/TASKS_DB.json')) {
+              try {
+                if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))]; require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd); if (!changed.includes('MY_DATA/CAPABILITIES_CATALOG.json')) changed.push('MY_DATA/CAPABILITIES_CATALOG.json'); }
+                if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); if (!changed.includes('MY_DATA/SYSTEM_GRAPH.json')) changed.push('MY_DATA/SYSTEM_GRAPH.json'); }
+              } catch (_) {}
+            }
+            if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
         try {
           const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), db = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, ''));
           const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
