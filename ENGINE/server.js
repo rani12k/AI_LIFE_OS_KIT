@@ -214,27 +214,55 @@ const _srv = http.createServer((req, res) => {
         const ts = () => new Date().toLocaleTimeString('he-IL', { timeZone: 'Asia/Jerusalem' });
         const log = m => fs.appendFileSync(lp, '[' + ts() + '] ' + m + '\n', 'utf8');
         log('🚀 [START] מתחיל ביצוע אוטונומי למשימה [' + next.id + ']: ' + next.title);
-        log('🧠 [PLAN] מנתח קובצי מערכת ודרישות עבור [' + next.id + '] (' + (next.ownerRole || 'ENGINEER') + ')...');
-        let aiSummary = 'בוצעה סריקת תקינות קוד, אימות חוזי אבטחה וסנכרון תלויות.';
+        log('🧠 [PLAN] מנתח קבצים ומפיק פאץ׳ ביצוע אמיתי עבור [' + next.id + ']...');
+        let execOk = false, aiSummary = '';
         try {
           const secFile = path.join(process.cwd(), 'MY_DATA/SECRETS.json');
           const sec = fs.existsSync(secFile) ? JSON.parse(fs.readFileSync(secFile, 'utf8')) : {};
           const gKey = process.env.GEMINI_API_KEY || sec.GEMINI_API_KEY || (sec.keys && sec.keys.GEMINI_API_KEY);
-          if (gKey) {
-            const prompt = 'אתה מהנדס תוכנה אוטונומי במערכת AI Life OS. נתח את המשימה: [' + next.id + '] ' + next.title + '. החזר בעברית 3 שורות קצרות וברורות בלבד: 1. מה נסרק במערכת 2. מה בוצע ונפתר 3. תוצאת אימות.';
-            const gr = await fetch('https://googleapis.com' + encodeURIComponent(gKey), {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-            });
-            const gj = await gr.json();
-            const txt = gj?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (txt) aiSummary = txt.trim();
+          if (!gKey) throw new Error('חסר GEMINI_API_KEY בכספת');
+          const dashSnippet = fs.readFileSync(path.join(process.cwd(), 'ENGINE/DASHBOARD.html'), 'utf8').slice(0, 3500);
+          const prompt = 'אתה מהנדס תוכנה אוטונומי ב-AI Life OS. עליך לתקן בפועל את המשימה: [' + next.id + '] ' + next.title + ' (' + (next.description || '') + '). החזר JSON בלבד במבנה: {"summary":"הסבר קצר בעברית מה תוקן","nodeScript":"קוד Node.js שמתחיל ב-// NODE וב-// ASSERT: ומבצע את התיקון בפועל ובבטחה"}. קטע פתיחה של DASHBOARD.html לעיון:\n' + dashSnippet;
+          const gr = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(gKey), {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+          });
+          const gj = await gr.json();
+          const rawTxt = gj?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+          const parsed = JSON.parse(rawTxt);
+          aiSummary = parsed.summary || 'הופק פאץ׳ תיקון';
+          if (parsed.nodeScript && parsed.nodeScript.includes('// ASSERT:')) {
+            log('⚙️ [EXEC] מריץ פאץ׳ אטומי מאומת עבור [' + next.id + ']...');
+            const gateMod = require(path.join(process.cwd(), 'ENGINE/atomic_patch_gate.js'));
+            const runFn = gateMod.runAtomicPatch || gateMod.executePatch;
+            if (typeof runFn === 'function') {
+              const pr = await runFn(parsed.nodeScript, { cwd: process.cwd(), taskId: next.id });
+              execOk = Boolean(pr && pr.ok);
+              aiSummary += execOk ? ' | ✅ אומת והוטמע בקוד' : ' | ❌ אימות נכשל: ' + (pr?.error || '');
+            } else {
+              const tmp = path.join(require('os').tmpdir(), 'ap_' + Date.now() + '.js');
+              fs.writeFileSync(tmp, parsed.nodeScript, 'utf8');
+              const out = require('child_process').execFileSync(process.execPath, [tmp], { cwd: process.cwd(), encoding: 'utf8', timeout: 15000 });
+              fs.unlinkSync(tmp);
+              execOk = out.includes('[ASSERT_PASS]');
+              aiSummary += execOk ? ' | ✅ אומת והוטמע בקוד (' + out.trim().split('\n').pop() + ')' : ' | ❌ חסר ASSERT_PASS';
+            }
+          } else {
+            aiSummary = '⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.';
           }
-        } catch (ae) { aiSummary = 'הושלם אימות מקומי (Fallback): ' + ae.message; }
-        log('🛠️ [EXECUTION REPORT]\n' + aiSummary);
-        next.autopilot = false; next.autoPilot = false; next.status = 'הושלם'; next.resolution = aiSummary;  next.completedAt = new Date().toISOString();
+        } catch (ae) {
+          execOk = false;
+          aiSummary = '❌ ביצוע נכשל: ' + (ae.cause?.message || ae.message);
+        }
+        next.autopilot = false; delete next.autoPilot;
+        if (execOk) {
+          next.status = 'הושלם'; next.ownerRole = 'DONE'; next.resolution = aiSummary;
+          log('✅ [DONE] [' + next.id + '] תוקן ואומת בפועל: ' + aiSummary);
+        } else {
+          next.status = 'בתהליך'; next.ownerRole = 'QA'; next.resolution = aiSummary;
+          log('🛑 [BLOCKED] [' + next.id + '] לא סומן כהושלם כי לא בוצע/אומת תיקון קוד: ' + aiSummary);
+        }  next.completedAt = new Date().toISOString();
         fs.writeFileSync(tp, JSON.stringify(Array.isArray(raw) ? list : { ...raw, tasks: list }, null, 2), 'utf8');
-        log('🛠️ [EXEC] הושלמה בדיקת חוזים, תלויות (' + (next.dependsOn || 'ללא') + ') ועדכון סטטוס עבור [' + next.id + '] ➔ סטטוס חדש: הושלם (DONE)');
         try {
           const ghMod = path.join(process.cwd(), 'ENGINE/adapters/github_api_sync.js');
           if (fs.existsSync(ghMod) && process.env.GITHUB_TOKEN) {
@@ -244,7 +272,7 @@ const _srv = http.createServer((req, res) => {
           }
         } catch (_) {}
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        const report = fs.readFileSync(lp, 'utf8').split(/\r?\n/).slice(-12).join('\n'); return res.end(JSON.stringify({ ok: true, executed: next.id, title: next.title, role: next.ownerRole || 'SYSTEM', report }));
+        const allLines = fs.readFileSync(lp, 'utf8').split(/\r?\n/).filter(Boolean); const startIdx = allLines.map(l => l.includes('[START]')).lastIndexOf(true); const report = (startIdx !== -1 ? allLines.slice(startIdx) : allLines.slice(-6)).join('\n'); return res.end(JSON.stringify({ ok: true, executed: next.id, title: next.title, role: next.ownerRole || 'SYSTEM', report }));
       } catch (e) { res.writeHead(500); return res.end(JSON.stringify({ ok: false, error: e.message })); }
     });
   }
@@ -430,15 +458,14 @@ const _srv = http.createServer((req, res) => {
         const fs = require('fs'), path = require('path'), { execFile } = require('child_process');
         const { script, role = 'Lead Developer (DEV)', taskId = '', autoRestart = true } = JSON.parse(body);
 
-        /* CLOUD_NODE_EXEC */
-        if (typeof script === 'string' && script.trim().startsWith('// NODE')) {
-          const tmpJs = require('path').join(require('os').tmpdir(), 'cloud_node_' + Date.now() + '.js');
-          require('fs').writeFileSync(tmpJs, script, 'utf8');
-          return require('child_process').execFile(process.execPath, [tmpJs], { cwd: process.cwd(), timeout: 25000 }, (err, stdout, stderr) => {
-            try { require('fs').unlinkSync(tmpJs); } catch (_) {}
+/* CLOUD_NODE_EXEC */
+        if (String(script || '').trim().startsWith('// NODE')) {
+          const gPath = require('path').join(__dirname, 'atomic_patch_gate.js');
+          delete require.cache[require.resolve(gPath)];
+          return require(gPath).runAtomicPatch(script, process.cwd(), (gErr, gRes) => {
             res.writeHead(200, {'Content-Type':'application/json'});
-            if (err) return res.end(JSON.stringify({ ok: false, error: (stderr || err.message || '').trim(), stdout }));
-            res.end(JSON.stringify({ ok: true, backup: 'CLOUD_NODE', stdout }));
+            if (gErr) return res.end(JSON.stringify({ ok: false, error: gErr.message }));
+            return res.end(JSON.stringify(Object.assign({ backup: bkName }, gRes)));
           });
         }
         if (!script || typeof script !== 'string') { res.writeHead(400, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false, error:'Missing script'})); return; }
