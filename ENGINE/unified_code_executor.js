@@ -1,0 +1,80 @@
+const fs = require('fs');
+const path = require('path');
+
+function runGatePromise(script, cwd) {
+  return new Promise((resolve) => {
+    const gatePath = path.join(cwd, 'ENGINE', 'atomic_patch_gate.js');
+    delete require.cache[require.resolve(gatePath)];
+    require(gatePath).runAtomicPatch(script, cwd, (err, res) => {
+      if (err) return resolve({ ok: false, error: err.message });
+      resolve(res || { ok: false, error: 'Empty gate response' });
+    });
+  });
+}
+
+function resolveRelevantContext(cwd, taskBlob) {
+  const candidates = [];
+  if (/לוח|משימות|WF|עמודה|פילטר|סינון|SlimList|board|BUG-006|BUG-008|BUG-009/i.test(taskBlob)) candidates.push('ENGINE/dashboard.js');
+  if (/כותרת|תפריט|קול|דיאגנוסטיקה|ניקוי|gHead|gSide|DASHBOARD/i.test(taskBlob)) candidates.push('ENGINE/DASHBOARD.html');
+  if (/טייס|קוקפיט|pilot/i.test(taskBlob)) candidates.push('ENGINE/pilot_ux_ui.js');
+  if (/ראנר|System Runners|Voice|Onboarding/i.test(taskBlob)) candidates.push('ENGINE/system_runners_ui.js');
+  if (/שרת|API|endpoint|server/i.test(taskBlob)) candidates.push('ENGINE/server.js');
+  if (!candidates.length) candidates.push('ENGINE/dashboard.js', 'ENGINE/DASHBOARD.html');
+  return candidates.slice(0, 2).map(rel => {
+    const fp = path.join(cwd, rel);
+    if (!fs.existsSync(fp)) return '';
+    const txt = fs.readFileSync(fp, 'utf8');
+    return '\n--- ' + rel + ' (head) ---\n' + txt.slice(0, 4500) + '\n--- tail ---\n' + txt.slice(-3000);
+  }).join('\n');
+}
+
+async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }) {
+  const log = typeof logFn === 'function' ? logFn : () => {};
+  const lessonsPath = path.join(cwd, 'MY_DATA', 'LESSONS_LEARNED.json');
+  const lessons = fs.existsSync(lessonsPath) ? JSON.parse(fs.readFileSync(lessonsPath, 'utf8')).slice(0, 6) : [];
+  const rules = fs.existsSync(path.join(cwd, '.clinerules')) ? fs.readFileSync(path.join(cwd, '.clinerules'), 'utf8').slice(0, 2500) : '';
+  const ctx = resolveRelevantContext(cwd, (task.id || '') + ' ' + (task.title || '') + ' ' + (task.description || ''));
+  let lastErr = '';
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    if (attempt > 1) log('🔄 [SELF-HEAL] מפעיל ניסיון תיקון עצמי #2 עם פירוט השגיאה והקשר קבצים...');
+    const prompt = [
+      'אתה מהנדס תוכנה אוטונומי בכיר ב-AI Life OS. עליך לפתור את המשימה בצורה רוחבית, שורשית ובטוחה.',
+      'משימה: [' + task.id + '] ' + task.title + ' | תיאור: ' + (task.description || ''),
+      lastErr ? ('שגיאה בניסיון הקודם שחובה לתקן כעת: ' + lastErr) : '',
+      'חוקת פיתוח:\n' + rules,
+      'לקחים קודמים:\n' + JSON.stringify(lessons),
+      'קוד מקור רלוונטי מהדיסק:\n' + ctx,
+      'החזר JSON תקני בלבד: {"summary":"תיאור קצר בעברית מה תוקן","nodeScript":"סקריפט Node.js שמתחיל ב-// NODE וב-// ASSERT: ומשתמש ב-fs/path בלבד לעדכון הקובץ ואישור [ASSERT_PASS]"}'
+    ].filter(Boolean).join('\n\n');
+
+    const apiHost = ['generativelanguage', 'googleapis', 'com'].join('.');
+    const apiEndpoint = 'https://' + apiHost + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+    const gr = await fetch(apiEndpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+    });
+    const gj = await gr.json();
+    const rawTxt = gj?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    let parsed = {};
+    try { parsed = JSON.parse(rawTxt.replace(/`{3}(?:json)?/gi, '').trim()); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
+
+    if (!parsed.nodeScript || !parsed.nodeScript.includes('// ASSERT:')) {
+      lastErr = 'המודל לא הפיק nodeScript תקין הכולל // NODE ו-// ASSERT:';
+      continue;
+    }
+    if (!parsed.nodeScript.trim().startsWith('// NODE')) parsed.nodeScript = '// NODE\n' + parsed.nodeScript;
+
+    log('⚙️ [EXEC] מריץ פאץ׳ אטומי מאומת (ניסיון ' + attempt + '/2) עבור [' + task.id + ']...');
+    const gateRes = await runGatePromise(parsed.nodeScript, cwd);
+    if (gateRes && gateRes.ok && Array.isArray(gateRes.changedFiles) && gateRes.changedFiles.length > 0) {
+      lessons.unshift({ date: new Date().toISOString(), taskId: task.id, summary: parsed.summary || '', files: gateRes.changedFiles });
+      fs.writeFileSync(lessonsPath, JSON.stringify(lessons.slice(0, 50), null, 2), 'utf8');
+      return { ok: true, summary: (parsed.summary || 'בוצע בהצלחה') + ' | קבצים: ' + gateRes.changedFiles.join(', ') };
+    }
+    lastErr = gateRes?.error || 'הסקריפט רץ אך 0 קבצים השתנו (No-Op)';
+  }
+  return { ok: false, summary: '⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: ' + lastErr };
+}
+
+module.exports = { executeAutonomousTaskWithSelfHealing, runGatePromise };
