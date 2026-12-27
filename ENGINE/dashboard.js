@@ -277,7 +277,8 @@ window.dispatchAutopilotQueue = async function() {
 
 function applyFilters() {
   const tab = (typeof boardData !== 'undefined' && boardData.currentTab) ? boardData.currentTab : 'admin';
-  const q = (document.getElementById('fSearch')?.value || '').toLowerCase();
+  const fEl = document.getElementById('fSearch'); if (fEl && !fEl.dataset.enhanced) { fEl.dataset.enhanced = '1'; fEl.placeholder = '\uD83D\uDD0D חפש לפי שם או מספרי משימות (לדוגמה: 1757, 206, BUG-010)...'; }
+  const q = (fEl?.value || '').toLowerCase();
   const domSet = window.boardFilters ? window.boardFilters.domains : new Set();
   const priSet = window.boardFilters ? window.boardFilters.priorities : new Set();
   const stSet = window.boardFilters ? window.boardFilters.statuses : new Set(['ממתין', 'בתהליך']);
@@ -294,7 +295,8 @@ function applyFilters() {
     const nPri = window.normTaskPriority ? window.normTaskPriority(t.priority) : (t.priority || 'בינוני');
     const tabOk = (tab === 'all' || tType === tab);
     const stOk = stSet.size ? stSet.has(nSt) : (nSt !== 'ארכיון');
-    const qOk = !q || String(t.title || '').toLowerCase().includes(q) || String(t.id || '').toLowerCase().includes(q);
+    const qTerms = q.split(',').map(x => x.trim()).filter(Boolean);
+    const qOk = !qTerms.length || qTerms.some(term => String(t.title || '').toLowerCase().includes(term) || String(t.id || '').toLowerCase().includes(term) || String(t.domain || '').toLowerCase().includes(term));
     const domOk = !domSet.size || domSet.has(t.domain);
     const priOk = !priSet.size || priSet.has(nPri) || priSet.has(t.priority);
     return tabOk && stOk && qOk && domOk && priOk;
@@ -356,7 +358,17 @@ function applyFilters() {
         '<button type="button" title="ביצוע אוטונומי" onclick="event.stopPropagation();window.runTaskAutonomous(\'' + t.id + '\',this)" style="background:#1e1b4b;color:#a78bfa;border:1px solid #6366f1;border-radius:999px;padding:2px 8px;font-size:0.74rem;font-weight:700;cursor:pointer;">\u26A1 בצע</button><select title="תעדוף" onchange="updateTaskMeta(\'' + t.id + '\',{priority:this.value})" style="background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;">' + priOpts + '</select>' +
         '<select title="סטטוס" onchange="updateTaskMeta(\'' + t.id + '\',{status:this.value})" style="background:#0f172a;color:#6ee7b7;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:0.74rem;">' + stOpts + '</select>';
 
-      return window.LifeOSSlimList.renderRow({ id: t.id, badge, domain: t.domain || '', title: t.title, metaRight, controlsHtml, bgTint: bg });
+      return '<div data-task-id="' + t.id + '" style="background:' + bg + ';border:1px solid #334155;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px;direction:rtl;text-align:right;">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                  badge.replace('font-size:0.78rem;color:#93c5fd;', 'font-size:0.84rem;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.14);padding:2px 8px;border-radius:6px;border:1px solid rgba(56,189,248,0.35);') +
+                  (t.domain ? '<span style="font-size:0.74rem;color:#94a3b8;background:#0f172a;padding:2px 8px;border-radius:999px;border:1px solid #1e293b;">' + t.domain + '</span>' : '') +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:6px;">' + metaRight + '</div>' +
+              '</div>' +
+              '<div style="font-size:0.92rem;font-weight:600;color:#f8fafc;line-height:1.45;white-space:normal;word-break:break-word;">' + (t.title || '') + '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid rgba(51,65,85,0.5);">' + controlsHtml + '</div>' +
+            '</div>';
     }).join('') + '</div>';
 }
 function formatErgonomicText(txt) { return (txt || '').split('\n').map(l => l.trim()).filter(l => l.startsWith('|') || l.startsWith('#') || l.startsWith('•') || l.length > 12).join('\n').replace(/\n{3,}/g, '\n\n'); }
