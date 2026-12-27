@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1757",
+    "type": "ADMIN",
+    "domain": "ממשק קולי ועוזרים",
+    "title": "הטמעת ואימות אשף Voice & Assistants Onboarding בתשתית System Runners",
+    "description": "בדיקת ביצוע אוטונומי: ודא שאשף Voice & Assistants Onboarding קיים ב-ENGINE/system_runners_ui.js עם שלבים btnVc1, btnVc2, btnVc3 ללא כפילויות.",
+    "priority": "גבוה",
+    "status": "ממתין",
+    "ownerRole": "DEV",
+    "date": "2026-12-27"
+  },
+  {
     "id": "SYS-1765",
     "type": "ADMIN",
     "domain": "מוח מערכת ולמידה",
