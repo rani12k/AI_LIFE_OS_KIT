@@ -174,10 +174,28 @@ window.LifeOSClosedLoop = {
       window.gToast && window.gToast("✅ הוכנס לתור!"); mountPilotCockpit();
     });
     fetch("/api/autopilot-log").then(r => r.json()).then(d => { const f = box.querySelector("#pLiveFeed"); if (f) f.textContent = d.log || d.text || "הטייס האוטומטי מוכן וממתין למשימות."; }).catch(() => {});
-    box.querySelector("#pClrLog").onclick = async () => {
-      await fetch("/api/pilot/clear-log", { method: "POST" });
-      Array.from(document.querySelectorAll("button")).find(x => (x.textContent || "").includes("רענן לוג"))?.click();
-      window.gToast && window.gToast("🧹 הלוג נוקה");
+    const feeds = box.querySelectorAll("#pLiveFeed");
+    if (feeds.length > 1) { feeds[0].closest("div[style*=\"background:#020617\"]")?.remove(); }
+    const cpBtn = box.querySelector("#pCopyLog");
+    if (cpBtn) cpBtn.onclick = async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const activeFeed = box.querySelector("#pLiveFeed");
+      const logText = activeFeed ? activeFeed.textContent.trim() : "";
+      if (!logText) { window.gToast && window.gToast("ℹ️ היומן ריק"); return; }
+      try { await navigator.clipboard.writeText(logText); } catch (_) { const ta = document.createElement("textarea"); ta.value = logText; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+      const orig = cpBtn.textContent; cpBtn.textContent = "✅ היומן הועתק!";
+      window.gToast && window.gToast("✅ יומן ההרצה הועתק במלואו ללוח!");
+      setTimeout(() => { cpBtn.textContent = orig; }, 1800);
+    };
+    const clrBtn = box.querySelector("#pClrLog");
+    if (clrBtn) clrBtn.onclick = async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      await fetch("/api/pilot/clear-log", { method: "POST" }).catch(() => {});
+      const activeFeed = box.querySelector("#pLiveFeed");
+      if (activeFeed) activeFeed.textContent = "היומן נוקה — הטייס מוכן להרצה הבאה.";
+      const bnr = box.querySelector("#pLastTaskBanner");
+      if (bnr) { bnr.style.borderRightColor = "#38bdf8"; bnr.innerHTML = "ℹ️ מוכן להרצה — בחר משימה מהרשימה ולחץ על <b>▶️ הרץ הבא בתור</b>"; }
+      window.gToast && window.gToast("🧹 יומן הטייס נוקה מהשרת ומהמסך!");
     };
   }
   new MutationObserver(() => {
