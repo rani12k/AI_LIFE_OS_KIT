@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T17:09:15.756Z",
-  "totalCapabilities": 263,
+  "updatedAt": "2026-12-27T17:16:17.783Z",
+  "totalCapabilities": 264,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -2122,6 +2122,15 @@
         "id": "SYS-227",
         "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
         "what": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בתהליך)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-229",
+        "title": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
+        "what": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",

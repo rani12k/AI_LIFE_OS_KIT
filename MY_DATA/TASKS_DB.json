@@ -3437,5 +3437,17 @@
     "status": "בתהליך",
     "ownerRole": "QA",
     "wfStage": "QA"
+  },
+  {
+    "id": "SYS-229",
+    "type": "ADMIN",
+    "domain": "אבטחת מידע, גיבוי וסנכרון ענן",
+    "title": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   }
 ]
