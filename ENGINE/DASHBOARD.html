@@ -2569,3 +2569,12 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 <script src="/api/ui-bundle.js" defer></script>
 
 <style id="g-floating-pills-hide">#gRoot > button, body > button:not(#gPill button) { display: none !important; }</style>
+
+<style id="g-desktop-split-view">
+@media (min-width: 1024px) {
+  #gSide { transform: translateX(0) !important; position: fixed !important; top: 54px !important; right: 0 !important; bottom: 0 !important; width: 270px !important; z-index: 900 !important; border-left: 1px solid #334155 !important; }
+  #gStage, #gHero { margin-right: 270px !important; width: calc(100% - 270px) !important; max-width: calc(100% - 270px) !important; }
+  #gPill { left: calc(50% - 135px) !important; width: min(760px, calc(100vw - 310px)) !important; }
+  #gMod.open { padding-right: 280px !important; }
+}
+</style>
