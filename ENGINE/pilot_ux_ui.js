@@ -1,3 +1,19 @@
+window.LifeOSClosedLoop = {
+  openInRunner: function(taskId, title) {
+    const tpl = "// NODE\n// ASSERT: Diagnose & fix [" + taskId + "] " + (title || "") + "\nconst fs = require('fs'), path = require('path');\nconsole.log('[ASSERT_PASS] Ready to execute " + taskId + "');";
+    if (window.openPatchRunnerModal) window.openPatchRunnerModal(tpl);
+    window.gToast && window.gToast("⚡ נפתח ב-Patch Runner להמשך טיפול ב-[" + taskId + "]");
+  },
+  escalateToChat: function(taskId, title, logTxt) {
+    if (window.closeGModal) window.closeGModal();
+    const inp = document.getElementById("taskInput");
+    if (inp) {
+      inp.value = "המשך טיפול במשימה [" + taskId + "]: " + (title || "") + "\nלוג חסימה אחרון:\n" + String(logTxt || "").slice(-400);
+      inp.focus();
+    }
+    window.gToast && window.gToast("💬 פרטי המשימה הועברו לתיבת הצ׳אט הראשית — לחץ שלח");
+  }
+};
 
 (function(){
   const st = document.getElementById("gSideZeroFlickerCss") || document.createElement("style");
@@ -86,7 +102,7 @@
           if (feed && rep) feed.textContent = rep;
           if (isBlocked) {
             if (st) { st.textContent = "🛑 נחסם: [" + (res.executed || "") + "] (נשאר פתוח)"; st.style.color = "#f87171"; }
-            if (bnr) { bnr.style.borderRightColor = "#ef4444"; bnr.innerHTML = "🛑 <strong>נחסם לביטחונך [" + (res.executed || "") + "]:</strong> " + (res.title || "") + "<br><span style='color:#fca5a5;font-size:0.82rem;'>המשימה לא סומנה כהושלם ונשארה פתוחה לטיפול (לא הופק תיקון מאומת).</span>"; }
+            if (bnr) { bnr.style.borderRightColor = "#ef4444"; const tid = (res.executed || "").replace(/'/g, ""); const ttl = (res.title || "").replace(/'/g, ""); bnr.innerHTML = "🛑 <strong>נחסם לביטחונך [" + tid + "]:</strong> " + ttl + "<br><span style='color:#fca5a5;font-size:0.82rem;'>התהליך נעצר להגנת הקוד. בחר צעד המשך:</span><div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;'><button type='button' onclick=\"window.LifeOSClosedLoop.openInRunner('" + tid + "','" + ttl + "')\" style='background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;'>⚡ המשך ב-Patch Runner</button><button type='button' onclick=\"window.LifeOSClosedLoop.escalateToChat('" + tid + "','" + ttl + "',document.getElementById('pLiveFeed')?.textContent)\" style='background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;'>💬 העבר לשיחה הראשית</button></div>"; }
             window.gToast && window.gToast("🛑 משימה [" + (res.executed || "") + "] נחסמה ולא סומנה כהושלם", true);
           } else {
             if (st) { st.textContent = "✅ הושלמה: [" + (res.executed || "") + "]"; st.style.color = "#34d399"; }
