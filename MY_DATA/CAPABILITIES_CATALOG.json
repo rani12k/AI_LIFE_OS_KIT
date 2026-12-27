@@ -1,42 +1,22 @@
 {
-  "updatedAt": "2026-12-27T19:00:47.473Z",
-  "totalCapabilities": 272,
+  "updatedAt": "2026-12-27T19:04:59.433Z",
+  "totalCapabilities": 273,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
-    "אבטחת מידע, גיבוי וסנכרון ענן": [
-      {
-        "id": "TASK-GFS-CLOUD-PARITY",
-        "title": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
-        "what": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-227",
-        "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
-        "what": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-229",
-        "title": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
-        "what": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      }
-    ],
     "תשתית והנדסת מערכת": [
+      {
+        "id": "TASK-CLOUD-LOCAL-SYNC-GUARD",
+        "title": "הגנת סנכרון דו-כיוונית: git pull --rebase אוטומטי בלוקל + התראת ענן ב-Patch Runner",
+        "what": "הגנת סנכרון דו-כיוונית: git pull --rebase אוטומטי בלוקל + התראת ענן ב-Patch Runner",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1788",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
@@ -113,6 +93,35 @@
         "id": "SYS-228",
         "title": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
         "what": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "אבטחת מידע, גיבוי וסנכרון ענן": [
+      {
+        "id": "TASK-GFS-CLOUD-PARITY",
+        "title": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
+        "what": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-227",
+        "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+        "what": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-229",
+        "title": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
+        "what": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
