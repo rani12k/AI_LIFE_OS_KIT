@@ -1365,6 +1365,14 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
     return;
   }
 
+        if (req.method === 'POST' && u.pathname === '/api/system/align') {
+    try {
+      const aPath = path.join(__dirname, 'system_align_engine.js');
+      delete require.cache[require.resolve(aPath)];
+      const rep = require(aPath).runSystemAlignment(ROOT_DIR);
+      return jRes(200, rep);
+    } catch (ae) { return jRes(200, { ok: false, error: ae.message }); }
+  }
       if (req.method === 'POST' && u.pathname === '/api/tasks/set-status') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const { id, status } = JSON.parse(b || '{}');
