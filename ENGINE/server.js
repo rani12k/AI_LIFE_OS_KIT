@@ -638,7 +638,7 @@ const _srv = http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify({ok:true}));
     setTimeout(() => {
-      require('child_process').spawn('powershell.exe', ['-NoProfile', '-Command', 'Start-Sleep -Milliseconds 400; Start-Process node -ArgumentList "ENGINE/server.js" -WindowStyle Hidden'], { windowsHide: true, 
+      require('child_process').spawn('powershell.exe', ['-NoProfile', '-Command', 'Start-Sleep -Seconds 2; Start-Process node -ArgumentList \"G:\\האחסון שלי\\AI_LIFE_OS_KIT\\ENGINE\\server.js\" -WindowStyle Hidden'], { windowsHide: true, 
         cwd: ROOT_DIR,
         detached: true,
         stdio: 'ignore'
