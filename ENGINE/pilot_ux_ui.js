@@ -76,7 +76,7 @@
       </div>
       <div style="background:#020617;border:1px solid #334155;border-radius:10px;padding:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#34d399;font-size:0.86rem;">📜 יומן ביצוע חי ושקיפות מלאה (Live Execution Log)</strong><span id="pExecStatus" style="font-size:0.78rem;color:#94a3b8;">מוכן להרצה</span></div><div id="pLastTaskBanner" style="background:#0f172a;border-right:4px solid #38bdf8;padding:8px 12px;border-radius:6px;margin-bottom:8px;font-size:0.88rem;color:#f8fafc;direction:rtl;text-align:right;">ℹ️ מוכן להרצה — בחר משימה מהרשימה ולחץ על <b>▶️ הרץ הבא בתור</b></div><pre id="pLiveFeed" style="margin:0;white-space:pre-wrap;font-family:system-ui,sans-serif;font-size:0.88rem;color:#e2e8f0;max-height:230px;overflow-y:auto;line-height:1.6;direction:rtl;text-align:right;background:#090d16;padding:10px;border-radius:8px;">טוען יומן הרצות...</pre></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:#94a3b8;">
         <span>שלבי ביצוע: <strong style="color:#cbd5e1;">1. תכנון ➔ 2. ביצוע אטומי ➔ 3. אימות חוזים ➔ 4. סנכרון לענן</strong></span>
-        <button id="pClrLog" type="button" style="background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:8px;padding:5px 12px;cursor:pointer;">🧹 נקה לוג</button>
+        <div style="display:flex;gap:6px;align-items:center;"><button id="pCopyLog" type="button" style="background:#1e3a8a;border:1px solid #3b82f6;color:#93c5fd;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;">📋 העתק לוג</button><button id="pClrLog" type="button" style="background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:8px;padding:5px 12px;cursor:pointer;">🧹 נקה לוג</button></div>
       </div>
     `;
     const renderPilotOutcome = (res) => {
@@ -112,7 +112,7 @@
     const rBtn = box.querySelector("#pRunNextBtn");
     if (rBtn) rBtn.onclick = async () => {
       const st = document.getElementById("pExecStatus"), feed = document.getElementById("pLiveFeed");
-      if (st) { st.textContent = "⏳ מריץ משימה כעת..."; st.style.color = "#fbbf24"; }
+      if (st) { st.textContent = "⏳ מבצע כעת..."; st.style.color = "#fbbf24"; } const bnrRun = document.getElementById("pLastTaskBanner"); if (bnrRun) { bnrRun.style.borderRightColor = "#f59e0b"; bnrRun.innerHTML = "⏳ <strong>הטייס מבצע כעת משימה מהתור...</strong><br><span style='color:#fde68a;font-size:0.82rem;'>שלבים: 1. ניתוח קבצים ➔ 2. כתיבת תיקון ➔ 3. אימות חוזים ➔ 4. סנכרון ל-GitHub</span>"; }
       try {
         const res = await (await fetch("/api/autopilot/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).json();
         if (res.empty) { mode = "single"; if (st) { st.textContent = "✅ התור הושלם"; st.style.color = "#34d399"; } mountPilotCockpit(); return; }
@@ -136,7 +136,7 @@
     };
     window.triggerPilotRunNow = async () => {
       const st = document.getElementById("pExecStatus"), feed = document.getElementById("pLiveFeed");
-      if (st) { st.textContent = "⏳ מריץ משימה כעת..."; st.style.color = "#fbbf24"; }
+      if (st) { st.textContent = "⏳ מבצע כעת..."; st.style.color = "#fbbf24"; } const bnrRun = document.getElementById("pLastTaskBanner"); if (bnrRun) { bnrRun.style.borderRightColor = "#f59e0b"; bnrRun.innerHTML = "⏳ <strong>הטייס מבצע כעת משימה מהתור...</strong><br><span style='color:#fde68a;font-size:0.82rem;'>שלבים: 1. ניתוח קבצים ➔ 2. כתיבת תיקון ➔ 3. אימות חוזים ➔ 4. סנכרון ל-GitHub</span>"; }
       if (feed) feed.textContent = "🚀 משגר משימה לטייס האוטומטי ומבצע אימות חוזים...\n" + (feed.textContent || "");
       try {
         const res = await (await fetch("/api/autopilot/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).json();
