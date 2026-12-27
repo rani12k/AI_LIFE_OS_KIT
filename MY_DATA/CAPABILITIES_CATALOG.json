@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:57:17.501Z",
+  "updatedAt": "2026-12-27T19:00:47.473Z",
   "totalCapabilities": 272,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -13,7 +13,7 @@
         "title": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
         "what": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },

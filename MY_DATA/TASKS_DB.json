@@ -6,10 +6,13 @@
     "title": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA",
-    "updatedAt": "2026-12-27T18:57:10.451Z"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "updatedAt": "2026-12-27T19:00:46.829Z",
+    "stage": "DONE",
+    "verified": true,
+    "completedAt": "2026-12-27T19:00:46.829Z"
   },
   {
     "id": "SYS-1788",
