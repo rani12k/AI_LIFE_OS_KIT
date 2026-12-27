@@ -46,7 +46,11 @@ function runTransverseGuards(cwd) {
     if (fs.existsSync(p)) {
       delete require.cache[require.resolve(p)];
       const r = require(p)[fn](cwd);
-      if (!r.ok) return { ok: false, error: msg + ': ' + JSON.stringify(r.failures || r.duplicateGlobals || r) };
+      if (!r.ok) {
+              const details = {};
+              for (const k of ['failures','duplicateGlobals','badObservers','sidebarIntervals','dupNavLabels','syncMissing','deepHealthIssues']) { if (Array.isArray(r[k]) && r[k].length) details[k] = r[k]; }
+              return { ok: false, error: msg + ': ' + JSON.stringify(Object.keys(details).length ? details : r) };
+            }
     }
   }
   return { ok: true };
