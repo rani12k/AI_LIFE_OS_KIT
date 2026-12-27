@@ -1,5 +1,17 @@
 [
   {
+    "id": "TASK-GFS-CLOUD-PARITY",
+    "type": "ADMIN",
+    "domain": "אבטחת מידע, גיבוי וסנכרון ענן",
+    "title": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA",
+    "updatedAt": "2026-12-27T18:57:10.451Z"
+  },
+  {
     "id": "SYS-1788",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
@@ -3525,11 +3537,12 @@
   {
     "id": "TASK-GFS-7TIER-DR-FINAL",
     "title": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
-    "stage": "QA",
-    "status": "בבדיקת QA",
-    "updatedAt": "2026-12-27T18:52:03.932Z",
-    "verified": false,
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "stage": "DONE",
+    "status": "הושלם",
+    "updatedAt": "2026-12-27T18:57:10.451Z",
+    "verified": true,
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "completedAt": "2026-12-27T18:57:10.451Z"
   }
 ]

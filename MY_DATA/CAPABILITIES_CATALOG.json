@@ -1,12 +1,41 @@
 {
-  "updatedAt": "2026-12-27T18:52:04.565Z",
-  "totalCapabilities": 271,
+  "updatedAt": "2026-12-27T18:57:17.501Z",
+  "totalCapabilities": 272,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
+    "אבטחת מידע, גיבוי וסנכרון ענן": [
+      {
+        "id": "TASK-GFS-CLOUD-PARITY",
+        "title": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
+        "what": "סנכרון מלא של מנוע GFS ב-7 שכבות לענן (Render Auto-Baseline Fallback)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-227",
+        "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+        "what": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-229",
+        "title": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
+        "what": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1788",
@@ -548,7 +577,7 @@
         "title": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
         "what": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "ARCHIVED_OBSOLETE",
         "exposureLabel": "📦 הוחלפה / ארכיון"
       }
@@ -2174,26 +2203,6 @@
         "id": "SYS-225",
         "title": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
         "what": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      }
-    ],
-    "אבטחת מידע, גיבוי וסנכרון ענן": [
-      {
-        "id": "SYS-227",
-        "title": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
-        "what": "הטמעת ארכיטקטורת גיבוי GFS ב-7 שכבות עם הפרדת APP_CODE / USER_DATA וממליץ שחזור חכם (Smart Recovery Advisor)",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-229",
-        "title": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
-        "what": "הטמעת ממשק 7 שכבות GFS וממליץ שחזור חכם (CODE_ONLY לעומת FULL) בתוך מסך גיבוי והתאוששות (Backup & DR)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
