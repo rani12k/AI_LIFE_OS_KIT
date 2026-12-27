@@ -1,5 +1,18 @@
 [
   {
+    "id": "SYS-1761",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "פירוט מלא של סיבות Conflict Guard Rollback לטובת תיקון עצמי אוטומטי (Self-Healing) ב-Patch Runner",
+    "description": "שדרוג runTransverseGuards ב-atomic_patch_gate.js כך שיציג את כל השדות שנכשלו (deepHealthIssues, duplicateGlobals, badObservers וכו׳) במקום מערך ריק.",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T07:11:47.396Z",
+    "resolution": "עודכן runTransverseGuards ב-ENGINE/atomic_patch_gate.js להחזרת פירוט קונפליקטים מלא עבור לולאת ה-Self-Healing."
+  },
+  {
     "id": "SYS-1760",
     "type": "ADMIN",
     "domain": "תשתית ו-Workflow (CORE)",
