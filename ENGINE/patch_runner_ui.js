@@ -107,7 +107,7 @@ window._openCapabilitiesModal = async function(btn) {
         const h = document.createElement("div"); h.textContent = "📌 " + k + " (" + arr.length + ")"; h.style.cssText = "color:#34d399;font-weight:700;margin:10px 0 6px;"; box.appendChild(h);
         arr.forEach(it => {
           const d = document.createElement("div"); d.style.cssText = "font-size:0.86rem;color:#e2e8f0;padding:10px 12px;background:#1e293b;border:1px solid #334155;border-radius:8px;margin-bottom:6px;";
-          d.innerHTML = "<strong>• [" + it.id + "] " + it.title + "</strong><br/>🔹 מה זה עושה: " + (it.what || it.title) + "<br/>🎯 למה פותח: " + (it.why || "") + "<br/>🛠️ למה משמש: " + (it.use || "");
+          d.innerHTML = "<strong>• [" + it.id + "] " + it.title + "</strong> <span style=\"font-size:0.72rem;padding:2px 8px;border-radius:999px;background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;margin-right:6px;\">" + (it.exposureLabel || "\u2699\uFE0F תשתית פנימית") + "</span><br/>🔹 מה זה עושה: " + (it.what || it.title) + "<br/>🎯 למה פותח: " + (it.why || "") + "<br/>🛠️ למה משמש: " + (it.use || "");
           box.appendChild(d);
         });
       });
