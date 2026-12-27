@@ -290,7 +290,12 @@
     } catch (e) { body.textContent = "❌ שגיאה: " + e.message; }
   };
 </script>
-</head>
+<style id="g-final-wf-fix">
+#gHead ~ div:has(button[onclick*="openAiDriveModal"]), #gMainOmniNav, .omni-pill-bar, [id*="Omni"] { display: none !important; }
+#gStage { flex: 1 1 auto !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; }
+#chatThread { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; }
+#chatThread pre, #chatThread code { direction: ltr !important; text-align: left !important; white-space: pre !important; overflow-x: auto !important; max-width: 100% !important; display: block !important; box-sizing: border-box !important; }
+</style></head>
 <body>
     <header style="text-align: center; margin-bottom: 1rem;">
         <h1>AI Life OS</h1>
@@ -2502,6 +2507,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 (function() {
   const SIDE_ORDER = [
     'חזרה לצאט',
+    'מרכז בקרת WF-על',
     'לוח משימות ומסננים',
     'קטלוג יכולות המערכת',
     'Patch Runner',
