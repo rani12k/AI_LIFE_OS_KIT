@@ -87,7 +87,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
   fs.writeFileSync(tmpJs, script, 'utf8');
   execFile(process.execPath, [tmpJs], { cwd, timeout: 30000 }, async (err, stdout, stderr) => {
     try { fs.unlinkSync(tmpJs); } catch (_) {}
-    if (err) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: (stderr || err.message || '').trim(), stdout }); }
+    if (err) { restoreSnap(cwd, snap); try { const lp2 = path.join(cwd, 'MY_DATA/LESSONS_LEARNED.json'); const arr = fs.existsSync(lp2) ? JSON.parse(fs.readFileSync(lp2,'utf8')) : []; arr.push({ date: new Date().toISOString(), type: 'AUTO_FAILURE_INCIDENT_LOGGER', error: String(stderr || err.message).slice(0,250) }); fs.writeFileSync(lp2, JSON.stringify(arr.slice(-100), null, 2)); } catch(_) {} return cb(null, { ok: false, rolledBack: true, error: (stderr || err.message || '').trim(), stdout }); }
     try { verifyEngineSyntax(cwd); } catch (ve) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'Post-Patch Syntax Rollback: ' + ve.message, stdout }); }
     if (script.includes('// ASSERT:') && !stdout.includes('[ASSERT_PASS]')) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'POST-PATCH ASSERT FAILED: הסקריפט לא הדפיס [ASSERT_PASS]', stdout }); }
     const guard = runTransverseGuards(cwd);
@@ -125,7 +125,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
           const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), db = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, ''));
           const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
           const nid = 'SYS-' + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0];
-          db.push({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, completedAt: d, status: 'הושלם', ownerRole: 'DONE', wfStage: 'DONE' });
+          db.push({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, completedAt: d, status: 'בתהליך', ownerRole: 'QA', wfStage: 'QA' });
           fs.writeFileSync(tp, JSON.stringify(db, null, 2), 'utf8');
           if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))]; require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd); }
           if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); }
