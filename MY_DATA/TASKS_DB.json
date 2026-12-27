@@ -1,5 +1,18 @@
 [
   {
+    "id": "SYS-1776",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "שער שימור יכולות מוחלט (Zero-Loss Gate) + סיווג ARCHIVED_OBSOLETE + תיקון כפילות קוקפיט טייס, שמות מודלים בדיאגנוסטיקה והיסטוריית ניקויים",
+    "description": "מניעת איבוד יכולות קצה ופנימיות, סימון יכולות שהתיישנו כ-ARCHIVED_OBSOLETE, הסתרת קוקפיט טייס כפול, הצגת שמות מודלים אמיתיים והיסטוריית ניקויים.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T08:21:31.408Z",
+    "resolution": "הוטמע Zero-Loss Gate ו-ARCHIVED_OBSOLETE בקטלוג, תוקנו תצוגת דיאגנוסטיקה, ניקוי, קוקפיט טייס וכפתור System Runners."
+  },
+  {
     "id": "BUG-010",
     "type": "BUG",
     "domain": "באג מערכת",
