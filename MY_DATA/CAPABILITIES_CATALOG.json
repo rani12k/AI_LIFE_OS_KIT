@@ -1,12 +1,50 @@
 {
-  "updatedAt": "2026-12-27T08:42:51.104Z",
-  "totalCapabilities": 254,
+  "updatedAt": "2026-12-27T08:44:43.710Z",
+  "totalCapabilities": 255,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
+    "תשתית ו-Workflow (CORE)": [
+      {
+        "id": "SYS-1780",
+        "title": "יכולת-על רוחבית: מעגל WF סגור ומונחה בין לוח המשימות, הטייס, Patch Runner וחלון הצ׳אט (LifeOSClosedLoop)",
+        "what": "חיבור כל כלי הביצוע למעגל סגור כך שכל חסימה בטייס מציגה כפתורי המשך מיידיים ל-Patch Runner או לשיחה הראשית עם מלוא ההקשר.",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "BUG-014",
+        "title": "אימות קבצים אמיתי ב-Patch Runner והפרדת EXECUTED מול VERIFIED/DONE",
+        "what": "אימות קבצים אמיתי ב-Patch Runner והפרדת EXECUTED מול VERIFIED/DONE",
+        "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "SYS-1762",
+        "title": "איחוד מוח הפיתוח הקטן (/api/dev-task) למנוע האמיתי + הזרקת הקשר קבצים אוטומטית + ניקוי כפתורים צפים",
+        "what": "ביטול 2 מטפלים כפולים של /api/dev-task בשורות 671 ו-777 ב-server.js, הזרקת תוכן קבצים אוטומטית מהדיסק ל-Self-Healing, והסתרת כפתורים צפים שחפפו ל-ESC.",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "SYS-1760",
+        "title": "הסרת נתיב כפול /api/apply-patch ב-server.js והפעלת לולאת Self-Healing אוטומטית דרך תת-שיחת Runner והמוח הקטן",
+        "what": "ביטול המטפל הכפול בשורה 360 של server.js כדי שכל הרצה תעבור דרך atomic_patch_gate.js, והוספת מנגנון Auto-Retry המפעיל אוטומטית את /api/dev-task בעת שגיאה או No-Op.",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      }
+    ],
     "טייס אוטונומי ומשילות": [
       {
         "id": "SYS-1779",
@@ -260,35 +298,6 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
     ],
-    "תשתית ו-Workflow (CORE)": [
-      {
-        "id": "BUG-014",
-        "title": "אימות קבצים אמיתי ב-Patch Runner והפרדת EXECUTED מול VERIFIED/DONE",
-        "what": "אימות קבצים אמיתי ב-Patch Runner והפרדת EXECUTED מול VERIFIED/DONE",
-        "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1762",
-        "title": "איחוד מוח הפיתוח הקטן (/api/dev-task) למנוע האמיתי + הזרקת הקשר קבצים אוטומטית + ניקוי כפתורים צפים",
-        "what": "ביטול 2 מטפלים כפולים של /api/dev-task בשורות 671 ו-777 ב-server.js, הזרקת תוכן קבצים אוטומטית מהדיסק ל-Self-Healing, והסתרת כפתורים צפים שחפפו ל-ESC.",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1760",
-        "title": "הסרת נתיב כפול /api/apply-patch ב-server.js והפעלת לולאת Self-Healing אוטומטית דרך תת-שיחת Runner והמוח הקטן",
-        "what": "ביטול המטפל הכפול בשורה 360 של server.js כדי שכל הרצה תעבור דרך atomic_patch_gate.js, והוספת מנגנון Auto-Retry המפעיל אוטומטית את /api/dev-task בעת שגיאה או No-Op.",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      }
-    ],
     "מוח מערכת ולמידה": [
       {
         "id": "SYS-1770",
@@ -373,7 +382,7 @@
         "title": "תיקון פקדים חסרים, מהבהבים ושאינם מגיבים בעמודת ה-WF ברמת המשימה בלוח המשימות",
         "what": "אבחון ותיקון פקדי שלבי ה-Workflow (PM -> ARCH -> DEV -> QA -> SEC -> OPS) בעמודת ה-WF בכל שורת משימה, מניעת הבהוב וחיבור האירועים (Click/Transition) לתגובה מיידית ללא תקיעות.",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
