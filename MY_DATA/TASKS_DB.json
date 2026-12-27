@@ -1,5 +1,56 @@
 [
   {
+    "id": "SYS-1769",
+    "type": "ADMIN",
+    "domain": "חוויית משתמש ועיצוב (UX)",
+    "title": "סרגל פעולות מהירות וקיצורי מקלדת גלובליים (Ctrl+K / /) לחיפוש מהיר מכל מסך במערכת",
+    "description": "הוספת האזנה גלובלית לקיצורי מקלדת לפתיחה ומיקוד מיידי בחיפוש המשימות והיכולות בדסקטופ.",
+    "priority": "בינוני",
+    "status": "ממתין",
+    "ownerRole": "DEV",
+    "autopilot": true,
+    "dependsOn": "SYS-1768",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "SYS-1768",
+    "type": "ADMIN",
+    "domain": "חוויית משתמש ועיצוב (UX)",
+    "title": "תצוגת רשת דו-עמודתית בדסקטופ (2-Column Responsive Grid) עבור כרטיסי המשימות בלוח",
+    "description": "סידור אוטומטי של כרטיסי המשימות ב-2 עמודות במסכי דסקטופ רחבים כדי להציג כפול משימות ללא גלילה מיותרת.",
+    "priority": "בינוני",
+    "status": "ממתין",
+    "ownerRole": "DEV",
+    "autopilot": true,
+    "dependsOn": "SYS-1767",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "SYS-1767",
+    "type": "ADMIN",
+    "domain": "חוויית משתמש ועיצוב (UX)",
+    "title": "פאנל ניווט צדדי קבוע בדסקטופ (Persistent Split-View Sidebar) למעבר מיידי בין כל כלי המערכת",
+    "description": "הצגת תפריט הצד פתוח וקבוע במסכים רחבים (min-width: 1024px) תוך שמירה על תפריט נשלף נקי במובייל.",
+    "priority": "גבוה",
+    "status": "ממתין",
+    "ownerRole": "DEV",
+    "autopilot": true,
+    "dependsOn": "SYS-1766",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "SYS-1766",
+    "type": "ADMIN",
+    "domain": "חוויית משתמש ועיצוב (UX)",
+    "title": "שדרוג רכיב LifeOSSlimList המשותף לתצוגת Adaptive Card אחידה לכל דפי המערכת (מובייל + דסקטופ)",
+    "description": "הפיכת LifeOSSlimList לרכיב רוחבי שמציג כרטיסים קריאים ללא חיתוך בכל דפי המערכת (קטלוג יכולות, ספקים, יומן הרצות ו-Home Assistant).",
+    "priority": "גבוה",
+    "status": "בתהליך",
+    "ownerRole": "DEV",
+    "autopilot": true,
+    "date": "2026-12-27"
+  },
+  {
     "id": "BUG-015",
     "type": "BUG",
     "domain": "לוח משימות ואוטומציה",
