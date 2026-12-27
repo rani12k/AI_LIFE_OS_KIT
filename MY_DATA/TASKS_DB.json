@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1760",
+    "type": "ADMIN",
+    "domain": "תשתית ו-Workflow (CORE)",
+    "title": "הסרת נתיב כפול /api/apply-patch ב-server.js והפעלת לולאת Self-Healing אוטומטית דרך תת-שיחת Runner והמוח הקטן",
+    "description": "ביטול המטפל הכפול בשורה 360 של server.js כדי שכל הרצה תעבור דרך atomic_patch_gate.js, והוספת מנגנון Auto-Retry המפעיל אוטומטית את /api/dev-task בעת שגיאה או No-Op.",
+    "priority": "קריטי",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "date": "2026-12-27"
+  },
+  {
     "id": "BUG-009",
     "type": "BUG",
     "domain": "🐛 באג מערכת",
