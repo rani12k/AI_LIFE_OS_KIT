@@ -357,9 +357,12 @@
     "description": "אבחון ותיקון פקדי שלבי ה-Workflow (PM -> ARCH -> DEV -> QA -> SEC -> OPS) בעמודת ה-WF בכל שורת משימה, מניעת הבהוב וחיבור האירועים (Click/Transition) לתגובה מיידית ללא תקיעות.",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "ממתין",
-    "ownerRole": "DEV",
-    "dependsOn": "BUG-005"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "dependsOn": "BUG-005",
+    "autopilot": false,
+    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
+    "completedAt": "2026-12-27T08:23:53.773Z"
   },
   {
     "id": "BUG-005",
