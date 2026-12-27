@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T18:16:18.519Z",
-  "totalCapabilities": 270,
+  "updatedAt": "2026-12-27T18:17:53.491Z",
+  "totalCapabilities": 271,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -542,6 +542,15 @@
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "TASK-GFS-7TIER-DR-FINAL",
+        "title": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
+        "what": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (DONE)",
+        "exposure": "ARCHIVED_OBSOLETE",
+        "exposureLabel": "📦 הוחלפה / ארכיון"
       }
     ],
     "🛡️ באג אבטחה (SEC)": [

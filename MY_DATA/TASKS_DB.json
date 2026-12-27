@@ -3521,5 +3521,13 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "wfStage": "DONE"
+  },
+  {
+    "id": "TASK-GFS-7TIER-DR-FINAL",
+    "title": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
+    "stage": "QA",
+    "status": "DONE",
+    "updatedAt": "2026-12-27T18:17:52.602Z",
+    "verified": true
   }
 ]
