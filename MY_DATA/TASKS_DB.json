@@ -1,5 +1,17 @@
 [
   {
+    "id": "SYS-1782",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T17:09:15.716Z",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "BUG-018",
     "type": "BUG",
     "domain": "טייס אוטונומי ומשילות",

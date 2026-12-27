@@ -73,6 +73,8 @@ const _httpN = require('http'), _origCSN = _httpN.createServer;
 _httpN.createServer = function(o, c) {
   const h = typeof o === 'function' ? o : c;
   const w = (req, res) => {
+    if (req.method === 'GET' && req.url.startsWith('/api/snapshots/recommend')) { const uObj = new URL(req.url, 'http://localhost'); const rec = require('./gfs_snapshot_manager').recommendRestorePoint(process.cwd(), uObj.searchParams.get('time')); res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); return res.end(JSON.stringify(rec)); }
+    if (req.method === 'POST' && req.url === '/api/snapshots/restore') { let b = ''; req.on('data', c => b += c); req.on('end', () => { try { const p = JSON.parse(b || '{}'); const out = require('./gfs_snapshot_manager').restoreFromSlot(process.cwd(), p.slotId, p.mode || 'CODE_ONLY'); res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); res.end(JSON.stringify(out)); } catch (e) { res.writeHead(400, {'Content-Type': 'application/json'}); res.end(JSON.stringify({ ok: false, error: e.message })); } }); return; }
     if (req.method === 'GET' && (req.url === '/safe' || req.url.startsWith('/safe?'))) { res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); return res.end("<html dir=\"rtl\" lang=\"he\"><head><meta charset=\"utf-8\"><title>🛡️ AI Life OS — Safe Mode</title><style>body{background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;padding:24px;max-width:860px;margin:0 auto}textarea{width:100%;height:170px;background:#020617;color:#38bdf8;border:1px solid #334155;border-radius:10px;padding:12px;direction:ltr;font-family:monospace}button{background:#10b981;color:#022c22;border:none;border-radius:8px;padding:10px 18px;font-weight:800;cursor:pointer;margin-top:8px}pre{background:#020617;border:1px solid #1e293b;padding:12px;border-radius:8px;direction:ltr;overflow:auto}</style></head><body><h2>🛡️ דלת חירום והתאוששות (AI Life OS Safe Mode)</h2><p>מסך זה עצמאי לחלוטין ואינו תלוי בטעינת הדאשבורד הראשי. <a href=\"/\" style=\"color:#38bdf8\">חזרה לדאשבורד הראשי</a></p><textarea id=\"sc\">// NODE\n// READ_ONLY\nconsole.log(\"SAFE_MODE_ALIVE\");</textarea><br/><button onclick=\"runSafe()\">⚡ הרץ פאץ׳ חירום</button><pre id=\"out\">ממתין להרצה...</pre><script>async function runSafe(){const o=document.getElementById(\"out\");o.textContent=\"⏳ מריץ...\";const r=await(await fetch(\"/api/apply-patch\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({script:document.getElementById(\"sc\").value})})).json();o.textContent=JSON.stringify(r,null,2);}</script></body></html>"); }
     const u = (req.url || '').split('?')[0];
     if (req.method === 'GET' && u === '/api/system/transverse-health') {
@@ -1671,4 +1673,13 @@ if (process.platform === 'win32') {
       }
     } catch (_) {}
   }, 30000);
+}
+
+/* AUTO_GIT_WATCHER_ACTIVE */
+if (process.platform === 'win32' && !global._autoGitWatcherStarted) {
+  global._autoGitWatcherStarted = true;
+  let _gitTimer = null;
+  for (const dir of ['ENGINE', 'MY_DATA']) {
+    try { require('fs').watch(require('path').join(process.cwd(), dir), (ev, fn) => { if (!fn || fn.startsWith('_tmp') || fn.endsWith('.log')) return; clearTimeout(_gitTimer); _gitTimer = setTimeout(() => { require('child_process').exec('git add ENGINE/ MY_DATA/TASKS_DB.json MY_DATA/CAPABILITIES_CATALOG.json MY_DATA/LESSONS_LEARNED.json MY_DATA/SYSTEM_GRAPH.json && git commit -m "Auto-Sync VS Code Save" && git push origin HEAD:main HEAD:stable-v2-org', { cwd: process.cwd() }, () => {}); }, 5000); }); } catch (_) {}
+  }
 }

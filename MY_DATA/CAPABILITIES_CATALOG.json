@@ -1,12 +1,41 @@
 {
-  "updatedAt": "2026-12-27T17:08:32.721Z",
-  "totalCapabilities": 262,
+  "updatedAt": "2026-12-27T17:09:15.756Z",
+  "totalCapabilities": 263,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
+    "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1782",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בתהליך)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-1781",
+        "title": "עדכון תשתית: ENGINE/server.js",
+        "what": "עדכון תשתית: ENGINE/server.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בתהליך)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-228",
+        "title": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
+        "what": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בתהליך)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
     "טייס אוטונומי ומשילות": [
       {
         "id": "BUG-018",
@@ -2082,26 +2111,6 @@
         "id": "SYS-225",
         "title": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
         "what": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      }
-    ],
-    "תשתית והנדסת מערכת": [
-      {
-        "id": "SYS-1781",
-        "title": "עדכון תשתית: ENGINE/server.js",
-        "what": "עדכון תשתית: ENGINE/server.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-228",
-        "title": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
-        "what": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
