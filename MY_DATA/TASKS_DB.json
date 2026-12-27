@@ -412,7 +412,7 @@
     "dependsOn": "BUG-005",
     "autopilot": false,
     "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
-    "completedAt": "2026-12-27T08:23:53.773Z"
+    "completedAt": "2026-12-27T08:37:25.718Z"
   },
   {
     "id": "BUG-005",
