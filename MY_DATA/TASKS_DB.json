@@ -5,9 +5,11 @@
     "domain": "מוח מערכת ולמידה",
     "title": "מנגנון זיכרון לקחים אוטומטי (Auto-Lessons Memory) הנשמר ל-LESSONS_LEARNED.json ומוזרק למוח הקטן",
     "priority": "גבוה",
-    "status": "בתהליך",
-    "ownerRole": "DEV",
-    "date": "2026-12-27"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:19:45.104Z",
+    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub."
   },
   {
     "id": "SYS-1764",
@@ -15,9 +17,11 @@
     "domain": "תשתית ואבטחה (CORE)",
     "title": "הטמעת בדיקת עשן משולבת לממשק (Live UI & Bundle Smoke Gate) בשער האטומי",
     "priority": "גבוה",
-    "status": "בתהליך",
-    "ownerRole": "DEV",
-    "date": "2026-12-27"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:19:45.104Z",
+    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub."
   },
   {
     "id": "SYS-1763",
@@ -25,9 +29,11 @@
     "domain": "לוח משימות ואוטומציה",
     "title": "הוספת כפתור \"⚡ בצע אוטונומית\" בכל משימה בלוח לביצוע ישיר דרך המוח הקטן והשער האטומי",
     "priority": "גבוה",
-    "status": "בתהליך",
-    "ownerRole": "DEV",
-    "date": "2026-12-27"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:19:45.104Z",
+    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub."
   },
   {
     "id": "SYS-1762",
