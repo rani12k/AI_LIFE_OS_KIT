@@ -13,5 +13,11 @@
     "date": "2026-12-27T15:46:54.774Z",
     "type": "AUTO_FAILURE_INCIDENT_LOGGER",
     "error": "C:\\Users\\user\\AppData\\Local\\Temp\\atomic_patch_1798386414005.js:25\r\nif (!ok) throw new Error('Failed to inject /safe route');\r\n         ^\r\n\r\nError: Failed to inject /safe route\r\n    at Object.<anonymous> (C:\\Users\\user\\AppData\\Local\\Temp\\atomic_patch_"
+  },
+  {
+    "id": "METHOD-RECOVERY-01",
+    "date": "2026-12-27",
+    "title": "מתודת שחזור מופרדת (APP_CODE vs USER_DATA) ו-7 שכבות GFS",
+    "rule": "בכל תקלת קוד חוזרים אחורה אך ורק בשכבת APP_CODE (מצב CODE_ONLY) מתוך נקודת השחזור הבריאה הקרובה ביותר לפני שעת התקלה ב-MY_DATA/SNAPSHOTS/INDEX.json — לעולם לא מוחקים או משחזרים לאחור את USER_DATA (משימות וזיכרון) אלא בבקשת DATA_ONLY מפורשת."
   }
 ]
