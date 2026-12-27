@@ -1,5 +1,41 @@
 [
   {
+    "id": "SYS-1771",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "יכולת יישור קו רוחבי למערכת (System Alignment & Reconciliation Engine)",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:38:03.210Z",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+  },
+  {
+    "id": "SYS-1758",
+    "type": "ADMIN",
+    "domain": "תשתית ואבטחה (CORE)",
+    "title": "חיבור שער ההרצה בענן למנוע atomic_patch_gate.js כולל Rollback ו-GitHub Sync",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:38:03.210Z",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+  },
+  {
+    "id": "BUG-014",
+    "type": "BUG",
+    "domain": "תשתית ו-Workflow (CORE)",
+    "title": "אימות קבצים אמיתי ב-Patch Runner והפרדת EXECUTED מול VERIFIED/DONE",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:38:03.210Z",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+  },
+  {
     "id": "SYS-1770",
     "type": "ADMIN",
     "domain": "מוח מערכת ולמידה",
@@ -91,9 +127,11 @@
     "title": "הטמעת ואימות אשף Voice & Assistants Onboarding בתשתית System Runners",
     "description": "בדיקת ביצוע אוטונומי: ודא שאשף Voice & Assistants Onboarding קיים ב-ENGINE/system_runners_ui.js עם שלבים btnVc1, btnVc2, btnVc3 ללא כפילויות.",
     "priority": "גבוה",
-    "status": "ממתין",
-    "ownerRole": "DEV",
-    "date": "2026-12-27"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T07:38:03.210Z",
+    "resolution": "אומת אוטומטית ע״י מנוע יישור הקו הרוחבי (System Alignment Engine)."
   },
   {
     "id": "SYS-1765",
