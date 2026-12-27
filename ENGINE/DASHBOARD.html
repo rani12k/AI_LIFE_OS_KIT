@@ -2650,3 +2650,9 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 #gCard { width: 99vw !important; max-width: 100vw !important; height: 96vh !important; max-height: 97vh !important; background: #0b1120 !important; border-radius: 10px !important; }
 #gMBody > div { max-width: 100% !important; width: 100% !important; margin: 0 !important; }
 </style>
+<style id="g-hide-bg-on-modal">
+body:has(#gMod.open) #gHero, body:has(#gMod.open) #gStage { visibility: hidden !important; }
+#gMod.open { background: #020617 !important; padding: 6px !important; }
+#gMod.open #gCard { width: 99vw !important; max-width: 100vw !important; height: 95vh !important; max-height: 96vh !important; }
+#gMBody * { max-width: 100% !important; }
+</style>

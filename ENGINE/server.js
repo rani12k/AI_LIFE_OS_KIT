@@ -1643,11 +1643,11 @@ if (process.platform === 'win32') {
   setInterval(() => {
     try {
       const { execSync } = require('child_process');
-      if (execSync('git status --porcelain', { cwd: process.cwd(), encoding: 'utf8' }).trim()) return;
-      execSync('git fetch origin stable-v2-org', { cwd: process.cwd(), stdio: 'ignore' });
-      const behind = execSync('git rev-list --count HEAD..origin/stable-v2-org', { cwd: process.cwd(), encoding: 'utf8' }).trim();
+      if (execSync('git status --porcelain', { cwd: process.cwd(), encoding: 'utf8', windowsHide: true }).trim()) return;
+      execSync('git fetch origin stable-v2-org', { cwd: process.cwd(), stdio: 'ignore', windowsHide: true });
+      const behind = execSync('git rev-list --count HEAD..origin/stable-v2-org', { cwd: process.cwd(), encoding: 'utf8', windowsHide: true }).trim();
       if (parseInt(behind, 10) > 0) {
-        execSync('git pull --ff-only origin stable-v2-org', { cwd: process.cwd(), stdio: 'ignore' });
+        execSync('git pull --ff-only origin stable-v2-org', { cwd: process.cwd(), stdio: 'ignore', windowsHide: true });
         console.log('[LOCAL_AUTO_PULL_SYNC] Pulled ' + behind + ' new commit(s) from Cloud.');
       }
     } catch (_) {}
@@ -1661,10 +1661,10 @@ if (process.platform === 'win32') {
   setInterval(() => {
     try {
       const { execSync, spawn } = require('child_process');
-      execSync('git fetch origin stable-v2-org', { cwd: process.cwd(), stdio: 'ignore' });
-      const behind = parseInt(execSync('git rev-list --count HEAD..origin/stable-v2-org', { cwd: process.cwd(), encoding: 'utf8' }).trim(), 10) || 0;
+      execSync('git fetch origin stable-v2-org', { cwd: process.cwd(), stdio: 'ignore', windowsHide: true });
+      const behind = parseInt(execSync('git rev-list --count HEAD..origin/stable-v2-org', { cwd: process.cwd(), encoding: 'utf8', windowsHide: true }).trim(), 10) || 0;
       if (behind > 0 && !global._localSyncNotice) {
-        execSync('git reset --hard origin/stable-v2-org', { cwd: process.cwd(), stdio: 'ignore' });
+        execSync('git reset --hard origin/stable-v2-org', { cwd: process.cwd(), stdio: 'ignore', windowsHide: true });
         global._localSyncNotice = { behind, at: Date.now() };
         console.log('[LOCAL_AUTO_PULL_V2] Synced ' + behind + ' commit(s) from Cloud. Auto-restarting in 4s...');
         setTimeout(() => {

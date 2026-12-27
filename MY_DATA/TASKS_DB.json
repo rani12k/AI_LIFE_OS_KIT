@@ -1,5 +1,17 @@
 [
   {
+    "id": "SYS-1787",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "completedAt": "2026-12-27T18:09:42.296Z",
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1786",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
