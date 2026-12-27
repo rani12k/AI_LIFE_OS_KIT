@@ -28,7 +28,7 @@ function runSystemAlignment(cwd) {
     { id: 'SYS-1756', type: 'ADMIN', domain: 'ממשק קולי ועוזרים', title: 'הקמת שער קולי אחוד (POST /api/voice/command) ותמיכת /?voice=1', check: () => srv.includes('/api/voice/command') && html.includes('g-voice-deeplink-handler') },
     { id: 'SYS-1757', type: 'ADMIN', domain: 'ממשק קולי ועוזרים', title: 'הטמעת אשף Voice & Assistants Onboarding בתשתית System Runners', check: () => sr.includes('Voice & Assistants Onboarding') },
     { id: 'SYS-1758', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'חיבור שער ההרצה בענן למנוע atomic_patch_gate.js כולל Rollback ו-GitHub Sync', check: () => srv.includes('runAtomicPatch(script, process.cwd()') },
-    { id: 'SYS-1759', type: 'ADMIN', domain: 'Patch Runner', title: 'צילום מסך מלא במובייל (כולל גלילה) ופקד צילום+תוצאות בראנר', check: () => pr.includes('_renderRunnerFullCanvas') },
+    { id: 'SYS-1759', type: 'ADMIN', domain: 'Patch Runner', title: 'צילום מסך מלא במובייל (כולל גלילה) ופקד צילום+תוצאות בראנר', check: () => pr.includes('_renderRunnerFullCanvas') && pr.includes('צילום + תוצאות') },
     { id: 'SYS-1760', type: 'ADMIN', domain: 'תשתית ו-Workflow (CORE)', title: 'הסרת נתיב כפול /api/apply-patch ולולאת Self-Healing אוטומטית בראנר', check: () => pr.includes('retryAttempt < 2') },
     { id: 'SYS-1761', type: 'ADMIN', domain: 'תשתית ואבטחה (CORE)', title: 'פירוט מלא של סיבות Conflict Guard Rollback לטובת תיקון עצמי', check: () => gate.includes('deepHealthIssues') && cs.includes("m[1].startsWith('api/')") },
     { id: 'SYS-1762', type: 'ADMIN', domain: 'תשתית ו-Workflow (CORE)', title: 'איחוד מוח הפיתוח הקטן (/api/dev-task) והזרקת הקשר קבצים אוטומטית', check: () => srv.includes('extraCtx') },
