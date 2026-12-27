@@ -662,7 +662,7 @@ if(i){
   async function enrichChatFileCards() {
     const thread = document.getElementById('chatThread'); if (!thread) return;
     try {
-      const r = await fetch('/api/uploads'); const d = await r.json(); const files = d.files || [];
+      const r = await fetch('/api/uploads'); const txt = await r.text(); let d; try { d = JSON.parse(txt); } catch (_) { throw new Error("השרת החזיר תשובה לא תקינה (HTTP " + r.status + ") — אנא נסה שוב"); } const files = d.files || [];
       Array.from(thread.children).forEach(msg => {
         if (msg.querySelector('.g-chat-file-bar')) return;
         const matched = files.filter(f => msg.textContent.includes(f.name) || (f.contexts || []).some(c => c.note && c.note.length > 8 && msg.textContent.includes(c.note.slice(0, 22))));
@@ -690,7 +690,7 @@ if(i){
     if (!titleEl || !bodyEl || !modalEl) return;
     titleEl.textContent = '📁 ספריית מדיה וקבצים (AI Drive)'; bodyEl.innerHTML = '<div style="color:#94a3b8;">טוען...</div>'; modalEl.classList.add('open');
     try {
-      const r = await fetch('/api/uploads'); const d = await r.json();
+      const r = await fetch('/api/uploads'); const txt = await r.text(); let d; try { d = JSON.parse(txt); } catch (_) { throw new Error("השרת החזיר תשובה לא תקינה (HTTP " + r.status + ") — אנא נסה שוב"); }
       const files = (d.files || []).sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
       const st = window._driveState || { q: '', layout: 'list', cat: 'הכל', year: '', scrollTop: 0 };
       if (!restoreState) { st.q = ''; st.cat = 'הכל'; st.year = ''; st.scrollTop = 0; }
@@ -1741,7 +1741,7 @@ setInterval(() => {
 
 <script>
 window.openMcpConnectModal = async function() {
-  const r = await fetch('/api/mcp/config'); const d = await r.json(); if (!d.ok) return;
+  const r = await fetch('/api/mcp/config'); const txt = await r.text(); let d; try { d = JSON.parse(txt); } catch (_) { throw new Error("השרת החזיר תשובה לא תקינה (HTTP " + r.status + ") — אנא נסה שוב"); } if (!d.ok) return;
   const old = document.getElementById('mcp-modal'); if (old) old.remove();
   const m = document.createElement('div'); m.id = 'mcp-modal';
   m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:999999;display:flex;align-items:center;justify-content:center;direction:rtl';
@@ -1773,7 +1773,7 @@ setTimeout(() => {
 <script>
 window.deployToRender1Click = async function() {
   try {
-    const r = await fetch("/api/key"); const d = await r.json();
+    const r = await fetch("/api/key"); const txt = await r.text(); let d; try { d = JSON.parse(txt); } catch (_) { throw new Error("השרת החזיר תשובה לא תקינה (HTTP " + r.status + ") — אנא נסה שוב"); }
     if (d && d.key) { await navigator.clipboard.writeText(d.key); }
   } catch {}
   if (window.gToast) window.gToast("☁️ פותח את Render לפריסה מהירה (המפתח הועתק ללוח)");
@@ -1934,7 +1934,7 @@ window.openKeyVaultModal = async function() {
   };
 
   const r = await fetch("/api/vault/ledger");
-  const d = await r.json();
+  const txt = await r.text(); let d; try { d = JSON.parse(txt); } catch (_) { throw new Error("השרת החזיר תשובה לא תקינה (HTTP " + r.status + ") — אנא נסה שוב"); }
   if (d.ok) draw(d.items);
 };
 
