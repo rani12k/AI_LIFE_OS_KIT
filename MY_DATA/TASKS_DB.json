@@ -1,5 +1,18 @@
 [
   {
+    "id": "SYS-1762",
+    "type": "ADMIN",
+    "domain": "תשתית ו-Workflow (CORE)",
+    "title": "איחוד מוח הפיתוח הקטן (/api/dev-task) למנוע האמיתי + הזרקת הקשר קבצים אוטומטית + ניקוי כפתורים צפים",
+    "description": "ביטול 2 מטפלים כפולים של /api/dev-task בשורות 671 ו-777 ב-server.js, הזרקת תוכן קבצים אוטומטית מהדיסק ל-Self-Healing, והסתרת כפתורים צפים שחפפו ל-ESC.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T07:14:38.304Z",
+    "resolution": "אוחד /api/dev-task למטפל שורה 1319 עם Context Injection והוסרו הכפתורים הצפים ב-DASHBOARD.html."
+  },
+  {
     "id": "SYS-1761",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
