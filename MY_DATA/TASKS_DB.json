@@ -1,5 +1,18 @@
 [
   {
+    "id": "SYS-1770",
+    "type": "ADMIN",
+    "domain": "מוח מערכת ולמידה",
+    "title": "סנכרון אוטומטי מלא של קטלוג היכולות (CAPABILITIES_CATALOG.json) וגרף המוח החי לאחר כל שינוי קוד או משימה",
+    "description": "הרחבת atomic_patch_gate.js כך שבכל שינוי ב-ENGINE/ או TASKS_DB.json יופעלו אוטומטית buildCapabilitiesCatalog ו-syncLivingBrain ויידחפו ל-GitHub.",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T07:33:02.718Z",
+    "resolution": "הוטמע רענון אוטומטי של קטלוג היכולות וגרף המוח החי בתוך ENGINE/atomic_patch_gate.js."
+  },
+  {
     "id": "SYS-1769",
     "type": "ADMIN",
     "domain": "חוויית משתמש ועיצוב (UX)",
