@@ -7,9 +7,12 @@
     "description": "במסכי מובייל לחיצה/מגע (Touch/Click) על כפתור תפריט כלים או כפתור חזרה לצ׳אט אינה מגיבה עקב חפיפת שכבות (z-index / pointer-events) או מאזיני אירועים חסומים.",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "ממתין",
-    "ownerRole": "DEV",
-    "dependsOn": "BUG-008"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "dependsOn": "BUG-008",
+    "autopilot": false,
+    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
+    "completedAt": "2026-12-27T06:56:20.507Z"
   },
   {
     "id": "BUG-008",
