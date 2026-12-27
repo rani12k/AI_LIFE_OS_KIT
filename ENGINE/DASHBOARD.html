@@ -2610,3 +2610,34 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
   #gPill textarea, #gPill input[type="text"] { min-height: 36px !important; height: 36px !important; padding: 6px 8px !important; }
 </style>
 <script id="g-wake-default-off">window._wakeEnabled = false;</script>
+
+<style id="g-top-clean-guaranteed">
+#gHead button:not(:first-child), #gHead .g-badge, #gHead a, #gMainOmniNav, [id*="Omni"], .omni-nav { display: none !important; }
+</style>
+<script id="g-wf-center-guaranteed">
+window.openFullWFCenter = async function() {
+  document.getElementById("gWfModalMaster")?.remove();
+  const ov = document.createElement("div"); ov.id = "gWfModalMaster";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.96);z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:12px;direction:rtl;font-family:system-ui,sans-serif;";
+  const box = document.createElement("div"); box.style.cssText = "background:#0f172a;border:1px solid #38bdf8;border-radius:16px;padding:18px;max-width:860px;width:100%;max-height:90vh;overflow:auto;color:#f1f5f9;";
+  const hdr = document.createElement("div"); hdr.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #1e293b;padding-bottom:10px;";
+  hdr.innerHTML = "<strong style=\"font-size:1.05rem;color:#38bdf8;\">🎛️ מרכז בקרת WF-על וסנכרון כלים</strong>";
+  const cls = document.createElement("button"); cls.type = "button"; cls.textContent = "✕ סגור"; cls.style.cssText = "background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;";
+  cls.onclick = () => ov.remove(); hdr.appendChild(cls);
+  const body = document.createElement("div"); body.innerHTML = "⏳ טוען נתוני WF...";
+  box.append(hdr, body); ov.appendChild(box); document.body.appendChild(ov);
+  try {
+    const r = await (await fetch("/api/tasks")).json();
+    const tasks = Array.isArray(r) ? r : (r.tasks || []);
+    const done = tasks.filter(t => t.status === "הושלם");
+    const open = tasks.filter(t => t.status !== "הושלם");
+    const bar = "<div style=\"margin-bottom:10px;display:flex;gap:8px;\"><button type=\"button\" id=\"wfRunAlignBtn\" style=\"background:#0284c7;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;\">🧭 הרץ יישור קו וסריקה</button></div>";
+    const kpi = "<div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;\"><div style=\"background:#020617;border:1px solid #1e293b;padding:10px;border-radius:10px;text-align:center;\"><div style=\"font-size:1.3rem;font-weight:800;color:#38bdf8;\">" + tasks.length + "</div><div style=\"font-size:0.78rem;color:#94a3b8;\">סה״כ WF</div></div><div style=\"background:#020617;border:1px solid #1e293b;padding:10px;border-radius:10px;text-align:center;\"><div style=\"font-size:1.3rem;font-weight:800;color:#34d399;\">" + done.length + "</div><div style=\"font-size:0.78rem;color:#94a3b8;\">סגורים</div></div><div style=\"background:#020617;border:1px solid #1e293b;padding:10px;border-radius:10px;text-align:center;\"><div style=\"font-size:1.3rem;font-weight:800;color:#fbbf24;\">" + open.length + "</div><div style=\"font-size:0.78rem;color:#94a3b8;\">פתוחים / QA</div></div></div>";
+    const listH = open.map(t => "<div style=\"background:#020617;border:1px solid #1e293b;border-radius:8px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;\"><div><strong style=\"color:#38bdf8;\">[" + t.id + "]</strong> " + t.title + "</div><button type=\"button\" data-wf-ok=\"" + t.id + "\" style=\"background:#059669;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:0.76rem;font-weight:700;cursor:pointer;\">✅ סגור</button></div>").join("");
+    body.innerHTML = bar + kpi + "<strong style=\"color:#fbbf24;\">📋 משימות פתוחות (" + open.length + "):</strong>" + listH;
+    body.querySelector("#wfRunAlignBtn").onclick = async () => { await fetch("/api/system/align", { method: "POST" }); window.gToast && window.gToast("✅ יישור קו הושלם!"); window.openFullWFCenter(); };
+    body.querySelectorAll("[data-wf-ok]").forEach(b => b.onclick = async () => { const id = b.getAttribute("data-wf-ok"); await fetch("/api/tasks/" + encodeURIComponent(id), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: "הושלם", ownerRole: "DONE" }) }); window.gToast && window.gToast("✅ [" + id + "] נסגר!"); window.openFullWFCenter(); });
+  } catch (e) { body.textContent = "❌ שגיאה: " + e.message; }
+};
+setInterval(() => { const b = document.getElementById("gSideWfCenterBtn") || Array.from(document.querySelectorAll("#gSide button")).find(x => (x.textContent||"").includes("WF")); if (b && !b.dataset.wfWired) { b.dataset.wfWired = "1"; b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); document.getElementById("gSide")?.classList.remove("open"); window.openFullWFCenter(); }; } }, 500);
+</script>
