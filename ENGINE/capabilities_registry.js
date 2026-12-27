@@ -1,6 +1,8 @@
 const fs = require('fs'), path = require('path');
 
 function buildCapabilitiesCatalog(cwd) {
+  const catPath = path.join(cwd, 'MY_DATA/CAPABILITIES_CATALOG.json');
+  const prevCat = fs.existsSync(catPath) ? JSON.parse(fs.readFileSync(catPath, 'utf8')) : { totalCapabilities: 0 };
   const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json');
   const tasks = fs.existsSync(tp) ? JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, '')) : [];
   const categories = {};
@@ -17,8 +19,8 @@ function buildCapabilitiesCatalog(cwd) {
       what: t.description || t.title || '',
       why: 'אוטומציה, יציבות ומשילות מערכת (' + (t.type || 'SYS') + ')',
       use: 'פעיל במערכת (' + (t.status || 'פעיל') + ')',
-      exposure: /\/api\/|UI|מודאל|לוח|צ׳אט|קולי|תפריט|כפתור|אשף|יישור קו|דיאגנוסטיקה|ניקוי|Patch Runner|System Runners/i.test((t.title||'') + ' ' + (t.description||'')) ? 'USER_FACING' : 'INTERNAL_CORE',
-      exposureLabel: /\/api\/|UI|מודאל|לוח|צ׳אט|קולי|תפריט|כפתור|אשף|יישור קו|דיאגנוסטיקה|ניקוי|Patch Runner|System Runners/i.test((t.title||'') + ' ' + (t.description||'')) ? '\uD83D\uDDA5\uFE0F יכולת קצה למשתמש' : '\u2699\uFE0F תשתית ומנוע פנימי'
+      exposure: (t.status === 'ארכיון' || t.status === 'בוטלה' || /LEGACY|OLD_ROUTE|DEPRECATED/i.test((t.title||'') + ' ' + (t.resolution||''))) ? 'ARCHIVED_OBSOLETE' : (/\/api\/|UI|מודאל|לוח|צ׳אט|קולי|תפריט|כפתור|אשף|יישור קו|דיאגנוסטיקה|ניקוי|Patch Runner|System Runners/i.test((t.title||'') + ' ' + (t.description||'')) ? 'USER_FACING' : 'INTERNAL_CORE'),
+      exposureLabel: (t.status === 'ארכיון' || t.status === 'בוטלה' || /LEGACY|OLD_ROUTE|DEPRECATED/i.test((t.title||'') + ' ' + (t.resolution||''))) ? '\uD83D\uDCE6 הוחלפה / ארכיון' : (/\/api\/|UI|מודאל|לוח|צ׳אט|קולי|תפריט|כפתור|אשף|יישור קו|דיאגנוסטיקה|ניקוי|Patch Runner|System Runners/i.test((t.title||'') + ' ' + (t.description||'')) ? '\uD83D\uDDA5\uFE0F יכולת קצה למשתמש' : '\u2699\uFE0F תשתית ומנוע פנימי')
     });
     total++;
   }
