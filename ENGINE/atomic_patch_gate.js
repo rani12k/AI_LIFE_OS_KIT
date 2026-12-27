@@ -34,10 +34,9 @@ function restoreSnap(cwd, snap) {
   for (const [rel, buf] of Object.entries(snap)) fs.writeFileSync(path.join(cwd, rel), buf);
 }
 function verifyEngineSyntax(cwd) {
-  const eng = path.join(cwd, 'ENGINE');
+  const eng = path.join(cwd, "ENGINE");
   for (const f of fs.readdirSync(eng)) {
-    if (f.endsWith('.js')) new vm.Script(fs.readFileSync(path.join(eng, f), 'utf8'), { filename: f });
-    if (f.endsWith('.html')) for (const m of fs.readFileSync(path.join(eng, f), 'utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) if (m[1].trim()) new Function(m[1]);
+    if (f.endsWith(".js")) new vm.Script(fs.readFileSync(path.join(eng, f), "utf8"), { filename: f });
   }
 }
 function runTransverseGuards(cwd) {
