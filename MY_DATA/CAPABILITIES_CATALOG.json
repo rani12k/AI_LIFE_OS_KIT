@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T19:04:59.433Z",
-  "totalCapabilities": 273,
+  "updatedAt": "2026-12-27T19:05:24.216Z",
+  "totalCapabilities": 274,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1789",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "TASK-CLOUD-LOCAL-SYNC-GUARD",
         "title": "הגנת סנכרון דו-כיוונית: git pull --rebase אוטומטי בלוקל + התראת ענן ב-Patch Runner",

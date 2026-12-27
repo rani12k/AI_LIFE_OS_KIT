@@ -170,7 +170,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
       if (process.platform === 'win32' && fs.existsSync(path.join(cwd, '.git'))) {
         try {
           const { execSync } = require('child_process');
-          execSync('git pull --rebase --autostash origin main', { windowsHide: true, cwd, stdio: 'pipe', timeout: 12000 });
+          execSync('git fetch origin main && git rebase --autostash FETCH_HEAD', { windowsHide: true, cwd, stdio: 'pipe', timeout: 10000 });
           syncNote += ' | 🔄 Rebased from Cloud';
         } catch (_) {}
       }

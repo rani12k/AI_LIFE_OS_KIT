@@ -857,7 +857,7 @@ if(i){
 
   window.openPatchRunnerModal = function(prefill) {
   /* CLOUD_PATCH_RUNNER_GUARD */
-  if (!/^(localhost|127\.0\.0\.1)$/i.test(location.hostname) && prefill && !String(prefill).includes('// READ_ONLY')) {
+  if (!/^(localhost|127\.0\.0\.1)$/i.test(location.hostname) && prefill && !String(prefill).includes('// ' + 'READ_ONLY')) {
     if (!confirm('☁️ אזהרת סביבת ענן (Render):\nמומלץ להריץ פאצ׳ים משני-קוד בלוקל (127.0.0.1:3456) כדי למנוע קונפליקטים.\nהאם להמשיך בהרצה בענן?')) return;
   }
     document.getElementById('gSide')?.classList.remove('open');
