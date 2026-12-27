@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-27T07:35:11.303Z",
+  "updatedAt": "2026-12-27T07:38:03.808Z",
   "branches": [
     "stable-v2-org",
     "main"
   ],
-  "nodeCount": 33,
+  "nodeCount": 34,
   "nodes": [
     "DASHBOARD.html",
     "DASHBOARD_LEGACY.html",
@@ -33,6 +33,7 @@
     "setup_wizard_ui.js",
     "slim_list_ui.js",
     "sw.js",
+    "system_align_engine.js",
     "system_cleaner.js",
     "system_runners_api.js",
     "system_runners_ui.js",
