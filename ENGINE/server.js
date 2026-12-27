@@ -357,7 +357,7 @@ const _srv = http.createServer((req, res) => {
     return;
   }
 
-  if (req.method === 'POST' && (cleanUrl === '/api/apply-patch' || cleanUrl === '/api/patch')) {
+  if (false && req.method === 'POST' && (cleanUrl === '/api/apply-patch' || cleanUrl === '/api/patch')) {
     let b = ''; req.on('data', c => b += c);
     req.on('end', () => {
       try {
@@ -465,7 +465,7 @@ const _srv = http.createServer((req, res) => {
           return require(gPath).runAtomicPatch(script, process.cwd(), (gErr, gRes) => {
             res.writeHead(200, {'Content-Type':'application/json'});
             if (gErr) return res.end(JSON.stringify({ ok: false, error: gErr.message }));
-            return res.end(JSON.stringify(Object.assign({ backup: bkName }, gRes)));
+            return res.end(JSON.stringify(gRes));
           });
         }
         if (!script || typeof script !== 'string') { res.writeHead(400, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false, error:'Missing script'})); return; }
