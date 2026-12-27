@@ -1,5 +1,18 @@
 [
   {
+    "id": "SYS-1777",
+    "type": "ADMIN",
+    "domain": "טייס אוטונומי ומשילות",
+    "title": "תיקון דיווח סטטוס אמת בקוקפיט הטייס (הפרדת [BLOCKED] מול [DONE]) והסרה מוחלטת של הלוג הכפול",
+    "description": "עדכון pilot_ux_ui.js כך שיציג באנר אדום ברור כאשר משימה נחסמת עם [BLOCKED] ויסתיר לחלוטין את ממשק הטייס הישן מתחת לקוקפיט.",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T08:27:58.299Z",
+    "resolution": "הוטמע renderPilotOutcome + pilotSingleCockpitCss ב-ENGINE/pilot_ux_ui.js."
+  },
+  {
     "id": "SYS-1776",
     "type": "ADMIN",
     "domain": "תשתית ואבטחה (CORE)",
