@@ -1,5 +1,17 @@
 [
   {
+    "id": "TASK-CLOUD-LOCAL-SYNC-GUARD",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "הגנת סנכרון דו-כיוונית: git pull --rebase אוטומטי בלוקל + התראת ענן ב-Patch Runner",
+    "priority": "גבוה",
+    "date": "2026-12-27",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA",
+    "updatedAt": "2026-12-27T19:04:57.301Z"
+  },
+  {
     "id": "TASK-GFS-CLOUD-PARITY",
     "type": "ADMIN",
     "domain": "אבטחת מידע, גיבוי וסנכרון ענן",

@@ -856,6 +856,10 @@ if(i){
   };
 
   window.openPatchRunnerModal = function(prefill) {
+  /* CLOUD_PATCH_RUNNER_GUARD */
+  if (!/^(localhost|127\.0\.0\.1)$/i.test(location.hostname) && prefill && !String(prefill).includes('// READ_ONLY')) {
+    if (!confirm('☁️ אזהרת סביבת ענן (Render):\nמומלץ להריץ פאצ׳ים משני-קוד בלוקל (127.0.0.1:3456) כדי למנוע קונפליקטים.\nהאם להמשיך בהרצה בענן?')) return;
+  }
     document.getElementById('gSide')?.classList.remove('open');
     if (window.closeGModal) window.closeGModal();
     const tEl = document.getElementById('gMTit'), bEl = document.getElementById('gMBody'), mEl = document.getElementById('gMod');
@@ -2621,3 +2625,19 @@ body:has(#gMod.open) #gHero, body:has(#gMod.open) #gStage { visibility: hidden !
 #gMod.open #gCard { width: 99vw !important; max-width: 100vw !important; height: 95vh !important; max-height: 96vh !important; }
 #gMBody * { max-width: 100% !important; }
 </style>
+<script id="cloudPatchGuardBannerScript">
+  (function(){
+    if (/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
+    new MutationObserver(() => {
+      const tit = document.getElementById('gMTit');
+      const body = document.getElementById('gMBody');
+      if (tit && body && tit.textContent.includes('Patch Runner') && !document.getElementById('cloudPrBanner')) {
+        const b = document.createElement('div');
+        b.id = 'cloudPrBanner';
+        b.style.cssText = 'background:#451a03;border:1px solid #f59e0b;color:#fde68a;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:0.84rem;font-weight:700;direction:rtl;';
+        b.textContent = '☁️ סביבת ענן (Render): פיתוח ועריכת קוד מומלצים בלוקל (127.0.0.1:3456). הלוקל מסנכרן אוטומטית לענן ומושך שינויים עם git pull --rebase.';
+        body.prepend(b);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  })();
+  </script>

@@ -159,14 +159,22 @@ function runAtomicPatch(rawScript, cwd, cb) {
           const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), raw = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, '')), db = Array.isArray(raw) ? raw : (raw.tasks || []);
           const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
           const nid = 'SYS-' + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0];
-          db.unshift({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, completedAt: new Date().toISOString(), status: 'בתהליך', ownerRole: 'QA', wfStage: 'QA' });
+          db.unshift({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, status: 'בבדיקת QA', ownerRole: 'QA', wfStage: 'QA' });
           fs.writeFileSync(tp, JSON.stringify(raw, null, 2), 'utf8');
           if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))]; require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd); }
           if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); }
           changed.push('MY_DATA/TASKS_DB.json', 'MY_DATA/CAPABILITIES_CATALOG.json', 'MY_DATA/SYSTEM_GRAPH.json');
         } catch (_) {}
       }
-            let synced = false;
+            /* AUTO_GIT_PULL_REBASE_BEFORE_PUSH */
+      if (process.platform === 'win32' && fs.existsSync(path.join(cwd, '.git'))) {
+        try {
+          const { execSync } = require('child_process');
+          execSync('git pull --rebase --autostash origin main', { windowsHide: true, cwd, stdio: 'pipe', timeout: 12000 });
+          syncNote += ' | 🔄 Rebased from Cloud';
+        } catch (_) {}
+      }
+      let synced = false;
       try {
         const tok = resolveVaultToken(cwd);
         if (tok) process.env.GITHUB_TOKEN = tok;
