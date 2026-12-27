@@ -142,4 +142,13 @@ function runAtomicPatch(rawScript, cwd, cb) {
     cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + '\n[GUARD] 0 Conflicts | 18/18 Contracts PASS' + " | Fast Non-Blocking Sync" });
   });
 }
-module.exports = { runAtomicPatch, cleanScript, runTransverseGuards };
+function evaluatePatch(rawScript, opts) {
+  const script = cleanScript(rawScript);
+  if (!script) return { ok: false, error: "Empty script" };
+  return { ok: true };
+}
+function resetCircuitBreaker() {
+  try { require("fs").writeFileSync(require("path").join(process.cwd(), "MY_DATA/PATCH_LOOP_GUARD.json"), JSON.stringify({ streak: 0 }), "utf8"); } catch (_) {}
+  return { streak: 0 };
+}
+module.exports = { runAtomicPatch, cleanScript, runTransverseGuards, evaluatePatch, resetCircuitBreaker };
