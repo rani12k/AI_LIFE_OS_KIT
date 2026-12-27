@@ -1,35 +1,42 @@
 {
-  "updatedAt": "2026-12-27T08:34:23.108Z",
-  "totalCapabilities": 250,
+  "updatedAt": "2026-12-27T08:35:16.402Z",
+  "totalCapabilities": 253,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
-    "תשתית והנדסת מערכת": [
+    "Patch Runner": [
       {
-        "id": "SYS-1778",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/system_align_engine.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/system_align_engine.js",
+        "id": "SYS-1759",
+        "title": "צילום מסך מלא במובייל (כולל גלילה) ופקד צילום+תוצאות בראנר",
+        "what": "צילום מסך מלא במובייל (כולל גלילה) ופקד צילום+תוצאות בראנר",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (הושלם)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      }
-    ],
-    "טייס אוטונומי ומשילות": [
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
-        "id": "SYS-1777",
-        "title": "תיקון דיווח סטטוס אמת בקוקפיט הטייס (הפרדת [BLOCKED] מול [DONE]) והסרה מוחלטת של הלוג הכפול",
-        "what": "עדכון pilot_ux_ui.js כך שיציג באנר אדום ברור כאשר משימה נחסמת עם [BLOCKED] ויסתיר לחלוטין את ממשק הטייס הישן מתחת לקוקפיט.",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "id": "BUG-013",
+        "title": "תיקון העתקת תמונת צילום מסך במובייל (Share Sheet + תצוגה מקדימה + שמירת PNG)",
+        "what": "תיקון העתקת תמונת צילום מסך במובייל (Share Sheet + תצוגה מקדימה + שמירת PNG)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
         "use": "פעיל במערכת (הושלם)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
     ],
     "תשתית ואבטחה (CORE)": [
+      {
+        "id": "SYS-1778",
+        "title": "איחוד מנוע הביצוע והאיכות של הטייס האוטומטי וה-Patch Runner (unified_code_executor.js)",
+        "what": "איחוד מנוע הביצוע והאיכות של הטייס האוטומטי וה-Patch Runner (unified_code_executor.js)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1776",
         "title": "שער שימור יכולות מוחלט (Zero-Loss Gate) + סיווג ARCHIVED_OBSOLETE + תיקון כפילות קוקפיט טייס, שמות מודלים בדיאגנוסטיקה והיסטוריית ניקויים",
@@ -169,6 +176,17 @@
         "id": "SYS-201",
         "title": "מנגנון התאוששות מאסון ושחזור מלא בלחיצת כפתור (Disaster Recovery & 1-Click Restore)",
         "what": "נוהל ומנוע DR לשחזור מהיר מנקודת גיבוי מאומתת, אימות תחביר קוד (Syntax Gate) לפני פריסה, והקמת סביבה נקייה במקרה של השחתה או נפילה.",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      }
+    ],
+    "טייס אוטונומי ומשילות": [
+      {
+        "id": "SYS-1777",
+        "title": "תיקון דיווח סטטוס אמת בקוקפיט הטייס (הפרדת [BLOCKED] מול [DONE]) והסרה מוחלטת של הלוג הכפול",
+        "what": "עדכון pilot_ux_ui.js כך שיציג באנר אדום ברור כאשר משימה נחסמת עם [BLOCKED] ויסתיר לחלוטין את ממשק הטייס הישן מתחת לקוקפיט.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
@@ -2296,6 +2314,15 @@
       },
       {
         "id": "MOD-31",
+        "title": "unified_code_executor.js",
+        "what": "מודול מערכת פעיל: ENGINE/unified_code_executor.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-32",
         "title": "verify_all.js",
         "what": "מודול מערכת פעיל: ENGINE/verify_all.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2304,7 +2331,7 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-32",
+        "id": "MOD-33",
         "title": "workflow_engine.js",
         "what": "מודול מערכת פעיל: ENGINE/workflow_engine.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
