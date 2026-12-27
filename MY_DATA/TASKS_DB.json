@@ -1,5 +1,17 @@
 [
   {
+    "id": "BUG-016",
+    "type": "BUG",
+    "domain": "Patch Runner",
+    "title": "תיקון כפתור חזרה לצאט כשחלונית Patch Runner פתוחה + כפתור סגירה לצילום מסך + הצגת שם מלא בכותרת",
+    "priority": "קריטי",
+    "date": "2026-12-27",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T08:48:07.602Z",
+    "resolution": "נוסף מאזין Capture לסגירה כפויה של #gMod בלחיצה על חזרה לצאט, כפתור סגירה לתצוגת הצילום, ותיקון רוחב כותרת."
+  },
+  {
     "id": "SYS-1780",
     "type": "ADMIN",
     "domain": "תשתית ו-Workflow (CORE)",
