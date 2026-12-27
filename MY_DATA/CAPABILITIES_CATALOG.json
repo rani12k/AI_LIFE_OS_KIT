@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T17:16:17.783Z",
-  "totalCapabilities": 264,
+  "updatedAt": "2026-12-27T17:23:41.588Z",
+  "totalCapabilities": 265,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1783",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בתהליך)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1782",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",

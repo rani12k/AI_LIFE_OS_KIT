@@ -1684,3 +1684,15 @@ if (process.platform === 'win32' && !global._autoGitWatcherStarted) {
     try { require('fs').watch(require('path').join(process.cwd(), dir), (ev, fn) => { if (!fn || fn.startsWith('_tmp') || fn.endsWith('.log')) return; clearTimeout(_gitTimer); _gitTimer = setTimeout(() => { require('child_process').exec('git add ENGINE/ MY_DATA/TASKS_DB.json MY_DATA/CAPABILITIES_CATALOG.json MY_DATA/LESSONS_LEARNED.json MY_DATA/SYSTEM_GRAPH.json && git commit -m "Auto-Sync VS Code Save" && git push origin HEAD:main HEAD:stable-v2-org', { cwd: process.cwd() }, () => {}); }, 5000); }); } catch (_) {}
   }
 }
+
+/* SELF_RESPAWN_LOCAL */
+if (process.platform === 'win32' && !process.env.RENDER) {
+  const _origExit = process.exit;
+  process.exit = function(code) {
+    if (!global._respawnTriggered && code === 0) {
+      global._respawnTriggered = true;
+      try { const cp = require('child_process').spawn(process.execPath, [require('path').join(__dirname, 'server.js')], { cwd: process.cwd(), detached: true, stdio: 'ignore' }); cp.unref(); } catch (_) {}
+    }
+    return _origExit.call(process, code);
+  };
+}
