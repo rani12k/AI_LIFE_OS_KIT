@@ -16,6 +16,7 @@ async function pushSingleBranch(relPaths, message, branch, tok) {
     let sha;
     try { const g = await fetch(apiUrl + '?ref=' + branch, { headers }); if (g.ok) sha = (await g.json()).sha; } catch {}
     const p = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify({ message: message || 'Auto-Sync', content: contentB64, branch, ...(sha ? { sha } : {}) }) });
+    if (!p.ok) { const errTxt = await p.text().catch(() => p.statusText); return { ok: false, status: p.status, error: 'GitHub API ' + p.status + ': ' + errTxt.slice(0, 180) }; }
     return { file: rel, status: p.status };
   }));
   return { ok: true, results };
