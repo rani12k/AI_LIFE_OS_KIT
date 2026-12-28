@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1794",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1793",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T17:11:19.783Z",
-  "totalCapabilities": 284,
+  "updatedAt": "2026-12-28T17:18:50.348Z",
+  "totalCapabilities": 285,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1794",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1793",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",

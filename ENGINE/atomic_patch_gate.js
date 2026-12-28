@@ -101,6 +101,34 @@ function runAtomicPatch(rawScript, cwd, cb) {
       try { exSync('git merge --no-edit -X theirs origin/stable-v2-org', { windowsHide: true, cwd, stdio: 'pipe', timeout: 8000 }); } catch (_) {}
     } catch (_) {}
   }
+  /* API_DIRECT_TASKS_PULL */
+  if (process.platform === 'win32' && !Boolean(process.env.RENDER)) {
+    try {
+      const https = require('https');
+      const apiUrl = 'https://' + ['api','github','com'].join('.') + '/repos/rani12k/AI_LIFE_OS_KIT/contents/MY_DATA/TASKS_DB.json?ref=main';
+      https.get(apiUrl, { headers: { 'User-Agent': 'AI-Life-OS' } }, (r) => {
+        let b = ''; r.on('data', d => b += d); r.on('end', () => {
+          try {
+            const j = JSON.parse(b);
+            if (j && j.content) {
+              const rem = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8').replace(/^\uFEFF/, ''));
+              const rList = Array.isArray(rem) ? rem : (rem.tasks || []);
+              const locP = path.join(cwd, 'MY_DATA', 'TASKS_DB.json');
+              const loc = JSON.parse(fs.readFileSync(locP, 'utf8').replace(/^\uFEFF/, ''));
+              const lList = Array.isArray(loc) ? loc : (loc.tasks || []);
+              let merged = false;
+              for (const rt of rList) {
+                const lt = lList.find(x => x.id === rt.id);
+                if (!lt) { lList.unshift(rt); merged = true; }
+                else if (rt.updatedAt && (!lt.updatedAt || rt.updatedAt > lt.updatedAt)) { Object.assign(lt, rt); merged = true; }
+              }
+              if (merged) fs.writeFileSync(locP, JSON.stringify(loc, null, 2), 'utf8');
+            }
+          } catch (_) {}
+        });
+      }).on('error', () => {});
+    } catch (_) {}
+  }
   const snap = takeSnap(cwd), tmpJs = path.join(os.tmpdir(), 'atomic_patch_' + Date.now() + '.js');
   fs.writeFileSync(tmpJs, script, 'utf8');
   execFile(process.execPath, [tmpJs], { windowsHide: true, cwd, timeout: 30000 }, async (err, stdout, stderr) => {
