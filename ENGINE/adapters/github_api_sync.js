@@ -34,17 +34,29 @@ async function pushSingleBranch(relPaths, message, branch, tok) {
   const host = ['api', 'github', 'com'].join('.');
   const headers = { Authorization: 'Bearer ' + tok, 'User-Agent': 'AI-Life-OS', 'Content-Type': 'application/json' };
   const valid = (relPaths || []).filter(r => fs.existsSync(path.join(process.cwd(), r)));
-  const results = await Promise.all(valid.map(async (rel) => {
+  const results = [];
+  for (const rel of valid) {
     const full = path.join(process.cwd(), rel);
     const contentB64 = fs.readFileSync(full).toString('base64');
     const cleanRel = rel.replace(/\\/g, '/');
     const apiUrl = ['https:/', host, 'repos', owner, repo, 'contents', cleanRel].join('/');
-    let sha;
-    try { const g = await fetch(apiUrl + '?ref=' + branch + '&t=' + Date.now(), { headers }); if (g.ok) sha = (await g.json()).sha; } catch {}
-    const p = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify({ message: message || 'Auto-Sync', content: contentB64, branch, ...(sha ? { sha } : {}) }) });
-    if (!p.ok) { const errTxt = await p.text().catch(() => p.statusText); return { ok: false, file: rel, status: p.status, error: 'GitHub API ' + p.status + ': ' + errTxt.slice(0, 180) }; }
-    return { ok: true, file: rel, status: p.status };
-  }));
+    let pushed = false, lastErr = null, lastStatus = 0;
+    for (let attempt = 0; attempt < 3 && !pushed; attempt++) {
+      let sha;
+      try { const g = await fetch(apiUrl + '?ref=' + branch + '&t=' + Date.now(), { headers }); if (g.ok) sha = (await g.json()).sha; } catch {}
+      const p = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify({ message: message || 'Auto-Sync', content: contentB64, branch, ...(sha ? { sha } : {}) }) });
+      lastStatus = p.status;
+      if (p.ok) {
+        pushed = true;
+        results.push({ ok: true, file: rel, status: p.status });
+      } else {
+        const errTxt = await p.text().catch(() => p.statusText);
+        lastErr = 'GitHub API ' + p.status + ': ' + errTxt.slice(0, 180);
+        if (p.status === 409) await new Promise(r => setTimeout(r, 350));
+      }
+    }
+    if (!pushed) results.push({ ok: false, file: rel, status: lastStatus, error: lastErr });
+  }
   const allOk = results.every(r => r.ok === true);
   return { ok: allOk, results };
 }

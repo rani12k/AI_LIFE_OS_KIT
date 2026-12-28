@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T17:29:37.708Z",
-  "totalCapabilities": 288,
+  "updatedAt": "2026-12-28T17:32:06.007Z",
+  "totalCapabilities": 289,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1798",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1797",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
