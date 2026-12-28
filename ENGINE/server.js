@@ -1679,7 +1679,7 @@ if (process.platform === "win32" && !global._autoGitWatcherStarted) {
   global._autoGitWatcherStarted = true;
   let _gitTimer = null;
   for (const dir of ["ENGINE", "MY_DATA"]) {
-    try { require("fs").watch(require("path").join(process.cwd(), dir), (ev, fn) => { if (!fn || fn.startsWith("_tmp") || fn.endsWith(".log") || fn.endsWith(".jsonl") || fn.startsWith("DR_")) return; clearTimeout(_gitTimer); _gitTimer = setTimeout(() => { require("child_process").exec("git fetch origin main stable-v2-org && git add ENGINE/ MY_DATA/TASKS_DB.json MY_DATA/CAPABILITIES_CATALOG.json MY_DATA/LESSONS_LEARNED.json MY_DATA/SYSTEM_GRAPH.json && (git commit -m \"Auto-Sync VS Code Save\" || true) && git rebase --autostash origin/main && git push origin HEAD:main HEAD:stable-v2-org", { cwd: process.cwd(), windowsHide: true }, () => {}); }, 8000); }); } catch (_) {}
+    try { require("fs").watch(require("path").join(process.cwd(), dir), (ev, fn) => { if (!fn || fn.startsWith("_tmp") || fn.endsWith(".log") || fn.endsWith(".jsonl") || fn.startsWith("DR_")) return; clearTimeout(_gitTimer); _gitTimer = setTimeout(() => { require("child_process").exec("git fetch origin main stable-v2-org && git add ENGINE/ MY_DATA/TASKS_DB.json MY_DATA/CAPABILITIES_CATALOG.json MY_DATA/LESSONS_LEARNED.json MY_DATA/SYSTEM_GRAPH.json && (git commit -m \"Auto-Sync VS Code Save\" || true) && git rebase --autostash origin/main && git pull --rebase --autostash origin main && git push origin HEAD:main HEAD:stable-v2-org", { cwd: process.cwd(), windowsHide: true }, () => {}); }, 8000); }); } catch (_) {}
   }
 }
 
