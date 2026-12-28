@@ -1,5 +1,76 @@
 [
   {
+    "id": "SYS-1790",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
+    "id": "TASK-MCP-AGENT-TO-AGENT-MARKET",
+    "type": "ADMIN",
+    "domain": "אינטגרציות ופרוטוקול MCP",
+    "title": "חשיפת שוק הסוכנים לפרוטוקול MCP חיצוני (Agent-to-Agent Economy: גילוי, שכירה וחיוב לפי הרצה)",
+    "priority": "בינוני",
+    "date": "2026-12-28",
+    "status": "פתוח",
+    "ownerRole": "DEV",
+    "wfStage": "DEV",
+    "updatedAt": "2026-12-28T16:33:47.495Z"
+  },
+  {
+    "id": "TASK-1CLICK-AGENT-MIGRATOR",
+    "type": "ADMIN",
+    "domain": "כלכלת סוכנים ומונטיזציה",
+    "title": "מנוע ייבוא והסבת סוכנים חיצוניים (1-Click Agent Migrator עבור GPTs, Claude, n8n ו-Make)",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "פתוח",
+    "ownerRole": "DEV",
+    "wfStage": "DEV",
+    "updatedAt": "2026-12-28T16:33:47.495Z"
+  },
+  {
+    "id": "TASK-AGENT-CREATOR-ECONOMY-CORE",
+    "type": "ADMIN",
+    "domain": "כלכלת סוכנים ומונטיזציה",
+    "title": "תשתית כלכלת יוצרי סוכנים: תקן Agent Package מוצפן (IP Vault), סנדבוקס הרצה ומונה שימוש (USAGE_LEDGER)",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "פתוח",
+    "ownerRole": "DEV",
+    "wfStage": "DEV",
+    "updatedAt": "2026-12-28T16:33:47.495Z"
+  },
+  {
+    "id": "TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING",
+    "type": "ADMIN",
+    "domain": "ארכיטקטורה ואבטחת מידע",
+    "title": "מערכת אימות ו-Onboarding למשתמשי קצה (Zero-Token Google OAuth + הקצאת תיקיית Drive פרטית)",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "פתוח",
+    "ownerRole": "DEV",
+    "wfStage": "DEV",
+    "updatedAt": "2026-12-28T16:33:47.495Z"
+  },
+  {
+    "id": "TASK-OOTB-HOME-WORK-HUB",
+    "type": "ADMIN",
+    "domain": "אוטומציות וניהול אישי",
+    "title": "חבילת Plug & Play ראשונה: מרכז אוטומציות בית-עבודה (מעבר מצבי עבודה/בית + פעולות מהירות)",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "פתוח",
+    "ownerRole": "DEV",
+    "wfStage": "DEV",
+    "updatedAt": "2026-12-28T16:33:47.495Z"
+  },
+  {
     "id": "SYS-1789",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T19:11:50.602Z",
-  "totalCapabilities": 274,
+  "updatedAt": "2026-12-28T16:36:14.468Z",
+  "totalCapabilities": 280,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1790",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1789",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
@@ -104,6 +113,59 @@
         "what": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "אינטגרציות ופרוטוקול MCP": [
+      {
+        "id": "TASK-MCP-AGENT-TO-AGENT-MARKET",
+        "title": "חשיפת שוק הסוכנים לפרוטוקול MCP חיצוני (Agent-to-Agent Economy: גילוי, שכירה וחיוב לפי הרצה)",
+        "what": "חשיפת שוק הסוכנים לפרוטוקול MCP חיצוני (Agent-to-Agent Economy: גילוי, שכירה וחיוב לפי הרצה)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (פתוח)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "כלכלת סוכנים ומונטיזציה": [
+      {
+        "id": "TASK-1CLICK-AGENT-MIGRATOR",
+        "title": "מנוע ייבוא והסבת סוכנים חיצוניים (1-Click Agent Migrator עבור GPTs, Claude, n8n ו-Make)",
+        "what": "מנוע ייבוא והסבת סוכנים חיצוניים (1-Click Agent Migrator עבור GPTs, Claude, n8n ו-Make)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (פתוח)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "TASK-AGENT-CREATOR-ECONOMY-CORE",
+        "title": "תשתית כלכלת יוצרי סוכנים: תקן Agent Package מוצפן (IP Vault), סנדבוקס הרצה ומונה שימוש (USAGE_LEDGER)",
+        "what": "תשתית כלכלת יוצרי סוכנים: תקן Agent Package מוצפן (IP Vault), סנדבוקס הרצה ומונה שימוש (USAGE_LEDGER)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (פתוח)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "ארכיטקטורה ואבטחת מידע": [
+      {
+        "id": "TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING",
+        "title": "מערכת אימות ו-Onboarding למשתמשי קצה (Zero-Token Google OAuth + הקצאת תיקיית Drive פרטית)",
+        "what": "מערכת אימות ו-Onboarding למשתמשי קצה (Zero-Token Google OAuth + הקצאת תיקיית Drive פרטית)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (פתוח)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "אוטומציות וניהול אישי": [
+      {
+        "id": "TASK-OOTB-HOME-WORK-HUB",
+        "title": "חבילת Plug & Play ראשונה: מרכז אוטומציות בית-עבודה (מעבר מצבי עבודה/בית + פעולות מהירות)",
+        "what": "חבילת Plug & Play ראשונה: מרכז אוטומציות בית-עבודה (מעבר מצבי עבודה/בית + פעולות מהירות)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (פתוח)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
