@@ -6,9 +6,25 @@ const path = require('path');
 function getGitHubToken(cwd) {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
   try {
-    const kv = require(path.join(cwd, 'ENGINE', 'adapters', 'key_vault.js'));
-    const sec = kv.getSecrets ? kv.getSecrets(cwd) : (kv.loadSecrets ? kv.loadSecrets(cwd) : {});
-    if (sec && sec.GITHUB_TOKEN) return sec.GITHUB_TOKEN;
+    const svPath = path.join(cwd, 'ENGINE', 'security_vault.js');
+    const secPath = path.join(cwd, 'MY_DATA', 'SECRETS.json');
+    if (fs.existsSync(svPath)) {
+      delete require.cache[require.resolve(svPath)];
+      const sv = require(svPath);
+      if (typeof sv.getSecret === 'function') {
+        const t = sv.getSecret('GITHUB_TOKEN');
+        if (t && !String(t).startsWith('ENC:')) return t;
+      }
+      if (fs.existsSync(secPath)) {
+        const raw = JSON.parse(fs.readFileSync(secPath, 'utf8')).GITHUB_TOKEN;
+        if (raw && typeof sv.decryptSecret === 'function') return sv.decryptSecret(raw);
+        if (raw && typeof sv.decrypt === 'function') return sv.decrypt(raw);
+      }
+    }
+    if (fs.existsSync(secPath)) {
+      const raw = JSON.parse(fs.readFileSync(secPath, 'utf8')).GITHUB_TOKEN;
+      if (raw && !String(raw).startsWith('ENC:')) return raw;
+    }
   } catch (_) {}
   return '';
 }
