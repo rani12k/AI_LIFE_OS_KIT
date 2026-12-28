@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1796",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1795",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",

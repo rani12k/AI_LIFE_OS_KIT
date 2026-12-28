@@ -1713,3 +1713,17 @@ if (process.platform === "win32" && !process.env.RENDER) {
     });
   }, 12000).unref();
 })();
+
+/* API_CLOUD_TO_LOCAL_POLLER */
+(() => {
+  const isCloud = Boolean(process.env.RENDER || process.env.RENDER_EXTERNAL_URL || process.env.RAILWAY_ENVIRONMENT);
+  if (isCloud || process.platform !== 'win32') return;
+  const pathMod = require('path');
+  setInterval(() => {
+    if (global._githubSyncInProgress) return;
+    try {
+      const gh = require(pathMod.join(process.cwd(), 'ENGINE', 'adapters', 'github_api_sync.js'));
+      if (gh && gh.pullTasksFromGitHub) gh.pullTasksFromGitHub(process.cwd()).catch(() => {});
+    } catch (_) {}
+  }, 15000).unref();
+})();
