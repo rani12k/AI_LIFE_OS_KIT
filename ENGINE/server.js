@@ -1679,7 +1679,7 @@ if (process.platform === "win32" && !global._autoGitWatcherStarted) {
   global._autoGitWatcherStarted = true;
   let _gitTimer = null;
   for (const dir of ["ENGINE", "MY_DATA"]) {
-    try { require("fs").watch(require("path").join(process.cwd(), dir), (ev, fn) => { if (!fn || fn.startsWith("_tmp") || fn.endsWith(".log") || fn.endsWith(".jsonl") || fn.startsWith("DR_")) return; clearTimeout(_gitTimer); _gitTimer = setTimeout(() => { require("child_process").exec("git add ENGINE/ MY_DATA/TASKS_DB.json MY_DATA/CAPABILITIES_CATALOG.json MY_DATA/LESSONS_LEARNED.json MY_DATA/SYSTEM_GRAPH.json && git commit -m \"Auto-Sync VS Code Save\" && git push origin HEAD:main HEAD:stable-v2-org", { cwd: process.cwd(), windowsHide: true }, () => {}); }, 8000); }); } catch (_) {}
+    try { require("fs").watch(require("path").join(process.cwd(), dir), (ev, fn) => { if (!fn || fn.startsWith("_tmp") || fn.endsWith(".log") || fn.endsWith(".jsonl") || fn.startsWith("DR_")) return; clearTimeout(_gitTimer); _gitTimer = setTimeout(() => { require("child_process").exec("git fetch origin main stable-v2-org && git add ENGINE/ MY_DATA/TASKS_DB.json MY_DATA/CAPABILITIES_CATALOG.json MY_DATA/LESSONS_LEARNED.json MY_DATA/SYSTEM_GRAPH.json && (git commit -m \"Auto-Sync VS Code Save\" || true) && git rebase --autostash origin/main && git push origin HEAD:main HEAD:stable-v2-org", { cwd: process.cwd(), windowsHide: true }, () => {}); }, 8000); }); } catch (_) {}
   }
 }
 
@@ -1694,3 +1694,22 @@ if (process.platform === "win32" && !process.env.RENDER) {
     return _origExit.call(process, code);
   };
 }
+
+/* CLOUD_TO_LOCAL_REALTIME_POLLER */
+(() => {
+  const isCloud = Boolean(process.env.RENDER || process.env.RENDER_EXTERNAL_URL || process.env.RAILWAY_ENVIRONMENT);
+  if (isCloud || process.platform !== 'win32') return;
+  const fsMod = require('fs');
+  const pathMod = require('path');
+  const { exec } = require('child_process');
+  const cwd = process.cwd();
+  if (!fsMod.existsSync(pathMod.join(cwd, '.git'))) return;
+  let polling = false;
+  setInterval(() => {
+    if (polling || global._githubSyncInProgress) return;
+    polling = true;
+    exec('git fetch origin main stable-v2-org && git rebase --autostash origin/main', { windowsHide: true, cwd, timeout: 10000 }, () => {
+      polling = false;
+    });
+  }, 12000).unref();
+})();
