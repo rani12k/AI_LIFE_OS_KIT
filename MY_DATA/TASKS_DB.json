@@ -83,15 +83,15 @@
     "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA",
     "cloudVerifiedAt": "2026-12-28T17:00:12.635Z",
-    "updatedAt": "2026-12-28T17:00:50.601Z",
+    "updatedAt": "2026-12-28T17:33:51.965Z",
     "cloudTokenActive": true,
     "stage": "DONE",
     "verified": true,
-    "completedAt": "2026-12-28T17:00:50.601Z"
+    "pingFromCloud": "2026-12-28T17:33:51.965Z"
   },
   {
     "id": "SYS-1791",
