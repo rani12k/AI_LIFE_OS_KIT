@@ -90,6 +90,17 @@ function runAtomicPatch(rawScript, cwd, cb) {
   if (!isReadOnly && !script.includes('// ASSERT:')) {
     return cb(null, { ok: false, error: 'MANDATORY ASSERT GATE: כל פאץ׳ שמשנה קוד חייב לכלול הערת // ASSERT: ובדיקת אימות שמדפיסה [ASSERT_PASS].' });
   }
+  /* PRE_SNAP_CLOUD_PULL */
+  if (process.platform === 'win32' && !Boolean(process.env.RENDER) && fs.existsSync(path.join(cwd, '.git'))) {
+    try {
+      const { execSync: exSync } = require('child_process');
+      const lp = path.join(cwd, '.git', 'index.lock');
+      if (fs.existsSync(lp)) fs.unlinkSync(lp);
+      exSync('git fetch origin main stable-v2-org', { windowsHide: true, cwd, stdio: 'pipe', timeout: 10000 });
+      try { exSync('git merge --no-edit -X theirs origin/main', { windowsHide: true, cwd, stdio: 'pipe', timeout: 8000 }); } catch (_) {}
+      try { exSync('git merge --no-edit -X theirs origin/stable-v2-org', { windowsHide: true, cwd, stdio: 'pipe', timeout: 8000 }); } catch (_) {}
+    } catch (_) {}
+  }
   const snap = takeSnap(cwd), tmpJs = path.join(os.tmpdir(), 'atomic_patch_' + Date.now() + '.js');
   fs.writeFileSync(tmpJs, script, 'utf8');
   execFile(process.execPath, [tmpJs], { windowsHide: true, cwd, timeout: 30000 }, async (err, stdout, stderr) => {

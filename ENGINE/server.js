@@ -1694,3 +1694,18 @@ if (process.platform === "win32" && !process.env.RENDER) {
     return _origExit.call(process, code);
   };
 }
+
+/* LOCAL_BG_CLOUD_PULL_DAEMON_15S */
+(() => {
+  const isCloud = Boolean(process.env.RENDER || process.env.RENDER_EXTERNAL_URL || process.env.RAILWAY_ENVIRONMENT);
+  if (isCloud || process.platform !== 'win32') return;
+  const gitDir = require('path').join(process.cwd(), '.git');
+  if (!require('fs').existsSync(gitDir)) return;
+  setInterval(() => {
+    if (global._githubSyncInProgress) return;
+    try {
+      const { exec } = require('child_process');
+      exec('git fetch origin main stable-v2-org && git merge --no-edit -X theirs origin/main', { windowsHide: true, cwd: process.cwd(), timeout: 12000 }, () => {});
+    } catch (_) {}
+  }, 15000).unref();
+})();
