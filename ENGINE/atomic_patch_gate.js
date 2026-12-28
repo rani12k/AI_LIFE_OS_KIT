@@ -6,7 +6,7 @@ function cleanScript(raw) {
 }
 function takeSnap(cwd) {
   const snap = {};
-  for (const dir of ['ENGINE', 'MY_DATA']) {
+  for (const dir of ['ENGINE', 'ENGINE/adapters', 'MY_DATA']) {
     const d = path.join(cwd, dir);
     if (fs.existsSync(d)) {
       for (const f of fs.readdirSync(d)) {
