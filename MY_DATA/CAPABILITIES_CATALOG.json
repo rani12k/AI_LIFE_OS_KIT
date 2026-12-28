@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T16:58:32.218Z",
-  "totalCapabilities": 281,
+  "updatedAt": "2026-12-28T17:00:13.409Z",
+  "totalCapabilities": 282,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "TASK-VERIFY-TWO-WAY-SYNC",
+        "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
+        "what": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1791",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",

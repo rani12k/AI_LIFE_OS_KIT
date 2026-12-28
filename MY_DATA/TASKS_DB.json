@@ -1,5 +1,19 @@
 [
   {
+    "id": "TASK-VERIFY-TWO-WAY-SYNC",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
+    "priority": "גבוה",
+    "date": "2026-12-28",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA",
+    "cloudVerifiedAt": "2026-12-28T17:00:12.635Z",
+    "updatedAt": "2026-12-28T17:00:12.635Z",
+    "cloudTokenActive": true
+  },
+  {
     "id": "SYS-1791",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
