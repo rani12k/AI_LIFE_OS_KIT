@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T17:00:13.409Z",
+  "updatedAt": "2026-12-28T17:00:54.777Z",
   "totalCapabilities": 282,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -13,7 +13,7 @@
         "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "what": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
