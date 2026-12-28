@@ -87,11 +87,12 @@
     "ownerRole": "QA",
     "wfStage": "QA",
     "cloudVerifiedAt": "2026-12-28T17:00:12.635Z",
-    "updatedAt": "2026-12-28T17:33:51.965Z",
+    "updatedAt": "2026-12-28T17:36:31.600Z",
     "cloudTokenActive": true,
     "stage": "DONE",
     "verified": true,
-    "pingFromCloud": "2026-12-28T17:33:51.965Z"
+    "pingFromCloud": "2026-12-28T17:33:51.965Z",
+    "pongFromLocal": "2026-12-28T17:36:31.600Z"
   },
   {
     "id": "SYS-1791",
