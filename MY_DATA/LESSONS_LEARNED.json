@@ -25,5 +25,11 @@
     "date": "2026-12-30",
     "category": "תשתית וגיבויים",
     "lesson": "בענן (Render), שרת האתחול מושך מסניף stable-v2-org ולכן כל דחיפת HTTPS ל-GitHub חייבת לסנכרן במקביל את main + stable-v2-org ואת LESSONS_LEARNED.json."
+  },
+  {
+    "id": "LESSON-TASKS-SSOT-SCHEMA",
+    "date": "2026-12-30",
+    "category": "ארכיטקטורת נתונים",
+    "lesson": "TASKS_DB.json עלול להישמר כאובייקט {tasks:[]} או כמערך; storage.js חייב לנרמל אוטומטית ולספק store.getOpenTasks() כמקור אמת יחיד."
   }
 ]
