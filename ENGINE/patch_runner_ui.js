@@ -91,9 +91,7 @@ window.executeGovernedPatch = async function(c, btn, out, retryAttempt = 0) {
           th.appendChild(wrap);
           th.scrollTop = th.scrollHeight;
           if (typeof window.gToast === "function") window.gToast("✅ הפלט הוחזר לרצף השיחה!");
-          if (typeof window.closeGModal === "function") {
-            setTimeout(function() { window.closeGModal(); }, 900);
-          }
+
         }
       }
     } catch (_) {}
@@ -135,6 +133,28 @@ window.openPatchRunnerModal = function(prefill) {
     mk("🧹 נקה", "#1e293b", "#475569", () => { txt.value = ""; out.textContent = "Ready. נוקה."; window._renderLoopAlertBanner(out, ""); txt.focus(); }),
     mk("📄 העתק קוד", "#1e293b", "#475569", async b => { if (await window._lifeosCopy(txt.value, card)) { b.textContent = "✅ הועתק!"; setTimeout(() => b.textContent = "📄 העתק קוד", 1500); } }),
     mk("📋 העתק תוצאות", "#1e293b", "#475569", async b => { if (await window._lifeosCopy(out.textContent, card)) { b.textContent = "✅ הועתק!"; setTimeout(() => b.textContent = "📋 העתק תוצאות", 1500); } }),
+    mk("↩️ שלח תוצאות לשיחה", "#065f46", "#10b981", () => {
+      const th = document.getElementById("chatThread");
+      const resTxt = String(out.textContent || "").trim();
+      if (th && resTxt) {
+        const wrap = document.createElement("div");
+        wrap.className = "ai-bubble-raw";
+        wrap.style.cssText = "background:#1e293b;border:1px solid #10b981;border-radius:14px;padding:12px;color:#f8fafc;direction:rtl;align-self:stretch;";
+        const hdr = document.createElement("div");
+        hdr.style.cssText = "font-size:11.5px;color:#34d399;font-weight:700;margin-bottom:6px;";
+        hdr.textContent = "⚡ פלט מ-Patch Runner";
+        const body = document.createElement("div");
+        body.className = "bubble-body";
+        body.style.cssText = "white-space:pre-wrap;direction:ltr;text-align:left;font-family:monospace;font-size:12px;background:#090d16;padding:10px;border-radius:8px;border:1px solid #334155;color:#e2e8f0;";
+        body.textContent = resTxt.slice(0, 2200);
+        wrap.append(hdr, body);
+        th.appendChild(wrap);
+        th.scrollTop = th.scrollHeight;
+      }
+      const m = document.getElementById("gMod");
+      if (m) { m.classList.remove("open"); m.style.setProperty("display", "none", "important"); }
+      document.getElementById("prShotPreviewBox")?.remove();
+    }),
     mk("📦 קוד + תוצאות", "#0f172a", "#38bdf8", async b => { if (await window._lifeosCopy("=== CODE ===\n" + txt.value + "\n\n=== OUT ===\n" + out.textContent, card)) { b.textContent = "✅ הועתק!"; setTimeout(() => b.textContent = "📦 קוד + תוצאות", 1500); } }),
     mk("\uD83D\uDCF8 צילום מסך", "#3b0764", "#a855f7", b => window._exportRunnerShot(b, txt.value, out.textContent, false)),
     mk("\uD83D\uDCF8 צילום + תוצאות", "#1e1b4b", "#818cf8", b => window._exportRunnerShot(b, txt.value, out.textContent, true))
