@@ -292,7 +292,14 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     enrichedSysCtx += extraToolsContext;
   }
 
-  const activeProviders = rawProviders.filter(p => p.status && p.status.includes('מחובר')).sort((a, b) => {
+  const isCloudEnv = (process.platform !== 'win32' || Boolean(process.env.RENDER));
+  const localOnlyAdapters = new Set(['web-agent', 'ollama-local', 'local-drive', 'local-ide']);
+  const activeProviders = rawProviders.filter(p => {
+    if (!p.status || !p.status.includes('מחובר')) return false;
+    const ad = (p.adapter || '').toLowerCase();
+    if (isCloudEnv && localOnlyAdapters.has(ad)) return false;
+    return true;
+  }).sort((a, b) => {
     const adA = (a.adapter || '').toLowerCase();
     const adB = (b.adapter || '').toLowerCase();
     if (partsExtra && partsExtra.length) {
@@ -308,6 +315,8 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       if (adA.includes('gemini') || adA.includes('groq')) return -1;
       if (adB.includes('gemini') || adB.includes('groq')) return 1;
     }
+    if (adA === 'gemini-api' && adB !== 'gemini-api') return -1;
+    if (adB === 'gemini-api' && adA !== 'gemini-api') return 1;
     return 0;
   });
 
