@@ -1,5 +1,19 @@
 [
   {
+    "id": "BUG-017",
+    "title": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
+    "domain": "תשתית והנדסת מערכת",
+    "type": "BUG",
+    "priority": "קריטי",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "date": "2026-12-30",
+    "completedAt": "2026-12-30T13:22:01.907Z",
+    "resolution": "שודרג syncFilesViaHttps ב-ENGINE/adapters/github.js לדחיפת Atomic Tree לשני הסניפים (main + stable-v2-org) במקביל."
+  },
+  {
     "id": "SYS-1798",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
