@@ -1,17 +1,14 @@
 [
   {
-    "id": "UI-VERSION-BADGE",
-    "title": "הצגת מספר גרסה פעילה בראש הדף (Header) לזיהוי מיידי בצילומי מסך",
-    "domain": "ממשק משתמש וחוויית שימוש",
+    "id": "SYS-1800",
     "type": "ADMIN",
-    "priority": "בינוני",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "autopilot": false,
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+    "priority": "גבוה",
     "date": "2026-12-30",
-    "completedAt": "2026-12-30T13:43:57.887Z",
-    "resolution": "הוטמעה תגית גרסה דינמית (v2.1230.1343) ב-Header בתוך ENGINE/z_chat_ux_upgrade_ui.js"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1799",
