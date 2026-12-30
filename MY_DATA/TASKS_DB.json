@@ -3949,5 +3949,15 @@
     "date": "2026-12-30",
     "status": "ממתין",
     "tool": "gemini-flash-lite-latest"
+  },
+  {
+    "id": "SYS-1805",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "סגירת BUG-019 ו-BUG-020 לאחר אישור QA ויזואלי",
+    "priority": "גבוהה",
+    "date": "2026-12-30",
+    "status": "ממתין",
+    "tool": "gemini-flash-lite-latest"
   }
 ]
