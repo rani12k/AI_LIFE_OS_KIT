@@ -73,7 +73,14 @@
   };
 
   var HK = "lifeos_clean_chat_v4", tm = null;
+  function ensureZStyles() {
+    if (document.getElementById("z-chat-ux-styles")) return;
+    var s = document.createElement("style"); s.id = "z-chat-ux-styles";
+    s.textContent = "#gStage,#chatThread{max-width:960px!important;width:100%!important;margin-inline:auto!important}.ai-code-card,.ai-code-card pre,.ai-code-card code,#chatThread pre,#chatThread code{direction:ltr!important;text-align:left!important;unicode-bidi:isolate!important;font-family:monospace!important}.ai-code-card{margin:10px 0;border-radius:10px;border:1px solid #334155;background:#090d16;overflow:hidden}.ai-code-header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:#131b2e;border-bottom:1px solid #263248;direction:rtl;flex-wrap:wrap}.ai-code-lang{direction:ltr;font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase}.ai-code-actions{display:flex;gap:6px}.ai-code-btn{background:#1e293b;color:#f1f5f9;border:1px solid #475569;border-radius:6px;padding:4px 9px;font-size:11.5px;cursor:pointer}.ai-code-btn.runner-btn{background:rgba(16,185,129,.2);border-color:#10b981;color:#6ee7b7;font-weight:600}.ai-code-card pre{margin:0!important;padding:10px 12px!important;overflow-x:auto!important;white-space:pre!important;font-size:12.5px!important;color:#e2e8f0!important}.sys1788-wf-bar{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,.25)}";
+    (document.head || document.documentElement).appendChild(s);
+  }
   function run() {
+    ensureZStyles();
     var th = document.getElementById("chatThread"); if (!th) return;
     if (!th.dataset.r3) { th.dataset.r3 = "1"; try { var sv = localStorage.getItem(HK); if (sv && !th.children.length) { th.innerHTML = sv; th.scrollTop = th.scrollHeight; } } catch (_) {} }
     th.querySelectorAll("pre").forEach(function(p) { if (!p.closest(".ai-code-card") && p.innerText.trim()) p.replaceWith(buildCard(p.innerText, "")); });
