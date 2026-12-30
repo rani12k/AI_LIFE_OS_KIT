@@ -13,4 +13,14 @@
     if (nav) nav.querySelectorAll(".sys225-btn").forEach(function(b) { b.classList.toggle("active", b.id === ("nav-" + mode)); });
   };
   /* HOOK_NAV_AND_RENDER */
+
+  var _bootTries = 0;
+  var _bootIv = setInterval(function() {
+    _bootTries++;
+    if (document.getElementById("sys-225-manual-nav") || _bootTries > 30) {
+      clearInterval(_bootIv);
+      if (window._renderLifeOsLobby) window._renderLifeOsLobby();
+      if (window._loadLifeOsLobby) window._loadLifeOsLobby();
+    }
+  }, 200);
 })();
