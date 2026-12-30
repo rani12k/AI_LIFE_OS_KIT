@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T22:26:35.771Z",
-  "totalCapabilities": 317,
+  "updatedAt": "2026-12-30T22:40:04.805Z",
+  "totalCapabilities": 318,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -94,7 +94,7 @@
         "title": "תיקון שורשי ל-unified_code_executor.js (השלמת // NODE ו-// ASSERT: אוטומטית + הרחבת הקשר קבצים) ותיקון זיהוי סטטוס בסרגל הוויזואלי",
         "what": "תיקון שורשי ל-unified_code_executor.js (השלמת // NODE ו-// ASSERT: אוטומטית + הרחבת הקשר קבצים) ותיקון זיהוי סטטוס בסרגל הוויזואלי",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -130,7 +130,7 @@
         "title": "הרחבת syncList ב-pullLatestFromGitHub (server.js) לכלול את כל קובצי הממשק והאדפטרים בהתעוררות שרת",
         "what": "הרחבת syncList ב-pullLatestFromGitHub (server.js) לכלול את כל קובצי הממשק והאדפטרים בהתעוררות שרת",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -139,7 +139,7 @@
         "title": "תיקון שורשי לקריאת TASKS_DB.json (תמיכה באובייקט {tasks} ובמערך) והוספת store.getOpenTasks() כדי שהצ׳אט יזהה את כל המשימות הפתוחות",
         "what": "תיקון שורשי לקריאת TASKS_DB.json (תמיכה באובייקט {tasks} ובמערך) והוספת store.getOpenTasks() כדי שהצ׳אט יזהה את כל המשימות הפתוחות",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -2571,6 +2571,15 @@
         "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-1820",
+        "title": "החלפת setProperty display none important ב-removeProperty display ב-z_chat_ux_upgrade_ui.js ו-game_lobby_ui.js",
+        "what": "החלפת setProperty display none important ב-removeProperty display ב-z_chat_ux_upgrade_ui.js ו-game_lobby_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
       }
     ],
     "בריאות (02)": [
