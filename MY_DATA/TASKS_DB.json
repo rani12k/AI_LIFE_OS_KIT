@@ -265,9 +265,10 @@
     "status": "בתהליך",
     "ownerRole": "QA",
     "wfStage": "QA",
-    "autoAttempts": 1,
+    "autoAttempts": 2,
     "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
-    "completedAt": "2026-12-30T23:20:13.579Z"
+    "completedAt": "2026-12-30T23:52:08.322Z",
+    "autopilot": false
   },
   {
     "id": "BUG-017",
