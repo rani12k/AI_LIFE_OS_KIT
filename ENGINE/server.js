@@ -239,6 +239,60 @@ const _srv = http.createServer((req, res) => {
     fs.writeFileSync(path.join(__dirname, 'autopilot.log'), '[' + new Date().toLocaleTimeString('he-IL') + '] 🧹 הלוג נוקה ע"י המשתמש\n', 'utf8');
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
   }
+  /* DYNAMIC_GAME_STATE_API_V1 */
+  if (req.method === "GET" && (req.url || "").split("?")[0] === "/api/game-state") {
+    const allTasks = typeof store.readJson === "function" ? store.readJson("TASKS_DB.json", []) : [];
+    const list = Array.isArray(allTasks) ? allTasks : (allTasks && Array.isArray(allTasks.tasks) ? allTasks.tasks : []);
+    const closedSet = new Set(["הושלם", "DONE", "בוטלה", "בוטל", "CANCELED"]);
+    const pausedSet = new Set(["מושהה (PAUSED)", "נחסם"]);
+    const completed = list.filter(t => t && closedSet.has(String(t.status || "").trim()));
+    const openActive = list.filter(t => t && !closedSet.has(String(t.status || "").trim()) && !pausedSet.has(String(t.status || "").trim()) && !/^SYS-18\d\d$/.test(String(t.id || "")));
+    const pausedList = list.filter(t => t && pausedSet.has(String(t.status || "").trim()));
+    const xp = completed.length * 10;
+    const level = Math.floor(xp / 200) + 1;
+    const xpInLevel = xp % 200;
+    const seasonTotal = completed.length + openActive.length;
+    const completionPercent = seasonTotal > 0 ? Math.round((completed.length / seasonTotal) * 100) : 100;
+    const worldsMap = new Map();
+    for (const t of openActive) {
+      const dom = String(t.domain || "פיתוח כללי").trim();
+      if (!worldsMap.has(dom)) worldsMap.set(dom, []);
+      worldsMap.get(dom).push({
+        id: t.id,
+        title: String(t.title || t.id).replace(/^\[[^\]]+\]\s*/, ""),
+        domain: dom,
+        priority: t.priority || "בינונית",
+        status: t.status || "פתוח",
+        wfStage: t.wfStage || "PM",
+        xpReward: 10
+      });
+    }
+    const worlds = Array.from(worldsMap.entries()).map(([name, stages], idx) => ({
+      worldNumber: idx + 1,
+      name,
+      stages
+    }));
+    const badges = [
+      { id: "B-FOUNDER", icon: "🚀", title: "מייסד המערכת", unlocked: completed.length >= 10 },
+      { id: "B-ARCHITECT", icon: "🏛️", title: "אדריכל תשתית (100+ משימות)", unlocked: completed.length >= 100 },
+      { id: "B-MASTER", icon: "👑", title: "מאסטר AI Life OS (240+ משימות)", unlocked: completed.length >= 240 },
+      { id: "B-ZERO-OPEN", icon: "🏆", title: "אלוף העונה (100% השלמה)", unlocked: openActive.length === 0 }
+    ];
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(JSON.stringify({
+      ok: true,
+      mission: "בניית מערכת ההפעלה האישית והאוטונומית AI Life OS עד למוצר SaaS שלם",
+      season: openActive.length > 0 ? "עונה 1: ליבת המערכת והמוצר" : "עונה 2+: הרחבות עתידיות פתוחות",
+      level, xp, xpInLevel, xpPerLevel: 200,
+      completedCount: completed.length,
+      openCount: openActive.length,
+      pausedCount: pausedList.length,
+      completionPercent,
+      worlds,
+      stages: openActive.map((t, i) => ({ stageNumber: i + 1, id: t.id, title: String(t.title || t.id).replace(/^\[[^\]]+\]\s*/, ""), domain: t.domain || "כללי", status: t.status, wfStage: t.wfStage || "PM", xpReward: 10 })),
+      badges
+    }));
+  }
   /* SERVER_CONTINUOUS_AUTOPILOT_V2 */
   if (req.method === "POST" && (req.url || "").split("?")[0] === "/api/pilot/stop") {
     global._stopAutopilot = true;
@@ -1711,7 +1765,7 @@ async function pullLatestFromGitHub() {
     if (!token) return;
     const api = "https://" + ["api","github","com"].join(".") + "/repos/rani12k/AI_LIFE_OS_KIT/contents";
     const hdrs = { Authorization: "Bearer " + token, "User-Agent": "AI-Life-OS" };
-    const syncList = ["ENGINE/DASHBOARD.html", "ENGINE/dashboard.js", "ENGINE/z_chat_ux_upgrade_ui.js", "ENGINE/patch_runner_ui.js", "ENGINE/atomic_patch_gate.js", "ENGINE/adapters/storage.js", "ENGINE/adapters/github.js", "ENGINE/test_runner.js", "ENGINE/backup_manager.js", "MY_DATA/TASKS_DB.json", "MY_DATA/LESSONS_LEARNED.json", "MY_DATA/SYSTEM_STATE.md", "MY_DATA/USER_MEMORY.md"];
+    const syncList = ["ENGINE/DASHBOARD.html", "ENGINE/dashboard.js", "ENGINE/z_chat_ux_upgrade_ui.js", "ENGINE/game_lobby_ui.js", "ENGINE/patch_runner_ui.js", "ENGINE/atomic_patch_gate.js", "ENGINE/adapters/storage.js", "ENGINE/adapters/github.js", "ENGINE/test_runner.js", "ENGINE/backup_manager.js", "MY_DATA/TASKS_DB.json", "MY_DATA/LESSONS_LEARNED.json", "MY_DATA/SYSTEM_STATE.md", "MY_DATA/USER_MEMORY.md"];
     for (const rel of syncList) {
       const f = await (await fetch(api + "/" + rel + "?ref=stable-v2-org", { headers: hdrs })).json();
       if (f && f.content) {
