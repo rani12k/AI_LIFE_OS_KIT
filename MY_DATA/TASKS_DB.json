@@ -1,5 +1,16 @@
 [
   {
+    "id": "BUG-019",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "תיקון שורשי לקריאת TASKS_DB.json (תמיכה באובייקט {tasks} ובמערך) והוספת store.getOpenTasks() כדי שהצ׳אט יזהה את כל המשימות הפתוחות",
+    "priority": "גבוה",
+    "date": "2026-12-30",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1803",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
