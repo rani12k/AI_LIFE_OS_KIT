@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:44:05.292Z",
+  "updatedAt": "2026-12-30T13:44:41.752Z",
   "totalCapabilities": 293,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -7,16 +7,18 @@
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
-    "תשתית והנדסת מערכת": [
+    "ממשק משתמש וחוויית שימוש": [
       {
-        "id": "SYS-1800",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "id": "UI-VERSION-BADGE",
+        "title": "הצגת מספר גרסה פעילה בראש הדף (Header) לזיהוי מיידי בצילומי מסך",
+        "what": "הצגת מספר גרסה פעילה בראש הדף (Header) לזיהוי מיידי בצילומי מסך",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1799",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
