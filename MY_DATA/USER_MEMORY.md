@@ -15,3 +15,4 @@
    - **כפתורי פעולה ראשיים (Action CTAs)** כגון `Apply Patch / Run Diagnostic` מוחרגים ממעטפת הסביבה ונשארים תמיד ב**ירוק פעולה (`#10b981`)**.
 
 - [2026-12-30] הושלם אפיון ופיתוח תשתית ה-MCP Market (`server.js` + `ENGINE/adapters/mcp_market.js`) עבור כלכלת ה-Agent-to-Agent.
+- [2026-12-30] הושלם אפיון ובדיקות יחידה לפרוטוקול ה-JSON-RPC 2.0 של ה-MCP Market (גילוי סוכנים, שכירה ותיעוד ב-Ledger) תחת ENGINE/adapters/mcp_market.test.js
