@@ -3928,5 +3928,15 @@
     "ownerRole": "DONE",
     "wfStage": "DONE",
     "completedAt": "2026-12-27T18:57:10.451Z"
+  },
+  {
+    "id": "SYS-1804",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "[BUG-019] תיקון שורשי לקריאת TASKS_DB.json ואישור QA",
+    "priority": "גבוהה",
+    "date": "2026-12-30",
+    "status": "ממתין",
+    "tool": "gemini-flash-lite-latest"
   }
 ]
