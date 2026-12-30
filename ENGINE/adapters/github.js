@@ -55,7 +55,7 @@ async function syncFilesViaHttps(token, relPaths) {
     return c && !/SECRETS\.json|BACKUPS\/|\.env|API_KEY|key/i.test(c) && fs.existsSync(path.join(ROOT, c)) && !fs.statSync(path.join(ROOT, c)).isDirectory();
   });
   let synced = 0;
-  await Promise.all(targets.map(async rel => {
+  for (const rel of targets) {
     const cleanRel = String(rel).replace(/\\/g, "/");
     const content = fs.readFileSync(path.join(ROOT, cleanRel)).toString("base64");
     const ex = await ghReq(token, "GET", `/repos/${owner}/${repo}/contents/${cleanRel}`);
@@ -65,7 +65,7 @@ async function syncFilesViaHttps(token, relPaths) {
       sha: ex.data && ex.data.sha ? ex.data.sha : undefined
     });
     if (putRes.status === 200 || putRes.status === 201) synced++;
-  }));
+  }
   return { ok: true, owner, repo, synced };
 }
 module.exports = { syncRepoAndCICD, assertSafePath , syncFilesViaHttps };
