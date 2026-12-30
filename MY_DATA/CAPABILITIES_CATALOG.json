@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T16:19:53.353Z",
-  "totalCapabilities": 299,
+  "updatedAt": "2026-12-30T16:28:13.271Z",
+  "totalCapabilities": 300,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -9,13 +9,13 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
-        "id": "BUG-020",
-        "title": "חיבור getSysCtx ב-server.js אל store.getOpenTasks() ו-LESSONS_LEARNED.json בזמן אמת וסנכרון אוטומטי של SYSTEM_STATE.md",
-        "what": "חיבור getSysCtx ב-server.js אל store.getOpenTasks() ו-LESSONS_LEARNED.json בזמן אמת וסנכרון אוטומטי של SYSTEM_STATE.md",
+        "id": "SYS-1805",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
       {
         "id": "BUG-019",
@@ -2418,6 +2418,15 @@
         "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "SYS-1804",
+        "title": "[BUG-019] תיקון שורשי לקריאת TASKS_DB.json ואישור QA",
+        "what": "[BUG-019] תיקון שורשי לקריאת TASKS_DB.json ואישור QA",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
     ],
     "בריאות (02)": [

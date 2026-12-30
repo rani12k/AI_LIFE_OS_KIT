@@ -16,7 +16,15 @@
     [{id:"nav-chat",t:"💬 שיחה",f:function(){closeM();act("nav-chat");}},{id:"nav-runner",t:"⚡ ראנר",f:function(){act("nav-runner");if(window.openPatchRunner)window.openPatchRunner("");else openKw("Patch Runner");}},{id:"nav-tasks",t:"📋 משימות",f:function(){act("nav-tasks");openKw("משימות");}},{id:"nav-pilot",t:"🤖 טייס",f:function(){act("nav-pilot");openKw("טייס");}}].forEach(function(c,i){var b=document.createElement("button");b.type="button";b.id=c.id;b.className="sys225-btn"+(i===0?" active":"");b.textContent=c.t;b.onclick=c.f;nav.appendChild(b);});
     hd.parentNode.insertBefore(nav,hd.nextSibling);
   }
-  function badges(){
+  function refreshDynamicVersion(){
+      var vb=document.getElementById("lifeosVersionBadge");if(!vb)return;
+      of("/api/tasks").then(function(r){return r.json();}).then(function(d){
+        var arr=Array.isArray(d)?d:(d&&Array.isArray(d.tasks)?d.tasks:[]);
+        var done=arr.filter(function(t){return t&&(t.status==="הושלם"||t.status==="DONE");}).length;
+        if(done>0){vb.textContent="v2."+done;vb.title="גרסה דינמית: "+done+" משימות הושלמו במערכת";}
+      }).catch(function(){});
+    }
+    function badges(){
     var hd=document.getElementById("gHead")||document.querySelector("header");if(!hd)return;
     if(!document.getElementById("lifeosBackupBadge")){var b=document.createElement("span");b.id="lifeosBackupBadge";b.style.cssText="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-inline:3px;white-space:nowrap;background:rgba(16,185,129,.18);border:1px solid #10b981;color:#6ee7b7;";b.textContent="☁️ מגובה 100%";hd.appendChild(b);}
     if(!document.getElementById("lifeosVersionBadge")){var v=document.createElement("span");v.id="lifeosVersionBadge";v.style.cssText="font-size:10px;font-weight:700;font-family:monospace;padding:2px 6px;border-radius:6px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;margin-inline:3px;white-space:nowrap;direction:ltr;";v.textContent="v2.1230.1602";hd.appendChild(v);}
@@ -44,7 +52,7 @@
       if(th){var d=document.createElement("div");d.className="ai-bubble-raw";d.style.cssText="background:#0f172a;border:1px solid #38bdf8;border-radius:14px;padding:12px;color:#e2e8f0;direction:rtl;align-self:stretch;";d.innerHTML="<div style='font-size:11.5px;color:#38bdf8;font-weight:700;margin-bottom:6px;'>🤖 טייס אוטונומי — דוח ביצוע</div><div class='bubble-body' style='white-space:pre-wrap;font-size:12.5px;'>⏳ הטייס מנתח ומבצע...</div>";th.appendChild(d);th.scrollTop=th.scrollHeight;pb=d.querySelector(".bubble-body");}
       return of(url,opts).then(function(r){return r.clone().json().then(function(j){if(pb){pb.textContent=j.empty?"ℹ️ אין משימות בתור הטייס.":(j.report?("📌 ["+(j.executed||"")+"] "+(j.title||"")+"\n\n"+j.report):("❌ "+(j.error||"שגיאה")));if(th)th.scrollTop=th.scrollHeight;}return r;}).catch(function(){return r;});});
     }
-    return of(url,opts).then(function(r){if(w&&bg){bg.textContent="☁️ מגובה 100%";bg.style.color="#6ee7b7";}setTimeout(cards,120);return r;});
+    return of(url,opts).then(function(r){if(w&&bg){bg.textContent="☁️ מגובה 100%";bg.style.color="#6ee7b7";setTimeout(refreshDynamicVersion,450);}setTimeout(cards,120);return r;});
   };
   var ah=0;
   window._onRunnerResultReturned=function(res){
@@ -53,5 +61,5 @@
     var inp=document.getElementById("taskInput"),btn=document.getElementById("runBtn");if(!inp||!btn)return;
     setTimeout(function(){inp.value="🔧 תיקון עצמי אוטומטי ("+ah+"/2):\nהחזר בלוק // NODE תקין בלבד עם // ASSERT: בסוף וללא דריסת קובץ שלם.\n\nשגיאה:\n"+String(res||"").slice(0,600)+"\n\nקוד שנכשל:\n"+String(window._lastRunnerCode||"").slice(0,1400);inp.dispatchEvent(new Event("input",{bubbles:true}));btn.click();},350);
   };
-  setTimeout(function(){css();badges();navRail();cards();},400);
+  setTimeout(function(){css();badges();navRail();cards();refreshDynamicVersion();},400);
 })();
