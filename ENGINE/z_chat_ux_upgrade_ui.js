@@ -89,7 +89,7 @@
       vb.style.cssText = "font-size:10.5px;font-weight:700;font-family:monospace;padding:2px 7px;border-radius:6px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;margin-inline:4px;white-space:nowrap;direction:ltr;";
       hd.appendChild(vb);
     }
-    vb.textContent = "v2.1230.1344";
+    vb.textContent = "v2.1230.1345";
     vb.title = "גרסת מנוע פעילה (מתעדכנת אוטומטית בכל פאץ׳)";
   }
   setTimeout(ensureVersionBadge, 350);
