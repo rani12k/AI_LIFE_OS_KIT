@@ -24,7 +24,24 @@ function softDeleteToArchive(relPath) {
   return dest;
 }
 module.exports = { softDeleteToArchive,
-  readJson: (f, fb) => { try { const p = path.join(DATA, f); return fs.existsSync(p) ? JSON.parse(clean(fs.readFileSync(p, 'utf8'))) : fb; } catch { return fb; } },
+  readJson: (f, fb) => {
+    try {
+      const p = path.join(DATA, f);
+      const fileData = fs.existsSync(p) ? JSON.parse(clean(fs.readFileSync(p, 'utf8'))) : fb;
+      if (f === 'SECRETS.json' && fileData && typeof fileData === 'object' && !Array.isArray(fileData)) {
+        const envOverlay = {};
+        for (const k of ['GEMINI_API_KEY', 'OPENAI_API_KEY', 'GROQ_API_KEY', 'ANTHROPIC_API_KEY', 'GITHUB_TOKEN', 'MCP_ACCESS_TOKEN']) {
+          if (process.env[k] && String(process.env[k]).trim()) envOverlay[k] = String(process.env[k]).trim();
+        }
+        const cleanFile = {};
+        for (const [k, v] of Object.entries(fileData)) {
+          if (v !== '' && v !== null && v !== undefined) cleanFile[k] = v;
+        }
+        return Object.assign(envOverlay, cleanFile);
+      }
+      return fileData;
+    } catch { return fb; }
+  },
   writeJson: (f, d) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(d, null, 2), 'utf8'),
   readText: (f) => { try { const p = path.join(DATA, f); return fs.existsSync(p) ? clean(fs.readFileSync(p, 'utf8')) : ''; } catch { return ''; } },
   appendText: (f, t) => { try { fs.appendFileSync(path.join(DATA, f), t, 'utf8'); } catch {} }
