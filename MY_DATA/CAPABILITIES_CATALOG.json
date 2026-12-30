@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T18:15:42.280Z",
-  "totalCapabilities": 306,
+  "updatedAt": "2026-12-30T18:24:49.861Z",
+  "totalCapabilities": 307,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "BUG-021",
+        "title": "תיקון שורשי ל-unified_code_executor.js (השלמת // NODE ו-// ASSERT: אוטומטית + הרחבת הקשר קבצים) ותיקון זיהוי סטטוס בסרגל הוויזואלי",
+        "what": "תיקון שורשי ל-unified_code_executor.js (השלמת // NODE ו-// ASSERT: אוטומטית + הרחבת הקשר קבצים) ותיקון זיהוי סטטוס בסרגל הוויזואלי",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1810",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",

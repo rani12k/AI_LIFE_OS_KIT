@@ -1,5 +1,16 @@
 [
   {
+    "id": "BUG-021",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "תיקון שורשי ל-unified_code_executor.js (השלמת // NODE ו-// ASSERT: אוטומטית + הרחבת הקשר קבצים) ותיקון זיהוי סטטוס בסרגל הוויזואלי",
+    "priority": "גבוה",
+    "date": "2026-12-30",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1810",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
