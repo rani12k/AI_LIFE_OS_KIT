@@ -46,31 +46,26 @@ async function syncRepoAndCICD(token) {
 async function syncFilesViaHttps(token, relPaths) {
   if (!token) return { ok: false, reason: "Missing GITHUB_TOKEN" };
   const u = await ghReq(token, "GET", "/user");
-  if (u.status !== 200 || !u.data || !u.data.login) return { ok: false, reason: "GitHub auth failed (" + u.status + ")" };
+  if (u.status !== 200 || !u.data || !u.data.login) return { ok: false, reason: "GitHub auth failed" };
   const owner = u.data.login;
-  const repoCandidates = ["ai_life_os_kit", "AI_LIFE_OS_KIT"];
-  let repo = "AI_LIFE_OS_KIT";
-  for (const cand of repoCandidates) {
-    const chk = await ghReq(token, "GET", `/repos/${owner}/${cand}`);
-    if (chk.status === 200) { repo = cand; break; }
-  }
-  const baseCore = ["ENGINE/server.js", "ENGINE/atomic_patch_gate.js", "ENGINE/patch_runner_ui.js", "ENGINE/z_chat_ux_upgrade_ui.js", "ENGINE/system_align_engine.js", "ENGINE/adapters/storage.js", "ENGINE/adapters/router.js", "ENGINE/adapters/ai.js", "ENGINE/adapters/github.js", "MY_DATA/TASKS_DB.json"];
-  const allFiles = Array.from(new Set([...(Array.isArray(relPaths) ? relPaths : []), ...baseCore]));
+  const chk = await ghReq(token, "GET", `/repos/${owner}/ai_life_os_kit`);
+  const repo = chk.status === 200 ? "ai_life_os_kit" : "AI_LIFE_OS_KIT";
+  const targets = Array.from(new Set(Array.isArray(relPaths) ? relPaths : [])).filter(rel => {
+    const c = String(rel || "").replace(/\\/g, "/");
+    return c && !/SECRETS\.json|BACKUPS\/|\.env|API_KEY|key/i.test(c) && fs.existsSync(path.join(ROOT, c)) && !fs.statSync(path.join(ROOT, c)).isDirectory();
+  });
   let synced = 0;
-  for (const rel of allFiles) {
-    const cleanRel = String(rel || "").replace(/\\/g, "/");
-    if (!cleanRel || /SECRETS\.json|BACKUPS\/|\.env|API_KEY|key/i.test(cleanRel)) continue;
-    const fp = path.join(ROOT, cleanRel);
-    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) continue;
-    const content = fs.readFileSync(fp).toString("base64");
+  await Promise.all(targets.map(async rel => {
+    const cleanRel = String(rel).replace(/\\/g, "/");
+    const content = fs.readFileSync(path.join(ROOT, cleanRel)).toString("base64");
     const ex = await ghReq(token, "GET", `/repos/${owner}/${repo}/contents/${cleanRel}`);
     const putRes = await ghReq(token, "PUT", `/repos/${owner}/${repo}/contents/${cleanRel}`, {
-      message: `Auto-sync ${cleanRel} via AI Life OS Gate`,
+      message: `Auto-sync ${cleanRel} via AI Life OS`,
       content,
       sha: ex.data && ex.data.sha ? ex.data.sha : undefined
     });
     if (putRes.status === 200 || putRes.status === 201) synced++;
-  }
+  }));
   return { ok: true, owner, repo, synced };
 }
 module.exports = { syncRepoAndCICD, assertSafePath , syncFilesViaHttps };
