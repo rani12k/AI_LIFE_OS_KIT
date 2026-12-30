@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T22:53:17.692Z",
-  "totalCapabilities": 319,
+  "updatedAt": "2026-12-30T23:48:43.820Z",
+  "totalCapabilities": 320,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1822",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1819",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
@@ -184,7 +193,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
