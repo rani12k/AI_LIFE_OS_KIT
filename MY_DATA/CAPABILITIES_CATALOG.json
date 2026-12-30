@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T16:14:07.645Z",
-  "totalCapabilities": 298,
+  "updatedAt": "2026-12-30T16:19:53.353Z",
+  "totalCapabilities": 299,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "BUG-020",
+        "title": "חיבור getSysCtx ב-server.js אל store.getOpenTasks() ו-LESSONS_LEARNED.json בזמן אמת וסנכרון אוטומטי של SYSTEM_STATE.md",
+        "what": "חיבור getSysCtx ב-server.js אל store.getOpenTasks() ו-LESSONS_LEARNED.json בזמן אמת וסנכרון אוטומטי של SYSTEM_STATE.md",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "BUG-019",
         "title": "תיקון שורשי לקריאת TASKS_DB.json (תמיכה באובייקט {tasks} ובמערך) והוספת store.getOpenTasks() כדי שהצ׳אט יזהה את כל המשימות הפתוחות",
