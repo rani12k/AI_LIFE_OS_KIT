@@ -91,7 +91,7 @@ window.executeGovernedPatch = async function(c, btn, out, retryAttempt = 0) {
           th.appendChild(wrap);
           th.scrollTop = th.scrollHeight;
           if (typeof window.gToast === "function") window.gToast("✅ הפלט הוחזר לרצף השיחה!");
-          if (r.ok && typeof window.closeGModal === "function") {
+          if (typeof window.closeGModal === "function") {
             setTimeout(function() { window.closeGModal(); }, 900);
           }
         }
