@@ -41,4 +41,36 @@ async function syncRepoAndCICD(token) {
   await ghReq(token, 'PUT', `/repos/${owner}/${repo}/contents/.github/workflows/cicd.yml`, { message: 'Setup DEV/PROD CI/CD', content: cicd, sha: exWf.data?.sha });
   return `https://github.com/${owner}/${repo}`;
 }
-module.exports = { syncRepoAndCICD, assertSafePath };
+
+/* DYNAMIC_HTTPS_FILE_SYNC */
+async function syncFilesViaHttps(token, relPaths) {
+  if (!token) return { ok: false, reason: "Missing GITHUB_TOKEN" };
+  const u = await ghReq(token, "GET", "/user");
+  if (u.status !== 200 || !u.data || !u.data.login) return { ok: false, reason: "GitHub auth failed (" + u.status + ")" };
+  const owner = u.data.login;
+  const repoCandidates = ["ai_life_os_kit", "AI_LIFE_OS_KIT"];
+  let repo = "AI_LIFE_OS_KIT";
+  for (const cand of repoCandidates) {
+    const chk = await ghReq(token, "GET", `/repos/${owner}/${cand}`);
+    if (chk.status === 200) { repo = cand; break; }
+  }
+  const baseCore = ["ENGINE/server.js", "ENGINE/atomic_patch_gate.js", "ENGINE/patch_runner_ui.js", "ENGINE/z_chat_ux_upgrade_ui.js", "ENGINE/system_align_engine.js", "ENGINE/adapters/storage.js", "ENGINE/adapters/router.js", "ENGINE/adapters/ai.js", "ENGINE/adapters/github.js", "MY_DATA/TASKS_DB.json"];
+  const allFiles = Array.from(new Set([...(Array.isArray(relPaths) ? relPaths : []), ...baseCore]));
+  let synced = 0;
+  for (const rel of allFiles) {
+    const cleanRel = String(rel || "").replace(/\\/g, "/");
+    if (!cleanRel || /SECRETS\.json|BACKUPS\/|\.env|API_KEY|key/i.test(cleanRel)) continue;
+    const fp = path.join(ROOT, cleanRel);
+    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) continue;
+    const content = fs.readFileSync(fp).toString("base64");
+    const ex = await ghReq(token, "GET", `/repos/${owner}/${repo}/contents/${cleanRel}`);
+    const putRes = await ghReq(token, "PUT", `/repos/${owner}/${repo}/contents/${cleanRel}`, {
+      message: `Auto-sync ${cleanRel} via AI Life OS Gate`,
+      content,
+      sha: ex.data && ex.data.sha ? ex.data.sha : undefined
+    });
+    if (putRes.status === 200 || putRes.status === 201) synced++;
+  }
+  return { ok: true, owner, repo, synced };
+}
+module.exports = { syncRepoAndCICD, assertSafePath , syncFilesViaHttps };
