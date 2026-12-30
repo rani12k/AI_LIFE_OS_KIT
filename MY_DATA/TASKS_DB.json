@@ -1,366 +1,5 @@
 [
   {
-    "id": "SYS-1830",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1829",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1828",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1827",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1826",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1825",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1824",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1823",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1822",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/sw.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1821",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1820",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1819",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1818",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1817",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1816",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1815",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/system_align_engine.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1814",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1813",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1812",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1811",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1810",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1809",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1808",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/ai.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1807",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/router.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1806",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1805",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1804",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1803",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1802",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
-  },
-  {
-    "id": "SYS-1801",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
-  },
-  {
-    "id": "SYS-1800",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/sw.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
-  },
-  {
-    "id": "SYS-1799",
-    "type": "ADMIN",
-    "domain": "תשתית והנדסת מערכת",
-    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/dashboard.js",
-    "priority": "גבוה",
-    "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
-  },
-  {
     "id": "SYS-1798",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
@@ -369,10 +8,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1797",
@@ -383,10 +19,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1796",
@@ -397,10 +30,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1795",
@@ -411,10 +41,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1794",
@@ -425,10 +52,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1793",
@@ -439,10 +63,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1792",
@@ -453,10 +74,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "TASK-VERIFY-TWO-WAY-SYNC",
@@ -485,10 +103,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1790",
@@ -499,10 +114,7 @@
     "date": "2026-12-28",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "TASK-MCP-AGENT-TO-AGENT-MARKET",
@@ -573,10 +185,7 @@
     "date": "2026-12-27",
     "status": "בבדיקת QA",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "TASK-CLOUD-LOCAL-SYNC-GUARD",
@@ -615,12 +224,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27T18:13:40.412Z",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "updatedAt": "2026-12-30T07:37:47.390Z",
-    "verified": true
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1787",
@@ -629,12 +236,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27T18:09:42.296Z",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "updatedAt": "2026-12-30T07:37:47.390Z",
-    "verified": true
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1786",
@@ -643,12 +248,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27T17:51:56.979Z",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "updatedAt": "2026-12-30T07:37:47.390Z",
-    "verified": true
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1785",
@@ -657,12 +260,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27T17:44:03.736Z",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1784",
@@ -671,12 +272,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27T17:38:55.075Z",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1783",
@@ -685,12 +284,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27T17:23:41.547Z",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1782",
@@ -699,12 +296,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27T17:09:15.716Z",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "BUG-018",
@@ -725,10 +320,10 @@
     "title": "תיקון כפתור חזרה לצאט כשחלונית Patch Runner פתוחה + כפתור סגירה לצילום מסך + הצגת שם מלא בכותרת",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "resolution": "נוסף מאזין Capture לסגירה כפויה של #gMod בלחיצה על חזרה לצאט, כפתור סגירה לתצוגת הצילום, ותיקון רוחב כותרת.",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "completedAt": "2026-12-27T08:48:07.602Z",
+    "resolution": "נוסף מאזין Capture לסגירה כפויה של #gMod בלחיצה על חזרה לצאט, כפתור סגירה לתצוגת הצילום, ותיקון רוחב כותרת."
   },
   {
     "id": "SYS-1780",
@@ -981,12 +576,12 @@
     "title": "שדרוג רכיב LifeOSSlimList המשותף לתצוגת Adaptive Card אחידה לכל דפי המערכת (מובייל + דסקטופ)",
     "description": "הפיכת LifeOSSlimList לרכיב רוחבי שמציג כרטיסים קריאים ללא חיתוך בכל דפי המערכת (קטלוג יכולות, ספקים, יומן הרצות ו-Home Assistant).",
     "priority": "גבוה",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "autopilot": false,
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "autopilot": true,
     "date": "2026-12-27",
-    "resolution": "שודרג LifeOSSlimList ב-ENGINE/dashboard.js לתצוגת Adaptive Card רוחבית ללא חיתוך טקסט.",
-    "wfStage": "QA"
+    "completedAt": "2026-12-27T07:30:39.598Z",
+    "resolution": "שודרג LifeOSSlimList ב-ENGINE/dashboard.js לתצוגת Adaptive Card רוחבית ללא חיתוך טקסט."
   },
   {
     "id": "BUG-015",
@@ -995,11 +590,11 @@
     "title": "תיקון תצוגת כרטיס משימה במובייל (הצגת מספר המשימה, תחום ושם מלא ללא חיתוך) + סינון מרובה משימות בפסיקים",
     "description": "מעבר לתצוגת Stacked Card קריאה במובייל עבור כל משימה בלוח והוספת תמיכה בחיפוש מרובה מופרד בפסיקים (לדוגמה: 1757, 206).",
     "priority": "גבוה",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
+    "status": "הושלם",
+    "ownerRole": "DONE",
     "date": "2026-12-27",
-    "resolution": "שודרג רינדור הכרטיסים ב-ENGINE/dashboard.js לתצוגת מובייל מלאה והוטמע חיפוש מרובה מופרד בפסיקים.",
-    "wfStage": "QA"
+    "completedAt": "2026-12-27T07:26:34.497Z",
+    "resolution": "שודרג רינדור הכרטיסים ב-ENGINE/dashboard.js לתצוגת מובייל מלאה והוטמע חיפוש מרובה מופרד בפסיקים."
   },
   {
     "id": "SYS-1757",
@@ -1097,15 +692,12 @@
     "description": "במסכי מובייל לחיצה/מגע (Touch/Click) על כפתור תפריט כלים או כפתור חזרה לצ׳אט אינה מגיבה עקב חפיפת שכבות (z-index / pointer-events) או מאזיני אירועים חסומים.",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "status": "בתהליך",
     "ownerRole": "QA",
     "dependsOn": "BUG-008",
     "autopilot": false,
     "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
-    "stage": "DONE",
-    "wfStage": "QA",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "completedAt": "2026-12-27T08:52:04.867Z"
   },
   {
     "id": "BUG-008",
@@ -1115,14 +707,11 @@
     "description": "התאמת רספונסיביות ברוחב מסך מובייל (<768px) כדי שפקדי ה-Header העליונים (דיאגנוסטיקה, ניקוי, התאוששות, HA, Gemini) ייערכו בשורה/תפריט נגלל ולא יסתירו את כפתור חזרה לצ׳אט.",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "status": "בתהליך",
     "ownerRole": "QA",
     "autopilot": false,
-    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
-    "stage": "DONE",
-    "wfStage": "QA",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "completedAt": "2026-12-27T04:49:47.210Z",
+    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה."
   },
   {
     "id": "SYS-206",
@@ -4021,15 +3610,15 @@
     "id": "SYS-180",
     "type": "admin",
     "tool": "DEV",
+    "completedAt": "2026-12-22",
     "date": "2026-12-22",
-    "status": "בבדיקת QA",
+    "status": "הושלם",
     "title": "שדרוג רוחבי של חיבורי הכלים וספקי AI לתקן 1-Click Connect",
     "priority": "גבוהה",
     "queueOrder": 155,
     "dependsOn": "",
     "autopilot": false,
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "ownerRole": "DONE"
   },
   {
     "domain": "מערכת",
@@ -4110,12 +3699,10 @@
     "title": "עדכון תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
+    "completedAt": "2026-12-27",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA",
-    "stage": "DONE",
-    "verified": true,
-    "updatedAt": "2026-12-30T07:37:47.390Z"
+    "wfStage": "QA"
   },
   {
     "id": "SYS-227",
