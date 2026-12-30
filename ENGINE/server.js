@@ -1,3 +1,5 @@
+// FORCE_RESTART_TS: 1798620475405
+// STORAGE_ENV_RELOAD_STAMP: 1798617576803
 /* GLOBAL_WINDOWS_HIDE_HOOK */(()=>{const cp=require('child_process');if(cp.__wh)return;cp.__wh=1;for(const f of['exec','execSync','execFile','execFileSync','spawn','spawnSync']){const o=cp[f];if(typeof o!=='function')continue;cp[f]=function(...a){let idx=1;if(Array.isArray(a[1]))idx=2;if(typeof a[idx]==='function')a.splice(idx,0,{windowsHide:true});else if(a[idx]&&typeof a[idx]==='object')a[idx]={windowsHide:true,...a[idx]};else a[idx]={windowsHide:true};return o.apply(this,a);};}})();
 /* FULL_CROSS_PLATFORM_SHIM */
 const _cp = require('child_process');
@@ -98,6 +100,33 @@ _httpN.createServer = function(o, c) {
       res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
       return res.end(JSON.stringify({ ok: true, state: st }));
     }
+    if (req.method === 'POST' && (u === '/api/chat-direct' || u === '/api/run')) {
+      let rawChat = ''; req.on('data', x => rawChat += x);
+      return req.on('end', () => {
+        try {
+          const p = JSON.parse(rawChat || '{}');
+          const task = String(p.task || p.prompt || '').trim();
+          if (!task) { res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); return res.end(JSON.stringify({ ok: false, error: 'Empty prompt', result: '❌ הודעה ריקה' })); }
+          const t0 = Date.now();
+          const liveProviders = store.readJson('PROVIDERS.json', []);
+          const safeSys = String(getSysCtx(task) || '').slice(0, 2200);
+          let done = false;
+          const tm = setTimeout(() => { if (done) return; done = true; res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); res.end(JSON.stringify({ ok: false, error: 'Timeout 20s', result: '⏱️ חריגת זמן במודל (20s)' })); }, 20000);
+          router.routeTask({ key: getKey(), task, sysCtx: safeSys, providers: liveProviders }, (r, err) => {
+            if (done) return; done = true; clearTimeout(tm);
+            const ms = Date.now() - t0;
+            res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
+            if (err) return res.end(JSON.stringify({ ok: false, success: false, error: String(err), result: '❌ ' + err }));
+            try { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); } catch (_) {}
+            const saved = saveResponse(task, r.model, r.tokens || 0, ms, r.text);
+            return res.end(JSON.stringify({ ok: true, success: true, run: saved.runEntry, tool: r.model, result: saved.clean, output: saved.clean }));
+          });
+        } catch (e) {
+          res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
+          res.end(JSON.stringify({ ok: false, error: e.message, result: '❌ ' + e.message }));
+        }
+      });
+    }
     if (req.method === 'POST' && (u === '/api/patch' || u === '/api/run-patch')) {
       let raw = ''; req.on('data', x => raw += x);
       req.on('end', () => {
@@ -182,7 +211,11 @@ function getSysCtx(task = '') {
     if (!/life\s*os|מפתח|דשבורד|סוכן|ארכיון|קוד|קובץ|צור|בנה|עדכן|מערכת|משימה|זיכרון|תזכור|פרויקט|סקריפט|code|file|create|build|update|task|system|script/i.test(task)) {
       return "ענה בעברית טבעית, ברורה, מובנית ומדויקת עם כותרות (###) ונקודות תבליט (*) מסודרות (השתמש בספרות רגילות). בסיום התשובה בלבד, הוסף בלוק <FOLLOWUPS> עם 3 הצעות המשך מעשיות וקצרות הרלוונטיות ישירות לנושא.";
     }
-  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- SYSTEM_STATE (Proactive Co-Pilot: תמיד ציין במדויק כמה משימות פתוחות קיימות, פרט אותן, והמלץ אסטרטגית עם איזו משימה הכי כדאי להמשיך כעת ולמה): ---\n" + String(String(String(store.readText('SYSTEM_STATE.md') || '').slice(0, 900) || '').slice(0, 1400) || '').slice(0, 900) + "\n--- USER_MEMORY ---\n" + String(String(store.readText('USER_MEMORY.md') || '').slice(0, 500) || '').slice(0, 600) + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>";
+  const _openList = (typeof store.getOpenTasks === "function" ? store.getOpenTasks() : []);
+  const _openSummary = _openList.length ? _openList.map(t => `- [${t.id}] (${t.priority || "רגיל"}) ${t.title} [סטטוס: ${t.status}]`).join("\n") : "אין משימות פתוחות.";
+  const _lessonsRaw = store.readJson("LESSONS_LEARNED.json", []);
+  const _lessonsSummary = (Array.isArray(_lessonsRaw) ? _lessonsRaw.slice(-4) : []).map(l => `- ${l.lesson || JSON.stringify(l)}`).join("\n");
+  return "You are Rani's AI Life OS Assistant. Answer directly in Hebrew.\nSave memory: <MEM>fact</MEM>\nAdd task: <UPDATE>{\"type\":\"admin|life\",\"domain\":\"מערכת|חיים (04)\",\"title\":\"...\",\"priority\":\"בינונית\"}</UPDATE>\nWrite file: <WRITE_FILE path=\"rel/path\">CONTENT</WRITE_FILE>\n\n--- LIVE_OPEN_TASKS (${_openList.length} משימות פתוחות בזמן אמת — ציין מספר מדויק זה והמלץ אסטרטגית עם איזו משימה להמשיך): ---\n" + _openSummary + "\n\n--- LESSONS_LEARNED (לקחי מערכת מחייבים): ---\n" + _lessonsSummary + "\n\n--- SYSTEM_STATE ---\n" + String(String(String(store.readText('SYSTEM_STATE.md') || '').slice(0, 900) || '').slice(0, 1400) || '').slice(0, 900) + "\n--- USER_MEMORY ---\n" + String(String(store.readText('USER_MEMORY.md') || '').slice(0, 500) || '').slice(0, 600) + "\nAlways end your response with exactly 3 short, context-specific follow-up prompts in Hebrew under the exact heading:\n### \uD83D\uDCA1 \u05d4\u05e6\u05e2\u05d5\u05ea \u05d4\u05de\u05e9\u05da\n* <suggestion 1>\n* <suggestion 2>\n* <suggestion 3>";
 }
 
 function saveResponse(taskText, toolUsed, tokens, ms, raw) {
@@ -234,7 +267,16 @@ const _srv = http.createServer((req, res) => {
           execOk = false;
           aiSummary = '❌ ביצוע נכשל: ' + (ae.cause?.message || ae.message);
         }
-        next.autopilot = false; delete next.autoPilot;
+        next.autoAttempts = (next.autoAttempts || 0) + 1;
+        if (execOk) {
+          next.autopilot = false; delete next.autoPilot;
+        } else if (next.autoAttempts >= 2) {
+          next.autopilot = false; delete next.autoPilot;
+          next.status = "מושהה (PAUSED)";
+          log("⏸️ [PAUSED] [" + next.id + "] הושהה אוטומטית לאחר 2 כשלונות רצופים למניעת לופ: " + aiSummary);
+        } else {
+          log("⚠️ [RETRY_SCHEDULED] [" + next.id + "] ניסיון " + next.autoAttempts + "/2 נכשל — ינוסה שוב פעם אחרונה.");
+        }
         if (execOk) {
           next.status = 'הושלם'; next.ownerRole = 'DONE'; next.resolution = aiSummary;
           log('✅ [DONE] [' + next.id + '] תוקן ואומת בפועל: ' + aiSummary);
@@ -1383,6 +1425,9 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
     let b = ''; req.on('data', c => b += c); req.on('end', async () => {
       try {
         const p = JSON.parse(b), atts = p.attachments || [], partsExtra = [], t0 = Date.now(); let task = p.task || p.prompt || '';
+        /* API_RUN_LIVE_TRACE */
+        const _tr = (step) => { try { fs.writeFileSync(path.join(process.cwd(), 'MY_DATA/LAST_RUN_TRACE.json'), JSON.stringify({ step, ms: Date.now() - t0, taskPreview: String(task).slice(0, 80), ts: new Date().toISOString() }, null, 2)); } catch (_) {} };
+        _tr('1_REQUEST_RECEIVED');
     /* HA_CHAT_BRIDGE_LEGACY_OFF */ if (false) {
         try {
           const secHa = store.readJson('SECRETS.json', {});
@@ -1580,10 +1625,25 @@ if (req.method === 'GET' && u.pathname === '/api/prefs/mode') {
               return jRes(200, { success: true, tool: 'Ollama Local', result: '⚠️ שרת Ollama המקומי אינו זמין כרגע (' + e.message + ').' });
             }
           }
-        router.routeTask({ key: getKey(), task, partsExtra, sysCtx: (getSysCtx(task) + (pMode === 'hybrid' ? '\n[הנחיית מידור היברידי: ענה על השאלה הכללית בלבד ללא חשיפת מידע אישי]' : getRelevantContexts(task, [], 'chat'))), providers }, (r, err) => {
+        _tr('2_BEFORE_ROUTER'); const safeSysCtx = String(getSysCtx(task) || '').slice(0, 2500);
+        const liveProviders = store.readJson('PROVIDERS.json', []);
+        let responded = false;
+        const hardTimer = setTimeout(() => {
+          if (responded) return; responded = true;
           const ms = Date.now() - t0;
-          if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, "❌ " + err); jRes(200, {success:false, run:runEntry, tool:'Router-Fallback', error:err, result:"❌ " + err}); }
-          else { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:"0.00 ₪", result:clean, output:clean}); }
+          const { runEntry } = saveResponse(task, 'Router-Timeout', 0, ms, '⏱️ חריגת זמן בניתוב המודל (18s)');
+          jRes(200, { success: false, run: runEntry, tool: 'Router-Timeout', error: 'Router timeout 18s', result: '⏱️ חריגת זמן בניתוב המודל (18s)' });
+        }, 18000);
+        Promise.resolve(router.routeTask({ key: getKey(), task, partsExtra, sysCtx: safeSysCtx, providers: liveProviders }, (r, err) => {
+          _tr('3_ROUTER_CALLBACK_FIRED'); if (responded) return; responded = true; clearTimeout(hardTimer);
+          const ms = Date.now() - t0;
+          if (err) { const { runEntry } = saveResponse(task, 'Router-Fallback', 0, ms, '❌ ' + err); jRes(200, {success:false, run:runEntry, tool:'Router-Fallback', error:err, result:'❌ ' + err}); }
+          else { try { upsertTopicMemory(task, r.text, [], 'chat'); saveChatArchive(task, r.model, r.text); } catch (_) {} const { clean, runEntry } = saveResponse(task, r.model, r.tokens, ms, r.text); jRes(200, {success:true, run:runEntry, tool:r.model, cost:'0.00 ₪', result:clean, output:clean}); }
+        })).catch(asyncErr => {
+          if (responded) return; responded = true; clearTimeout(hardTimer);
+          const ms = Date.now() - t0; const msg = (asyncErr && asyncErr.message) ? asyncErr.message : String(asyncErr);
+          const { runEntry } = saveResponse(task, 'Router-AsyncGuard', 0, ms, '❌ ' + msg);
+          jRes(200, {success:false, run:runEntry, tool:'Router-AsyncGuard', error:msg, result:'❌ ' + msg});
         });
       } catch (e) { const { runEntry } = saveResponse('(שגיאת קלט/מערכת)', 'Server-Guard', 0, 0, '❌ ' + e.message); jRes(200, {success:false, run:runEntry, tool:'Server-Guard', error:e.message, result:'❌ ' + e.message}); }
     }); return;
