@@ -21,7 +21,20 @@
       of("/api/tasks").then(function(r){return r.json();}).then(function(d){
         var arr=Array.isArray(d)?d:(d&&Array.isArray(d.tasks)?d.tasks:[]);
         var done=arr.filter(function(t){return t&&(t.status==="הושלם"||t.status==="DONE");}).length;
-        if(done>0){vb.textContent="v2."+done;vb.title="גרסה דינמית: "+done+" משימות הושלמו במערכת";}
+        /* GAMIFIED_DEV_COCKPIT_V1 */
+      if(done>0){
+        vb.textContent="v2."+done;
+        vb.title="גרסה דינמית: "+done+" משימות הושלמו במערכת";
+        var xp=done*10,lvl=Math.floor(xp/200)+1;
+        var hd=document.getElementById("gHead")||document.querySelector("header");
+        if(hd&&!document.getElementById("lifeosXpBadge")){
+          var xb=document.createElement("span");xb.id="lifeosXpBadge";
+          xb.style.cssText="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.5);color:#fcd34d;margin-inline:3px;white-space:nowrap;direction:ltr;";
+          hd.appendChild(xb);
+        }
+        var xEl=document.getElementById("lifeosXpBadge");
+        if(xEl)xEl.textContent="🏆 LVL "+lvl+" • "+xp+" XP";
+      }
       }).catch(function(){});
     }
     function badges(){
@@ -88,16 +101,16 @@
           var th=document.getElementById("chatThread");
           var box=document.createElement("div");box.className="ai-bubble-raw";
           box.style.cssText="background:#0f172a;border:1px solid #10b981;border-radius:14px;padding:12px;color:#e2e8f0;direction:rtl;align-self:stretch;";
-          box.innerHTML="<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;\"><b style=\"color:#34d399;font-size:12px;\">🤖 טייס רציף <span class=\"pilot-timer\" style=\"font-family:monospace;background:#064e3b;color:#6ee7b7;padding:1px 6px;border-radius:5px;margin-inline:4px;\">⏱️ 00:00</span></b><button type=\"button\" id=\"stopPilotBtn\" style=\"background:#dc2626;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;\">🛑 עצור טייס</button></div><div class=\"pilot-stepper\" style=\"display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;font-size:11px;font-weight:700;\"><span data-st=\"run\" style=\"padding:3px 8px;border-radius:6px;background:#0284c7;color:#fff;\">🔄 בתהליך</span><span data-st=\"test\" style=\"padding:3px 8px;border-radius:6px;background:#1e293b;color:#64748b;\">🧪 נבדק</span><span data-st=\"done\" style=\"padding:3px 8px;border-radius:6px;background:#1e293b;color:#64748b;\">✅ הושלם</span><span data-st=\"hold\" style=\"padding:3px 8px;border-radius:6px;background:#1e293b;color:#64748b;\">⏸️ הושהה/נחסם</span></div><div class=\"pilot-live-body\" style=\"white-space:pre-wrap;font-size:12px;line-height:1.5;\">🚀 משגר תור משימות רציף לשרת...</div>";
+          box.innerHTML="<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;\"><b style=\"color:#34d399;font-size:12px;\">🤖 טייס רציף <span class=\"pilot-timer\" style=\"font-family:monospace;background:#064e3b;color:#6ee7b7;padding:1px 6px;border-radius:5px;margin-inline:4px;\">⏱️ 00:00</span></b><button type=\"button\" id=\"stopPilotBtn\" style=\"background:#dc2626;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;\">🛑 עצור טייס</button></div><div class=\"pilot-stepper\" style=\"display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;font-size:11px;font-weight:700;\"><span data-st=\"run\" style=\"padding:3px 8px;border-radius:6px;background:#0284c7;color:#fff;\">🔄 בתהליך</span><span data-st=\"test\" style=\"padding:3px 8px;border-radius:6px;background:#1e293b;color:#64748b;\">🧪 נבדק</span><span data-st=\"done\" style=\"padding:3px 8px;border-radius:6px;background:#1e293b;color:#64748b;\">✅ הושלם</span><span data-st=\"hold\" style=\"padding:3px 8px;border-radius:6px;background:#1e293b;color:#64748b;\">⏸️ הושהה/נחסם</span></div><div class=\"pilot-human-status\" style=\"font-size:13px;font-weight:600;color:#f8fafc;margin-bottom:8px;padding:8px 10px;background:rgba(15,23,42,.75);border-radius:8px;border:1px solid rgba(56,189,248,.25);\">🚀 מכין את תור המשימות לביצוע...</div><button type=\"button\" class=\"pilot-toggle-log\" style=\"background:rgba(30,41,59,.9);color:#94a3b8;border:1px solid #334155;border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer;margin-bottom:6px;\">🔍 הצג פרטים טכניים (לוג מלא)</button><div class=\"pilot-live-body\" style=\"display:none;white-space:pre-wrap;font-size:11.5px;line-height:1.45;color:#cbd5e1;background:#020617;padding:8px;border-radius:8px;border:1px solid #1e293b;max-height:210px;overflow-y:auto;\">🚀 משגר תור משימות רציף לשרת...</div>";
           if(th){th.appendChild(box);th.scrollTop=th.scrollHeight;}
-          var bodyEl=box.querySelector(".pilot-live-body"),timerEl=box.querySelector(".pilot-timer"),t0=Date.now();
+          var bodyEl=box.querySelector(".pilot-live-body"),humanEl=box.querySelector(".pilot-human-status"),togBtn=box.querySelector(".pilot-toggle-log"),timerEl=box.querySelector(".pilot-timer"),t0=Date.now();if(togBtn&&bodyEl){togBtn.onclick=function(){var open=bodyEl.style.display!=="none";bodyEl.style.display=open?"none":"block";togBtn.textContent=open?"🔍 הצג פרטים טכניים (לוג מלא)":"🔼 הסתר פרטים טכניים";};}
         var clk=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),mm=String(Math.floor(s/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");if(timerEl)timerEl.textContent="⏱️ "+mm+":"+ss;},1000);
           box.querySelector("#stopPilotBtn").onclick=function(){of("/api/pilot/stop",{method:"POST"});bodyEl.textContent+="\n🛑 נשלחה פקודת עצירה.";};
           of("/api/pilot/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({runAll:true})}).then(function(r){return r.json();}).then(function(d){
             bodyEl.textContent="⚡ הופעלה ריצה רציפה בשרת על "+(d.queuedCount||0)+" משימות פתוחות!\n⏳ עוקב אחר התקדמות...";
             var iv=setInterval(function(){
               of("/api/pilot/status").then(function(r){return r.json();}).then(function(st){
-                if(st.tail)bodyEl.textContent=(st.running?("🔄 מבצע כעת: "+(st.currentTask||"...")):"🏁 הסתיימה ריצת התור!")+"\n\n"+st.tail;updatePilotStepper(box,st.tail,st.running);
+                if(humanEl){humanEl.textContent=st.running?("🎯 עובד כעת על משימה: "+(st.currentTask||"מנתח תור...")):"🏁 ריצת התור הסתיימה — לחץ על 🔍 לפרטים טכניים או המשך למשימה הבאה!";}if(st.tail)bodyEl.textContent=st.tail;updatePilotStepper(box,st.tail,st.running);
                 if(th)th.scrollTop=th.scrollHeight;
                 if(!st.running){clearInterval(iv);clearInterval(clk);if(timerEl)timerEl.style.background="#1e293b";if(typeof refreshDynamicVersion==="function")refreshDynamicVersion();}
               }).catch(function(){});
