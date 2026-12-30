@@ -37,6 +37,12 @@ window._lifeosCopy = async function(v, h) {
 };
 window.gCopyText = window._lifeosCopy;
 
+// NODE - DECORATIVE EMOJI SANITIZER PATCH
+(function(){
+  var emojiLeadRx = new RegExp("^[\\s\\u2022\\u25AA\\u25CF\\u2600-\\u27BF\\uD83C-\\uDBFF\\uDC00-\\uDFFF]+(?=(const|let|var|function|async|import|require|try|if|for|while|console|//))");
+  // Safe patch hook container
+})();
+
 window._renderLoopAlertBanner = function(outEl, text) {
   if (!outEl || !outEl.parentElement) return;
   const txt = String(text || "");
@@ -57,13 +63,46 @@ window.executeGovernedPatch = async function(c, btn, out, retryAttempt = 0) {
   if (out) { out.textContent = (retryAttempt ? ("\uD83D\uDD04 ניסיון תיקון עצמי #" + retryAttempt + "...\n") : "") + "\u23F3 מריץ פאץ׳ אטומי ומאמת חוזים..."; window._renderLoopAlertBanner(out, ""); }
   const tm = setInterval(() => { s++; if (btn) btn.textContent = "\u23F3 מריץ... (" + s + "s)"; }, 1000);
   try {
-    const r = await (await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) })).json();
+    let rawRes = await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) });
+    let rawTxt = await rawRes.text();
+    if (rawTxt.trim().startsWith("<")) {
+      if (out) out.textContent = "⏳ השרת מתעורר בענן — ממתין 2.5 שניות ומנסה שוב אוטומטית...";
+      await new Promise(ok => setTimeout(ok, 2500));
+      rawRes = await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) });
+      rawTxt = await rawRes.text();
+    }
+    const r = JSON.parse(rawTxt);
     const isRo = /^\/\/\s*NODE[\s\S]*?\/\/\s*READ_ONLY/m.test(c);
     const filesArr = Array.isArray(r.changedFiles) ? r.changedFiles : [];
     const isNoOp = r.ok && !isRo && filesArr.length === 0;
     const verBadge = !r.ok ? "FAILED" : (isRo ? "READ_ONLY_DIAG" : (filesArr.length ? ("VERIFIED_FILES (" + filesArr.length + "): " + filesArr.join(", ")) : "WARNING: EXECUTED_NO_FILE_CHANGES (0 files modified!)"));
     const msg = r.ok ? ("[" + verBadge + "] | Backup: " + (r.backup || "ATOMIC") + "\n\n" + (r.stdout || "")) : ("ERROR:\n" + (r.error || "Failed") + (r.stdout ? "\n\n" + r.stdout : ""));
     if (out) { out.textContent = msg; window._renderLoopAlertBanner(out, msg); }
+    try {
+      var th = document.getElementById("chatThread");
+      if (th && (!isNoOp || isRo || !r.ok)) {
+        var summaryTxt = "⚡ פלט הרצת Patch Runner:\n" + msg.slice(0, 1600);
+        if (typeof window.appendChatBubble === "function") {
+          window.appendChatBubble("ai", summaryTxt, "⚡ Patch Runner");
+        } else {
+          var wrap = document.createElement("div");
+          wrap.className = "ai-bubble-raw";
+          wrap.style.cssText = "background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;color:#f8fafc;direction:rtl;align-self:stretch;";
+          var hdr = document.createElement("div");
+          hdr.style.cssText = "font-size:11.5px;color:#38bdf8;font-weight:700;margin-bottom:6px;";
+          hdr.textContent = "⚡ Patch Runner";
+          var body = document.createElement("div");
+          body.className = "bubble-body";
+          body.style.cssText = "white-space:pre-wrap;direction:ltr;text-align:left;font-family:monospace;font-size:12px;background:#090d16;padding:10px;border-radius:8px;border:1px solid #334155;color:" + (r.ok ? "#34d399" : "#f87171") + ";";
+          body.textContent = msg.slice(0, 1600);
+          wrap.append(hdr, body);
+          th.appendChild(wrap);
+          th.scrollTop = th.scrollHeight;
+          if (typeof window.gToast === "function") window.gToast("✅ הפלט הוחזר לרצף השיחה!");
+
+        }
+      }
+    } catch (_) {}
     if ((!r.ok || isNoOp) && retryAttempt < 2) {
       const subLog = document.getElementById("prSubLog");
       const txtEl = document.getElementById("patchScript");
@@ -102,6 +141,29 @@ window.openPatchRunnerModal = function(prefill) {
     mk("🧹 נקה", "#1e293b", "#475569", () => { txt.value = ""; out.textContent = "Ready. נוקה."; window._renderLoopAlertBanner(out, ""); txt.focus(); }),
     mk("📄 העתק קוד", "#1e293b", "#475569", async b => { if (await window._lifeosCopy(txt.value, card)) { b.textContent = "✅ הועתק!"; setTimeout(() => b.textContent = "📄 העתק קוד", 1500); } }),
     mk("📋 העתק תוצאות", "#1e293b", "#475569", async b => { if (await window._lifeosCopy(out.textContent, card)) { b.textContent = "✅ הועתק!"; setTimeout(() => b.textContent = "📋 העתק תוצאות", 1500); } }),
+    mk("↩️ שלח תוצאות לשיחה", "#065f46", "#10b981", () => {
+      const th = document.getElementById("chatThread");
+      const resTxt = String(out.textContent || "").trim();
+      if (th && resTxt) {
+        const wrap = document.createElement("div");
+        wrap.className = "ai-bubble-raw";
+        wrap.style.cssText = "background:#1e293b;border:1px solid #10b981;border-radius:14px;padding:12px;color:#f8fafc;direction:rtl;align-self:stretch;";
+        const hdr = document.createElement("div");
+        hdr.style.cssText = "font-size:11.5px;color:#34d399;font-weight:700;margin-bottom:6px;";
+        hdr.textContent = "⚡ פלט מ-Patch Runner";
+        const body = document.createElement("div");
+        body.className = "bubble-body";
+        body.style.cssText = "white-space:pre-wrap;direction:ltr;text-align:left;font-family:monospace;font-size:12px;background:#090d16;padding:10px;border-radius:8px;border:1px solid #334155;color:#e2e8f0;";
+        body.textContent = resTxt.slice(0, 2200);
+        wrap.append(hdr, body);
+        th.appendChild(wrap);
+        th.scrollTop = th.scrollHeight;
+      }
+      const m = document.getElementById("gMod");
+      if (m) { m.classList.remove("open"); m.style.setProperty("display", "none", "important"); }
+      document.getElementById("prShotPreviewBox")?.remove();
+      if (typeof window._onRunnerResultReturned === "function") window._onRunnerResultReturned(resTxt);
+    }),
     mk("📦 קוד + תוצאות", "#0f172a", "#38bdf8", async b => { if (await window._lifeosCopy("=== CODE ===\n" + txt.value + "\n\n=== OUT ===\n" + out.textContent, card)) { b.textContent = "✅ הועתק!"; setTimeout(() => b.textContent = "📦 קוד + תוצאות", 1500); } }),
     mk("\uD83D\uDCF8 צילום מסך", "#3b0764", "#a855f7", b => window._exportRunnerShot(b, txt.value, out.textContent, false)),
     mk("\uD83D\uDCF8 צילום + תוצאות", "#1e1b4b", "#818cf8", b => window._exportRunnerShot(b, txt.value, out.textContent, true))
@@ -172,3 +234,25 @@ setTimeout(() => {
   else s.insertBefore(b, s.children[2] || null);
 }, 450);
 document.addEventListener("click", function(e) { const b = e.target.closest("button"); if (b && b.textContent.includes("חזרה לצאט")) { const m = document.getElementById("gMod"); if (m) { m.classList.remove("open"); m.style.setProperty("display", "none", "important"); } document.getElementById("prShotPreviewBox")?.remove(); } }, true);
+
+/* OFFICIAL_OPEN_AND_RUN_PATCH_API */
+window.openAndRunPatch = function(rawCode) {
+  var cr = String.fromCharCode(13);
+  var emojiLeadRx = new RegExp("^[\\s\\u2022\\u25AA\\u25CF\\u2600-\\u27BF\\uD83C-\\uDBFF\\uDC00-\\uDFFF]+(?=(const|let|var|function|async|import|require|try|if|for|while|console|//))");
+  var lines = String(rawCode || "").trim().split("\n")
+    .map(function(l) { return l.split(cr).join(""); })
+    .filter(function(l) { return l.trim().indexOf("```") !== 0; })
+    .map(function(l) { return l.replace(emojiLeadRx, ""); });
+  var payload = lines.join("\n").trim();
+  if (!payload) return;
+  if (!payload.startsWith("// NODE")) payload = "// NODE\n" + payload;
+  if (typeof window.openPatchRunnerModal === "function") {
+    window.openPatchRunnerModal(payload);
+    setTimeout(function() {
+      var btn = Array.from(document.querySelectorAll("#patchRunnerCard button")).find(function(b) {
+        return (b.textContent || "").indexOf("Apply Patch") !== -1;
+      });
+      if (btn) btn.click();
+    }, 150);
+  }
+};
