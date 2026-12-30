@@ -1,3 +1,29 @@
+/* GLOBAL_TASKS_DEDUP_NORMALIZER */
+function normalizeTasksPayload(payload) {
+  const isArr = Array.isArray(payload);
+  const list = isArr ? payload : (payload && Array.isArray(payload.tasks) ? payload.tasks : null);
+  if (!list) return payload;
+  const rank = { "הושלם": 5, "DONE": 5, "בוטלה": 4, "CANCELED": 4, "בבדיקת QA": 3, "בתהליך": 2, "פתוח": 1 };
+  const byId = new Map();
+  const result = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    if (!item.id) { result.push(item); continue; }
+    if (!byId.has(item.id)) {
+      byId.set(item.id, item);
+      result.push(item);
+    } else {
+      const prev = byId.get(item.id);
+      const rPrev = rank[String(prev.status || "").trim()] || 0;
+      const rCurr = rank[String(item.status || "").trim()] || 0;
+      const winner = rCurr >= rPrev ? Object.assign({}, prev, item) : Object.assign({}, item, prev);
+      byId.set(item.id, winner);
+      const idx = result.indexOf(prev);
+      if (idx !== -1) result[idx] = winner;
+    }
+  }
+  return isArr ? result : Object.assign({}, payload, { tasks: result });
+}
 
 // === DEBOUNCED AUTO-VAULT SYNC (5s) ===
 let _syncTimer = null;
@@ -49,7 +75,7 @@ module.exports = { softDeleteToArchive,
       return fileData;
     } catch { return fb; }
   },
-  writeJson: (f, d) => { fs.writeFileSync(path.join(DATA, f), JSON.stringify(d, null, 2), 'utf8'); if (f !== 'SECRETS.json') scheduleVaultSync(); },
+  writeJson: (f, d) => { const outData = f === 'TASKS_DB.json' ? normalizeTasksPayload(d) : d; fs.writeFileSync(path.join(DATA, f), JSON.stringify(outData, null, 2), 'utf8'); if (f !== 'SECRETS.json') scheduleVaultSync(); },
   readText: (f) => { try { const p = path.join(DATA, f); return fs.existsSync(p) ? clean(fs.readFileSync(p, 'utf8')) : ''; } catch { return ''; } },
   appendText: (f, t) => { try { fs.appendFileSync(path.join(DATA, f), t, 'utf8'); scheduleVaultSync(); } catch {} }
 };
