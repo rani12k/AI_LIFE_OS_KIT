@@ -208,9 +208,11 @@ function runAtomicPatch(rawScript, cwd, cb) {
             if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
         try {
           const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), raw = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, '')), db = Array.isArray(raw) ? raw : (raw.tasks || []);
-          const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
-          const nid = 'SYS-' + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0];
-          db.unshift({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, status: 'בבדיקת QA', ownerRole: 'QA', wfStage: 'QA' });
+          const bugMatch = script.match(/\/\/\s*AUTO_BUG:\s*(.+)/);
+              const prefix = bugMatch ? 'BUG-' : 'SYS-';
+              const maxId = db.filter(x => String(x.id).startsWith(prefix)).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
+          const nid = prefix + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0];
+          db.unshift({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: bugMatch ? bugMatch[1].trim() : ('עדכון/הטמעת יכולת תשתית: ' + newMods.join(', ')), priority: 'גבוה', date: d, status: 'בבדיקת QA', ownerRole: 'QA', wfStage: 'QA' });
           fs.writeFileSync(tp, JSON.stringify(raw, null, 2), 'utf8');
           if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))]; require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd); }
           if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); }
