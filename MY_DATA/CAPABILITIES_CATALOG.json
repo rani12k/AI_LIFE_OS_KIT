@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:52:50.900Z",
+  "updatedAt": "2026-12-30T13:19:24.165Z",
   "totalCapabilities": 291,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,12 +10,12 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1799",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
         "id": "SYS-1798",
