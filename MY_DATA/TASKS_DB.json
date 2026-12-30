@@ -6,10 +6,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1797",
@@ -18,10 +17,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1796",
@@ -30,10 +28,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1795",
@@ -42,10 +39,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1794",
@@ -54,10 +50,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1793",
@@ -66,10 +61,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1792",
@@ -78,10 +72,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "TASK-VERIFY-TWO-WAY-SYNC",
@@ -108,10 +101,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1790",
@@ -120,10 +112,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "TASK-MCP-AGENT-TO-AGENT-MARKET",
@@ -192,10 +183,9 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "TASK-CLOUD-LOCAL-SYNC-GUARD",
@@ -235,9 +225,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T18:13:40.412Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1787",
@@ -247,9 +237,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T18:09:42.296Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1786",
@@ -259,9 +249,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:51:56.979Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1785",
@@ -271,9 +261,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:44:03.736Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1784",
@@ -283,9 +273,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:38:55.075Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1783",
@@ -295,9 +285,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:23:41.547Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-1782",
@@ -307,9 +297,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:09:15.716Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "BUG-018",
@@ -744,11 +734,9 @@
     "description": "עיגון נוהל ומנגנון שמשגר כל משימת תיקון ישירות לתור הטייס האוטונומי לביצוע מבוקר, אימות חוזים ותיעוד ביומן ההרצה.",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "autopilot": false,
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "status": "ממתין",
+    "ownerRole": "OPS",
+    "autopilot": false
   },
   {
     "id": "BUG-007",
@@ -1051,12 +1039,10 @@
     "title": "חבילת חיבוריות אוניברסלית (Universal Context Bridge + MCP + OAuth 2.1)",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "הושלם",
+    "status": "ממתין",
     "dependsOn": "SYS-191",
     "description": "תבנית חיבור מהירה (1-Click) ל-NotebookLM, Claude, ChatGPT וכלים חיצוניים נוספים.",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-192",
@@ -1079,28 +1065,24 @@
     "domain": "ארכיטקטורה",
     "title": "הפרדת רכיבי תשתית לשימוש חוזר (CORE) מרכיבים אפליקטיביים (APPS)",
     "priority": "גבוה",
-    "status": "הושלם",
+    "status": "ממתין",
     "dependsOn": "SYS-190",
     "type": "ADMIN",
     "date": "2026-12-24",
     "description": "פיצול מודולרי של ENGINE/CORE ממודולי התוכן והדומיינים האישיים/ארגוניים ליצירת מוצר מדף נקי.",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-190",
     "domain": "תשתית (CORE)",
     "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners (Health QA, New User, Drive, White-Label)",
     "priority": "גבוה",
-    "status": "הושלם",
+    "status": "ממתין",
     "dependsOn": "ללא תלות",
     "type": "ADMIN",
     "date": "2026-12-24",
     "description": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים.",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
-    "completedAt": "2026-12-30T11:28:32.773Z"
+    "ownerRole": "QA"
   },
   {
     "id": "PROD-001",
@@ -1660,13 +1642,12 @@
     "date": "2026-12-20",
     "createdAt": "2026-12-20T09:00:00.000Z",
     "completedAt": "2026-12-21T17:21:10.015Z",
-    "status": "הושלם",
+    "status": "בוטלה",
     "tool": "Auto-Pilot",
     "queueOrder": 30,
     "dependsOn": "",
     "autopilot": false,
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "ownerRole": "DEV"
   },
   {
     "id": "SYS-117",
@@ -3719,9 +3700,9 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE"
+    "status": "בתהליך",
+    "ownerRole": "QA",
+    "wfStage": "QA"
   },
   {
     "id": "SYS-227",
