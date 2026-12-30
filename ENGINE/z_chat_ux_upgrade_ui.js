@@ -120,4 +120,29 @@
       },true);
     }
     setTimeout(function(){css();badges();navRail();cards();refreshDynamicVersion();bindContinuousPilotTrigger();},400);
+
+/* NAV_MODAL_AND_CONTINUITY_V2 */
+  setInterval(function() {
+    var m = document.getElementById("gMod");
+    if (m && m.classList.contains("open")) {
+      m.style.setProperty("display", "flex", "important");
+      m.style.setProperty("visibility", "visible", "important");
+      m.style.setProperty("opacity", "1", "important");
+      m.style.setProperty("z-index", "99999", "important");
+    }
+    var th = document.getElementById("chatThread");
+    if (th && th.lastElementChild && !th.lastElementChild.querySelector(".gl-cont-v2")) {
+      var bar = document.createElement("div"); bar.className = "gl-cont-v2";
+      bar.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid rgba(56,189,248,.25);direction:rtl;";
+      var b1 = document.createElement("button"); b1.type = "button";
+      b1.style.cssText = "flex:1;min-width:140px;min-height:46px;background:#0284c7;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;";
+      b1.textContent = "⚡ הפק קוד מוכן להרצה";
+      b1.onclick = function() { var i = document.getElementById("taskInput"), r = document.getElementById("runBtn"); if (i && r) { i.value = "החזר עכשיו בלוק קוד // NODE מוכן להרצה ב-Patch Runner עם // ASSERT: בסוף עבור המשימה הנוכחית."; i.dispatchEvent(new Event("input", { bubbles: true })); r.click(); } };
+      var b2 = document.createElement("button"); b2.type = "button";
+      b2.style.cssText = "flex:1;min-width:140px;min-height:46px;background:#10b981;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;";
+      b2.textContent = "🎮 חזור למפת המשחק";
+      b2.onclick = function() { if (window._switchLifeOsView) window._switchLifeOsView("game"); if (window._loadLifeOsLobby) window._loadLifeOsLobby(); };
+      bar.append(b1, b2); th.lastElementChild.appendChild(bar);
+    }
+  }, 600);
 })();
