@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T14:59:24.542Z",
-  "totalCapabilities": 293,
+  "updatedAt": "2026-12-30T15:05:58.043Z",
+  "totalCapabilities": 294,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -9,11 +9,11 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
-        "id": "UI-VERSION-BADGE",
-        "title": "הצגת מספר גרסה פעילה בראש הדף (v2.1230.1459)",
-        "what": "הצגת מספר גרסה פעילה בראש הדף (v2.1230.1459)",
+        "id": "SYS-1800",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
+        "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -22,14 +22,14 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
+        "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
         "id": "BUG-017",
-        "title": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org)",
-        "what": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org)",
+        "title": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
+        "what": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
@@ -219,6 +219,17 @@
         "id": "SYS-228",
         "title": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
         "what": "הפעלת Auto-Git Sync Watcher מקומי לדחיפה אוטומטית ל-main ו-stable-v2-org בכל שמירת קובץ ב-VS Code",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      }
+    ],
+    "ממשק משתמש וחוויית שימוש": [
+      {
+        "id": "UI-VERSION-BADGE",
+        "title": "הצגת מספר גרסה פעילה בראש הדף (Header) לזיהוי מיידי בצילומי מסך",
+        "what": "הצגת מספר גרסה פעילה בראש הדף (Header) לזיהוי מיידי בצילומי מסך",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
