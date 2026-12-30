@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:31:33.871Z",
+  "updatedAt": "2026-12-30T11:33:27.255Z",
   "totalCapabilities": 290,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -13,7 +13,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -22,7 +22,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -31,7 +31,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -40,7 +40,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -49,7 +49,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -58,7 +58,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -67,7 +67,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -76,7 +76,7 @@
         "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "what": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -85,7 +85,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -94,7 +94,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -103,7 +103,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -121,7 +121,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -130,7 +130,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -139,7 +139,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -148,7 +148,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -157,7 +157,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -166,7 +166,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -175,7 +175,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -184,7 +184,7 @@
         "title": "עדכון תשתית: ENGINE/server.js",
         "what": "עדכון תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -472,7 +472,7 @@
         "title": "אכיפת הרצת כל תיקון באג או שינוי מערכת דרך מנגנון הטייס האוטונומי (Autopilot Governance Gate)",
         "what": "עיגון נוהל ומנגנון שמשגר כל משימת תיקון ישירות לתור הטייס האוטונומי לביצוע מבוקר, אימות חוזים ותיעוד ביומן ההרצה.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -646,7 +646,7 @@
         "title": "תיקון לחיצה שאינה מגיבה על כפתור התפריט וכפתור חזרה לצ׳אט (ESC) בטלפון הנייד",
         "what": "במסכי מובייל לחיצה/מגע (Touch/Click) על כפתור תפריט כלים או כפתור חזרה לצ׳אט אינה מגיבה עקב חפיפת שכבות (z-index / pointer-events) או מאזיני אירועים חסומים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -655,7 +655,7 @@
         "title": "תיקון חפיפת פקדים ב-Header במובייל המסתירים זה את זה ואת כפתור חזרה לצ׳אט (ESC)",
         "what": "התאמת רספונסיביות ברוחב מסך מובייל (<768px) כדי שפקדי ה-Header העליונים (דיאגנוסטיקה, ניקוי, התאוששות, HA, Gemini) ייערכו בשורה/תפריט נגלל ולא יסתירו את כפתור חזרה לצ׳אט.",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -778,7 +778,7 @@
         "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners (Health QA, New User, Drive, White-Label)",
         "what": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       }

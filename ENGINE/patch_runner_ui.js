@@ -63,7 +63,15 @@ window.executeGovernedPatch = async function(c, btn, out, retryAttempt = 0) {
   if (out) { out.textContent = (retryAttempt ? ("\uD83D\uDD04 ניסיון תיקון עצמי #" + retryAttempt + "...\n") : "") + "\u23F3 מריץ פאץ׳ אטומי ומאמת חוזים..."; window._renderLoopAlertBanner(out, ""); }
   const tm = setInterval(() => { s++; if (btn) btn.textContent = "\u23F3 מריץ... (" + s + "s)"; }, 1000);
   try {
-    const r = await (await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) })).json();
+    let rawRes = await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) });
+    let rawTxt = await rawRes.text();
+    if (rawTxt.trim().startsWith("<")) {
+      if (out) out.textContent = "⏳ השרת מתעורר בענן — ממתין 2.5 שניות ומנסה שוב אוטומטית...";
+      await new Promise(ok => setTimeout(ok, 2500));
+      rawRes = await fetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: c }) });
+      rawTxt = await rawRes.text();
+    }
+    const r = JSON.parse(rawTxt);
     const isRo = /^\/\/\s*NODE[\s\S]*?\/\/\s*READ_ONLY/m.test(c);
     const filesArr = Array.isArray(r.changedFiles) ? r.changedFiles : [];
     const isNoOp = r.ok && !isRo && filesArr.length === 0;
