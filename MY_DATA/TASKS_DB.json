@@ -10,8 +10,8 @@
     "wfStage": "DONE",
     "autopilot": false,
     "date": "2026-12-30",
-    "completedAt": "2026-12-30T13:44:34.150Z",
-    "resolution": "הוטמעה תגית גרסה דינמית (v2.1230.1344) ב-Header בתוך ENGINE/z_chat_ux_upgrade_ui.js"
+    "completedAt": "2026-12-30T13:46:11.947Z",
+    "resolution": "הוטמעה תגית גרסה דינמית (v2.1230.1346) ב-Header"
   },
   {
     "id": "SYS-1799",
