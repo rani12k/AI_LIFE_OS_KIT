@@ -177,4 +177,25 @@
       }
     }
   }, 800);
+
+/* POLISH_CODE_COPY_AND_GAME_VIEW_V1 */
+  setInterval(function() {
+    var isGame = window._glState && window._glState.view === "game";
+    var foot = document.getElementById("gFoot") || (document.getElementById("taskInput") && document.getElementById("taskInput").closest("form, footer, .input-bar, div"));
+    if (foot && foot.id !== "gStage" && foot.id !== "lifeosGameLobby") foot.style.display = isGame ? "none" : "";
+    var th = document.getElementById("chatThread");
+    if (th && th.lastElementChild) {
+      var last = th.lastElementChild;
+      var rawTxt = last.textContent || "";
+      var rb = last.querySelector(".gl-run-code-btn");
+      if (rb && rawTxt.indexOf("// NODE") !== -1) {
+        rb.onclick = function() {
+          var start = rawTxt.indexOf("// NODE");
+          var end = rawTxt.indexOf("⚡ הפק קוד");
+          var fullCode = (end > start ? rawTxt.slice(start, end) : rawTxt.slice(start)).replace(/```/g, "").trim();
+          if (typeof window.openPatchRunner === "function") { window.openPatchRunner(fullCode); }
+        };
+      }
+    }
+  }, 500);
 })();
