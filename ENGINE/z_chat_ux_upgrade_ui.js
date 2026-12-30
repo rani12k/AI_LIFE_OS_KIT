@@ -19,7 +19,7 @@
   function badges(){
     var hd=document.getElementById("gHead")||document.querySelector("header");if(!hd)return;
     if(!document.getElementById("lifeosBackupBadge")){var b=document.createElement("span");b.id="lifeosBackupBadge";b.style.cssText="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-inline:3px;white-space:nowrap;background:rgba(16,185,129,.18);border:1px solid #10b981;color:#6ee7b7;";b.textContent="☁️ מגובה 100%";hd.appendChild(b);}
-    if(!document.getElementById("lifeosVersionBadge")){var v=document.createElement("span");v.id="lifeosVersionBadge";v.style.cssText="font-size:10px;font-weight:700;font-family:monospace;padding:2px 6px;border-radius:6px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;margin-inline:3px;white-space:nowrap;direction:ltr;";v.textContent="v2.1230.1601";hd.appendChild(v);}
+    if(!document.getElementById("lifeosVersionBadge")){var v=document.createElement("span");v.id="lifeosVersionBadge";v.style.cssText="font-size:10px;font-weight:700;font-family:monospace;padding:2px 6px;border-radius:6px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;margin-inline:3px;white-space:nowrap;direction:ltr;";v.textContent="v2.1230.1602";hd.appendChild(v);}
   }
   function cards(){
     css();

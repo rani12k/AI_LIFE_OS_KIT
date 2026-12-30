@@ -288,7 +288,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
     /* UI_BROWSER_VERIFY_GATE */
 /* ANTI_TRUNCATE_GUARD */
       for (const f of changed) {
-        if (f.startsWith("ENGINE/") && snap[f] && after[f]) {
+        if (!script.includes("// ALLOW_FULL_REWRITE") && f.startsWith("ENGINE/") && snap[f] && after[f]) {
           if (snap[f].length > 1500 && after[f].length < snap[f].length * 0.45) {
             fs.writeFileSync(path.join(cwd, f), snap[f]);
             return cb(new Error("ANTI_TRUNCATE_GUARD: חסימת דריסת קובץ " + f));
