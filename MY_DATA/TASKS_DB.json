@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1803",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
+    "priority": "גבוה",
+    "date": "2026-12-30",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1802",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
