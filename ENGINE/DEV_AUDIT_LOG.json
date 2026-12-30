@@ -10,5 +10,9 @@
   {
     "ts": "2026-12-30T11:31:33.267Z",
     "action": "DIAGNOSE_29_OPEN_TASKS_SOURCE"
+  },
+  {
+    "ts": "2026-12-30T11:44:53.791Z",
+    "action": "PRE_RESTART_SYNC_TASKS_DB"
   }
 ]
