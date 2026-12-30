@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1799",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
+    "priority": "גבוה",
+    "date": "2026-12-30",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "BUG-017",
     "title": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
     "domain": "תשתית והנדסת מערכת",

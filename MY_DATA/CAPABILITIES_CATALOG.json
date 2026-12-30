@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:24:33.806Z",
+  "updatedAt": "2026-12-30T13:37:30.417Z",
   "totalCapabilities": 292,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,8 +10,8 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1799",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
