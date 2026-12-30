@@ -14,4 +14,4 @@
    - **מעטפת סביבה בלבד** (מסגרת חיצונית, תגית `CLOUD`/`LOCAL`, וכפתור המעבר `Alt+S`) מנוהלת מרכזית: **`CLOUD` = כחול (`#38bdf8`)**, **`LOCAL` = כתום (`#f59e0b`)**, וכפתור המעבר בצבע **סביבת היעד**.
    - **כפתורי פעולה ראשיים (Action CTAs)** כגון `Apply Patch / Run Diagnostic` מוחרגים ממעטפת הסביבה ונשארים תמיד ב**ירוק פעולה (`#10b981`)**.
 
-- [2026-12-30] created MCPMarketAdapter for JSON-RPC 2.0 discovery, agent rental, and ledger tracking under TASK-MCP-AGENT-TO-AGENT-MARKET
+- [2026-12-30] הושלם אפיון ופיתוח תשתית ה-MCP Market (`server.js` + `ENGINE/adapters/mcp_market.js`) עבור כלכלת ה-Agent-to-Agent.
