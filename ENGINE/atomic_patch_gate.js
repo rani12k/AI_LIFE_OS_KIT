@@ -286,7 +286,16 @@ function runAtomicPatch(rawScript, cwd, cb) {
       } catch (_) {}
     }
     /* UI_BROWSER_VERIFY_GATE */
-const uiChanged = changed.filter(f => /(DASHBOARD\.html|dashboard\.js|_ui\.js|google_ai_mode\.js)$/i.test(f));
+/* ANTI_TRUNCATE_GUARD */
+      for (const f of changed) {
+        if (f.startsWith("ENGINE/") && snap[f] && after[f]) {
+          if (snap[f].length > 1500 && after[f].length < snap[f].length * 0.45) {
+            fs.writeFileSync(path.join(cwd, f), snap[f]);
+            return cb(new Error("ANTI_TRUNCATE_GUARD: חסימת דריסת קובץ " + f));
+          }
+        }
+      }
+      const uiChanged = changed.filter(f => /(DASHBOARD\.html|dashboard\.js|_ui\.js|google_ai_mode\.js)$/i.test(f));
       if (!isReadOnly && uiChanged.length > 0) {
         for (const uf of uiChanged) {
           if (uf.endsWith('.js')) {
