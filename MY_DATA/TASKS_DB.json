@@ -1,5 +1,16 @@
 [
   {
+    "id": "BUG-020",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "הרחבת syncList ב-pullLatestFromGitHub (server.js) לכלול את כל קובצי הממשק והאדפטרים בהתעוררות שרת",
+    "priority": "גבוה",
+    "date": "2026-12-30",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "BUG-019",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",

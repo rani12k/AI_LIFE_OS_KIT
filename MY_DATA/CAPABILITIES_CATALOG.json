@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T16:28:13.271Z",
+  "updatedAt": "2026-12-30T16:49:53.018Z",
   "totalCapabilities": 300,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -9,13 +9,13 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
-        "id": "SYS-1805",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "id": "BUG-020",
+        "title": "הרחבת syncList ב-pullLatestFromGitHub (server.js) לכלול את כל קובצי הממשק והאדפטרים בהתעוררות שרת",
+        "what": "הרחבת syncList ב-pullLatestFromGitHub (server.js) לכלול את כל קובצי הממשק והאדפטרים בהתעוררות שרת",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
         "id": "BUG-019",
