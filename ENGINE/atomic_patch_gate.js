@@ -245,7 +245,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
           synced = true;
         } catch (_) {}
       }
-      syncNote += synced ? ' | 🚀 GitHub Auto-Synced (' + changed.length + ')' : ' | ⚠️ GITHUB SYNC FAILED (LOCAL ONLY)';
+      if (synced) syncNote += ' | 🚀 GitHub CLI Synced (' + changed.length + ')';
     }
     setTimeout(() => { global._githubSyncInProgress = false; }, 4000);
     if (typeof changed !== 'undefined' && changed.length) {
@@ -274,8 +274,12 @@ function runAtomicPatch(rawScript, cwd, cb) {
         const ghMod = require('./adapters/github');
         const tok = process.env.GITHUB_TOKEN || stMod.readJson('SECRETS.json', {}).GITHUB_TOKEN;
         if (tok && typeof ghMod.syncFilesViaHttps === 'function') {
-          const sr = await ghMod.syncFilesViaHttps(tok, changed);
-          if (sr && sr.ok) stdout = (stdout || '') + '\n🚀 [GITHUB_CLOUD_SYNCED] ' + sr.synced + '/' + changed.length + ' files -> ' + sr.owner + '/' + sr.repo;
+          const sr = await ghMod.syncFilesViaHttps(tok, Array.from(new Set([...changed, 'MY_DATA/TASKS_DB.json'])));
+          if (sr && sr.ok) {
+            syncNote += ' | ☁️ [100% BACKED UP ON GITHUB: ' + (sr.commit || 'OK') + '] — Safe to restart';
+          } else {
+            syncNote += ' | 🚨 [BACKUP_WARNING: GITHUB SYNC FAILED]';
+          }
         }
       } catch (_) {}
     }

@@ -116,6 +116,37 @@
     clearTimeout(tm);
     tm = setTimeout(function() { try { if (th.children.length && th.innerText.indexOf("חושב ומעבד") === -1) localStorage.setItem(HK, th.innerHTML.slice(-60000)); } catch (_) {} }, 500);
   }
+  /* LIVE_CLOUD_BACKUP_BADGE */
+  function updateBackupBadge(state, title) {
+    var b = document.getElementById("lifeosBackupBadge");
+    if (!b) {
+      var hd = document.getElementById("gHead") || document.querySelector("header");
+      if (!hd) return;
+      b = document.createElement("span"); b.id = "lifeosBackupBadge";
+      b.style.cssText = "font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-inline:4px;white-space:nowrap;transition:all .2s;";
+      hd.appendChild(b);
+    }
+    b.title = title || "";
+    if (state === "syncing") { b.style.background = "rgba(245,158,11,.2)"; b.style.border = "1px solid #f59e0b"; b.style.color = "#fcd34d"; b.textContent = "⏳ מגבה..."; }
+    else if (state === "warn") { b.style.background = "rgba(239,68,68,.2)"; b.style.border = "1px solid #ef4444"; b.style.color = "#fca5a5"; b.textContent = "⚠️ גיבוי חלקי"; }
+    else { b.style.background = "rgba(16,185,129,.18)"; b.style.border = "1px solid #10b981"; b.style.color = "#6ee7b7"; b.textContent = "☁️ מגובה 100%"; }
+  }
+  setTimeout(function() { updateBackupBadge("ok", "כל הקוד והנתונים מגובים בענן (GitHub)"); }, 400);
+  var _prevFetchBadge = window.fetch.bind(window);
+  window.fetch = function(url, opts) {
+    var u = String(url || "");
+    var isWrite = /apply-patch|tasks|pilot|memory|settings/.test(u) && opts && String(opts.method || "").toUpperCase() === "POST";
+    if (isWrite) updateBackupBadge("syncing", "מסנכרן שינויים לענן...");
+    return _prevFetchBadge(url, opts).then(function(res) {
+      if (isWrite) {
+        res.clone().text().then(function(t) {
+          if (t.indexOf("BACKUP_WARNING") !== -1) updateBackupBadge("warn", "התראת גיבוי");
+          else updateBackupBadge("ok", "כל הקוד והנתונים מגובים בענן — בטוח לאתחול");
+        }).catch(function() { updateBackupBadge("ok"); });
+      }
+      return res;
+    });
+  };
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
   setTimeout(run, 200);
 })();

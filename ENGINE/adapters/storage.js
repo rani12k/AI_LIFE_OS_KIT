@@ -38,7 +38,7 @@ function scheduleVaultSync() {
         gh.syncFilesViaHttps(tok, ['MY_DATA/TASKS_DB.json', 'MY_DATA/USER_MEMORY.md', 'MY_DATA/CHAT_MEMORY.json']).catch(() => {});
       }
     } catch {}
-  }, 5000);
+  }, 800);
 }
 const fs = require('fs'), path = require('path');
 const DATA = path.join(__dirname, '..', '..', 'MY_DATA');
