@@ -154,4 +154,27 @@
       if (m) { m.classList.remove("open"); m.style.removeProperty("display"); m.style.display = "none"; }
     }
   }, true);
+
+/* ONE_CLICK_CODE_RUNNER_LAUNCH_V1 */
+  setInterval(function() {
+    var th = document.getElementById("chatThread");
+    if (!th || !th.lastElementChild) return;
+    var last = th.lastElementChild;
+    var txt = last.innerText || "";
+    if (txt.indexOf("// NODE") !== -1 && !last.querySelector(".gl-run-code-btn")) {
+      var m = txt.match(/(\/\/\s*NODE[\s(S)]*)/);
+      if (m) {
+        var codeOnly = m[1].replace(/⚡ הפק קוד מוכן להרצה|🎮 חזור למפת המשחק|```/g, "").trim();
+        var bar = last.querySelector(".gl-cont-v2") || last;
+        var rb = document.createElement("button"); rb.type = "button"; rb.className = "gl-run-code-btn";
+        rb.style.cssText = "width:100%;min-height:48px;margin-top:8px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;border-radius:10px;padding:10px;font-size:15px;font-weight:800;cursor:pointer;";
+        rb.textContent = "🚀 שגר קוד זה לראנר עכשיו";
+        rb.onclick = function() {
+          if (typeof window.openPatchRunner === "function") { window.openPatchRunner(codeOnly); }
+          else { var navR = document.getElementById("nav-runner"); if (navR) navR.click(); setTimeout(function(){ var ta = document.querySelector("#gMod textarea"); if (ta) ta.value = codeOnly; }, 350); }
+        };
+        bar.prepend(rb);
+      }
+    }
+  }, 800);
 })();
