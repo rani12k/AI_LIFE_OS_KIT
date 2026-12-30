@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T20:19:25.713Z",
-  "totalCapabilities": 313,
+  "updatedAt": "2026-12-30T22:16:53.886Z",
+  "totalCapabilities": 314,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1816",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/game_lobby_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/game_lobby_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1815",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
