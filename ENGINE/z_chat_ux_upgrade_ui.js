@@ -78,11 +78,29 @@
       bar.appendChild(mk("📋 העתק", function() { if (window._lifeosCopy) window._lifeosCopy(gt(), bar); this.textContent = "✅ הועתק"; setTimeout(() => this.textContent = "📋 העתק", 1400); }));
       bar.appendChild(mk("📌 הפוך למשימה", function() { if (window.createTasksFromBubble) window.createTasksFromBubble(bub); }));
       bar.appendChild(mk("🚀 שגר לטייס אוטונומי", function() {
-        var btn = this, tit = gt().split(fc)[0].trim().slice(0, 140) || "משימה אוטונומית"; btn.textContent = "⏳ משגר...";
+        var btn = this, tit = gt().split(fc).trim().slice(0, 140) || "משימה אוטונומית"; btn.textContent = "⏳ משגר...";
+        var thEl = document.getElementById("chatThread");
+        var liveBub = document.createElement("div"); liveBub.className = "ai-bubble-raw";
+        liveBub.style.cssText = "background:#0f172a;border:1px solid #38bdf8;border-radius:14px;padding:12px;color:#e2e8f0;direction:rtl;align-self:stretch;";
+        liveBub.innerHTML = "<div style=\"font-size:11.5px;color:#38bdf8;font-weight:700;margin-bottom:6px;\">🤖 יומן טייס אוטונומי (חי)</div><div class=\"bubble-body\" style=\"white-space:pre-wrap;font-size:12.5px;line-height:1.5;\">⏳ משגר משימה לטייס האוטונומי: " + tit + "...</div>";
+        if (thEl) { thEl.appendChild(liveBub); thEl.scrollTop = thEl.scrollHeight; }
+        var bBody = liveBub.querySelector(".bubble-body");
         origFetch("/api/tasks/add", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: tit, domain: "תשתית והנדסת מערכת", type: "ADMIN", priority: "גבוה", autopilot: true }) })
           .then(() => origFetch("/api/pilot/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }))
-          .then(() => { btn.textContent = "✅ שוגר לטייס"; if (window.gToast) window.gToast("🚀 שוגר לטייס"); setTimeout(() => btn.textContent = "🚀 שגר לטייס אוטונומי", 2200); })
-          .catch(() => btn.textContent = "🚀 שגר לטייס אוטונומי");
+          .then(r => r.json().catch(() => ({})))
+          .then(res => {
+            btn.textContent = "✅ שוגר לטייס"; setTimeout(() => btn.textContent = "🚀 שגר לטייס אוטונומי", 2200);
+            var ticks = 0;
+            var poll = setInterval(() => {
+              ticks++;
+              origFetch("/api/pilot/log").then(r => r.text()).then(txt => {
+                var lines = txt.trim().split("\n").slice(-8).join("\n");
+                if (bBody && lines) { bBody.textContent = lines; if (thEl) thEl.scrollTop = thEl.scrollHeight; }
+                if (lines.indexOf("[DONE]") !== -1 || lines.indexOf("[PAUSED]") !== -1 || lines.indexOf("[FAIL]") !== -1 || ticks >= 15) clearInterval(poll);
+              }).catch(() => { if (ticks >= 10) clearInterval(poll); });
+            }, 2500);
+          })
+          .catch(err => { btn.textContent = "🚀 שגר לטייס אוטונומי"; if (bBody) bBody.textContent = "❌ שגיאת שיגור לטייס: " + err.message; });
       }));
       bub.appendChild(bar);
     });
