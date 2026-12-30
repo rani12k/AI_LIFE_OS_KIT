@@ -251,9 +251,12 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA"
+    "wfStage": "QA",
+    "autoAttempts": 1,
+    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
+    "completedAt": "2026-12-30T23:20:13.579Z"
   },
   {
     "id": "BUG-017",
