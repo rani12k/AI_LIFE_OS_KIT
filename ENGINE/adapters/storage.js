@@ -35,7 +35,7 @@ function scheduleVaultSync() {
       const gh = require('./github');
       const tok = process.env.GITHUB_TOKEN || module.exports.readJson('SECRETS.json', {}).GITHUB_TOKEN;
       if (tok && typeof gh.syncFilesViaHttps === 'function') {
-        gh.syncFilesViaHttps(tok, ['MY_DATA/TASKS_DB.json', 'MY_DATA/USER_MEMORY.md', 'MY_DATA/CHAT_MEMORY.json']).catch(() => {});
+        gh.syncFilesViaHttps(tok, ['MY_DATA/TASKS_DB.json', 'MY_DATA/USER_MEMORY.md', 'MY_DATA/CHAT_MEMORY.json', 'MY_DATA/LESSONS_LEARNED.json', 'MY_DATA/SYSTEM_STATE.md']).catch(() => {});
       }
     } catch {}
   }, 800);

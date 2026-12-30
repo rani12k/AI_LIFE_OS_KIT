@@ -19,5 +19,11 @@
     "date": "2026-12-27",
     "title": "מתודת שחזור מופרדת (APP_CODE vs USER_DATA) ו-7 שכבות GFS",
     "rule": "בכל תקלת קוד חוזרים אחורה אך ורק בשכבת APP_CODE (מצב CODE_ONLY) מתוך נקודת השחזור הבריאה הקרובה ביותר לפני שעת התקלה ב-MY_DATA/SNAPSHOTS/INDEX.json — לעולם לא מוחקים או משחזרים לאחור את USER_DATA (משימות וזיכרון) אלא בבקשת DATA_ONLY מפורשת."
+  },
+  {
+    "id": "LESSON-DUAL-BRANCH-SYNC",
+    "date": "2026-12-30",
+    "category": "תשתית וגיבויים",
+    "lesson": "בענן (Render), שרת האתחול מושך מסניף stable-v2-org ולכן כל דחיפת HTTPS ל-GitHub חייבת לסנכרן במקביל את main + stable-v2-org ואת LESSONS_LEARNED.json."
   }
 ]
