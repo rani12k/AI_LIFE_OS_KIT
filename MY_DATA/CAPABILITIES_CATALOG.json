@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T10:05:06.576Z",
-  "totalCapabilities": 323,
+  "updatedAt": "2026-12-30T10:09:51.430Z",
+  "totalCapabilities": 291,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -9,297 +9,9 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
-        "id": "SYS-1831",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1830",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1829",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1828",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1827",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1826",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1825",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1824",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1823",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1822",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/sw.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/sw.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1821",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1820",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1819",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1818",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1817",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1816",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1815",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/system_align_engine.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/system_align_engine.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1814",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1813",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1812",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1811",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1810",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1809",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1808",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/ai.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/ai.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1807",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/router.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/router.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1806",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1805",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1804",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1803",
+        "id": "SYS-1799",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1802",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1801",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1800",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/sw.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/sw.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1799",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/dashboard.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/dashboard.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
@@ -418,7 +130,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -427,7 +139,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -436,7 +148,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -445,7 +157,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -454,7 +166,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -463,7 +175,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -472,7 +184,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -481,7 +193,7 @@
         "title": "עדכון תשתית: ENGINE/server.js",
         "what": "עדכון תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -612,7 +324,7 @@
         "title": "תיקון כפתור חזרה לצאט כשחלונית Patch Runner פתוחה + כפתור סגירה לצילום מסך + הצגת שם מלא בכותרת",
         "what": "תיקון כפתור חזרה לצאט כשחלונית Patch Runner פתוחה + כפתור סגירה לצילום מסך + הצגת שם מלא בכותרת",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -881,7 +593,7 @@
         "title": "שדרוג רכיב LifeOSSlimList המשותף לתצוגת Adaptive Card אחידה לכל דפי המערכת (מובייל + דסקטופ)",
         "what": "הפיכת LifeOSSlimList לרכיב רוחבי שמציג כרטיסים קריאים ללא חיתוך בכל דפי המערכת (קטלוג יכולות, ספקים, יומן הרצות ו-Home Assistant).",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
@@ -912,7 +624,7 @@
         "title": "תיקון תצוגת כרטיס משימה במובייל (הצגת מספר המשימה, תחום ושם מלא ללא חיתוך) + סינון מרובה משימות בפסיקים",
         "what": "מעבר לתצוגת Stacked Card קריאה במובייל עבור כל משימה בלוח והוספת תמיכה בחיפוש מרובה מופרד בפסיקים (לדוגמה: 1757, 206).",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -943,7 +655,7 @@
         "title": "תיקון לחיצה שאינה מגיבה על כפתור התפריט וכפתור חזרה לצ׳אט (ESC) בטלפון הנייד",
         "what": "במסכי מובייל לחיצה/מגע (Touch/Click) על כפתור תפריט כלים או כפתור חזרה לצ׳אט אינה מגיבה עקב חפיפת שכבות (z-index / pointer-events) או מאזיני אירועים חסומים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -952,7 +664,7 @@
         "title": "תיקון חפיפת פקדים ב-Header במובייל המסתירים זה את זה ואת כפתור חזרה לצ׳אט (ESC)",
         "what": "התאמת רספונסיביות ברוחב מסך מובייל (<768px) כדי שפקדי ה-Header העליונים (דיאגנוסטיקה, ניקוי, התאוששות, HA, Gemini) ייערכו בשורה/תפריט נגלל ולא יסתירו את כפתור חזרה לצ׳אט.",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -2593,7 +2305,7 @@
         "title": "שדרוג רוחבי של חיבורי הכלים וספקי AI לתקן 1-Click Connect",
         "what": "שדרוג רוחבי של חיבורי הכלים וספקי AI לתקן 1-Click Connect",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },

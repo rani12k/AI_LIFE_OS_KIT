@@ -5,6 +5,13 @@ function scheduleVaultSync() {
   clearTimeout(_syncTimer);
   _syncTimer = setTimeout(() => {
     try { require('./cloud_drive_sync').syncVaultToDrive().catch(() => {}); } catch {}
+    try {
+      const gh = require('./github');
+      const tok = process.env.GITHUB_TOKEN || module.exports.readJson('SECRETS.json', {}).GITHUB_TOKEN;
+      if (tok && typeof gh.syncFilesViaHttps === 'function') {
+        gh.syncFilesViaHttps(tok, ['MY_DATA/TASKS_DB.json', 'MY_DATA/USER_MEMORY.md', 'MY_DATA/CHAT_MEMORY.json']).catch(() => {});
+      }
+    } catch {}
   }, 5000);
 }
 const fs = require('fs'), path = require('path');
@@ -42,7 +49,7 @@ module.exports = { softDeleteToArchive,
       return fileData;
     } catch { return fb; }
   },
-  writeJson: (f, d) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(d, null, 2), 'utf8'),
+  writeJson: (f, d) => { fs.writeFileSync(path.join(DATA, f), JSON.stringify(d, null, 2), 'utf8'); if (f !== 'SECRETS.json') scheduleVaultSync(); },
   readText: (f) => { try { const p = path.join(DATA, f); return fs.existsSync(p) ? clean(fs.readFileSync(p, 'utf8')) : ''; } catch { return ''; } },
-  appendText: (f, t) => { try { fs.appendFileSync(path.join(DATA, f), t, 'utf8'); } catch {} }
+  appendText: (f, t) => { try { fs.appendFileSync(path.join(DATA, f), t, 'utf8'); scheduleVaultSync(); } catch {} }
 };
