@@ -50,7 +50,7 @@
     return origFetch(url, opts);
   };
 
-  var HK = "lifeos_clean_chat_v3", tm = null;
+  var HK = "lifeos_clean_chat_v4", tm = null;
   function run() {
     var th = document.getElementById("chatThread"); if (!th) return;
     if (!th.dataset.r3) { th.dataset.r3 = "1"; try { var sv = localStorage.getItem(HK); if (sv && !th.children.length) { th.innerHTML = sv; th.scrollTop = th.scrollHeight; } } catch (_) {} }
@@ -59,7 +59,7 @@
     th.querySelectorAll(".ai-bubble-raw .bubble-body").forEach(function(b) {
       if (b.dataset.zS) return;
       var r = b.innerText || "", i1 = r.indexOf(fc), i2 = i1 !== -1 ? r.indexOf(fc, i1 + 3) : -1;
-      if (!b.querySelector(".ai-code-card") && (i2 !== -1 || r.trim().startsWith("// NODE"))) {
+      if (!b.querySelector(".ai-code-card") && (i2 !== -1 || r.indexOf("// NODE") !== -1 || r.indexOf("require(") !== -1)) {
         b.dataset.zS = "1";
         if (i2 !== -1) {
           var bf = r.slice(0, i1).trim(), inn = r.slice(i1 + 3, i2), nl = inn.indexOf("\n"), af = r.slice(i2 + 3).trim();
