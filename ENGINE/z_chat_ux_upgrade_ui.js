@@ -38,7 +38,7 @@
       var qTxt = ""; try { var b = JSON.parse((opts && opts.body) || "{}"); qTxt = String(b.prompt || b.task || "").trim(); } catch (_) {}
       if (!qTxt) return origFetch(url, opts);
       var qB64 = btoa(unescape(encodeURIComponent(qTxt)));
-      var script = "// NODE\n// READ_ONLY\nconst p=require('path'),q=Buffer.from('" + qB64 + "','base64').toString('utf8');require(p.resolve(process.cwd(),'ENGINE/adapters/router.js')).routeTask({task:q,sysCtx:'ענה בעברית טבעית וברורה. אם מתבקש קוד עבור Patch Runner, התחל תמיד בשורה // NODE.'},(r,e)=>{if(e){console.log('CHAT_ERR:'+e);return}console.log('CHAT_ANS_START');console.log(r&&r.text?r.text:'אין תשובה');console.log('CHAT_ANS_END')});";
+      var script = "// NODE\n// READ_ONLY\nconst p=require('path'),q=Buffer.from('" + qB64 + "','base64').toString('utf8');require(p.resolve(process.cwd(),'ENGINE/adapters/router.js')).routeTask({task:q,maxTokens:2048,sysCtx:'ענה בעברית טבעית וברורה. אם מתבקש קוד עבור Patch Runner, התחל תמיד בשורה // NODE.'},(r,e)=>{if(e){console.log('CHAT_ERR:'+e);return}console.log('CHAT_ANS_START');console.log(r&&r.text?r.text:'אין תשובה');console.log('CHAT_ANS_END')});";
       return origFetch("/api/apply-patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: script, code: script }) })
         .then(function(r) { return r.json(); })
         .then(function(d) {

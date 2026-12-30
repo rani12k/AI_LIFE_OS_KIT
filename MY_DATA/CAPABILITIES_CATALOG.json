@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:02:17.786Z",
+  "updatedAt": "2026-12-30T11:05:08.198Z",
   "totalCapabilities": 291,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,8 +10,8 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1799",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "USER_FACING",
