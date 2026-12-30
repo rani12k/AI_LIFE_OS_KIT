@@ -37,6 +37,12 @@ window._lifeosCopy = async function(v, h) {
 };
 window.gCopyText = window._lifeosCopy;
 
+// NODE - DECORATIVE EMOJI SANITIZER PATCH
+(function(){
+  var emojiLeadRx = new RegExp("^[\\s\\u2022\\u25AA\\u25CF\\u2600-\\u27BF\\uD83C-\\uDBFF\\uDC00-\\uDFFF]+(?=(const|let|var|function|async|import|require|try|if|for|while|console|//))");
+  // Safe patch hook container
+})();
+
 window._renderLoopAlertBanner = function(outEl, text) {
   if (!outEl || !outEl.parentElement) return;
   const txt = String(text || "");
@@ -64,6 +70,12 @@ window.executeGovernedPatch = async function(c, btn, out, retryAttempt = 0) {
     const verBadge = !r.ok ? "FAILED" : (isRo ? "READ_ONLY_DIAG" : (filesArr.length ? ("VERIFIED_FILES (" + filesArr.length + "): " + filesArr.join(", ")) : "WARNING: EXECUTED_NO_FILE_CHANGES (0 files modified!)"));
     const msg = r.ok ? ("[" + verBadge + "] | Backup: " + (r.backup || "ATOMIC") + "\n\n" + (r.stdout || "")) : ("ERROR:\n" + (r.error || "Failed") + (r.stdout ? "\n\n" + r.stdout : ""));
     if (out) { out.textContent = msg; window._renderLoopAlertBanner(out, msg); }
+    try {
+      var th = document.getElementById("chatThread");
+      if (th && typeof appendChatBubble === "function" && (!isNoOp || isRo)) {
+        appendChatBubble("ai", "⚡ **פלט הרצת Patch Runner:**\n```text\n" + msg.slice(0, 1800) + "\n```", "⚡ Patch Runner");
+      }
+    } catch (_) {}
     if ((!r.ok || isNoOp) && retryAttempt < 2) {
       const subLog = document.getElementById("prSubLog");
       const txtEl = document.getElementById("patchScript");
@@ -172,3 +184,25 @@ setTimeout(() => {
   else s.insertBefore(b, s.children[2] || null);
 }, 450);
 document.addEventListener("click", function(e) { const b = e.target.closest("button"); if (b && b.textContent.includes("חזרה לצאט")) { const m = document.getElementById("gMod"); if (m) { m.classList.remove("open"); m.style.setProperty("display", "none", "important"); } document.getElementById("prShotPreviewBox")?.remove(); } }, true);
+
+/* OFFICIAL_OPEN_AND_RUN_PATCH_API */
+window.openAndRunPatch = function(rawCode) {
+  var cr = String.fromCharCode(13);
+  var emojiLeadRx = new RegExp("^[\\s\\u2022\\u25AA\\u25CF\\u2600-\\u27BF\\uD83C-\\uDBFF\\uDC00-\\uDFFF]+(?=(const|let|var|function|async|import|require|try|if|for|while|console|//))");
+  var lines = String(rawCode || "").trim().split("\n")
+    .map(function(l) { return l.split(cr).join(""); })
+    .filter(function(l) { return l.trim().indexOf("```") !== 0; })
+    .map(function(l) { return l.replace(emojiLeadRx, ""); });
+  var payload = lines.join("\n").trim();
+  if (!payload) return;
+  if (!payload.startsWith("// NODE")) payload = "// NODE\n" + payload;
+  if (typeof window.openPatchRunnerModal === "function") {
+    window.openPatchRunnerModal(payload);
+    setTimeout(function() {
+      var btn = Array.from(document.querySelectorAll("#patchRunnerCard button")).find(function(b) {
+        return (b.textContent || "").indexOf("Apply Patch") !== -1;
+      });
+      if (btn) btn.click();
+    }, 150);
+  }
+};
