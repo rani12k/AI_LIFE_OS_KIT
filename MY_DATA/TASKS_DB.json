@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1802",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+    "priority": "גבוה",
+    "date": "2026-12-30",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1801",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
@@ -3831,10 +3842,9 @@
     "title": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "completedAt": "2026-12-30T16:00:02.025Z",
-    "status": "הושלם",
-    "ownerRole": "DONE",
-    "wfStage": "DONE",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA",
     "autopilot": false
   },
   {
