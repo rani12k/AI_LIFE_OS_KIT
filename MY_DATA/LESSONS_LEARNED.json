@@ -31,5 +31,11 @@
     "date": "2026-12-30",
     "category": "ארכיטקטורת נתונים",
     "lesson": "TASKS_DB.json עלול להישמר כאובייקט {tasks:[]} או כמערך; storage.js חייב לנרמל אוטומטית ולספק store.getOpenTasks() כמקור אמת יחיד."
+  },
+  {
+    "id": "LESSON-LIVE-CONTEXT-SSOT",
+    "date": "2026-12-30",
+    "category": "ארכיטקטורת הקשר ו-AI",
+    "lesson": "אין להסתמך על קובץ סטטי SYSTEM_STATE.md בהקשר הצ׳אט; getSysCtx חייב לשלוף בזמן אמת מתוך store.getOpenTasks() ומ-LESSONS_LEARNED.json."
   }
 ]
