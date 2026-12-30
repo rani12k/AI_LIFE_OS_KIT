@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T16:00:02.528Z",
-  "totalCapabilities": 295,
+  "updatedAt": "2026-12-30T16:01:20.639Z",
+  "totalCapabilities": 296,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1802",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1801",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
@@ -2412,7 +2421,7 @@
         "title": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
         "what": "הטמעת שערי WF מלאים (Capability Preservation, Anti-Loop Guard, QA Auto-Tracker & Lessons Learned)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
+        "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
