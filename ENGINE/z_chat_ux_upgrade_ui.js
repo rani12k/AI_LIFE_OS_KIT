@@ -61,5 +61,33 @@
     var inp=document.getElementById("taskInput"),btn=document.getElementById("runBtn");if(!inp||!btn)return;
     setTimeout(function(){inp.value="🔧 תיקון עצמי אוטומטי ("+ah+"/2):\nהחזר בלוק // NODE תקין בלבד עם // ASSERT: בסוף וללא דריסת קובץ שלם.\n\nשגיאה:\n"+String(res||"").slice(0,600)+"\n\nקוד שנכשל:\n"+String(window._lastRunnerCode||"").slice(0,1400);inp.dispatchEvent(new Event("input",{bubbles:true}));btn.click();},350);
   };
-  setTimeout(function(){css();badges();navRail();cards();refreshDynamicVersion();},400);
+  /* CONTINUOUS_PILOT_CHAT_HOOK */
+    function bindContinuousPilotTrigger(){
+      var btn=document.getElementById("runBtn"),inp=document.getElementById("taskInput");
+      if(!btn||!inp||btn.dataset.pilotHooked)return;btn.dataset.pilotHooked="1";
+      btn.addEventListener("click",function(ev){
+        var txt=String(inp.value||"").trim();
+        if(/הרץ את כל המשימות|עד הסוף|אל תעצור|טייס רציף/i.test(txt)){
+          ev.preventDefault();ev.stopImmediatePropagation();inp.value="";
+          var th=document.getElementById("chatThread");
+          var box=document.createElement("div");box.className="ai-bubble-raw";
+          box.style.cssText="background:#0f172a;border:1px solid #10b981;border-radius:14px;padding:12px;color:#e2e8f0;direction:rtl;align-self:stretch;";
+          box.innerHTML="<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;\"><b style=\"color:#34d399;font-size:12px;\">🤖 טייס אוטונומי רציף (Server-Side)</b><button type=\"button\" id=\"stopPilotBtn\" style=\"background:#dc2626;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;\">🛑 עצור טייס</button></div><div class=\"pilot-live-body\" style=\"white-space:pre-wrap;font-size:12px;line-height:1.5;\">🚀 משגר תור משימות רציף לשרת...</div>";
+          if(th){th.appendChild(box);th.scrollTop=th.scrollHeight;}
+          var bodyEl=box.querySelector(".pilot-live-body");
+          box.querySelector("#stopPilotBtn").onclick=function(){of("/api/pilot/stop",{method:"POST"});bodyEl.textContent+="\n🛑 נשלחה פקודת עצירה.";};
+          of("/api/pilot/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({runAll:true})}).then(function(r){return r.json();}).then(function(d){
+            bodyEl.textContent="⚡ הופעלה ריצה רציפה בשרת על "+(d.queuedCount||0)+" משימות פתוחות!\n⏳ עוקב אחר התקדמות...";
+            var iv=setInterval(function(){
+              of("/api/pilot/status").then(function(r){return r.json();}).then(function(st){
+                if(st.tail)bodyEl.textContent=(st.running?("🔄 מבצע כעת: "+(st.currentTask||"...")):"🏁 הרצת כל המשימות הושלמה!")+"\n\n"+st.tail;
+                if(th)th.scrollTop=th.scrollHeight;
+                if(!st.running){clearInterval(iv);if(typeof refreshDynamicVersion==="function")refreshDynamicVersion();}
+              }).catch(function(){});
+            },4000);
+          });
+        }
+      },true);
+    }
+    setTimeout(function(){css();badges();navRail();cards();refreshDynamicVersion();bindContinuousPilotTrigger();},400);
 })();

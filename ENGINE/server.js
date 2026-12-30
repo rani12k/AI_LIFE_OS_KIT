@@ -239,6 +239,18 @@ const _srv = http.createServer((req, res) => {
     fs.writeFileSync(path.join(__dirname, 'autopilot.log'), '[' + new Date().toLocaleTimeString('he-IL') + '] 🧹 הלוג נוקה ע"י המשתמש\n', 'utf8');
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
   }
+  /* SERVER_CONTINUOUS_AUTOPILOT_V2 */
+  if (req.method === "POST" && (req.url || "").split("?")[0] === "/api/pilot/stop") {
+    global._stopAutopilot = true;
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ ok: true, stopped: true }));
+  }
+  if (req.method === "GET" && (req.url || "").split("?")[0] === "/api/pilot/status") {
+    const lp = path.join(__dirname, "autopilot.log");
+    const tail = fs.existsSync(lp) ? fs.readFileSync(lp, "utf8").split("\n").filter(Boolean).slice(-8).join("\n") : "";
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ ok: true, running: Boolean(global._autopilotLoopRunning), currentTask: global._autopilotCurrentTask || null, tail }));
+  }
   if (req.method === 'POST' && ['/api/pilot/run', '/api/autopilot/run'].includes((req.url || '').split('?')[0])) {
     let body = ''; req.on('data', c => body += c);
     return req.on('end', async () => {
@@ -247,7 +259,25 @@ const _srv = http.createServer((req, res) => {
         const lp = path.join(__dirname, 'autopilot.log');
         const raw = JSON.parse(fs.readFileSync(tp, 'utf8'));
         const list = Array.isArray(raw) ? raw : (raw.tasks || []);
-        const next = list.find(t => (t.autopilot || t.autoPilot) && t.status !== 'הושלם');
+        let reqPayload = {}; try { reqPayload = JSON.parse(body || "{}"); } catch {}
+        if (reqPayload.runAll && !global._autopilotLoopRunning) {
+          global._stopAutopilot = false;
+          global._autopilotLoopRunning = true;
+          (async () => {
+            try {
+              while (!global._stopAutopilot) {
+                const openQ = typeof store.getOpenTasks === "function" ? store.getOpenTasks() : [];
+                if (!openQ.length) break;
+                global._autopilotCurrentTask = openQ[0].id;
+                await fetch("http://127.0.0.1:" + PORT + "/api/pilot/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taskId: openQ[0].id, forceAuto: true }) });
+                await new Promise(r => setTimeout(r, 1500));
+              }
+            } finally { global._autopilotLoopRunning = false; global._autopilotCurrentTask = null; }
+          })();
+          res.writeHead(200, { "Content-Type": "application/json" });
+          return res.end(JSON.stringify({ ok: true, startedRunAll: true, queuedCount: (typeof store.getOpenTasks === "function" ? store.getOpenTasks().length : 0) }));
+        }
+        const next = reqPayload.taskId ? list.find(t => t.id === reqPayload.taskId && t.status !== "הושלם") : (reqPayload.forceAuto ? (typeof store.getOpenTasks === "function" ? store.getOpenTasks()[0] : null) : list.find(t => (t.autopilot || t.autoPilot) && t.status !== "הושלם"));
         if (!next) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true, empty: true })); }
         const ts = () => new Date().toLocaleTimeString('he-IL', { timeZone: 'Asia/Jerusalem' });
         const log = m => fs.appendFileSync(lp, '[' + ts() + '] ' + m + '\n', 'utf8');

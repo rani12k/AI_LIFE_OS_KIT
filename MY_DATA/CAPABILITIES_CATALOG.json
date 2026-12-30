@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T16:49:53.018Z",
-  "totalCapabilities": 300,
+  "updatedAt": "2026-12-30T18:02:15.819Z",
+  "totalCapabilities": 304,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1808",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/z_chat_ux_upgrade_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "BUG-020",
         "title": "הרחבת syncList ב-pullLatestFromGitHub (server.js) לכלול את כל קובצי הממשק והאדפטרים בהתעוררות שרת",
@@ -2423,6 +2432,33 @@
         "id": "SYS-1804",
         "title": "[BUG-019] תיקון שורשי לקריאת TASKS_DB.json ואישור QA",
         "what": "[BUG-019] תיקון שורשי לקריאת TASKS_DB.json ואישור QA",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-1805",
+        "title": "סגירת BUG-019 ו-BUG-020 לאחר אישור QA ויזואלי",
+        "what": "סגירת BUG-019 ו-BUG-020 לאחר אישור QA ויזואלי",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-1806",
+        "title": "[TASK-MCP-AGENT-TO-AGENT-MARKET] חיבור נקודת קצה /api/mcp/v1 וכתיבת MCPMarketAdapter",
+        "what": "[TASK-MCP-AGENT-TO-AGENT-MARKET] חיבור נקודת קצה /api/mcp/v1 וכתיבת MCPMarketAdapter",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "SYS-1807",
+        "title": "השלמת בדיקות יחידה ואפיון JSON-RPC 2.0 עבור MCP Market",
+        "what": "השלמת בדיקות יחידה ואפיון JSON-RPC 2.0 עבור MCP Market",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
         "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
