@@ -1681,7 +1681,7 @@ async function pullLatestFromGitHub() {
     if (!token) return;
     const api = "https://" + ["api","github","com"].join(".") + "/repos/rani12k/AI_LIFE_OS_KIT/contents";
     const hdrs = { Authorization: "Bearer " + token, "User-Agent": "AI-Life-OS" };
-    const syncList = ["ENGINE/DASHBOARD.html", "ENGINE/dashboard.js", "ENGINE/test_runner.js", "ENGINE/backup_manager.js", "MY_DATA/TASKS_DB.json", "MY_DATA/SYSTEM_STATE.md", "MY_DATA/USER_MEMORY.md"];
+    const syncList = ["ENGINE/DASHBOARD.html", "ENGINE/dashboard.js", "ENGINE/z_chat_ux_upgrade_ui.js", "ENGINE/patch_runner_ui.js", "ENGINE/atomic_patch_gate.js", "ENGINE/adapters/storage.js", "ENGINE/adapters/github.js", "ENGINE/test_runner.js", "ENGINE/backup_manager.js", "MY_DATA/TASKS_DB.json", "MY_DATA/LESSONS_LEARNED.json", "MY_DATA/SYSTEM_STATE.md", "MY_DATA/USER_MEMORY.md"];
     for (const rel of syncList) {
       const f = await (await fetch(api + "/" + rel + "?ref=stable-v2-org", { headers: hdrs })).json();
       if (f && f.content) {
