@@ -263,7 +263,16 @@ const _srv = http.createServer((req, res) => {
           execOk = false;
           aiSummary = '❌ ביצוע נכשל: ' + (ae.cause?.message || ae.message);
         }
-        next.autopilot = false; delete next.autoPilot;
+        next.autoAttempts = (next.autoAttempts || 0) + 1;
+        if (execOk) {
+          next.autopilot = false; delete next.autoPilot;
+        } else if (next.autoAttempts >= 2) {
+          next.autopilot = false; delete next.autoPilot;
+          next.status = "מושהה (PAUSED)";
+          log("⏸️ [PAUSED] [" + next.id + "] הושהה אוטומטית לאחר 2 כשלונות רצופים למניעת לופ: " + aiSummary);
+        } else {
+          log("⚠️ [RETRY_SCHEDULED] [" + next.id + "] ניסיון " + next.autoAttempts + "/2 נכשל — ינוסה שוב פעם אחרונה.");
+        }
         if (execOk) {
           next.status = 'הושלם'; next.ownerRole = 'DONE'; next.resolution = aiSummary;
           log('✅ [DONE] [' + next.id + '] תוקן ואומת בפועל: ' + aiSummary);

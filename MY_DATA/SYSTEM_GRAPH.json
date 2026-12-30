@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-30T11:26:27.178Z",
+  "updatedAt": "2026-12-30T11:27:31.820Z",
   "branches": [
     "stable-v2-org",
     "main"
   ],
-  "nodeCount": 38,
+  "nodeCount": 37,
   "nodes": [
     "DASHBOARD.html",
     "DASHBOARD_LEGACY.html",
@@ -38,7 +38,6 @@
     "system_cleaner.js",
     "system_runners_api.js",
     "system_runners_ui.js",
-    "tasks_fixer_patch.js",
     "test_runner.js",
     "unified_code_executor.js",
     "verify_all.js",

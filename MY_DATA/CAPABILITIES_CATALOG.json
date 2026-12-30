@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:26:27.176Z",
+  "updatedAt": "2026-12-30T11:27:31.818Z",
   "totalCapabilities": 291,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1799",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1798",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
@@ -2643,15 +2652,6 @@
       },
       {
         "id": "MOD-31",
-        "title": "tasks_fixer_patch.js",
-        "what": "מודול מערכת פעיל: ENGINE/tasks_fixer_patch.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-32",
         "title": "test_runner.js",
         "what": "מודול מערכת פעיל: ENGINE/test_runner.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2660,7 +2660,7 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-33",
+        "id": "MOD-32",
         "title": "unified_code_executor.js",
         "what": "מודול מערכת פעיל: ENGINE/unified_code_executor.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2669,7 +2669,7 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-34",
+        "id": "MOD-33",
         "title": "verify_all.js",
         "what": "מודול מערכת פעיל: ENGINE/verify_all.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2678,7 +2678,7 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-35",
+        "id": "MOD-34",
         "title": "workflow_engine.js",
         "what": "מודול מערכת פעיל: ENGINE/workflow_engine.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2687,7 +2687,7 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-36",
+        "id": "MOD-35",
         "title": "z_chat_ux_upgrade_ui.js",
         "what": "מודול מערכת פעיל: ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
