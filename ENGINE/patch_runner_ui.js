@@ -72,8 +72,25 @@ window.executeGovernedPatch = async function(c, btn, out, retryAttempt = 0) {
     if (out) { out.textContent = msg; window._renderLoopAlertBanner(out, msg); }
     try {
       var th = document.getElementById("chatThread");
-      if (th && typeof appendChatBubble === "function" && (!isNoOp || isRo)) {
-        appendChatBubble("ai", "⚡ **פלט הרצת Patch Runner:**\n```text\n" + msg.slice(0, 1800) + "\n```", "⚡ Patch Runner");
+      if (th && (!isNoOp || isRo || !r.ok)) {
+        var summaryTxt = "⚡ פלט הרצת Patch Runner:\n" + msg.slice(0, 1600);
+        if (typeof window.appendChatBubble === "function") {
+          window.appendChatBubble("ai", summaryTxt, "⚡ Patch Runner");
+        } else {
+          var wrap = document.createElement("div");
+          wrap.className = "ai-bubble-raw";
+          wrap.style.cssText = "background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;color:#f8fafc;direction:rtl;align-self:stretch;";
+          var hdr = document.createElement("div");
+          hdr.style.cssText = "font-size:11.5px;color:#38bdf8;font-weight:700;margin-bottom:6px;";
+          hdr.textContent = "⚡ Patch Runner";
+          var body = document.createElement("div");
+          body.className = "bubble-body";
+          body.style.cssText = "white-space:pre-wrap;direction:ltr;text-align:left;font-family:monospace;font-size:12px;background:#090d16;padding:10px;border-radius:8px;border:1px solid #334155;color:" + (r.ok ? "#34d399" : "#f87171") + ";";
+          body.textContent = msg.slice(0, 1600);
+          wrap.append(hdr, body);
+          th.appendChild(wrap);
+          th.scrollTop = th.scrollHeight;
+        }
       }
     } catch (_) {}
     if ((!r.ok || isNoOp) && retryAttempt < 2) {
