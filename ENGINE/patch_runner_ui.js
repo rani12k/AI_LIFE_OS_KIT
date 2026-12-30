@@ -50,3 +50,13 @@ setInterval(function(){
   box.style.display = /ERROR:|GATE:|SyntaxError|ReferenceError|TypeError|ASSERT_FAIL/i.test(txt) ? "" : "none";
 }, 400);
 })();
+
+/* DEDUP_PR_ACTION_BAR */
+(function(){
+  setInterval(function(){
+    var bars = Array.from(document.querySelectorAll("#gMod button")).filter(function(b){ return (b.textContent||"").indexOf("רענן ממשק") !== -1; });
+    if (bars.length > 1) {
+      bars.slice(1).forEach(function(dup){ var row = dup.parentElement; if (row) row.remove(); });
+    }
+  }, 350);
+})();
