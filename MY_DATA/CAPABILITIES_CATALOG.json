@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T18:26:11.947Z",
-  "totalCapabilities": 308,
+  "updatedAt": "2026-12-30T18:30:04.685Z",
+  "totalCapabilities": 309,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1812",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1811",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
