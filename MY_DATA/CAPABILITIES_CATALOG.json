@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T22:40:04.805Z",
-  "totalCapabilities": 318,
+  "updatedAt": "2026-12-30T22:49:27.030Z",
+  "totalCapabilities": 319,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -2576,6 +2576,15 @@
         "id": "SYS-1820",
         "title": "החלפת setProperty display none important ב-removeProperty display ב-z_chat_ux_upgrade_ui.js ו-game_lobby_ui.js",
         "what": "החלפת setProperty display none important ב-removeProperty display ב-z_chat_ux_upgrade_ui.js ו-game_lobby_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "SYS-1821",
+        "title": "תיקון שורשי לפתיחת חלוניות gMod בסרגל העליון (display:flex !important) והוספת כפתורי המשכיות לבועות האחרונות ב-#chatThread",
+        "what": "תיקון שורשי לפתיחת חלוניות gMod בסרגל העליון (display:flex !important) והוספת כפתורי המשכיות לבועות האחרונות ב-#chatThread",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
         "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
