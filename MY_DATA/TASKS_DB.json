@@ -105,9 +105,12 @@
     "title": "תיקון שורשי ל-unified_code_executor.js (השלמת // NODE ו-// ASSERT: אוטומטית + הרחבת הקשר קבצים) ותיקון זיהוי סטטוס בסרגל הוויזואלי",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
+    "status": "בתהליך",
     "ownerRole": "QA",
-    "wfStage": "QA"
+    "wfStage": "QA",
+    "autoAttempts": 1,
+    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
+    "completedAt": "2026-12-30T22:42:40.346Z"
   },
   {
     "id": "SYS-1810",
