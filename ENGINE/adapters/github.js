@@ -48,24 +48,31 @@ async function syncFilesViaHttps(token, relPaths) {
   const u = await ghReq(token, "GET", "/user");
   if (u.status !== 200 || !u.data || !u.data.login) return { ok: false, reason: "GitHub auth failed" };
   const owner = u.data.login;
-  const chk = await ghReq(token, "GET", `/repos/${owner}/ai_life_os_kit`);
-  const repo = chk.status === 200 ? "ai_life_os_kit" : "AI_LIFE_OS_KIT";
+  const repoInfo = await ghReq(token, "GET", `/repos/${owner}/ai_life_os_kit`);
+  const repo = repoInfo.status === 200 ? "ai_life_os_kit" : "AI_LIFE_OS_KIT";
+  const branch = (repoInfo.data && repoInfo.data.default_branch) || "main";
   const targets = Array.from(new Set(Array.isArray(relPaths) ? relPaths : [])).filter(rel => {
     const c = String(rel || "").replace(/\\/g, "/");
     return c && !/SECRETS\.json|BACKUPS\/|\.env|API_KEY|key/i.test(c) && fs.existsSync(path.join(ROOT, c)) && !fs.statSync(path.join(ROOT, c)).isDirectory();
   });
-  let synced = 0;
-  for (const rel of targets) {
+  if (!targets.length) return { ok: true, owner, repo, synced: 0 };
+  const refRes = await ghReq(token, "GET", `/repos/${owner}/${repo}/git/ref/heads/${branch}`);
+  const parentSha = refRes.data && refRes.data.object && refRes.data.object.sha;
+  if (!parentSha) return { ok: false, reason: "Branch ref not found: " + branch };
+  const treeItems = targets.map(rel => {
     const cleanRel = String(rel).replace(/\\/g, "/");
-    const content = fs.readFileSync(path.join(ROOT, cleanRel)).toString("base64");
-    const ex = await ghReq(token, "GET", `/repos/${owner}/${repo}/contents/${cleanRel}`);
-    const putRes = await ghReq(token, "PUT", `/repos/${owner}/${repo}/contents/${cleanRel}`, {
-      message: `Auto-sync ${cleanRel} via AI Life OS`,
-      content,
-      sha: ex.data && ex.data.sha ? ex.data.sha : undefined
-    });
-    if (putRes.status === 200 || putRes.status === 201) synced++;
-  }
-  return { ok: true, owner, repo, synced };
+    return { path: cleanRel, mode: "100644", type: "blob", content: fs.readFileSync(path.join(ROOT, cleanRel), "utf8") };
+  });
+  const treeRes = await ghReq(token, "POST", `/repos/${owner}/${repo}/git/trees`, { base_tree: parentSha, tree: treeItems });
+  if (treeRes.status !== 201 || !treeRes.data || !treeRes.data.sha) return { ok: false, reason: "Tree create failed: " + treeRes.status };
+  const commitRes = await ghReq(token, "POST", `/repos/${owner}/${repo}/git/commits`, {
+    message: `Atomic Auto-Sync (${targets.length} files) via AI Life OS`,
+    tree: treeRes.data.sha,
+    parents: [parentSha]
+  });
+  if (commitRes.status !== 201 || !commitRes.data || !commitRes.data.sha) return { ok: false, reason: "Commit failed: " + commitRes.status };
+  const patchRef = await ghReq(token, "PATCH", `/repos/${owner}/${repo}/git/refs/heads/${branch}`, { sha: commitRes.data.sha });
+  if (patchRef.status !== 200) return { ok: false, reason: "Ref update failed: " + patchRef.status };
+  return { ok: true, owner, repo, synced: targets.length, commit: commitRes.data.sha.slice(0, 7) };
 }
 module.exports = { syncRepoAndCICD, assertSafePath , syncFilesViaHttps };
