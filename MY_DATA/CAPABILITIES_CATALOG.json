@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:39:07.954Z",
+  "updatedAt": "2026-12-30T18:58:03.078Z",
   "totalCapabilities": 310,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,12 +10,12 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1813",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
       {
         "id": "SYS-1812",
