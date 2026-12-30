@@ -48,31 +48,34 @@ async function syncFilesViaHttps(token, relPaths) {
   const u = await ghReq(token, "GET", "/user");
   if (u.status !== 200 || !u.data || !u.data.login) return { ok: false, reason: "GitHub auth failed" };
   const owner = u.data.login;
-  const repoInfo = await ghReq(token, "GET", `/repos/${owner}/ai_life_os_kit`);
-  const repo = repoInfo.status === 200 ? "ai_life_os_kit" : "AI_LIFE_OS_KIT";
-  const branch = (repoInfo.data && repoInfo.data.default_branch) || "main";
+  const repoInfo = await ghReq(token, "GET", `/repos/${owner}/AI_LIFE_OS_KIT`);
+  const repo = repoInfo.status === 200 ? "AI_LIFE_OS_KIT" : "ai_life_os_kit";
   const targets = Array.from(new Set(Array.isArray(relPaths) ? relPaths : [])).filter(rel => {
     const c = String(rel || "").replace(/\\/g, "/");
     return c && !/SECRETS\.json|BACKUPS\/|\.env|API_KEY|key/i.test(c) && fs.existsSync(path.join(ROOT, c)) && !fs.statSync(path.join(ROOT, c)).isDirectory();
   });
   if (!targets.length) return { ok: true, owner, repo, synced: 0 };
-  const refRes = await ghReq(token, "GET", `/repos/${owner}/${repo}/git/ref/heads/${branch}`);
-  const parentSha = refRes.data && refRes.data.object && refRes.data.object.sha;
-  if (!parentSha) return { ok: false, reason: "Branch ref not found: " + branch };
   const treeItems = targets.map(rel => {
     const cleanRel = String(rel).replace(/\\/g, "/");
     return { path: cleanRel, mode: "100644", type: "blob", content: fs.readFileSync(path.join(ROOT, cleanRel), "utf8") };
   });
-  const treeRes = await ghReq(token, "POST", `/repos/${owner}/${repo}/git/trees`, { base_tree: parentSha, tree: treeItems });
-  if (treeRes.status !== 201 || !treeRes.data || !treeRes.data.sha) return { ok: false, reason: "Tree create failed: " + treeRes.status };
-  const commitRes = await ghReq(token, "POST", `/repos/${owner}/${repo}/git/commits`, {
-    message: `Atomic Auto-Sync (${targets.length} files) via AI Life OS`,
-    tree: treeRes.data.sha,
-    parents: [parentSha]
-  });
-  if (commitRes.status !== 201 || !commitRes.data || !commitRes.data.sha) return { ok: false, reason: "Commit failed: " + commitRes.status };
-  const patchRef = await ghReq(token, "PATCH", `/repos/${owner}/${repo}/git/refs/heads/${branch}`, { sha: commitRes.data.sha });
-  if (patchRef.status !== 200) return { ok: false, reason: "Ref update failed: " + patchRef.status };
-  return { ok: true, owner, repo, synced: targets.length, commit: commitRes.data.sha.slice(0, 7) };
+  const branches = Array.from(new Set([(repoInfo.data && repoInfo.data.default_branch) || "main", "stable-v2-org"]));
+  let lastCommit = "OK", updatedBranches = 0;
+  for (const br of branches) {
+    const refRes = await ghReq(token, "GET", `/repos/${owner}/${repo}/git/ref/heads/${br}`);
+    const parentSha = refRes.data && refRes.data.object && refRes.data.object.sha;
+    if (!parentSha) continue;
+    const treeRes = await ghReq(token, "POST", `/repos/${owner}/${repo}/git/trees`, { base_tree: parentSha, tree: treeItems });
+    if (treeRes.status !== 201 || !treeRes.data || !treeRes.data.sha) continue;
+    const commitRes = await ghReq(token, "POST", `/repos/${owner}/${repo}/git/commits`, {
+      message: `Dual-Branch Atomic Sync (${targets.length} files -> ${br})`,
+      tree: treeRes.data.sha,
+      parents: [parentSha]
+    });
+    if (commitRes.status !== 201 || !commitRes.data || !commitRes.data.sha) continue;
+    const patchRef = await ghReq(token, "PATCH", `/repos/${owner}/${repo}/git/refs/heads/${br}`, { sha: commitRes.data.sha });
+    if (patchRef.status === 200) { updatedBranches++; lastCommit = commitRes.data.sha.slice(0, 7); }
+  }
+  return { ok: updatedBranches > 0, owner, repo, synced: targets.length, branches: updatedBranches, commit: lastCommit };
 }
 module.exports = { syncRepoAndCICD, assertSafePath , syncFilesViaHttps };
