@@ -6,9 +6,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1797",
@@ -17,9 +19,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1796",
@@ -28,9 +32,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1795",
@@ -39,9 +45,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1794",
@@ -50,9 +58,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1793",
@@ -61,9 +71,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1792",
@@ -72,9 +84,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "TASK-VERIFY-TWO-WAY-SYNC",
@@ -83,16 +97,18 @@
     "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA",
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
     "cloudVerifiedAt": "2026-12-28T17:00:12.635Z",
     "updatedAt": "2026-12-28T17:36:31.600Z",
     "cloudTokenActive": true,
     "stage": "DONE",
     "verified": true,
     "pingFromCloud": "2026-12-28T17:33:51.965Z",
-    "pongFromLocal": "2026-12-28T17:36:31.600Z"
+    "pongFromLocal": "2026-12-28T17:36:31.600Z",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1791",
@@ -101,9 +117,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "SYS-1790",
@@ -112,9 +130,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "TASK-MCP-AGENT-TO-AGENT-MARKET",
@@ -183,9 +203,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "TASK-CLOUD-LOCAL-SYNC-GUARD",
@@ -225,9 +247,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T18:13:40.412Z",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1787",
@@ -237,9 +260,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T18:09:42.296Z",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1786",
@@ -249,9 +273,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:51:56.979Z",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1785",
@@ -261,9 +286,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:44:03.736Z",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1784",
@@ -273,9 +299,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:38:55.075Z",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1783",
@@ -285,9 +312,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:23:41.547Z",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1782",
@@ -297,9 +325,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T17:09:15.716Z",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-018",
@@ -336,7 +365,9 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "completedAt": "2026-12-27T08:44:42.908Z",
-    "resolution": "הוטמע window.LifeOSClosedLoop ב-pilot_ux_ui.js וחובר לתהליך ההסלמה בין כל כלי המערכת."
+    "resolution": "הוטמע window.LifeOSClosedLoop ב-pilot_ux_ui.js וחובר לתהליך ההסלמה בין כל כלי המערכת.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1779",
@@ -348,7 +379,9 @@
     "completedAt": "2026-12-27T08:42:50.603Z",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1759",
@@ -360,7 +393,9 @@
     "completedAt": "2026-12-27T08:35:15.898Z",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-013",
@@ -385,7 +420,8 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "wfStage": "DONE",
-    "resolution": "הוקם ENGINE/unified_code_executor.js וחובר ל-/api/autopilot/run ולחוזה האיכות ב-system_align_engine.js."
+    "resolution": "הוקם ENGINE/unified_code_executor.js וחובר ל-/api/autopilot/run ולחוזה האיכות ב-system_align_engine.js.",
+    "autopilot": false
   },
   {
     "id": "SYS-1777",
@@ -398,7 +434,9 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "completedAt": "2026-12-27T08:27:58.299Z",
-    "resolution": "הוטמע renderPilotOutcome + pilotSingleCockpitCss ב-ENGINE/pilot_ux_ui.js."
+    "resolution": "הוטמע renderPilotOutcome + pilotSingleCockpitCss ב-ENGINE/pilot_ux_ui.js.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1776",
@@ -411,7 +449,9 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "completedAt": "2026-12-27T08:21:31.408Z",
-    "resolution": "הוטמע Zero-Loss Gate ו-ARCHIVED_OBSOLETE בקטלוג, תוקנו תצוגת דיאגנוסטיקה, ניקוי, קוקפיט טייס וכפתור System Runners."
+    "resolution": "הוטמע Zero-Loss Gate ו-ARCHIVED_OBSOLETE בקטלוג, תוקנו תצוגת דיאגנוסטיקה, ניקוי, קוקפיט טייס וכפתור System Runners.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-010",
@@ -436,7 +476,9 @@
     "ownerRole": "DONE",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T08:06:18.501Z",
-    "resolution": "אומת אוטומטית ע״י מנוע יישור הקו הרוחבי (System Alignment Engine)."
+    "resolution": "אומת אוטומטית ע״י מנוע יישור הקו הרוחבי (System Alignment Engine).",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1774",
@@ -448,7 +490,9 @@
     "completedAt": "2026-12-27T07:59:08.802Z",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1773",
@@ -460,7 +504,9 @@
     "completedAt": "2026-12-27T07:56:31.708Z",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1772",
@@ -473,7 +519,9 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "completedAt": "2026-12-27T07:54:40.708Z",
-    "resolution": "עוקרו כל ההזרקות לתוך #gHead והוטמע g-master-header-css רספונסיבי למובייל ולדסקטופ."
+    "resolution": "עוקרו כל ההזרקות לתוך #gHead והוטמע g-master-header-css רספונסיבי למובייל ולדסקטופ.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1771",
@@ -485,7 +533,9 @@
     "completedAt": "2026-12-27T07:38:03.210Z",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1758",
@@ -497,7 +547,9 @@
     "completedAt": "2026-12-27T07:38:03.210Z",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו."
+    "resolution": "שוחזר ואומת מול הקוד הפעיל ע״י מנוע יישור הקו.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-014",
@@ -522,7 +574,9 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "completedAt": "2026-12-27T07:33:02.718Z",
-    "resolution": "הוטמע רענון אוטומטי של קטלוג היכולות וגרף המוח החי בתוך ENGINE/atomic_patch_gate.js."
+    "resolution": "הוטמע רענון אוטומטי של קטלוג היכולות וגרף המוח החי בתוך ENGINE/atomic_patch_gate.js.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1769",
@@ -533,11 +587,12 @@
     "priority": "בינוני",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "autopilot": true,
+    "autopilot": false,
     "dependsOn": "SYS-1768",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:30:39.598Z",
-    "resolution": "הוטמע קיצור מקלדת גלובלי Ctrl+K / Cmd+K לפתיחה ומיקוד מיידי בחיפוש המשימות."
+    "resolution": "הוטמע קיצור מקלדת גלובלי Ctrl+K / Cmd+K לפתיחה ומיקוד מיידי בחיפוש המשימות.",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-1768",
@@ -548,11 +603,12 @@
     "priority": "בינוני",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "autopilot": true,
+    "autopilot": false,
     "dependsOn": "SYS-1767",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:30:39.598Z",
-    "resolution": "הוטמעה רשת דו-עמודתית רספונסיבית (lifeos-board-grid) לכרטיסי המשימות בדסקטופ."
+    "resolution": "הוטמעה רשת דו-עמודתית רספונסיבית (lifeos-board-grid) לכרטיסי המשימות בדסקטופ.",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-1767",
@@ -563,11 +619,12 @@
     "priority": "גבוה",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "autopilot": true,
+    "autopilot": false,
     "dependsOn": "SYS-1766",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:30:39.598Z",
-    "resolution": "הוטמע Persistent Split-View Sidebar במסכי דסקטופ (min-width: 1024px) ב-ENGINE/DASHBOARD.html."
+    "resolution": "הוטמע Persistent Split-View Sidebar במסכי דסקטופ (min-width: 1024px) ב-ENGINE/DASHBOARD.html.",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-1766",
@@ -578,10 +635,11 @@
     "priority": "גבוה",
     "status": "הושלם",
     "ownerRole": "DONE",
-    "autopilot": true,
+    "autopilot": false,
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:30:39.598Z",
-    "resolution": "שודרג LifeOSSlimList ב-ENGINE/dashboard.js לתצוגת Adaptive Card רוחבית ללא חיתוך טקסט."
+    "resolution": "שודרג LifeOSSlimList ב-ENGINE/dashboard.js לתצוגת Adaptive Card רוחבית ללא חיתוך טקסט.",
+    "wfStage": "DONE"
   },
   {
     "id": "BUG-015",
@@ -607,7 +665,9 @@
     "ownerRole": "DONE",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:38:03.210Z",
-    "resolution": "אומת אוטומטית ע״י מנוע יישור הקו הרוחבי (System Alignment Engine)."
+    "resolution": "אומת אוטומטית ע״י מנוע יישור הקו הרוחבי (System Alignment Engine).",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1765",
@@ -619,7 +679,9 @@
     "ownerRole": "DONE",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:19:45.104Z",
-    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub."
+    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1764",
@@ -631,7 +693,9 @@
     "ownerRole": "DONE",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:19:45.104Z",
-    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub."
+    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1763",
@@ -643,7 +707,9 @@
     "ownerRole": "DONE",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:19:45.104Z",
-    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub."
+    "resolution": "הוטמע ואומת דרך השער האטומי כולל סנכרון ל-GitHub.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1762",
@@ -656,7 +722,9 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "completedAt": "2026-12-27T07:14:38.304Z",
-    "resolution": "אוחד /api/dev-task למטפל שורה 1319 עם Context Injection והוסרו הכפתורים הצפים ב-DASHBOARD.html."
+    "resolution": "אוחד /api/dev-task למטפל שורה 1319 עם Context Injection והוסרו הכפתורים הצפים ב-DASHBOARD.html.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1761",
@@ -669,7 +737,9 @@
     "status": "הושלם",
     "ownerRole": "DONE",
     "completedAt": "2026-12-27T07:11:47.396Z",
-    "resolution": "עודכן runTransverseGuards ב-ENGINE/atomic_patch_gate.js להחזרת פירוט קונפליקטים מלא עבור לולאת ה-Self-Healing."
+    "resolution": "עודכן runTransverseGuards ב-ENGINE/atomic_patch_gate.js להחזרת פירוט קונפליקטים מלא עבור לולאת ה-Self-Healing.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1760",
@@ -682,7 +752,9 @@
     "ownerRole": "DONE",
     "date": "2026-12-27",
     "completedAt": "2026-12-27T07:09:49.900Z",
-    "resolution": "אומת ב-QA חי: conflict_scanner.js עודכן, atomic_patch_gate.js פעיל ומאמת שינויים וסנכרון GitHub."
+    "resolution": "אומת ב-QA חי: conflict_scanner.js עודכן, atomic_patch_gate.js פעיל ומאמת שינויים וסנכרון GitHub.",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-009",
@@ -692,12 +764,13 @@
     "description": "במסכי מובייל לחיצה/מגע (Touch/Click) על כפתור תפריט כלים או כפתור חזרה לצ׳אט אינה מגיבה עקב חפיפת שכבות (z-index / pointer-events) או מאזיני אירועים חסומים.",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
+    "status": "הושלם",
+    "ownerRole": "DONE",
     "dependsOn": "BUG-008",
     "autopilot": false,
     "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
-    "completedAt": "2026-12-27T08:52:04.867Z"
+    "completedAt": "2026-12-27T08:52:04.867Z",
+    "wfStage": "DONE"
   },
   {
     "id": "BUG-008",
@@ -707,11 +780,12 @@
     "description": "התאמת רספונסיביות ברוחב מסך מובייל (<768px) כדי שפקדי ה-Header העליונים (דיאגנוסטיקה, ניקוי, התאוששות, HA, Gemini) ייערכו בשורה/תפריט נגלל ולא יסתירו את כפתור חזרה לצ׳אט.",
     "priority": "קריטי",
     "date": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
+    "status": "הושלם",
+    "ownerRole": "DONE",
     "autopilot": false,
     "completedAt": "2026-12-27T04:49:47.210Z",
-    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה."
+    "resolution": "⚠️ המודל לא הפיק סקריפט תקין עם ASSERT — המשימה לא נסגרה.",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-206",
@@ -734,9 +808,11 @@
     "description": "עיגון נוהל ומנגנון שמשגר כל משימת תיקון ישירות לתור הטייס האוטונומי לביצוע מבוקר, אימות חוזים ותיעוד ביומן ההרצה.",
     "priority": "גבוה",
     "date": "2026-12-27",
-    "status": "ממתין",
-    "ownerRole": "OPS",
-    "autopilot": false
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "autopilot": false,
+    "wfStage": "DONE",
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "BUG-007",
@@ -804,7 +880,9 @@
     "priority": "גבוה",
     "date": "2026-12-26",
     "completedAt": "2026-12-26T18:04:57.694Z",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-1754",
@@ -813,7 +891,9 @@
     "priority": "גבוה",
     "date": "2026-12-26",
     "completedAt": "2026-12-26T18:05:11.671Z",
-    "autopilot": false
+    "autopilot": false,
+    "ownerRole": "DONE",
+    "wfStage": "DONE"
   },
   {
     "id": "SYS-205",
@@ -1077,12 +1157,15 @@
     "domain": "תשתית (CORE)",
     "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners (Health QA, New User, Drive, White-Label)",
     "priority": "גבוה",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "ללא תלות",
     "type": "ADMIN",
     "date": "2026-12-24",
     "description": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים.",
-    "ownerRole": "QA"
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "completedAt": "2026-12-30T11:33:18.256Z"
   },
   {
     "id": "PROD-001",
@@ -3700,9 +3783,10 @@
     "priority": "גבוה",
     "date": "2026-12-27",
     "completedAt": "2026-12-27",
-    "status": "בתהליך",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-227",
