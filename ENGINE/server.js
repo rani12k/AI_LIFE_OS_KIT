@@ -265,7 +265,7 @@ const _srv = http.createServer((req, res) => {
           global._autopilotLoopRunning = true;
           (async () => {
             try {
-              while (!global._stopAutopilot) {
+              let _loopSteps = 0; while (!global._stopAutopilot && _loopSteps < 25) { _loopSteps++;
                 const openQ = typeof store.getOpenTasks === "function" ? store.getOpenTasks() : [];
                 if (!openQ.length) break;
                 global._autopilotCurrentTask = openQ[0].id;
