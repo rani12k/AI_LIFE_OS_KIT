@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T17:36:32.672Z",
-  "totalCapabilities": 289,
+  "updatedAt": "2026-12-30T13:24:33.806Z",
+  "totalCapabilities": 292,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -9,11 +9,29 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
+        "id": "SYS-1799",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "BUG-017",
+        "title": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
+        "what": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
+        "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
         "id": "SYS-1798",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -22,7 +40,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -31,7 +49,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -40,7 +58,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -49,7 +67,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -58,7 +76,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -67,7 +85,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -76,7 +94,7 @@
         "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "what": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -85,7 +103,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -94,7 +112,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -103,7 +121,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -121,7 +139,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -130,7 +148,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -139,7 +157,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -148,7 +166,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -157,7 +175,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -166,7 +184,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -175,7 +193,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -184,7 +202,7 @@
         "title": "עדכון תשתית: ENGINE/server.js",
         "what": "עדכון תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -472,7 +490,7 @@
         "title": "אכיפת הרצת כל תיקון באג או שינוי מערכת דרך מנגנון הטייס האוטונומי (Autopilot Governance Gate)",
         "what": "עיגון נוהל ומנגנון שמשגר כל משימת תיקון ישירות לתור הטייס האוטונומי לביצוע מבוקר, אימות חוזים ותיעוד ביומן ההרצה.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -646,7 +664,7 @@
         "title": "תיקון לחיצה שאינה מגיבה על כפתור התפריט וכפתור חזרה לצ׳אט (ESC) בטלפון הנייד",
         "what": "במסכי מובייל לחיצה/מגע (Touch/Click) על כפתור תפריט כלים או כפתור חזרה לצ׳אט אינה מגיבה עקב חפיפת שכבות (z-index / pointer-events) או מאזיני אירועים חסומים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -655,7 +673,7 @@
         "title": "תיקון חפיפת פקדים ב-Header במובייל המסתירים זה את זה ואת כפתור חזרה לצ׳אט (ESC)",
         "what": "התאמת רספונסיביות ברוחב מסך מובייל (<768px) כדי שפקדי ה-Header העליונים (דיאגנוסטיקה, ניקוי, התאוששות, HA, Gemini) ייערכו בשורה/תפריט נגלל ולא יסתירו את כפתור חזרה לצ׳אט.",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -778,7 +796,7 @@
         "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners (Health QA, New User, Drive, White-Label)",
         "what": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       }
@@ -2373,24 +2391,6 @@
     "מודולי ליבה (ENGINE)": [
       {
         "id": "MOD-01",
-        "title": "server.js",
-        "what": "מודול מערכת פעיל: ENGINE/server.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-02",
-        "title": "dashboard.js",
-        "what": "מודול מערכת פעיל: ENGINE/dashboard.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-03",
         "title": "ai_drive_ui.js",
         "what": "מודול מערכת פעיל: ENGINE/ai_drive_ui.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2399,214 +2399,7 @@
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
       {
-        "id": "MOD-04",
-        "title": "dev_memory.js",
-        "what": "מודול מערכת פעיל: ENGINE/dev_memory.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-05",
-        "title": "dev_agent.js",
-        "what": "מודול מערכת פעיל: ENGINE/dev_agent.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-06",
-        "title": "live_proxy.js",
-        "what": "מודול מערכת פעיל: ENGINE/live_proxy.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-07",
-        "title": "backup_manager.js",
-        "what": "מודול מערכת פעיל: ENGINE/backup_manager.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-08",
-        "title": "deterministic_runner.js",
-        "what": "מודול מערכת פעיל: ENGINE/deterministic_runner.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-09",
-        "title": "gdoc_wizard_api.js",
-        "what": "מודול מערכת פעיל: ENGINE/gdoc_wizard_api.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-10",
-        "title": "google_ai_mode.js",
-        "what": "מודול מערכת פעיל: ENGINE/google_ai_mode.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-11",
-        "title": "key_vault_ui.js",
-        "what": "מודול מערכת פעיל: ENGINE/key_vault_ui.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "MOD-12",
-        "title": "omni_nav_ui.js",
-        "what": "מודול מערכת פעיל: ENGINE/omni_nav_ui.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "MOD-13",
-        "title": "patch_runner_ui.js",
-        "what": "מודול מערכת פעיל: ENGINE/patch_runner_ui.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "MOD-14",
-        "title": "rag.js",
-        "what": "מודול מערכת פעיל: ENGINE/rag.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-15",
-        "title": "safe_mode_server.js",
-        "what": "מודול מערכת פעיל: ENGINE/safe_mode_server.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-16",
-        "title": "setup_wizard_ui.js",
-        "what": "מודול מערכת פעיל: ENGINE/setup_wizard_ui.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "MOD-17",
-        "title": "slim_list_ui.js",
-        "what": "מודול מערכת פעיל: ENGINE/slim_list_ui.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "MOD-18",
-        "title": "sw.js",
-        "what": "מודול מערכת פעיל: ENGINE/sw.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-19",
-        "title": "system_runners_api.js",
-        "what": "מודול מערכת פעיל: ENGINE/system_runners_api.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-20",
-        "title": "system_runners_ui.js",
-        "what": "מודול מערכת פעיל: ENGINE/system_runners_ui.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "MOD-21",
-        "title": "test_runner.js",
-        "what": "מודול מערכת פעיל: ENGINE/test_runner.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-22",
-        "title": "verify_all.js",
-        "what": "מודול מערכת פעיל: ENGINE/verify_all.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-23",
-        "title": "workflow_engine.js",
-        "what": "מודול מערכת פעיל: ENGINE/workflow_engine.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-24",
-        "title": "system_cleaner.js",
-        "what": "מודול מערכת פעיל: ENGINE/system_cleaner.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-25",
-        "title": "env_theme_config.js",
-        "what": "מודול מערכת פעיל: ENGINE/env_theme_config.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-26",
-        "title": "conflict_scanner.js",
-        "what": "מודול מערכת פעיל: ENGINE/conflict_scanner.js",
-        "why": "ארכיטקטורה מודולרית של AI Life OS",
-        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "MOD-27",
+        "id": "MOD-02",
         "title": "atomic_patch_gate.js",
         "what": "מודול מערכת פעיל: ENGINE/atomic_patch_gate.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2615,7 +2408,16 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-28",
+        "id": "MOD-03",
+        "title": "backup_manager.js",
+        "what": "מודול מערכת פעיל: ENGINE/backup_manager.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-04",
         "title": "capabilities_registry.js",
         "what": "מודול מערכת פעיל: ENGINE/capabilities_registry.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2624,16 +2426,61 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-29",
-        "title": "living_brain_engine.js",
-        "what": "מודול מערכת פעיל: ENGINE/living_brain_engine.js",
+        "id": "MOD-05",
+        "title": "conflict_scanner.js",
+        "what": "מודול מערכת פעיל: ENGINE/conflict_scanner.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
         "use": "נטען אוטומטית ע\"י השרת והדשבורד",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-30",
+        "id": "MOD-06",
+        "title": "dashboard.js",
+        "what": "מודול מערכת פעיל: ENGINE/dashboard.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-07",
+        "title": "deterministic_runner.js",
+        "what": "מודול מערכת פעיל: ENGINE/deterministic_runner.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-08",
+        "title": "dev_agent.js",
+        "what": "מודול מערכת פעיל: ENGINE/dev_agent.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-09",
+        "title": "dev_memory.js",
+        "what": "מודול מערכת פעיל: ENGINE/dev_memory.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-10",
+        "title": "env_theme_config.js",
+        "what": "מודול מערכת פעיל: ENGINE/env_theme_config.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-11",
         "title": "event_bus_dr.js",
         "what": "מודול מערכת פעיל: ENGINE/event_bus_dr.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2642,7 +2489,79 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-31",
+        "id": "MOD-12",
+        "title": "gdoc_wizard_api.js",
+        "what": "מודול מערכת פעיל: ENGINE/gdoc_wizard_api.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-13",
+        "title": "gfs_snapshot_manager.js",
+        "what": "מודול מערכת פעיל: ENGINE/gfs_snapshot_manager.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-14",
+        "title": "google_ai_mode.js",
+        "what": "מודול מערכת פעיל: ENGINE/google_ai_mode.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-15",
+        "title": "key_vault_ui.js",
+        "what": "מודול מערכת פעיל: ENGINE/key_vault_ui.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "MOD-16",
+        "title": "live_proxy.js",
+        "what": "מודול מערכת פעיל: ENGINE/live_proxy.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-17",
+        "title": "living_brain_engine.js",
+        "what": "מודול מערכת פעיל: ENGINE/living_brain_engine.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-18",
+        "title": "omni_nav_ui.js",
+        "what": "מודול מערכת פעיל: ENGINE/omni_nav_ui.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "MOD-19",
+        "title": "patch_runner_ui.js",
+        "what": "מודול מערכת פעיל: ENGINE/patch_runner_ui.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "MOD-20",
         "title": "pilot_ux_ui.js",
         "what": "מודול מערכת פעיל: ENGINE/pilot_ux_ui.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2651,7 +2570,61 @@
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
       {
-        "id": "MOD-32",
+        "id": "MOD-21",
+        "title": "rag.js",
+        "what": "מודול מערכת פעיל: ENGINE/rag.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-22",
+        "title": "safe_mode_server.js",
+        "what": "מודול מערכת פעיל: ENGINE/safe_mode_server.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-23",
+        "title": "server.js",
+        "what": "מודול מערכת פעיל: ENGINE/server.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-24",
+        "title": "setup_wizard_ui.js",
+        "what": "מודול מערכת פעיל: ENGINE/setup_wizard_ui.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "MOD-25",
+        "title": "slim_list_ui.js",
+        "what": "מודול מערכת פעיל: ENGINE/slim_list_ui.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "MOD-26",
+        "title": "sw.js",
+        "what": "מודול מערכת פעיל: ENGINE/sw.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-27",
         "title": "system_align_engine.js",
         "what": "מודול מערכת פעיל: ENGINE/system_align_engine.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2660,7 +2633,43 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-33",
+        "id": "MOD-28",
+        "title": "system_cleaner.js",
+        "what": "מודול מערכת פעיל: ENGINE/system_cleaner.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-29",
+        "title": "system_runners_api.js",
+        "what": "מודול מערכת פעיל: ENGINE/system_runners_api.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-30",
+        "title": "system_runners_ui.js",
+        "what": "מודול מערכת פעיל: ENGINE/system_runners_ui.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "MOD-31",
+        "title": "test_runner.js",
+        "what": "מודול מערכת פעיל: ENGINE/test_runner.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-32",
         "title": "unified_code_executor.js",
         "what": "מודול מערכת פעיל: ENGINE/unified_code_executor.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
@@ -2669,13 +2678,31 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
-        "id": "MOD-34",
-        "title": "gfs_snapshot_manager.js",
-        "what": "מודול מערכת פעיל: ENGINE/gfs_snapshot_manager.js",
+        "id": "MOD-33",
+        "title": "verify_all.js",
+        "what": "מודול מערכת פעיל: ENGINE/verify_all.js",
         "why": "ארכיטקטורה מודולרית של AI Life OS",
         "use": "נטען אוטומטית ע\"י השרת והדשבורד",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-34",
+        "title": "workflow_engine.js",
+        "what": "מודול מערכת פעיל: ENGINE/workflow_engine.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "MOD-35",
+        "title": "z_chat_ux_upgrade_ui.js",
+        "what": "מודול מערכת פעיל: ENGINE/z_chat_ux_upgrade_ui.js",
+        "why": "ארכיטקטורה מודולרית של AI Life OS",
+        "use": "נטען אוטומטית ע\"י השרת והדשבורד",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
       }
     ]
   }

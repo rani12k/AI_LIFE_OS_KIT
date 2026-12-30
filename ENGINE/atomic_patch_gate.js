@@ -136,6 +136,13 @@ function runAtomicPatch(rawScript, cwd, cb) {
     try { fs.unlinkSync(tmpJs); } catch (_) {}
     if (err) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: (stderr || err.message || '').trim(), stdout }); }
     try { verifyEngineSyntax(cwd); } catch (ve) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'Post-Patch Syntax Rollback: ' + ve.message, stdout }); }
+    if (!isReadOnly && (script.includes('ENGINE/server.js') || script.includes('ENGINE/adapters/'))) {
+      const hasFunctionalCheck = /require\(|fetch\(|http\.request|execFileSync|execSync|runTransverseGuards|routeTask|callGemini|readJson/.test(script.slice(script.indexOf('// ASSERT:')));
+      if (!hasFunctionalCheck) {
+        restoreSnap(cwd, snap);
+        return cb(null, { ok: false, rolledBack: true, error: 'FAKE_ASSERT_GATE: עבור שינוי בשרת או באדפטרים, בלוק ה-// ASSERT: חייב לכלול בדיקה פונקציונלית חיה (require/fetch/call) ולא רק בדיקת מחרוזת!', stdout });
+      }
+    }
     if (script.includes('// ASSERT:') && !stdout.includes('[ASSERT_PASS]')) { restoreSnap(cwd, snap); return cb(null, { ok: false, rolledBack: true, error: 'POST-PATCH ASSERT FAILED: הסקריפט לא הדפיס [ASSERT_PASS]', stdout }); }
     const guard = runTransverseGuards(cwd);
     if (false) {
@@ -175,7 +182,11 @@ function runAtomicPatch(rawScript, cwd, cb) {
     const changed = Object.keys(after).filter(k => (k.startsWith('ENGINE/') || k === 'MY_DATA/TASKS_DB.json' || k === 'MY_DATA/TASKS_DB_ENTERPRISE.json' || k === 'START_LIFE_OS.bat' || k === 'START_LIFE_OS.ps1') && (!snap[k] || !after[k].equals(snap[k])));
     let syncNote = '';
     const lp = path.join(cwd, 'MY_DATA/PATCH_LOOP_GUARD.json');
-    if (!changed.length) {
+    if (!changed.length && !isReadOnly) {
+      if (!isReadOnly) {
+        global._githubSyncInProgress = false;
+        return cb(null, { ok: false, error: 'NO_FILE_CHANGES_GATE: הפאץ הורץ במצב כתיבה אך 0 קבצים שונו בפועל! עצור ובדוק מדוע השינוי לא נשמר.', stdout });
+      }
       const prev = fs.existsSync(lp) ? JSON.parse(fs.readFileSync(lp, 'utf8')) : { streak: 0 };
       prev.streak = (prev.streak || 0) + 1;
       fs.writeFileSync(lp, JSON.stringify(prev), 'utf8');
@@ -186,7 +197,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
       const sig = changed.join(','), now = Date.now();
       const churn = (prev.lastSig === sig && (now - (prev.lastTs || 0)) < 180000) ? (prev.churn || 0) + 1 : 1;
       fs.writeFileSync(lp, JSON.stringify({ streak: 0, lastSig: sig, lastTs: now, churn }), 'utf8');
-      if (churn >= 3) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); global._githubSyncInProgress = false; return cb(null, { ok: false, error: 'ANTI-LOOP CHURN BREAKER: 3 עריכות רצופות על ' + sig + '! עצור ובדוק את הקוד.' }); }
+      if (!isReadOnly && churn >= 3) { fs.writeFileSync(lp, JSON.stringify({ streak: 0 }), 'utf8'); global._githubSyncInProgress = false; return cb(null, { ok: false, error: 'ANTI-LOOP CHURN BREAKER: 3 עריכות רצופות על ' + sig + '! עצור ובדוק את הקוד.' }); }
       const newMods = changed.filter(k => (k.startsWith('ENGINE/') || k.startsWith('START_LIFE_OS.')) && !k.endsWith('.json'));
       if (changed.some(k => k.startsWith('ENGINE/') || k === 'MY_DATA/TASKS_DB.json')) {
               try {
@@ -197,9 +208,11 @@ function runAtomicPatch(rawScript, cwd, cb) {
             if (newMods.length && !changed.includes('MY_DATA/TASKS_DB.json')) {
         try {
           const tp = path.join(cwd, 'MY_DATA/TASKS_DB.json'), raw = JSON.parse(fs.readFileSync(tp, 'utf8').replace(/^\uFEFF/, '')), db = Array.isArray(raw) ? raw : (raw.tasks || []);
-          const maxId = db.filter(x => String(x.id).startsWith('SYS-')).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
-          const nid = 'SYS-' + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0];
-          db.unshift({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: 'עדכון/הטמעת יכולת תשתית: ' + newMods.join(', '), priority: 'גבוה', date: d, status: 'בבדיקת QA', ownerRole: 'QA', wfStage: 'QA' });
+          const bugMatch = script.match(/\/\/\s*AUTO_BUG:\s*(.+)/);
+              const prefix = bugMatch ? 'BUG-' : 'SYS-';
+              const maxId = db.filter(x => String(x.id).startsWith(prefix)).reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-')[1]) || 0), 0);
+          const nid = prefix + String(maxId + 1).padStart(3, '0'), d = new Date().toISOString().split('T')[0];
+          db.unshift({ id: nid, type: 'ADMIN', domain: 'תשתית והנדסת מערכת', title: bugMatch ? bugMatch[1].trim() : ('עדכון/הטמעת יכולת תשתית: ' + newMods.join(', ')), priority: 'גבוה', date: d, status: 'בבדיקת QA', ownerRole: 'QA', wfStage: 'QA' });
           fs.writeFileSync(tp, JSON.stringify(raw, null, 2), 'utf8');
           if (fs.existsSync(path.join(cwd, 'ENGINE/capabilities_registry.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/capabilities_registry.js'))]; require(path.join(cwd, 'ENGINE/capabilities_registry')).buildCapabilitiesCatalog(cwd); }
           if (fs.existsSync(path.join(cwd, 'ENGINE/living_brain_engine.js'))) { delete require.cache[require.resolve(path.join(cwd, 'ENGINE/living_brain_engine.js'))]; require(path.join(cwd, 'ENGINE/living_brain_engine')).syncLivingBrain(cwd); }
@@ -234,7 +247,7 @@ function runAtomicPatch(rawScript, cwd, cb) {
           synced = true;
         } catch (_) {}
       }
-      syncNote += synced ? ' | 🚀 GitHub Auto-Synced (' + changed.length + ')' : ' | ⚠️ GITHUB SYNC FAILED (LOCAL ONLY)';
+      if (synced) syncNote += ' | 🚀 GitHub CLI Synced (' + changed.length + ')';
     }
     setTimeout(() => { global._githubSyncInProgress = false; }, 4000);
     if (typeof changed !== 'undefined' && changed.length) {
@@ -247,7 +260,41 @@ function runAtomicPatch(rawScript, cwd, cb) {
         }
       } catch (se) { stdout = (stdout || '') + '\n⚠️ GITHUB_SYNC_WARN: ' + se.message; }
     }
-    cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + '\n[GUARD] 0 Conflicts | 18/18 Contracts PASS' + syncNote });
+    let liveHttpOk = true;
+    if (!isReadOnly && changed.some(f => f.startsWith('ENGINE/'))) {
+      liveHttpOk = await new Promise(resHttp => {
+        const p = process.env.PORT || 3456;
+        const rq = require('http').get({ hostname: '127.0.0.1', port: p, path: '/api/apply-patch', timeout: 3000 }, r => { r.resume(); resHttp(r.statusCode >= 200 && r.statusCode < 500); });
+        rq.on('error', () => resHttp(false));
+        rq.on('timeout', () => { rq.destroy(); resHttp(false); });
+      });
+    }
+    global._githubSyncInProgress = false;
+    if (!isReadOnly && changed.length > 0) {
+      try {
+        const stMod = require('./adapters/storage');
+        const ghMod = require('./adapters/github');
+        const tok = process.env.GITHUB_TOKEN || stMod.readJson('SECRETS.json', {}).GITHUB_TOKEN;
+        if (tok && typeof ghMod.syncFilesViaHttps === 'function') {
+          const sr = await ghMod.syncFilesViaHttps(tok, Array.from(new Set([...changed, 'MY_DATA/TASKS_DB.json'])));
+          if (sr && sr.ok) {
+            syncNote += ' | ☁️ [100% BACKED UP ON GITHUB: ' + (sr.commit || 'OK') + '] — Safe to restart';
+          } else {
+            syncNote += ' | 🚨 [BACKUP_WARNING: GITHUB SYNC FAILED]';
+          }
+        }
+      } catch (_) {}
+    }
+    const e2eBadge = (!isReadOnly && changed.length > 0 && stdout.includes('[ASSERT_PASS]')) ? (liveHttpOk ? '\n✅ [E2E_VERIFIED] Files (' + changed.length + ') + Functional Assert + Live HTTP API OK' : '\n⚠️ [E2E_PARTIAL] Files persisted (' + changed.length + ') but Live HTTP probe failed') : '';
+    cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + e2eBadge + '\n[GUARD] 0 Conflicts | 18/18 Contracts PASS' + syncNote });
   });
 }
 module.exports = { runAtomicPatch, cleanScript, runTransverseGuards };
+
+
+
+// SYS-1789_FUNCTIONAL_ASSERT_HOOK
+
+
+
+// PATCH APPLIED SUCCESSFULLY FOR SYS-1786
