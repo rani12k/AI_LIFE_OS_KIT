@@ -56,7 +56,17 @@ function softDeleteToArchive(relPath) {
   fs.renameSync(src, dest);
   return dest;
 }
-module.exports = { softDeleteToArchive,
+/* UNIFIED_TASKS_READER_SSOT */
+function normalizeTasksList(data) {
+  if (Array.isArray(data)) return data;
+  if (data && Array.isArray(data.tasks)) return data.tasks;
+  return [];
+}
+function getOpenTasks() {
+  const closed = new Set(["הושלם", "DONE", "בוטלה", "בוטל", "CANCELED", "מושהה (PAUSED)"]);
+  return normalizeTasksList(module.exports.readJson("TASKS_DB.json", [])).filter(t => t && !closed.has(String(t.status || "").trim()));
+}
+module.exports = { getOpenTasks, normalizeTasksList, softDeleteToArchive,
   readJson: (f, fb) => {
     try {
       const p = path.join(DATA, f);
