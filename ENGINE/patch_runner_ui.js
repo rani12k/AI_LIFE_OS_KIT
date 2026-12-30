@@ -162,6 +162,7 @@ window.openPatchRunnerModal = function(prefill) {
       const m = document.getElementById("gMod");
       if (m) { m.classList.remove("open"); m.style.setProperty("display", "none", "important"); }
       document.getElementById("prShotPreviewBox")?.remove();
+      if (typeof window._onRunnerResultReturned === "function") window._onRunnerResultReturned(resTxt);
     }),
     mk("📦 קוד + תוצאות", "#0f172a", "#38bdf8", async b => { if (await window._lifeosCopy("=== CODE ===\n" + txt.value + "\n\n=== OUT ===\n" + out.textContent, card)) { b.textContent = "✅ הועתק!"; setTimeout(() => b.textContent = "📦 קוד + תוצאות", 1500); } }),
     mk("\uD83D\uDCF8 צילום מסך", "#3b0764", "#a855f7", b => window._exportRunnerShot(b, txt.value, out.textContent, false)),
