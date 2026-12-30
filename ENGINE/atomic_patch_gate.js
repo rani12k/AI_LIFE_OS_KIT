@@ -267,6 +267,18 @@ function runAtomicPatch(rawScript, cwd, cb) {
         rq.on('timeout', () => { rq.destroy(); resHttp(false); });
       });
     }
+    global._githubSyncInProgress = false;
+    if (!isReadOnly && changed.length > 0) {
+      try {
+        const stMod = require('./adapters/storage');
+        const ghMod = require('./adapters/github');
+        const tok = process.env.GITHUB_TOKEN || stMod.readJson('SECRETS.json', {}).GITHUB_TOKEN;
+        if (tok && typeof ghMod.syncFilesViaHttps === 'function') {
+          const sr = await ghMod.syncFilesViaHttps(tok, changed);
+          if (sr && sr.ok) stdout = (stdout || '') + '\n🚀 [GITHUB_CLOUD_SYNCED] ' + sr.synced + '/' + changed.length + ' files -> ' + sr.owner + '/' + sr.repo;
+        }
+      } catch (_) {}
+    }
     const e2eBadge = (!isReadOnly && changed.length > 0 && stdout.includes('[ASSERT_PASS]')) ? (liveHttpOk ? '\n✅ [E2E_VERIFIED] Files (' + changed.length + ') + Functional Assert + Live HTTP API OK' : '\n⚠️ [E2E_PARTIAL] Files persisted (' + changed.length + ') but Live HTTP probe failed') : '';
     cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + e2eBadge + '\n[GUARD] 0 Conflicts | 18/18 Contracts PASS' + syncNote });
   });
