@@ -4185,5 +4185,15 @@
     "ownerRole": "DONE",
     "wfStage": "DONE",
     "autopilot": false
+  },
+  {
+    "id": "SYS-1822",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "אימות והשלמת תיקון [SYS-1799] עבור StorageAdapter",
+    "priority": "גבוהה",
+    "date": "2026-12-30",
+    "status": "ממתין",
+    "tool": "gemini-flash-lite-latest"
   }
 ]
