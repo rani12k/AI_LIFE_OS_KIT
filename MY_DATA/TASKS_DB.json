@@ -6,9 +6,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1818",
@@ -17,9 +18,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1817",
@@ -28,9 +30,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1816",
@@ -39,9 +42,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/game_lobby_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1815",
@@ -50,9 +54,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1814",
@@ -61,9 +66,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1813",
@@ -72,9 +78,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1812",
@@ -83,9 +90,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1811",
@@ -94,9 +102,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-021",
@@ -120,9 +129,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1809",
@@ -131,9 +141,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1808",
@@ -142,9 +153,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-020",
@@ -177,9 +189,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1802",
@@ -188,9 +201,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1801",
@@ -199,9 +213,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1800",
@@ -210,9 +225,10 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/patch_runner_ui.js, ENGINE/z_chat_ux_upgrade_ui.js",
     "priority": "גבוה",
     "date": "2026-12-30",
-    "status": "בבדיקת QA",
-    "ownerRole": "QA",
-    "wfStage": "QA"
+    "status": "הושלם",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "UI-VERSION-BADGE",
@@ -4096,8 +4112,11 @@
     "title": "[BUG-019] תיקון שורשי לקריאת TASKS_DB.json ואישור QA",
     "priority": "גבוהה",
     "date": "2026-12-30",
-    "status": "ממתין",
-    "tool": "gemini-flash-lite-latest"
+    "status": "הושלם",
+    "tool": "gemini-flash-lite-latest",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1805",
@@ -4106,8 +4125,11 @@
     "title": "סגירת BUG-019 ו-BUG-020 לאחר אישור QA ויזואלי",
     "priority": "גבוהה",
     "date": "2026-12-30",
-    "status": "ממתין",
-    "tool": "gemini-flash-lite-latest"
+    "status": "הושלם",
+    "tool": "gemini-flash-lite-latest",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1806",
@@ -4116,8 +4138,11 @@
     "title": "[TASK-MCP-AGENT-TO-AGENT-MARKET] חיבור נקודת קצה /api/mcp/v1 וכתיבת MCPMarketAdapter",
     "priority": "בינונית",
     "date": "2026-12-30",
-    "status": "ממתין",
-    "tool": "gemini-flash-lite-latest"
+    "status": "הושלם",
+    "tool": "gemini-flash-lite-latest",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1807",
@@ -4126,8 +4151,11 @@
     "title": "השלמת בדיקות יחידה ואפיון JSON-RPC 2.0 עבור MCP Market",
     "priority": "גבוהה",
     "date": "2026-12-30",
-    "status": "ממתין",
-    "tool": "gemini-flash-lite-latest"
+    "status": "הושלם",
+    "tool": "gemini-flash-lite-latest",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1820",
@@ -4136,8 +4164,11 @@
     "title": "החלפת setProperty display none important ב-removeProperty display ב-z_chat_ux_upgrade_ui.js ו-game_lobby_ui.js",
     "priority": "גבוהה",
     "date": "2026-12-30",
-    "status": "ממתין",
-    "tool": "gemini-flash-lite-latest"
+    "status": "הושלם",
+    "tool": "gemini-flash-lite-latest",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1821",
@@ -4146,7 +4177,10 @@
     "title": "תיקון שורשי לפתיחת חלוניות gMod בסרגל העליון (display:flex !important) והוספת כפתורי המשכיות לבועות האחרונות ב-#chatThread",
     "priority": "גבוהה",
     "date": "2026-12-30",
-    "status": "ממתין",
-    "tool": "gemini-flash-lite-latest"
+    "status": "הושלם",
+    "tool": "gemini-flash-lite-latest",
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   }
 ]

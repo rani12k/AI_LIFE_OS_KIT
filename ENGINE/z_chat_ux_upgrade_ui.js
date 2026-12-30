@@ -145,4 +145,13 @@
       bar.append(b1, b2); th.lastElementChild.appendChild(bar);
     }
   }, 600);
+
+/* FIX_CLOSE_MOD_ESC_V1 */
+  document.addEventListener("click", function(ev) {
+    var btn = ev.target && ev.target.closest("button");
+    if (btn && /חזרה לצאט|ESC/i.test(btn.textContent || "")) {
+      var m = document.getElementById("gMod");
+      if (m) { m.classList.remove("open"); m.style.removeProperty("display"); m.style.display = "none"; }
+    }
+  }, true);
 })();
