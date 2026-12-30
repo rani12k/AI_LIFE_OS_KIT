@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T11:27:31.818Z",
-  "totalCapabilities": 291,
+  "updatedAt": "2026-12-30T11:28:41.966Z",
+  "totalCapabilities": 290,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,15 +8,6 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
-      {
-        "id": "SYS-1799",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
       {
         "id": "SYS-1798",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/github_api_sync.js",
@@ -85,7 +76,7 @@
         "title": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "what": "בדיקת אימות סנכרון דו-כיווני (Cloud Patch -> GitHub -> Local Auto-Pull ללא איבוד נתונים)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (הושלם)",
+        "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -112,7 +103,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -130,7 +121,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/dev_agent.js, ENGINE/verify_all.js, ENGINE/atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -139,7 +130,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/system_runners_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -148,7 +139,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -157,7 +148,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -166,7 +157,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html, ENGINE/conflict_scanner.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -175,7 +166,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -184,7 +175,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -193,7 +184,7 @@
         "title": "עדכון תשתית: ENGINE/server.js",
         "what": "עדכון תשתית: ENGINE/server.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -481,7 +472,7 @@
         "title": "אכיפת הרצת כל תיקון באג או שינוי מערכת דרך מנגנון הטייס האוטונומי (Autopilot Governance Gate)",
         "what": "עיגון נוהל ומנגנון שמשגר כל משימת תיקון ישירות לתור הטייס האוטונומי לביצוע מבוקר, אימות חוזים ותיעוד ביומן ההרצה.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -787,7 +778,7 @@
         "title": "בדיקת QA ואימות מקצה-לקצה של 4 ה-Workflows הנוספים ב-System Runners (Health QA, New User, Drive, White-Label)",
         "what": "אימות כפתורי הרצה, מעברי שלבים, לוגים, ניתוק (Reset) וסנכרון בכל 4 הראנרים הנוספים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       }
@@ -851,7 +842,7 @@
         "title": "חבילת חיבוריות אוניברסלית (Universal Context Bridge + MCP + OAuth 2.1)",
         "what": "תבנית חיבור מהירה (1-Click) ל-NotebookLM, Claude, ChatGPT וכלים חיצוניים נוספים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
@@ -873,7 +864,7 @@
         "title": "הפרדת רכיבי תשתית לשימוש חוזר (CORE) מרכיבים אפליקטיביים (APPS)",
         "what": "פיצול מודולרי של ENGINE/CORE ממודולי התוכן והדומיינים האישיים/ארגוניים ליצירת מוצר מדף נקי.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -1216,9 +1207,9 @@
         "title": "השלמת ניקוי מצב משתמש (הסתרת סוכן פיתוח וכפתורי ניהול .admin-only), הוספת חיווי שלבים בזמן אמת בצ'אט, ושינוי נתיב גיבוי לדיסק המערכת החיצוני (AI_LIFE_OS_BACKUPS)",
         "what": "השלמת ניקוי מצב משתמש (הסתרת סוכן פיתוח וכפתורי ניהול .admin-only), הוספת חיווי שלבים בזמן אמת בצ'אט, ושינוי נתיב גיבוי לדיסק המערכת החיצוני (AI_LIFE_OS_BACKUPS)",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (בוטלה)",
-        "exposure": "ARCHIVED_OBSOLETE",
-        "exposureLabel": "📦 הוחלפה / ארכיון"
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
       {
         "id": "SYS-117",
