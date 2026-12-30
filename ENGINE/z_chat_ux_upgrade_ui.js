@@ -79,22 +79,7 @@
     s.textContent = "#gStage,#chatThread{max-width:960px!important;width:100%!important;margin-inline:auto!important}.ai-code-card,.ai-code-card pre,.ai-code-card code,#chatThread pre,#chatThread code{direction:ltr!important;text-align:left!important;unicode-bidi:isolate!important;font-family:monospace!important}.ai-code-card{margin:10px 0;border-radius:10px;border:1px solid #334155;background:#090d16;overflow:hidden}.ai-code-header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:#131b2e;border-bottom:1px solid #263248;direction:rtl;flex-wrap:wrap}.ai-code-lang{direction:ltr;font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase}.ai-code-actions{display:flex;gap:6px}.ai-code-btn{background:#1e293b;color:#f1f5f9;border:1px solid #475569;border-radius:6px;padding:4px 9px;font-size:11.5px;cursor:pointer}.ai-code-btn.runner-btn{background:rgba(16,185,129,.2);border-color:#10b981;color:#6ee7b7;font-weight:600}.ai-code-card pre{margin:0!important;padding:10px 12px!important;overflow-x:auto!important;white-space:pre!important;font-size:12.5px!important;color:#e2e8f0!important}.sys1788-wf-bar{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,.25)}";
     (document.head || document.documentElement).appendChild(s);
   }
-  /* LIVE_HEADER_VERSION_BADGE */
-  function ensureVersionBadge() {
-    var vb = document.getElementById("lifeosVersionBadge");
-    if (!vb) {
-      var hd = document.getElementById("gHead") || document.querySelector("header");
-      if (!hd) return;
-      vb = document.createElement("span"); vb.id = "lifeosVersionBadge";
-      vb.style.cssText = "font-size:10.5px;font-weight:700;font-family:monospace;padding:2px 7px;border-radius:6px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;margin-inline:4px;white-space:nowrap;direction:ltr;";
-      hd.appendChild(vb);
-    }
-    vb.textContent = "v2.1230.1346";
-    vb.title = "גרסת מנוע פעילה (מתעדכנת אוטומטית בכל פאץ׳)";
-  }
-  setTimeout(ensureVersionBadge, 350);
   function run() {
-    ensureVersionBadge();
     ensureZStyles();
     var th = document.getElementById("chatThread"); if (!th) return;
     if (!th.dataset.r3) { th.dataset.r3 = "1"; try { var sv = localStorage.getItem(HK); if (sv && !th.children.length) { th.innerHTML = sv; th.scrollTop = th.scrollHeight; } } catch (_) {} }
@@ -171,25 +156,19 @@
   };
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
   setTimeout(run, 200);
+/* SAFE_ONE_SHOT_VERSION_AND_CSS */
+  setTimeout(function() {
+    if (!document.getElementById("z-chat-ux-styles")) {
+      var s = document.createElement("style"); s.id = "z-chat-ux-styles";
+      s.textContent = "#gStage,#chatThread{max-width:960px!important;width:100%!important;margin-inline:auto!important}.ai-code-card,.ai-code-card pre,.ai-code-card code,#chatThread pre,#chatThread code{direction:ltr!important;text-align:left!important;unicode-bidi:isolate!important;font-family:monospace!important}.ai-code-card{margin:10px 0;border-radius:10px;border:1px solid #334155;background:#090d16;overflow:hidden}.ai-code-header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:#131b2e;border-bottom:1px solid #263248;direction:rtl;flex-wrap:wrap}.ai-code-lang{direction:ltr;font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase}.ai-code-actions{display:flex;gap:6px}.ai-code-btn{background:#1e293b;color:#f1f5f9;border:1px solid #475569;border-radius:6px;padding:4px 9px;font-size:11.5px;cursor:pointer}.ai-code-btn.runner-btn{background:rgba(16,185,129,.2);border-color:#10b981;color:#6ee7b7;font-weight:600}.ai-code-card pre{margin:0!important;padding:10px 12px!important;overflow-x:auto!important;white-space:pre!important;font-size:12.5px!important;color:#e2e8f0!important}.sys1788-wf-bar{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,.25)}";
+      (document.head || document.documentElement).appendChild(s);
+    }
+    var hd = document.getElementById("gHead") || document.querySelector("header");
+    if (hd && !document.getElementById("lifeosVersionBadge")) {
+      var vb = document.createElement("span"); vb.id = "lifeosVersionBadge";
+      vb.style.cssText = "font-size:10px;font-weight:700;font-family:monospace;padding:2px 6px;border-radius:6px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;margin-inline:3px;white-space:nowrap;direction:ltr;";
+      vb.textContent = "v2.1230.1459";
+      hd.appendChild(vb);
+    }
+  }, 600);
 })();
-
-
-// NODE
-// FIXED: Closed missing bracket in file existence check and completed array parsing safely
-const fs = require('fs');
-const path = require('path');
-const tasksPath = path.join(__dirname, '../MY_DATA', 'TASKS_DB.json');
-if (!fs.existsSync(tasksPath)) {
-  console.log('קובץ המשימות MY_DATA/TASKS_DB.json אינו קיים.');
-} else {
-  try {
-    const rawData = fs.readFileSync(tasksPath, 'utf8');
-    const tasksData = JSON.parse(rawData);
-    const tasks = Array.isArray(tasksData) ? tasksData : (tasksData.tasks || []);
-    const openCount = tasks.filter(t => t.status !== 'הושלם').length;
-    console.log('מספר המשימות הפתוחות: ' + openCount);
-  } catch (e) {
-    console.log('שגיאה בניתוח קובץ המשימות: ' + e.message);
-  }
-}
-// ASSERT: SYS-1829 AST Syntax Fixed

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:46:12.642Z",
+  "updatedAt": "2026-12-30T14:59:24.542Z",
   "totalCapabilities": 293,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -7,31 +7,29 @@
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
-    "ממשק משתמש וחוויית שימוש": [
+    "תשתית והנדסת מערכת": [
       {
         "id": "UI-VERSION-BADGE",
-        "title": "הצגת מספר גרסה פעילה בראש הדף (Header) לזיהוי מיידי בצילומי מסך",
-        "what": "הצגת מספר גרסה פעילה בראש הדף (Header) לזיהוי מיידי בצילומי מסך",
+        "title": "הצגת מספר גרסה פעילה בראש הדף (v2.1230.1459)",
+        "what": "הצגת מספר גרסה פעילה בראש הדף (v2.1230.1459)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      }
-    ],
-    "תשתית והנדסת מערכת": [
+      },
       {
         "id": "SYS-1799",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
         "id": "BUG-017",
-        "title": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
-        "what": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org) למניעת דריסת TASKS_DB.json בהתעוררות השרת",
+        "title": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org)",
+        "what": "תיקון סנכרון דו-סניפי ל-GitHub (main + stable-v2-org)",
         "why": "אוטומציה, יציבות ומשילות מערכת (BUG)",
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
