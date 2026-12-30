@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:08:42.854Z",
+  "updatedAt": "2026-12-30T20:10:35.620Z",
   "totalCapabilities": 312,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,12 +10,12 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1814",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/game_lobby_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/game_lobby_ui.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
         "id": "SYS-1813",
