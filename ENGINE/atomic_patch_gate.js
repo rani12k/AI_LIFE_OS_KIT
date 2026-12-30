@@ -285,7 +285,21 @@ function runAtomicPatch(rawScript, cwd, cb) {
         }
       } catch (_) {}
     }
-    const e2eBadge = (!isReadOnly && changed.length > 0 && stdout.includes('[ASSERT_PASS]')) ? (liveHttpOk ? '\n✅ [E2E_VERIFIED] Files (' + changed.length + ') + Functional Assert + Live HTTP API OK' : '\n⚠️ [E2E_PARTIAL] Files persisted (' + changed.length + ') but Live HTTP probe failed') : '';
+    /* UI_BROWSER_VERIFY_GATE */
+const uiChanged = changed.filter(f => /(DASHBOARD\.html|dashboard\.js|_ui\.js|google_ai_mode\.js)$/i.test(f));
+      if (!isReadOnly && uiChanged.length > 0) {
+        for (const uf of uiChanged) {
+          if (uf.endsWith('.js')) {
+            const uCode = fs.readFileSync(path.join(cwd, uf), 'utf8');
+            const noop = () => {}; const mockEl = { style: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, setAttribute: noop, appendChild: noop, append: noop, remove: noop, querySelector: () => null, querySelectorAll: () => [], addEventListener: noop };
+            const mockDoc = { getElementById: () => mockEl, querySelector: () => mockEl, querySelectorAll: () => [], createElement: () => mockEl, head: mockEl, body: mockEl, documentElement: mockEl, addEventListener: noop };
+            const mockWin = { document: mockDoc, location: { href: 'http://localhost', pathname: '/' }, localStorage: { getItem: () => null, setItem: noop, removeItem: noop }, fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({}), text: () => Promise.resolve('') }), addEventListener: noop, setTimeout: noop, setInterval: noop };
+            mockWin.window = mockWin; mockWin.MutationObserver = function() { this.observe = noop; this.disconnect = noop; };
+            vm.runInNewContext(uCode, Object.assign({ console, URL, Set, Map, Promise, RegExp, JSON, Date, Math, Array, Object, String, Number, Boolean, Error }, mockWin), { filename: uf, timeout: 1500 });
+          }
+        }
+      }
+      const e2eBadge = (!isReadOnly && changed.length > 0 && stdout.includes('[ASSERT_PASS]')) ? (uiChanged.length > 0 ? '\n👁️ [UI_BROWSER_VERIFY_REQUIRED] UI changed (' + uiChanged.join(', ') + ') — Refresh browser & verify visually!' : (liveHttpOk ? '\n✅ [E2E_VERIFIED] Files (' + changed.length + ') + Functional Assert + Live HTTP API OK' : '\n⚠️ [E2E_PARTIAL] Files persisted (' + changed.length + ') but Live HTTP probe failed')) : '';
     cb(null, { ok: true, backup: 'ATOMIC' + Date.now(), changedFiles: changed, stdout: (stdout || '').trim() + e2eBadge + '\n[GUARD] 0 Conflicts | 18/18 Contracts PASS' + syncNote });
   });
 }
@@ -298,3 +312,7 @@ module.exports = { runAtomicPatch, cleanScript, runTransverseGuards };
 
 
 // PATCH APPLIED SUCCESSFULLY FOR SYS-1786
+
+
+
+// PATCH_SUCCESS: UI_BROWSER_VERIFY_GATE_FIXED
