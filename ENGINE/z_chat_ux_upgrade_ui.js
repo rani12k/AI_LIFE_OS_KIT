@@ -205,28 +205,17 @@
     if (!errMatch) { _autoHealCount = 0; return; }
     if (_autoHealCount >= 2) return;
     _autoHealCount++;
-    var th = document.getElementById("chatThread");
-    var statusBub = document.createElement("div");
-    statusBub.className = "ai-bubble-raw";
-    statusBub.style.cssText = "background:#1e1b4b;border:1px solid #818cf8;border-radius:14px;padding:12px;color:#e0e7ff;direction:rtl;align-self:stretch;";
-    statusBub.innerHTML = "<div style=\"font-size:11.5px;color:#a5b4fc;font-weight:700;margin-bottom:4px;\">🔧 מנגנון תיקון עצמי אוטומטי (ניסיון " + _autoHealCount + "/2)</div><div class=\"bubble-body\">⏳ מנתח את שגיאת ה-Patch Runner ומפיק קוד מתוקן...</div>";
-    if (th) { th.appendChild(statusBub); th.scrollTop = th.scrollHeight; }
-    var prompt = "תקן אוטומטית את שגיאת ההרצה הבאה מ-Patch Runner.\n" +
-      "כללים קשיחים: 1) החזר בלוק קוד אחד בלבד שמתחיל ב-// NODE. 2) השתמש ב-process.cwd() במקום __dirname. 3) סגור את כל הסוגריים וסיים ב-// ASSERT: ובדיקת console.log(\"[ASSERT_PASS]\").\n\n" +
-      "השגיאה שחזרה:\n" + String(resTxt || "").slice(0, 900) + "\n\n" +
-      "הקוד שנכשל:\n" + String(window._lastRunnerCode || "").slice(0, 2200);
-    var router = window.AI_ROUTER || window.Router;
-    if (router && typeof router.routeTask === "function") {
-      router.routeTask({ task: prompt, maxTokens: 2048, mode: "concise" }).then(function(out) {
-        var ans = (out && (out.text || out.output || out.response)) || String(out || "");
-        var b = statusBub.querySelector(".bubble-body");
-        if (b) { b.textContent = "✅ הופק תיקון אוטומטי מוכן לשיגור:\n\n" + ans; }
-        if (typeof run === "function") setTimeout(run, 150);
-        if (th) th.scrollTop = th.scrollHeight;
-      }).catch(function(e) {
-        var b = statusBub.querySelector(".bubble-body");
-        if (b) b.textContent = "❌ שגיאה בהפקת תיקון עצמי: " + (e && e.message ? e.message : e);
-      });
-    }
+    var inp = document.getElementById("taskInput");
+    var sendBtn = document.getElementById("runBtn");
+    if (!inp || !sendBtn) return;
+    var prompt = "🔧 תיקון עצמי אוטומטי (ניסיון " + _autoHealCount + "/2) לשגיאת Patch Runner:\n" +
+      "כללים קשיחים: 1) החזר בלוק קוד אחד בלבד שמתחיל ב-// NODE ללא טקסט עברי מחוץ להערות. 2) השתמש ב-process.cwd() במקום __dirname. 3) סגור את כל הסוגריים וסיים ב-// ASSERT: ובדיקת console.log(\"[ASSERT_PASS]\").\n\n" +
+      "השגיאה שחזרה:\n" + String(resTxt || "").slice(0, 700) + "\n\n" +
+      "הקוד שנכשל:\n" + String(window._lastRunnerCode || "").slice(0, 1800);
+    setTimeout(function() {
+      inp.value = prompt;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      sendBtn.click();
+    }, 350);
   };
 })();
