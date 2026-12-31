@@ -20,7 +20,7 @@ function resolveRelevantContext(cwd, taskBlob) {
   if (/טייס|קוקפיט|pilot/i.test(taskBlob)) candidates.push('ENGINE/pilot_ux_ui.js');
   if (/ראנר|System Runners|Voice|Onboarding/i.test(taskBlob)) candidates.push('ENGINE/system_runners_ui.js');
   if (/שרת|API|endpoint|server|MCP|A2A|Usage|OAuth/i.test(taskBlob)) candidates.push('ENGINE/server.js', 'ENGINE/adapters/storage.js');
-  if (/UI|ממשק|דשבורד|ניווט|צ׳אט|z_chat|כפתור/i.test(taskBlob)) candidates.push('ENGINE/z_chat_ux_upgrade_ui.js');
+  if (/UI|ממשק|דשבורד|ניווט|צ׳אט|שיחה|משחק|UX-WF|z_chat|כפתור/i.test(taskBlob)) candidates.push('ENGINE/z_chat_ux_upgrade_ui.js');
   if (!candidates.length) candidates.push('ENGINE/dashboard.js', 'ENGINE/DASHBOARD.html');
   return candidates.slice(0, 2).map(rel => {
     const fp = path.join(cwd, rel);
@@ -78,10 +78,12 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     ].filter(Boolean).join('\n\n');
 
     const apiHost = ['generativelanguage', 'googleapis', 'com'].join('.');
+    /* STRICT_JSON_SCHEMA_PROMPT_V1 */
+    const hardenedPrompt = prompt + '\n\nCRITICAL: Return ONLY a valid JSON object with exact keys: {"summary":"short hebrew summary","nodeScript":"// NODE\\n...full working code with // ASSERT: ..."}. Never leave nodeScript empty.';
     const apiEndpoint = 'https://' + apiHost + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
     const gr = await fetch(apiEndpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+      body: JSON.stringify({ contents: [{ parts: [{ text: hardenedPrompt }] }], generationConfig: { responseMimeType: 'application/json' } })
     });
     const gj = await gr.json();
     const rawTxt = gj?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
