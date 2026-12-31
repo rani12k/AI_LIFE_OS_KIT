@@ -1,12 +1,41 @@
 {
-  "updatedAt": "2026-12-31T09:21:20.857Z",
-  "totalCapabilities": 349,
+  "updatedAt": "2026-12-31T09:36:12.573Z",
+  "totalCapabilities": 352,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
+    "ייצוב תשתית": [
+      {
+        "id": "STAB-01",
+        "title": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
+        "what": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "STAB-02",
+        "title": "חיבור מנגנון Auto-Bug אוטומטי בכישלון ריצת טייס ב-ENGINE/unified_code_executor.js",
+        "what": "חיבור מנגנון Auto-Bug אוטומטי בכישלון ריצת טייס ב-ENGINE/unified_code_executor.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (פתוח)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "STAB-03",
+        "title": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI לאחר הבראה",
+        "what": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI לאחר הבראה",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (פתוח)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      }
+    ],
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1835",
