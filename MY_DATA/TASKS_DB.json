@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1840",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
+    "priority": "גבוה",
+    "date": "2026-12-31",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1839",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
