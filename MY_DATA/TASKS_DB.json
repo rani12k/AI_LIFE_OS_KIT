@@ -49,9 +49,9 @@
     "description": "ב-ENGINE/pilot_ux_ui.js החלף את הבלוק SYNC_ANDROID_COPY_LOG_V2 בבלוק חדש MODAL_SAFE_COPY_V3 שמצמיד textarea זמני לתוך document.getElementById(\"gMod\") (ולא ל-body) כדי לעקוף focus-trap של מודאל באנדרואיד.",
     "domain": "ייצוב תשתית",
     "priority": "קריטית",
-    "status": "בתהליך",
+    "status": "פתוח",
     "wfStage": "PM",
-    "autopilot": true,
+    "autopilot": false,
     "verificationContract": {
       "targetFiles": [
         "ENGINE/pilot_ux_ui.js"
