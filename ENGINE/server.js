@@ -244,6 +244,22 @@ const _srv = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     return res.end(JSON.stringify({ ok: true, manifest: getMcpMarketManifest(process.cwd()) }));
   }
+  /* ENSURE_CORE_STAB_TASKS_V1 */
+  try {
+    const _tp = path.join(process.cwd(), "MY_DATA", "TASKS_DB.json");
+    if (fs.existsSync(_tp)) {
+      const _raw = JSON.parse(fs.readFileSync(_tp, "utf8").replace(/^\uFEFF/, ""));
+      const _arr = Array.isArray(_raw) ? _raw : (_raw.tasks || []);
+      let _chg = false;
+      [{ id: "STAB-01", title: "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד", status: "הושלם", wfStage: "DONE", autopilot: false },
+       { id: "STAB-02", title: "חיבור מנגנון Auto-Bug אוטומטי בכישלון ריצת טייס", status: "ממתין", wfStage: "PM", dependsOn: "STAB-01", autopilot: true, verificationContract: { targetFiles: ["ENGINE/unified_code_executor.js"], mustChangeFiles: true } },
+       { id: "STAB-03", title: "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI", status: "ממתין", wfStage: "PM", dependsOn: "STAB-02", autopilot: true, verificationContract: { targetFiles: ["ENGINE/conflict_scanner.js"], mustChangeFiles: true } }
+      ].reverse().forEach(st => {
+        if (!_arr.some(x => x && x.id === st.id)) { _arr.unshift({ ...st, domain: "ייצוב תשתית", priority: "קריטית", createdAt: new Date().toISOString() }); _chg = true; }
+      });
+      if (_chg) fs.writeFileSync(_tp, JSON.stringify(_raw, null, 2), "utf8");
+    }
+  } catch (_) {}
   /* DYNAMIC_GAME_STATE_API_V1 */
   if (req.method === "GET" && (req.url || "").split("?")[0] === "/api/game-state") {
     const allTasks = typeof store.readJson === "function" ? store.readJson("TASKS_DB.json", []) : [];

@@ -1,5 +1,49 @@
 [
   {
+    "id": "STAB-01",
+    "title": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
+    "status": "הושלם",
+    "wfStage": "DONE",
+    "autopilot": false,
+    "domain": "ייצוב תשתית",
+    "priority": "קריטית",
+    "createdAt": "2026-12-31T10:08:34.752Z"
+  },
+  {
+    "id": "STAB-02",
+    "title": "חיבור מנגנון Auto-Bug ��וטומטי בכישלון ריצת טייס",
+    "status": "ממתין",
+    "wfStage": "PM",
+    "dependsOn": "STAB-01",
+    "autopilot": true,
+    "verificationContract": {
+      "targetFiles": [
+        "ENGINE/unified_code_executor.js"
+      ],
+      "mustChangeFiles": true
+    },
+    "domain": "ייצוב תשתית",
+    "priority": "קריטית",
+    "createdAt": "2026-12-31T10:08:34.752Z"
+  },
+  {
+    "id": "STAB-03",
+    "title": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI",
+    "status": "ממתין",
+    "wfStage": "PM",
+    "dependsOn": "STAB-02",
+    "autopilot": true,
+    "verificationContract": {
+      "targetFiles": [
+        "ENGINE/conflict_scanner.js"
+      ],
+      "mustChangeFiles": true
+    },
+    "domain": "ייצוב תשתית",
+    "priority": "קריטית",
+    "createdAt": "2026-12-31T10:08:34.752Z"
+  },
+  {
     "id": "SYS-1835",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
