@@ -94,10 +94,12 @@
     "title": "[חוסם התקדמות] עצירת מעבר לשלב הבא כשקיים באג פתוח + יצירת באג אוטומטית על פיתוח שלא בוצע בפועל",
     "domain": "תשתית ואיכות",
     "priority": "קריטית",
-    "status": "פתוח",
-    "wfStage": "PM",
+    "status": "הושלם",
+    "wfStage": "DONE",
     "blocker": true,
-    "createdAt": "2026-12-31T08:40:05.147Z"
+    "createdAt": "2026-12-31T08:40:05.147Z",
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-1827",
