@@ -295,24 +295,25 @@ window.LifeOSClosedLoop = {
   setTimeout(bindBtn, 500);
 })();
 
-/* MODAL_SAFE_COPY_V3 */
+/* ANDROID_NATIVE_CLIPBOARD_V4 */
 document.addEventListener("click", function(e) {
   var btn = e.target && e.target.closest("#pCopyLog");
   if (!btn) return;
   e.preventDefault(); e.stopPropagation();
   var feed = document.getElementById("pLiveFeed");
   var txt = (feed && feed.textContent) ? feed.textContent.trim() : "";
-  if (!txt) return;
-  var container = document.getElementById("gMod");
-  if (!container) return;
-  var ta = document.createElement("textarea");
-  ta.value = txt; ta.style.cssText = "position:fixed;top:10px;left:10px;width:10px;height:10px;opacity:0.01;z-index:999999;";
-  container.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
-  var ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
-  ta.remove();
-  if (!ok && navigator.clipboard) { try { navigator.clipboard.writeText(txt); ok = true; } catch (_) {} }
-  btn.textContent = ok ? "✅ הועתק!" : "⚠️ בחר והעתק ידנית";
-  setTimeout(function(){ btn.textContent = "📋 העתק לוג"; }, 1800);
+  if (!txt) { btn.textContent = "⚠️ אין טקסט"; return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() {
+      btn.textContent = "✅ הועתק ללוח!";
+      setTimeout(function(){ btn.textContent = "📋 העתק לוג"; }, 2000);
+    }).catch(function() {
+      var ta = document.createElement("textarea"); ta.value = txt;
+      ta.style.cssText = "width:100%;height:90px;margin-top:8px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:8px;font-size:13px;";
+      feed.parentNode.appendChild(ta); ta.focus(); ta.select();
+      btn.textContent = "📋 סומן — לחץ העתק";
+    });
+  }
 }, true);
 
 
