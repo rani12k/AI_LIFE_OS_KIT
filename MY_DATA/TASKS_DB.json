@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1832",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/patch_runner_ui.js",
+    "priority": "גבוה",
+    "date": "2026-12-31",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "ARCH-ANTI-HALLUCINATION-03",
     "title": "ניתוק מודל flash-lite ממשימות קוד ואכיפת פלט מבוסס הוכחות בצ׳אט הפנימי",
     "domain": "ארכיטקטורה ואמינות",
