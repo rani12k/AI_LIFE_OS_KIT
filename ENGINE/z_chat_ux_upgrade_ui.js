@@ -205,4 +205,20 @@
     s.textContent = "#chatThread pre, #chatThread code { direction: ltr !important; text-align: left !important; unicode-bidi: isolate !important; }";
     (document.head || document.documentElement).appendChild(s);
   })();
+
+/* NO_LITE_AND_STRICT_KBD_LOCK_V1 */
+  setInterval(function(){
+    var inp = document.getElementById("taskInput");
+    if (inp && !inp.dataset.kbdLocked) {
+      inp.dataset.kbdLocked = "1";
+      inp.setAttribute("inputmode", "none");
+      inp.addEventListener("pointerdown", function(){ inp.setAttribute("inputmode", "text"); inp.focus(); });
+      inp.addEventListener("blur", function(){ inp.setAttribute("inputmode", "none"); });
+    }
+    var sel = document.getElementById("modelSelect") || document.querySelector("select[id*=model]");
+    if (sel && /lite/i.test(sel.value || "")) {
+      var opt = Array.from(sel.options).find(function(o){ return /2.5-flash|flash|pro/i.test(o.value) && !/lite/i.test(o.value); });
+      if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+    }
+  }, 600);
 })();
