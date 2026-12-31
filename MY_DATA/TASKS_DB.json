@@ -37,7 +37,7 @@
     "status": "בתהליך",
     "wfStage": "PM",
     "dependsOn": "STAB-01",
-    "autopilot": false,
+    "autopilot": true,
     "verificationContract": {
       "targetFiles": [
         "ENGINE/unified_code_executor.js"
@@ -47,10 +47,10 @@
     "domain": "ייצוב תשתית",
     "priority": "קריטית",
     "createdAt": "2026-12-31T10:08:34.752Z",
-    "autoAttempts": 2,
+    "autoAttempts": 1,
     "ownerRole": "QA",
-    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: ANTI-LOOP CHURN BREAKER: 3 עריכות רצופות על MY_DATA/TASKS_DB.json! עצור ובדוק את הקוד.",
-    "completedAt": "2026-12-31T10:26:38.144Z"
+    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: CONTRACT_MISMATCH: החוזה דרש שינוי ב-ENGINE/unified_code_executor.js אך שונו: ENGINE/pilot_ux_ui.js,MY_DATA/CAPABILITIES_CATALOG.json,MY_DATA/SYSTEM_GRAPH.json,MY_DATA/TASKS_DB.json,MY_DATA/CAPABILITIES_CATALOG.json,MY_DATA/SYSTEM_GRAPH.json",
+    "completedAt": "2026-12-31T10:26:46.009Z"
   },
   {
     "id": "STAB-03",
