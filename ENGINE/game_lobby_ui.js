@@ -41,4 +41,17 @@
     window._switchLifeOsView(window._glState.view);
   };
   var _t=0,_iv=setInterval(function(){_t++;if(document.getElementById("sys-225-manual-nav")||_t>30){clearInterval(_iv);window._renderLifeOsLobby();window._loadLifeOsLobby();}},200);
+
+/* STRICT_GAME_MODE_HIDE_CHAT_V1 */
+  (function(){
+    var st = document.createElement("style");
+    st.textContent = "body.gl-game-only #gStage, body.gl-game-only #gFoot, body.gl-game-only #chatThread, body.gl-game-only textarea, body.gl-game-only input[type=text] { display: none !important; }";
+    (document.head || document.documentElement).appendChild(st);
+    document.body.classList.add("gl-game-only");
+    var origSw = window._switchLifeOsView;
+    window._switchLifeOsView = function(m) {
+      document.body.classList.toggle("gl-game-only", m === "game");
+      if (typeof origSw === "function") origSw(m);
+    };
+  })();
 })();

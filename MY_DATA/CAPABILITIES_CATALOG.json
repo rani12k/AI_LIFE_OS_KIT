@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T00:02:26.638Z",
-  "totalCapabilities": 321,
+  "updatedAt": "2026-12-31T00:06:05.192Z",
+  "totalCapabilities": 322,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1824",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1823",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
@@ -422,7 +431,7 @@
         "title": "חשיפת שוק הסוכנים לפרוטוקול MCP חיצוני (Agent-to-Agent Economy: גילוי, שכירה וחיוב לפי הרצה)",
         "what": "חשיפת שוק הסוכנים לפרוטוקול MCP חיצוני (Agent-to-Agent Economy: גילוי, שכירה וחיוב לפי הרצה)",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (בתהליך)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
