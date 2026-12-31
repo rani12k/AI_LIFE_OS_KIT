@@ -144,6 +144,13 @@ function callGeminiCliHeadless(task, sysCtx, providerName) {
 }
 
 // --- SMART ROUTER: Task Decomposition & Rolling Context & Auto-Fallback ---
+function selectOptimalTier(task, intent, partsExtra) {
+  const t = String(task || "");
+  const isDevOrFix = ["code_dev", "architect", "qa"].includes(intent) || /קוד|פאץ|באג|תקן|בנה|הטמע|ממשק|ארכיטקט|חסימ|שער|אמת|ASSERT|NODE|ENGINE|UX-WF|BUG-/i.test(t);
+  if (isDevOrFix || (partsExtra && partsExtra.length > 0)) return "pro";
+  if (intent === "product_manager" || intent === "deep_analysis" || t.length > 120 || /סכם|נתח|השווה|תכנן|משימ|דוח/i.test(t)) return "flash";
+  return "lite";
+}
 function decomposeTask(task) {
   const t = (task || '').toLowerCase();
   if (/^#pm\b|\bpm\b|מוצר|אסטרטגיה|עדיפויות|roadmap|backlog/i.test(t)) return 'product_manager';
@@ -292,7 +299,14 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     enrichedSysCtx += extraToolsContext;
   }
 
-  const activeProviders = rawProviders.filter(p => p.status && p.status.includes('מחובר')).sort((a, b) => {
+  const isCloudEnv = (process.platform !== 'win32' || Boolean(process.env.RENDER));
+  const localOnlyAdapters = new Set(['web-agent', 'ollama-local', 'local-drive', 'local-ide']);
+  const activeProviders = rawProviders.filter(p => {
+    if (!p.status || !p.status.includes('מחובר')) return false;
+    const ad = (p.adapter || '').toLowerCase();
+    if (isCloudEnv && localOnlyAdapters.has(ad)) return false;
+    return true;
+  }).sort((a, b) => {
     const adA = (a.adapter || '').toLowerCase();
     const adB = (b.adapter || '').toLowerCase();
     if (partsExtra && partsExtra.length) {
@@ -308,6 +322,8 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       if (adA.includes('gemini') || adA.includes('groq')) return -1;
       if (adB.includes('gemini') || adB.includes('groq')) return 1;
     }
+    if (adA === 'gemini-api' && adB !== 'gemini-api') return -1;
+    if (adB === 'gemini-api' && adA !== 'gemini-api') return 1;
     return 0;
   });
 
@@ -338,8 +354,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       if (!gemKey) continue;
       
       const startTime = Date.now();
-      const isDeepOrDoc = (partsExtra && partsExtra.length > 0) || task.length > 260 || /סכם|נתח|השווה|בנה|תכנן|קורות חיים|חוזה|דוח|code|dev/i.test(task);
-      const pref = isDeepOrDoc ? 'pro' : 'lite';
+      const pref = selectOptimalTier(task, intent, partsExtra);
       const res = await new Promise(r => ai.callGemini(gemKey, task, enrichedSysCtx, pref, (ok, err) => r({ ok, err }), false, partsExtra));
       
       const latency = Date.now() - startTime;
@@ -432,7 +447,8 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
   // Auto-Fallback to default Gemini key if all else fails
   const defaultKey = process.env.GEMINI_API_KEY || secrets.GEMINI_API_KEY || key;
   if (defaultKey) {
-    const fallbackRes = await new Promise(r => ai.callGemini(defaultKey, task, enrichedSysCtx, 'lite', (ok, err) => r({ ok, err }), false, partsExtra));
+    const fallbackPref = selectOptimalTier(task, intent, partsExtra) === 'lite' ? 'lite' : 'flash';
+    const fallbackRes = await new Promise(r => ai.callGemini(defaultKey, task, enrichedSysCtx, fallbackPref, (ok, err) => r({ ok, err }), false, partsExtra));
     if (fallbackRes.ok) return cb(fallbackRes.ok, null);
     if (fallbackRes.err) errors.push(`Default Gemini Fallback: ${fallbackRes.err}`);
   }
@@ -443,7 +459,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
   return cb(null, msg);
 }
 
-module.exports = { routeTask, decomposeTask, assembleRollingContext };
+module.exports = { routeTask, decomposeTask, assembleRollingContext, selectOptimalTier };
 
 
 

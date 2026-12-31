@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1834",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/adapters/router.js",
+    "priority": "גבוה",
+    "date": "2026-12-31",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1833",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
