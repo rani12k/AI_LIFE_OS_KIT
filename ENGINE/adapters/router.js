@@ -219,7 +219,9 @@ function assembleRollingContext(task, sysCtx) {
     const systemState = store.readText('SYSTEM_STATE.md');
     summaryStr = `SYSTEM_STATE: ${systemState.slice(0, 800)}\nUSER_MEMORY: ${userMem.slice(0, 600)}`;
   } catch {}
-  return `--- CURRENT TIME & DATE (AUTHORITATIVE) ---\nזהות זמן נוכחית: ${exactDateTime}\nהנחיה קשיחה: Always rely strictly on this injected current date and time; never guess or calculate the time from older memory files.\n\n--- INTENT: ${intent} ---\n--- SUMMARY & MEMORY ---\n${summaryStr}\n--- RECENT CHAT (Last 4) ---\n${recentMessagesStr}\n--- SYSTEM_CONTEXT ---\n${sysCtx || ''}`;
+  /* CLEAN_GENERAL_CHAT_CONTEXT_V1 */
+  const cleanSys = /#pm|#arch|#qa|#dev|BUG-|SYS-|STAB-|קוד|פאץ/i.test(task) ? (sysCtx || "") : "אתה עוזר אישי חכם, טבעי ומועיל. ענה ישירות ובעברית ברורה לשאלת המשתמש ללא הזכרת משימות פיתוח, באגים או קוד אלא אם נשאלת עליהם.";
+  return `--- CURRENT TIME & DATE ---\n${exactDateTime}\n\n--- RECENT CHAT ---\n${recentMessagesStr}\n\n--- INSTRUCTIONS ---\n${cleanSys}`;
 }
 
 
