@@ -230,4 +230,20 @@
       if (full.indexOf("const ") === -1 && full.indexOf("require(") === -1) b.remove();
     });
   }, 300);
+
+/* CLEAN_CHAT_BUBBLES_OBSERVER_V2 */
+  const cleanNonDevButtons = () => {
+    document.querySelectorAll("button").forEach(btn => {
+      const txt = (btn.textContent || "").trim();
+      if (txt.includes("חזור למפת המשחק") || txt.includes("הפק קוד מוכן להרצה")) {
+        const bubble = btn.closest("div[class], div[style]");
+        const bTxt = bubble ? (bubble.textContent || "") : "";
+        if (!/\/\/ NODE|BUG-\d+|SYS-\d+|STAB-\d+|\[ASSERT/i.test(bTxt)) {
+          btn.style.display = "none";
+        }
+      }
+    });
+  };
+  new MutationObserver(cleanNonDevButtons).observe(document.body, { childList: true, subtree: true });
+  cleanNonDevButtons();
 })();

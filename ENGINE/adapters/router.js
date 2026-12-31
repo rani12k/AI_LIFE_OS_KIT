@@ -218,7 +218,7 @@ function assembleRollingContext(task, sysCtx) {
     summaryStr = `SYSTEM_STATE: ${systemState.slice(0, 800)}\nUSER_MEMORY: ${userMem.slice(0, 600)}`;
   } catch {}
   /* CLEAN_GENERAL_CHAT_CONTEXT_V1 */
-  const cleanSys = /#pm|#arch|#qa|#dev|BUG-|SYS-|STAB-|קוד|פאץ/i.test(task) ? (sysCtx || "") : "אתה עוזר אישי חכם, טבעי ומועיל. ענה ישירות ובעברית ברורה לשאלת המשתמש ללא הזכרת משימות פיתוח, באגים או קוד אלא אם נשאלת עליהם.";
+  const cleanSys = /#pm|#arch|#qa|#dev|BUG-|SYS-|STAB-|קוד|פאץ/i.test(task) ? (sysCtx || "") : "אתה יועץ ועוזר אישי ברמה הגבוהה ביותר עבור רני. תן תשובות חכמות, מעמיקות, מדויקות ובעלות ערך מעשי גבוה בעברית טבעית וברורה. אם הוזרקו תוצאות חיפוש חיות (LIVE WEB SEARCH RESULTS) — חלץ מהן את הנתונים המדויקים והצג אותם בביטחון. לעולם אל תזכיר משימות פיתוח, באגים או קוד בשיחה רגילה.";
   return `--- CURRENT TIME & DATE ---\n${exactDateTime}\n\n--- RECENT CHAT ---\n${recentMessagesStr}\n\n--- INSTRUCTIONS ---\n${cleanSys}`;
 }
 
@@ -295,13 +295,30 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       }
     } catch {}
   }
-  /* LIVE_WEB_GROUNDING_FOR_LITE_V1 */
+  /* REAL_WEB_GROUNDING_V2 */
   if (intent === "web_search") {
     try {
-      const ddgRes = await fetch("https://duckduckgo.com" + encodeURIComponent(task) + "&format=json&no_html=1");
-      const ddgJson = await ddgRes.json();
-      const snippet = ddgJson.AbstractText || (ddgJson.RelatedTopics && ddgJson.RelatedTopics[0] && ddgJson.RelatedTopics[0].Text) || "";
-      if (snippet) extraToolsContext += "\n\n--- LIVE WEB SEARCH CONTEXT ---\n" + snippet;
+      const snippets = [];
+      const ddgUrl = new URL("https://duckduckgo.com");
+      ddgUrl.searchParams.set("q", task);
+      const wRes = await fetch(ddgUrl.toString(), { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }, signal: AbortSignal.timeout(4500) });
+      const html = await wRes.text();
+      for (const m of html.matchAll(/class="result__snippet"[^>]*>([\s\S]*?)<\/a>/gi)) {
+        const clean = m[1].replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").trim();
+        if (clean) snippets.push(clean);
+      }
+      if (!snippets.length) {
+        const wikiUrl = new URL("https://wikipedia.org");
+        wikiUrl.searchParams.set("action", "query"); wikiUrl.searchParams.set("list", "search");
+        wikiUrl.searchParams.set("srsearch", task); wikiUrl.searchParams.set("format", "json");
+        const wk = await (await fetch(wikiUrl.toString(), { signal: AbortSignal.timeout(3500) })).json();
+        for (const s of (wk?.query?.search || []).slice(0, 3)) {
+          snippets.push(s.title + ": " + String(s.snippet || "").replace(/<[^>]+>/g, ""));
+        }
+      }
+      if (snippets.length) {
+        extraToolsContext += "\n\n--- LIVE WEB SEARCH RESULTS (CURRENT) ---\n" + snippets.slice(0, 5).map((s, i) => (i + 1) + ". " + s).join("\n") + "\nהנחיה: השתמש בנתונים החיים שלמעלה כדי לענות תשובה מדויקת, מלאה ומיידית בעברית.";
+      }
     } catch (_) {}
   }
   if (extraToolsContext) {
