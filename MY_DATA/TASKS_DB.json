@@ -476,9 +476,9 @@
     "ownerRole": "QA",
     "wfStage": "DEV",
     "updatedAt": "2026-12-28T16:33:47.495Z",
-    "autoAttempts": 5,
+    "autoAttempts": 4,
     "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
-    "completedAt": "2026-12-31T00:29:36.314Z",
+    "completedAt": "2026-12-31T00:27:11.504Z",
     "autopilot": false
   },
   {
@@ -4252,6 +4252,16 @@
     "domain": "מערכת",
     "title": "הטמעת מתאם MCP Server Adapter לשוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET)",
     "priority": "בינונית",
+    "date": "2026-12-31",
+    "status": "ממתין",
+    "tool": "gemini-flash-lite-latest"
+  },
+  {
+    "id": "SYS-1828",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "בחינה והרצת מתאם MCP Server לשוק הסוכנים",
+    "priority": "גבוהה",
     "date": "2026-12-31",
     "status": "ממתין",
     "tool": "gemini-flash-lite-latest"
