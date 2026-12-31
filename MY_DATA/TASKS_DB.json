@@ -488,10 +488,13 @@
     "title": "מנוע ייבוא והסבת סוכנים חיצוניים (1-Click Agent Migrator עבור GPTs, Claude, n8n ו-Make)",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "פתוח",
-    "ownerRole": "DEV",
+    "status": "בתהליך",
+    "ownerRole": "QA",
     "wfStage": "DEV",
-    "updatedAt": "2026-12-28T16:33:47.495Z"
+    "updatedAt": "2026-12-28T16:33:47.495Z",
+    "autoAttempts": 1,
+    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
+    "completedAt": "2026-12-31T02:37:03.802Z"
   },
   {
     "id": "TASK-AGENT-CREATOR-ECONOMY-CORE",
@@ -516,9 +519,10 @@
     "ownerRole": "QA",
     "wfStage": "DEV",
     "updatedAt": "2026-12-28T16:33:47.495Z",
-    "autoAttempts": 1,
+    "autoAttempts": 2,
     "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
-    "completedAt": "2026-12-31T02:33:58.997Z"
+    "completedAt": "2026-12-31T02:37:12.095Z",
+    "autopilot": false
   },
   {
     "id": "TASK-OOTB-HOME-WORK-HUB",
