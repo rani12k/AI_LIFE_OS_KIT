@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T08:40:06.034Z",
+  "updatedAt": "2026-12-31T08:44:56.852Z",
   "branches": [
     "stable-v2-org",
     "main"
   ],
-  "nodeCount": 38,
+  "nodeCount": 39,
   "nodes": [
     "DASHBOARD.html",
     "DASHBOARD_LEGACY.html",
@@ -22,6 +22,7 @@
     "game_lobby_ui.js",
     "gdoc_wizard_api.js",
     "gfs_snapshot_manager.js",
+    "global_mobile_ux_ui.js",
     "google_ai_mode.js",
     "key_vault_ui.js",
     "live_proxy.js",

@@ -251,6 +251,8 @@ const _srv = http.createServer((req, res) => {
     const closedSet = new Set(["הושלם", "DONE", "בוטלה", "בוטל", "CANCELED"]);
     const pausedSet = new Set(["מושהה (PAUSED)", "נחסם"]);
     const completed = list.filter(t => t && closedSet.has(String(t.status || "").trim()));
+    /* BUG_022_BLOCKER_GATE */
+    const activeBugs = list.filter(t => t && /^BUG-/i.test(String(t.id || "")) && !closedSet.has(String(t.status || "").trim()));
     const openActive = list.filter(t => t && !closedSet.has(String(t.status || "").trim()) && !pausedSet.has(String(t.status || "").trim()) && !/^SYS-18\d\d$/.test(String(t.id || "")));
     const pausedList = list.filter(t => t && pausedSet.has(String(t.status || "").trim()));
     const xp = completed.length * 10;
@@ -290,7 +292,7 @@ const _srv = http.createServer((req, res) => {
       season: openActive.length > 0 ? "עונה 1: ליבת המערכת והמוצר" : "עונה 2+: הרחבות עתידיות פתוחות",
       level, xp, xpInLevel, xpPerLevel: 200,
       completedCount: completed.length,
-      openCount: openActive.length,
+      openCount: openActive.length, activeBugsCount: activeBugs.length, blockerBug: activeBugs[0] || null,
       pausedCount: pausedList.length,
       completionPercent,
       worlds,
