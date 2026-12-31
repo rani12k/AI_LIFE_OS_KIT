@@ -60,3 +60,24 @@ setInterval(function(){
     }
   }, 350);
 })();
+
+/* LIVE_RUNNER_TIMER_V2 */
+(function(){
+  var t0 = 0, iv = null;
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest("button");
+    if (b && /Apply Patch|Run Diagnostic/i.test(b.textContent || "")) {
+      t0 = Date.now();
+      var bar = document.getElementById("prLiveTimer");
+      if (!bar) { bar = document.createElement("div"); bar.id = "prLiveTimer"; bar.style.cssText = "margin:8px 0;padding:8px 12px;border-radius:10px;background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;font-size:15px;font-weight:800;text-align:center;"; b.parentNode.insertBefore(bar, b.nextSibling); }
+      if (iv) clearInterval(iv);
+      iv = setInterval(function(){
+        var out = document.getElementById("prOut") || document.querySelector("#gMod pre");
+        var sec = ((Date.now() - t0) / 1000).toFixed(1);
+        if (out && /EXECUTED OK|ERROR:|GATE:|ASSERT_FAIL/i.test(out.textContent || "") && (Date.now() - t0) > 800) {
+          clearInterval(iv); bar.style.borderColor = "#10b981"; bar.style.color = "#34d399"; bar.textContent = "⏱️ זמן ריצה סופי: " + sec + "s";
+        } else { bar.textContent = "⏳ מריץ ומאמת... " + sec + "s"; }
+      }, 200);
+    }
+  }, true);
+})();

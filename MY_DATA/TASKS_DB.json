@@ -38,8 +38,8 @@
     "title": "שער חסימת משימות הזיה וקבצים לא קיימים ב-atomic_patch_gate.js",
     "domain": "ארכיטקטורה ואמינות",
     "priority": "קריטית",
-    "status": "פתוח",
-    "wfStage": "PM",
+    "status": "הושלם",
+    "wfStage": "DONE",
     "blocker": true,
     "verificationContract": {
       "targetFiles": [
@@ -48,15 +48,17 @@
       "mustChangeFiles": true,
       "requiredBehavior": "Reject patches referencing non-existent files without explicit creation or empty assertions"
     },
-    "createdAt": "2026-12-31T08:54:13.928Z"
+    "createdAt": "2026-12-31T08:54:13.928Z",
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "BUG-023",
     "title": "שחזור השעון החי ותיקון פריסת התצוגה ב-Patch Runner",
     "domain": "תשתית ואיכות",
     "priority": "קריטית",
-    "status": "פתוח",
-    "wfStage": "PM",
+    "status": "הושלם",
+    "wfStage": "DONE",
     "blocker": true,
     "verificationContract": {
       "targetFiles": [
@@ -66,7 +68,9 @@
       "mustChangeFiles": true,
       "requiredBehavior": "Live timer visible in Patch Runner & clean mobile layout without broken boxes"
     },
-    "createdAt": "2026-12-31T08:54:13.928Z"
+    "createdAt": "2026-12-31T08:54:13.928Z",
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "UX-WF-10",
