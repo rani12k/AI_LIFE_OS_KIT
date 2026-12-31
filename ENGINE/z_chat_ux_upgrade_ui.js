@@ -198,4 +198,11 @@
       }
     }
   }, 500);
+
+/* FORCE_LTR_CODE_BLOCKS_V1 */
+  (function(){
+    var s = document.createElement("style");
+    s.textContent = "#chatThread pre, #chatThread code { direction: ltr !important; text-align: left !important; unicode-bidi: isolate !important; }";
+    (document.head || document.documentElement).appendChild(s);
+  })();
 })();
