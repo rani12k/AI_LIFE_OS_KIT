@@ -148,7 +148,7 @@ function selectOptimalTier(task, intent, partsExtra) {
   const t = String(task || "");
   const isDevOrFix = ["code_dev", "architect", "qa"].includes(intent) || /קוד|פאץ|באג|תקן|בנה|הטמע|ממשק|ארכיטקט|חסימ|שער|אמת|ASSERT|NODE|ENGINE|UX-WF|BUG-/i.test(t);
   if (isDevOrFix || (partsExtra && partsExtra.length > 0)) return "pro";
-  if (intent === "product_manager" || intent === "deep_analysis" || t.length > 120 || /סכם|נתח|השווה|תכנן|משימ|דוח/i.test(t)) return "flash";
+  if (intent === "product_manager" || intent === "deep_analysis" || t.length > 120 || /^[1-9]$|^(כן|לא|המשך|בטח|נכון)$/i.test(t.trim()) || /סכם|נתח|השווה|תכנן|משימ|דוח/i.test(t)) return "flash";
   return "lite";
 }
 function decomposeTask(task) {
@@ -212,7 +212,7 @@ function assembleRollingContext(task, sysCtx) {
     const chatMemPath = path.join(__dirname, '..', 'CHAT_MEMORY.json');
     if (fs.existsSync(chatMemPath)) {
       const history = store.readJson('CHAT_MEMORY.json', []);
-      const last4 = history.slice(-4);
+      const last4 = history.slice(-6);
       recentMessagesStr = last4.map(m => `${m.role || 'user'}: ${m.text || m.content || ''}`).join('\n');
     }
     const userMem = store.readText('USER_MEMORY.md');
