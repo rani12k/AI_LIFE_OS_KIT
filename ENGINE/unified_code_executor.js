@@ -101,7 +101,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     try {
       const mr = await fetch('https://' + apiHost + '/v1beta/models?key=' + encodeURIComponent(resolvedKey));
       const mj = await mr.json();
-      const found = (mj.models || []).filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent') && /gemini/i.test(m.name) && !/embedding|vision|aqa/i.test(m.name)).map(m => m.name.replace(/^models\//, ''));
+      const found = (mj.models || []).filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent') && /gemini/i.test(m.name) && !/embedding|vision|aqa|tts|audio|image|robotics|computer-use|exp/i.test(m.name)).map(m => m.name.replace(/^models\//, ''));
       if (found.length) liveModels = found.sort((a, b) => (/2\.5|2\.0/.test(b) ? 1 : 0) - (/2\.5|2\.0/.test(a) ? 1 : 0));
     } catch (_) {}
     const chosenModel = liveModels[(attempt - 1) % liveModels.length];
