@@ -302,25 +302,29 @@ document.addEventListener("click", function(e) {
   e.preventDefault(); e.stopPropagation();
   var feed = document.getElementById("pLiveFeed");
   var txt = (feed && feed.textContent) ? feed.textContent.trim() : "";
-  if (!txt) { btn.textContent = "⚠️ אין טקסט"; return;
- }
+  if (!txt) { btn.textContent = "⚠️ אין טקסט"; return; }
   var modal = document.getElementById("gMod");
-  var container = modal || feed.parentNode || document.body;
+  var container = modal || (feed ? feed.parentNode : null) || document.body;
+  var ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.style.cssText = "width:100%;height:90px;margin-top:8px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:8px;font-size:13px;z-index:999999;position:relative;";
+  container.appendChild(ta);
+  try {
+    ta.focus();
+    ta.select();
+  } catch(err) {}
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function() {
       btn.textContent = "✅ הועתק ללוח!";
+      if (window.notifySystem) window.notifySystem('success', 'הלוג הועתק בהצלחה ללוח');
       setTimeout(function(){ btn.textContent = "📋 העתק לוג"; }, 2000);
     }).catch(function() {
-      var ta = document.createElement("textarea"); ta.value = txt;
-      ta.style.cssText = "width:100%;height:90px;margin-top:8px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:8px;font-size:13px;z-index:999999;position:relative;";
-      container.appendChild(ta); ta.focus(); ta.select();
       btn.textContent = "📋 סומן — לחץ העתק";
+      if (window.notifySystem) window.notifySystem('progress', 'סומן בתיבת הטקסט המרכזית (גוף המודאל)');
     });
   } else {
-    var ta = document.createElement("textarea"); ta.value = txt;
-    ta.style.cssText = "width:100%;height:90px;margin-top:8px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:8px;font-size:13px;z-index:999999;position:relative;";
-    container.appendChild(ta); ta.focus(); ta.select();
     btn.textContent = "📋 סומן — לחץ העתק";
+    if (window.notifySystem) window.notifySystem('progress', 'סומן בתיבת הטקסט המרכזית (גוף המודאל)');
   }
 }, true);
 
