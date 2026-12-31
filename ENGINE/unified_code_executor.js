@@ -32,6 +32,16 @@ function resolveRelevantContext(cwd, taskBlob) {
 
 async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }) {
   const log = typeof logFn === 'function' ? logFn : () => {};
+/* STATE_MACHINE_DEPENDS_ON_V1 */
+  if (task.dependsOn) {
+    const dbRaw = JSON.parse(fs.readFileSync(path.join(cwd, "MY_DATA", "TASKS_DB.json"), "utf8").replace(/^\uFEFF/, ""));
+    const allT = Array.isArray(dbRaw) ? dbRaw : (dbRaw.tasks || []);
+    const parent = allT.find(x => x && x.id === task.dependsOn);
+    if (parent && parent.status !== "הושלם" && parent.wfStage !== "DONE") {
+      return { ok: false, summary: "⛔ חסום תלות: יש להשלים תחילה את " + task.dependsOn };
+    }
+  }
+
   const lessonsPath = path.join(cwd, 'MY_DATA', 'LESSONS_LEARNED.json');
   const lessons = fs.existsSync(lessonsPath) ? JSON.parse(fs.readFileSync(lessonsPath, 'utf8')).slice(0, 6) : [];
   const rules = fs.existsSync(path.join(cwd, '.clinerules')) ? fs.readFileSync(path.join(cwd, '.clinerules'), 'utf8').slice(0, 2500) : '';
