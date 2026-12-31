@@ -465,9 +465,9 @@
     "ownerRole": "QA",
     "wfStage": "DEV",
     "updatedAt": "2026-12-28T16:33:47.495Z",
-    "autoAttempts": 2,
+    "autoAttempts": 3,
     "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
-    "completedAt": "2026-12-31T00:21:16.067Z",
+    "completedAt": "2026-12-31T00:24:00.041Z",
     "autopilot": false
   },
   {
