@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:55:22.101Z",
+  "updatedAt": "2026-12-31T00:02:26.638Z",
   "totalCapabilities": 321,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -202,7 +202,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/storage.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
