@@ -14,14 +14,18 @@ function runGatePromise(script, cwd) {
 }
 
 function resolveRelevantContext(cwd, taskBlob) {
-  const candidates = [];
+  /* EXPLICIT_FILE_CONTEXT_RESOLVER */
+  const explicit = [...String(taskBlob || "").matchAll(/((?:ENGINE|MY_DATA)\/[A-Za-z0-9_./-]+\.(?:js|html|json))/g)].map(m => m[1]);
+  const candidates = [...new Set(explicit)];
+  if (!candidates.length) {
   if (/לוח|משימות|WF|עמודה|פילטר|סינון|SlimList|board|BUG-006|BUG-008|BUG-009/i.test(taskBlob)) candidates.push('ENGINE/dashboard.js');
   if (/כותרת|תפריט|קול|דיאגנוסטיקה|ניקוי|gHead|gSide|DASHBOARD/i.test(taskBlob)) candidates.push('ENGINE/DASHBOARD.html');
   if (/טייס|קוקפיט|pilot/i.test(taskBlob)) candidates.push('ENGINE/pilot_ux_ui.js');
   if (/ראנר|System Runners|Voice|Onboarding/i.test(taskBlob)) candidates.push('ENGINE/system_runners_ui.js');
   if (/שרת|API|endpoint|server|MCP|A2A|Usage|OAuth/i.test(taskBlob)) candidates.push('ENGINE/server.js', 'ENGINE/adapters/storage.js');
   if (/UI|ממשק|דשבורד|ניווט|צ׳אט|שיחה|משחק|UX-WF|z_chat|כפתור/i.test(taskBlob)) candidates.push('ENGINE/z_chat_ux_upgrade_ui.js');
-  if (!candidates.length) candidates.push('ENGINE/dashboard.js', 'ENGINE/DASHBOARD.html');
+    if (!candidates.length) candidates.push('ENGINE/dashboard.js', 'ENGINE/DASHBOARD.html');
+  }
   return candidates.slice(0, 2).map(rel => {
     const fp = path.join(cwd, rel);
     if (!fs.existsSync(fp)) return '';

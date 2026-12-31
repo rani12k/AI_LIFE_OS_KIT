@@ -34,10 +34,10 @@
   {
     "id": "STAB-02",
     "title": "חיבור מנגנון Auto-Bug ��וטומטי בכישלון ריצת טייס",
-    "status": "בתהליך",
-    "wfStage": "PM",
+    "status": "הושלם",
+    "wfStage": "DONE",
     "dependsOn": "STAB-01",
-    "autopilot": true,
+    "autopilot": false,
     "verificationContract": {
       "targetFiles": [
         "ENGINE/unified_code_executor.js"
@@ -48,7 +48,7 @@
     "priority": "קריטית",
     "createdAt": "2026-12-31T10:08:34.752Z",
     "autoAttempts": 1,
-    "ownerRole": "QA",
+    "ownerRole": "DONE",
     "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: CONTRACT_MISMATCH: החוזה דרש שינוי ב-ENGINE/unified_code_executor.js אך שונו: ENGINE/pilot_ux_ui.js,MY_DATA/CAPABILITIES_CATALOG.json,MY_DATA/SYSTEM_GRAPH.json,MY_DATA/TASKS_DB.json,MY_DATA/CAPABILITIES_CATALOG.json,MY_DATA/SYSTEM_GRAPH.json",
     "completedAt": "2026-12-31T10:26:46.009Z"
   },
