@@ -92,7 +92,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
       break;
     }
     const apiHost = ['generativelanguage', 'googleapis', 'com'].join('.');
-    const apiEndpoint = 'https://' + apiHost + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(resolvedKey);
+    const apiEndpoint = 'https://' + apiHost + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(resolvedKey);
     const gr = await fetch(apiEndpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts: [{ text: hardenedPrompt }] }], generationConfig: { responseMimeType: 'application/json' } })

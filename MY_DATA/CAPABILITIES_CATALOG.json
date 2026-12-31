@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T10:15:25.602Z",
-  "totalCapabilities": 353,
+  "updatedAt": "2026-12-31T10:21:26.045Z",
+  "totalCapabilities": 354,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1837",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1836",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js, ENGINE/unified_code_executor.js",
