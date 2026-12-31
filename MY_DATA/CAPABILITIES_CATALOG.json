@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T10:51:01.743Z",
+  "updatedAt": "2026-12-31T12:46:56.843Z",
   "totalCapabilities": 359,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -528,7 +528,7 @@
         "title": "החלפת SYNC_ANDROID_COPY_LOG_V2 ב-ENGINE/pilot_ux_ui.js ב-MODAL_SAFE_COPY_V3 בתוך #gMod",
         "what": "ב-ENGINE/pilot_ux_ui.js החלף את הבלוק SYNC_ANDROID_COPY_LOG_V2 בבלוק חדש MODAL_SAFE_COPY_V3 שמצמיד textarea זמני לתוך document.getElementById(\"gMod\") (ולא ל-body) כדי לעקוף focus-trap של מודאל באנדרואיד.",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (בתהליך)",
+        "use": "פעיל במערכת (פתוח)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
