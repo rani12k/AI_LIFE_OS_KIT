@@ -1,5 +1,74 @@
 [
   {
+    "id": "ARCH-ANTI-HALLUCINATION-03",
+    "title": "ניתוק מודל flash-lite ממשימות קוד ואכיפת פלט מבוסס הוכחות בצ׳אט הפנימי",
+    "domain": "ארכיטקטורה ואמינות",
+    "priority": "גבוהה",
+    "status": "פתוח",
+    "wfStage": "PM",
+    "blocker": true,
+    "verificationContract": {
+      "targetFiles": [
+        "ENGINE/server.js"
+      ],
+      "mustChangeFiles": true,
+      "requiredBehavior": "Route code/task prompts away from flash-lite & require real execution output in prompt"
+    },
+    "createdAt": "2026-12-31T08:54:13.928Z"
+  },
+  {
+    "id": "ARCH-ANTI-HALLUCINATION-02",
+    "title": "אכיפת verificationContract קשיח על כל באג ופיתוח לפני סגירה",
+    "domain": "ארכיטקטורה ואמינות",
+    "priority": "קריטית",
+    "status": "פתוח",
+    "wfStage": "PM",
+    "blocker": true,
+    "verificationContract": {
+      "targetFiles": [
+        "ENGINE/unified_code_executor.js"
+      ],
+      "mustChangeFiles": true,
+      "requiredBehavior": "Block task completion if verificationContract checks fail or 0 files modified"
+    },
+    "createdAt": "2026-12-31T08:54:13.928Z"
+  },
+  {
+    "id": "ARCH-ANTI-HALLUCINATION-01",
+    "title": "שער חסימת משימות הזיה וקבצים לא קיימים ב-atomic_patch_gate.js",
+    "domain": "ארכיטקטורה ואמינות",
+    "priority": "קריטית",
+    "status": "פתוח",
+    "wfStage": "PM",
+    "blocker": true,
+    "verificationContract": {
+      "targetFiles": [
+        "ENGINE/atomic_patch_gate.js"
+      ],
+      "mustChangeFiles": true,
+      "requiredBehavior": "Reject patches referencing non-existent files without explicit creation or empty assertions"
+    },
+    "createdAt": "2026-12-31T08:54:13.928Z"
+  },
+  {
+    "id": "BUG-023",
+    "title": "שחזור השעון החי ותיקון פריסת התצוגה ב-Patch Runner",
+    "domain": "תשתית ואיכות",
+    "priority": "קריטית",
+    "status": "פתוח",
+    "wfStage": "PM",
+    "blocker": true,
+    "verificationContract": {
+      "targetFiles": [
+        "ENGINE/patch_runner_ui.js",
+        "ENGINE/global_mobile_ux_ui.js"
+      ],
+      "mustChangeFiles": true,
+      "requiredBehavior": "Live timer visible in Patch Runner & clean mobile layout without broken boxes"
+    },
+    "createdAt": "2026-12-31T08:54:13.928Z"
+  },
+  {
     "id": "UX-WF-10",
     "title": "מנוע הנחיה אינטראקטיבי המציג כפתור פעולה מומלץ יחיד בכל שלב",
     "domain": "חוויית שיחה ומשחק",
