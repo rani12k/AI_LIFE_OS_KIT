@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T00:34:57.346Z",
-  "totalCapabilities": 326,
+  "updatedAt": "2026-12-31T02:31:51.374Z",
+  "totalCapabilities": 328,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1830",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js, ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js, ENGINE/z_chat_ux_upgrade_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1827",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
@@ -2648,6 +2657,15 @@
         "id": "SYS-1828",
         "title": "בחינה והרצת מתאם MCP Server לשוק הסוכנים",
         "what": "בחינה והרצת מתאם MCP Server לשוק הסוכנים",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-1829",
+        "title": "השלמת קוד ואימות למשימת TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING",
+        "what": "השלמת קוד ואימות למשימת TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
         "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
