@@ -34,10 +34,10 @@
   {
     "id": "STAB-02",
     "title": "חיבור מנגנון Auto-Bug ��וטומטי בכישלון ריצת טייס",
-    "status": "ממתין",
+    "status": "בתהליך",
     "wfStage": "PM",
     "dependsOn": "STAB-01",
-    "autopilot": true,
+    "autopilot": false,
     "verificationContract": {
       "targetFiles": [
         "ENGINE/unified_code_executor.js"
@@ -46,7 +46,11 @@
     },
     "domain": "ייצוב תשתית",
     "priority": "קריטית",
-    "createdAt": "2026-12-31T10:08:34.752Z"
+    "createdAt": "2026-12-31T10:08:34.752Z",
+    "autoAttempts": 2,
+    "ownerRole": "QA",
+    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: ANTI-LOOP CHURN BREAKER: 3 עריכות רצופות על MY_DATA/TASKS_DB.json! עצור ובדוק את הקוד.",
+    "completedAt": "2026-12-31T10:26:38.144Z"
   },
   {
     "id": "STAB-03",
