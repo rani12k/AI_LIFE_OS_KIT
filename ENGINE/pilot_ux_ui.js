@@ -125,6 +125,15 @@ window.LifeOSClosedLoop = {
         if (mode === "continuous") setTimeout(runOne, 1500);
       } catch (e) { if (st) st.textContent = "❌ שגיאת הרצה"; }
     };
+    /* FIX_CONTINUOUS_TOGGLE_V1 */
+    const togBtn = box.querySelector("#pAutoToggleBtn");
+    if (togBtn) togBtn.onclick = function() {
+      mode = (mode === "continuous") ? "single" : "continuous";
+      togBtn.textContent = mode === "continuous" ? "♾️ רציף: פעיל" : "♾️ רציף: כבוי";
+      togBtn.style.background = mode === "continuous" ? "#059669" : "#1e293b";
+      togBtn.style.borderColor = mode === "continuous" ? "#10b981" : "#475569";
+      if (mode === "continuous" && q.length > 0) runOne();
+    };
     const rBtn = box.querySelector("#pRunNextBtn");
     if (rBtn) rBtn.onclick = async () => {
       const st = document.getElementById("pExecStatus"), feed = document.getElementById("pLiveFeed");
