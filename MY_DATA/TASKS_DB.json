@@ -276,9 +276,9 @@
     "status": "בתהליך",
     "ownerRole": "QA",
     "wfStage": "QA",
-    "autoAttempts": 2,
+    "autoAttempts": 3,
     "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
-    "completedAt": "2026-12-30T23:52:08.322Z",
+    "completedAt": "2026-12-30T23:59:56.514Z",
     "autopilot": false
   },
   {
