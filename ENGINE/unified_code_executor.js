@@ -91,7 +91,13 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
 
     log('⚙️ [EXEC] מריץ פאץ׳ אטומי מאומת (ניסיון ' + attempt + '/2) עבור [' + task.id + ']...');
     const gateRes = await runGatePromise(parsed.nodeScript, cwd);
+    /* VERIFICATION_CONTRACT_ENFORCER_V1 */
     if (gateRes && gateRes.ok && Array.isArray(gateRes.changedFiles) && gateRes.changedFiles.length > 0) {
+      const reqFiles = task.verificationContract && Array.isArray(task.verificationContract.targetFiles) ? task.verificationContract.targetFiles : [];
+      if (reqFiles.length > 0 && !reqFiles.some(rf => gateRes.changedFiles.includes(rf))) {
+        lastErr = "CONTRACT_MISMATCH: החוזה דרש שינוי ב-" + reqFiles.join(",") + " אך שונו: " + gateRes.changedFiles.join(",");
+        continue;
+      }
       lessons.unshift({ date: new Date().toISOString(), taskId: task.id, summary: parsed.summary || '', files: gateRes.changedFiles });
       fs.writeFileSync(lessonsPath, JSON.stringify(lessons.slice(0, 50), null, 2), 'utf8');
       return { ok: true, summary: (parsed.summary || 'בוצע בהצלחה') + ' | קבצים: ' + gateRes.changedFiles.join(', ') };
