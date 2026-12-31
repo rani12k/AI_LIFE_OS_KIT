@@ -512,10 +512,13 @@
     "title": "מערכת אימות ו-Onboarding למשתמשי קצה (Zero-Token Google OAuth + הקצאת תיקיית Drive פרטית)",
     "priority": "גבוה",
     "date": "2026-12-28",
-    "status": "פתוח",
-    "ownerRole": "DEV",
+    "status": "בתהליך",
+    "ownerRole": "QA",
     "wfStage": "DEV",
-    "updatedAt": "2026-12-28T16:33:47.495Z"
+    "updatedAt": "2026-12-28T16:33:47.495Z",
+    "autoAttempts": 1,
+    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
+    "completedAt": "2026-12-31T02:33:58.997Z"
   },
   {
     "id": "TASK-OOTB-HOME-WORK-HUB",
