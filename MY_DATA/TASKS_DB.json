@@ -4269,5 +4269,15 @@
     "date": "2026-12-31",
     "status": "ממתין",
     "tool": "gemini-flash-lite-latest"
+  },
+  {
+    "id": "SYS-1829",
+    "type": "admin",
+    "domain": "מערכת",
+    "title": "השלמת קוד ואימות למשימת TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING",
+    "priority": "גבוהה",
+    "date": "2026-12-31",
+    "status": "ממתין",
+    "tool": "gemini-flash-lite-latest"
   }
 ]

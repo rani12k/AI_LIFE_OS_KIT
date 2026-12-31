@@ -20,3 +20,4 @@
 - [2026-12-31] שוק הסוכנים ב-MCP (TASK-MCP-AGENT-TO-AGENT-MARKET) עודכן עם מתאם תשתית ראשוני ל-Discovery Protocol וממשק מול האחסון המקומי.
 - [2026-12-31] הוטמע בהצלחה מתאם ה-MCP Server (`ENGINE/adapters/mcp_server_adapter.js`) עבור שוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET) הכולל יכולות גילוי (discoverAgents), שכירות (rentAgent) ומעקב חיובים (USAGE_LEDGER).
 - [2026-12-31] הושלם תכנון וקוד תשתית עבור [SYS-191] - הפרדת רכיבי CORE מרכיבי APPS עם מנגנון בדיקת תלויות ומניעת זליגה ארכיטקטונית.
+- [2026-12-31] Completed implementation and assertions for TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING module.
