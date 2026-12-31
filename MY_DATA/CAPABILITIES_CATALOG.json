@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T00:06:05.192Z",
-  "totalCapabilities": 322,
+  "updatedAt": "2026-12-31T00:16:51.619Z",
+  "totalCapabilities": 323,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1825",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
       {
         "id": "SYS-1824",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
