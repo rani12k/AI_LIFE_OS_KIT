@@ -78,6 +78,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     ].filter(Boolean).join('\n\n');
 
     /* REAL_KEY_AND_API_ERROR_REPORT_V1 */
+    const hardenedPrompt = prompt + '\n\nCRITICAL: Return ONLY a valid JSON object with exact keys: {"summary":"short hebrew summary","nodeScript":"// NODE\\n...full working code with // ASSERT: ..."}. Never leave nodeScript empty.';
     let resolvedKey = process.env.GEMINI_API_KEY || apiKey || '';
     if (!resolvedKey || String(resolvedKey).startsWith('ENC:')) {
       try {

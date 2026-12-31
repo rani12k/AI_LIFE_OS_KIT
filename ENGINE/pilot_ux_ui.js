@@ -294,3 +294,15 @@ window.LifeOSClosedLoop = {
   bindBtn();
   setTimeout(bindBtn, 500);
 })();
+/* GLOBAL_COPY_LOG_DELEGATE_V1 */
+document.addEventListener("click", async function(e) {
+  var btn = e.target && e.target.closest("#pCopyLog");
+  if (!btn) return;
+  var feed = document.getElementById("pLiveFeed");
+  var txt = (feed && feed.textContent) ? feed.textContent.trim() : "";
+  if (!txt) return;
+  if (window._lifeosCopy) await window._lifeosCopy(txt, btn.parentElement);
+  else if (navigator.clipboard) await navigator.clipboard.writeText(txt);
+  btn.textContent = "✅ הועתק!";
+  setTimeout(function(){ btn.textContent = "📋 העתק לוג"; }, 1800);
+}, true);
