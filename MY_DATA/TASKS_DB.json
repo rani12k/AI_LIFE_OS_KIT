@@ -3276,14 +3276,17 @@
     "title": "סנכרון אוטומטי של משימות ל-MY_DATA/TASKS_DB.json",
     "priority": "גבוהה",
     "date": "2026-12-18",
-    "status": "הושלם",
+    "status": "פתוח",
     "tool": "Auto-Pilot",
     "createdAt": "2026-12-18T09:00:00.000Z",
     "completedAt": "2026-12-18T19:00:00.000Z",
     "queueOrder": 93,
     "dependsOn": "",
     "autopilot": false,
-    "ownerRole": "DONE"
+    "ownerRole": "PM",
+    "wfStage": "PM",
+    "blocker": true,
+    "hallucinationAudit": "Reopened automatically: missing MY_DATA/TASKS_DB.js"
   },
   {
     "id": "SYS-054",

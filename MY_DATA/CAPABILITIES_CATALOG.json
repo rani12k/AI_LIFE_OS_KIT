@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:04:49.620Z",
+  "updatedAt": "2026-12-31T09:10:09.623Z",
   "totalCapabilities": 347,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -2178,7 +2178,7 @@
         "title": "סנכרון אוטומטי של משימות ל-MY_DATA/TASKS_DB.json",
         "what": "סנכרון אוטומטי של משימות ל-MY_DATA/TASKS_DB.json",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (הושלם)",
+        "use": "פעיל במערכת (פתוח)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
