@@ -1,22 +1,51 @@
 {
-  "updatedAt": "2026-12-31T10:35:31.345Z",
-  "totalCapabilities": 356,
+  "updatedAt": "2026-12-31T10:41:03.670Z",
+  "totalCapabilities": 355,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
     "syncDualBranch": "ACTIVE"
   },
   "categories": {
-    "תשתית והנדסת מערכת": [
+    "ייצוב תשתית": [
       {
-        "id": "SYS-1838",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
-        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "id": "BUG-024",
+        "title": "החלפת SYNC_ANDROID_COPY_LOG_V2 ב-ENGINE/pilot_ux_ui.js ב-MODAL_SAFE_COPY_V3 בתוך #gMod",
+        "what": "ב-ENGINE/pilot_ux_ui.js החלף את הבלוק SYNC_ANDROID_COPY_LOG_V2 בבלוק חדש MODAL_SAFE_COPY_V3 שמצמיד textarea זמני לתוך document.getElementById(\"gMod\") (ולא ל-body) כדי לעקוף focus-trap של מודאל באנדרואיד.",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
+      {
+        "id": "STAB-01",
+        "title": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
+        "what": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "STAB-02",
+        "title": "חיבור מנגנון Auto-Bug ��וטומטי בכישלון ריצת טייס",
+        "what": "חיבור מנגנון Auto-Bug ��וטומטי בכישלון ריצת טייס",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "STAB-03",
+        "title": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI",
+        "what": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "USER_FACING",
+        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      }
+    ],
+    "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1837",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js, ENGINE/unified_code_executor.js",
@@ -493,44 +522,6 @@
         "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      }
-    ],
-    "ייצוב תשתית": [
-      {
-        "id": "BUG-024",
-        "title": "תיקון כפתור העתק לוג (#pCopyLog) ב-ENGINE/pilot_ux_ui.js כך שיעתיק את תוכן #pLiveFeed מתוך המודאל באנדרואיד",
-        "what": "ב-ENGINE/pilot_ux_ui.js יש לחבר מאזין לחיצה על #pCopyLog שמייצר textarea זמני בתוך #gMod (ולא ב-body בגלל focus trap) ומעתיק את document.getElementById(\"pLiveFeed\").textContent.",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (ממתין)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "STAB-01",
-        "title": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
-        "what": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "STAB-02",
-        "title": "חיבור מנגנון Auto-Bug ��וטומטי בכישלון ריצת טייס",
-        "what": "חיבור מנגנון Auto-Bug ��וטומטי בכישלון ריצת טייס",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "STAB-03",
-        "title": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI",
-        "what": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (ממתין)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
       }
     ],
     "ארכיטקטורה ואמינות": [
