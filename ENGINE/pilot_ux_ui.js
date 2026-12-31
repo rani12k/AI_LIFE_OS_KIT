@@ -312,3 +312,13 @@ document.addEventListener("click", function(e) {
   btn.textContent = ok ? "✅ הועתק!" : "⚠️ בחר והעתק ידנית";
   setTimeout(function(){ btn.textContent = "📋 העתק לוג"; }, 1800);
 }, true);
+
+
+function triggerAutoBugOnFailure(taskId, errorMsg) {
+  // ASSERT: Auto-Bug mechanism injection
+  if (window.notifySystem) window.notifySystem('error', 'כישלון בריצת טייס עבור משימה ' + taskId + '. נפתח באג אוטומטי.');
+  if (window.LifeOSClosedLoop && window.LifeOSClosedLoop.openInRunner) {
+    window.LifeOSClosedLoop.openInRunner(taskId, 'Auto-Bug: ' + errorMsg);
+  }
+}
+window.triggerAutoBugOnFailure = triggerAutoBugOnFailure;
