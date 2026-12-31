@@ -16,3 +16,4 @@
 
 - [2026-12-30] הושלם אפיון ופיתוח תשתית ה-MCP Market (`server.js` + `ENGINE/adapters/mcp_market.js`) עבור כלכלת ה-Agent-to-Agent.
 - [2026-12-30] הושלם אפיון ובדיקות יחידה לפרוטוקול ה-JSON-RPC 2.0 של ה-MCP Market (גילוי סוכנים, שכירה ותיעוד ב-Ledger) תחת ENGINE/adapters/mcp_market.test.js
+- [2026-12-31] מימשנו את התשתית הראשונית של מתאם ה-MCP בשוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET) תחת ENGINE/adapters/mcp_agent_market_adapter.js.
