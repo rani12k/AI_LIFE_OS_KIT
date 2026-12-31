@@ -239,6 +239,11 @@ const _srv = http.createServer((req, res) => {
     fs.writeFileSync(path.join(__dirname, 'autopilot.log'), '[' + new Date().toLocaleTimeString('he-IL') + '] 🧹 הלוג נוקה ע"י המשתמש\n', 'utf8');
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true }));
   }
+    if (req.method === "GET" && (req.url || "").split("?")[0] === "/api/mcp/market") {
+    const { getMcpMarketManifest } = require("./adapters/mcp_agent_market_adapter");
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(JSON.stringify({ ok: true, manifest: getMcpMarketManifest(process.cwd()) }));
+  }
   /* DYNAMIC_GAME_STATE_API_V1 */
   if (req.method === "GET" && (req.url || "").split("?")[0] === "/api/game-state") {
     const allTasks = typeof store.readJson === "function" ? store.readJson("TASKS_DB.json", []) : [];
