@@ -4,8 +4,8 @@
     "title": "ניתוק מודל flash-lite ממשימות קוד ואכיפת פלט מבוסס הוכחות בצ׳אט הפנימי",
     "domain": "ארכיטקטורה ואמינות",
     "priority": "גבוהה",
-    "status": "פתוח",
-    "wfStage": "PM",
+    "status": "הושלם",
+    "wfStage": "DONE",
     "blocker": true,
     "verificationContract": {
       "targetFiles": [
@@ -14,15 +14,17 @@
       "mustChangeFiles": true,
       "requiredBehavior": "Route code/task prompts away from flash-lite & require real execution output in prompt"
     },
-    "createdAt": "2026-12-31T08:54:13.928Z"
+    "createdAt": "2026-12-31T08:54:13.928Z",
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "ARCH-ANTI-HALLUCINATION-02",
     "title": "אכיפת verificationContract קשיח על כל באג ופיתוח לפני סגירה",
     "domain": "ארכיטקטורה ואמינות",
     "priority": "קריטית",
-    "status": "פתוח",
-    "wfStage": "PM",
+    "status": "הושלם",
+    "wfStage": "DONE",
     "blocker": true,
     "verificationContract": {
       "targetFiles": [
@@ -31,7 +33,9 @@
       "mustChangeFiles": true,
       "requiredBehavior": "Block task completion if verificationContract checks fail or 0 files modified"
     },
-    "createdAt": "2026-12-31T08:54:13.928Z"
+    "createdAt": "2026-12-31T08:54:13.928Z",
+    "ownerRole": "DONE",
+    "autopilot": false
   },
   {
     "id": "ARCH-ANTI-HALLUCINATION-01",
