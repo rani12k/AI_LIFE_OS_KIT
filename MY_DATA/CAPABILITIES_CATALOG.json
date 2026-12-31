@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T00:20:02.641Z",
-  "totalCapabilities": 324,
+  "updatedAt": "2026-12-31T00:22:42.314Z",
+  "totalCapabilities": 325,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -9,9 +9,9 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
-        "id": "SYS-1826",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js, ENGINE/z_chat_ux_upgrade_ui.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js, ENGINE/z_chat_ux_upgrade_ui.js",
+        "id": "SYS-1827",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "USER_FACING",
@@ -2634,6 +2634,15 @@
         "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      },
+      {
+        "id": "SYS-1826",
+        "title": "הטמעת מתאם MCP Server Adapter לשוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET)",
+        "what": "הטמעת מתאם MCP Server Adapter לשוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
     ],
     "בריאות (02)": [
