@@ -1,5 +1,23 @@
 [
   {
+    "id": "BUG-024",
+    "title": "תיקון כפתור העתק לוג (#pCopyLog) ב-ENGINE/pilot_ux_ui.js כך שיעתיק את תוכן #pLiveFeed מתוך המודאל באנדרואיד",
+    "description": "ב-ENGINE/pilot_ux_ui.js יש לחבר מאזין לחיצה על #pCopyLog שמייצר textarea זמני בתוך #gMod (ולא ב-body בגלל focus trap) ומעתיק את document.getElementById(\"pLiveFeed\").textContent.",
+    "domain": "ייצוב תשתית",
+    "priority": "קריטית",
+    "status": "ממתין",
+    "wfStage": "PM",
+    "autopilot": true,
+    "verificationContract": {
+      "targetFiles": [
+        "ENGINE/pilot_ux_ui.js"
+      ],
+      "mustChangeFiles": true,
+      "requiredBehavior": "Copy #pLiveFeed text into clipboard inside modal on click of #pCopyLog"
+    },
+    "createdAt": "2026-12-31T10:34:36.538Z"
+  },
+  {
     "id": "SYS-1837",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
