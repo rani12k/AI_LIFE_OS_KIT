@@ -22,3 +22,4 @@
 - [2026-12-31] הושלם תכנון וקוד תשתית עבור [SYS-191] - הפרדת רכיבי CORE מרכיבי APPS עם מנגנון בדיקת תלויות ומניעת זליגה ארכיטקטונית.
 - [2026-12-31] Completed implementation and assertions for TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING module.
 - [2026-12-31] מנוע ה-Google OAuth ו-Onboarding (`ENGINE/auth/google_oauth_onboarding.js`) הוקם בהצלחה ומטפל ביצירת כתובת אימות, החלפת קוד והקצאת תיקיית Drive פרטית.
+- [2026-12-31] מומש מנוע התשתית הראשוני ל-1-Click Agent Migrator תחת ENGINE/1click_agent_migrator.js עם תמיכה בהמרת GPTs, Claude, n8n ו-Make.
