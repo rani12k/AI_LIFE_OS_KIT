@@ -77,15 +77,27 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
       'החזר JSON תקני בלבד: {"summary":"תיאור קצר בעברית מה תוקן","nodeScript":"סקריפט Node.js שמתחיל ב-// NODE וב-// ASSERT: ומשתמש ב-fs/path בלבד לעדכון הקובץ ואישור [ASSERT_PASS]"}'
     ].filter(Boolean).join('\n\n');
 
+    /* REAL_KEY_AND_API_ERROR_REPORT_V1 */
+    let resolvedKey = process.env.GEMINI_API_KEY || apiKey || '';
+    if (!resolvedKey || String(resolvedKey).startsWith('ENC:')) {
+      try {
+        const kv = require('./adapters/key_vault');
+        const sec = JSON.parse(fs.readFileSync(path.join(cwd, 'MY_DATA', 'SECRETS.json'), 'utf8'));
+        resolvedKey = (kv.getSecret ? kv.getSecret('GEMINI_API_KEY') : '') || (kv.decrypt ? kv.decrypt(sec.GEMINI_API_KEY) : sec.GEMINI_API_KEY) || resolvedKey;
+      } catch (_) {}
+    }
+    if (!resolvedKey || String(resolvedKey).startsWith('ENC:')) {
+      lastErr = 'מפתח GEMINI_API_KEY חסר או מוצפן ב-Render (Environment Variables)';
+      break;
+    }
     const apiHost = ['generativelanguage', 'googleapis', 'com'].join('.');
-    /* STRICT_JSON_SCHEMA_PROMPT_V1 */
-    const hardenedPrompt = prompt + '\n\nCRITICAL: Return ONLY a valid JSON object with exact keys: {"summary":"short hebrew summary","nodeScript":"// NODE\\n...full working code with // ASSERT: ..."}. Never leave nodeScript empty.';
-    const apiEndpoint = 'https://' + apiHost + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+    const apiEndpoint = 'https://' + apiHost + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(resolvedKey);
     const gr = await fetch(apiEndpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts: [{ text: hardenedPrompt }] }], generationConfig: { responseMimeType: 'application/json' } })
     });
     const gj = await gr.json();
+    if (gj && gj.error) { lastErr = 'Gemini API Error (' + (gj.error.code || gr.status) + '): ' + (gj.error.message || JSON.stringify(gj.error)); continue; }
     const rawTxt = gj?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
     let parsed = {};
     try { parsed = JSON.parse(rawTxt.replace(/`{3}(?:json)?/gi, '').trim()); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
