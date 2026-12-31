@@ -99,7 +99,7 @@ window.LifeOSClosedLoop = {
           const st = document.getElementById("pExecStatus"), feed = document.getElementById("pLiveFeed"), bnr = document.getElementById("pLastTaskBanner");
           const rep = String(res.report || "");
           const isBlocked = res.blocked === true || res.ok === false || rep.includes("[BLOCKED]") || rep.includes("לא סומן כהושלם");
-          if (feed && rep) feed.textContent = rep;
+          /* CUMULATIVE_LOG_AND_COPY_V1 */ window._pilotSessionLog = (window._pilotSessionLog || []); if (rep) window._pilotSessionLog.unshift(rep); if (feed) feed.textContent = window._pilotSessionLog.join("\n\n====================\n\n");
           if (isBlocked) {
             if (st) { st.textContent = "🛑 נחסם: [" + (res.executed || "") + "] (נשאר פתוח)"; st.style.color = "#f87171"; }
             if (bnr) { bnr.style.borderRightColor = "#ef4444"; const tid = (res.executed || "").replace(/'/g, ""); const ttl = (res.title || "").replace(/'/g, ""); bnr.innerHTML = "🛑 <strong>נחסם לביטחונך [" + tid + "]:</strong> " + ttl + "<br><span style='color:#fca5a5;font-size:0.82rem;'>התהליך נעצר להגנת הקוד. בחר צעד המשך:</span><div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;'><button type='button' onclick=\"window.LifeOSClosedLoop.openInRunner('" + tid + "','" + ttl + "')\" style='background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;'>⚡ המשך ב-Patch Runner</button><button type='button' onclick=\"window.LifeOSClosedLoop.escalateToChat('" + tid + "','" + ttl + "',document.getElementById('pLiveFeed')?.textContent)\" style='background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:5px 10px;font-size:0.78rem;font-weight:700;cursor:pointer;'>💬 העבר לשיחה הראשית</button></div>"; }
@@ -133,6 +133,13 @@ window.LifeOSClosedLoop = {
       togBtn.style.background = mode === "continuous" ? "#059669" : "#1e293b";
       togBtn.style.borderColor = mode === "continuous" ? "#10b981" : "#475569";
       if (mode === "continuous" && q.length > 0) runOne();
+    };
+    const cBtn = box.querySelector("#pCopyLog");
+    if (cBtn) cBtn.onclick = async function() {
+      const txt = (window._pilotSessionLog && window._pilotSessionLog.length) ? window._pilotSessionLog.join("\n---\n") : (document.getElementById("pLiveFeed")?.textContent || "");
+      if (window._lifeosCopy) await window._lifeosCopy(txt, box);
+      else if (navigator.clipboard) await navigator.clipboard.writeText(txt);
+      cBtn.textContent = "✅ הועתק!"; setTimeout(function(){ cBtn.textContent = "📋 העתק לוג"; }, 1800);
     };
     const rBtn = box.querySelector("#pRunNextBtn");
     if (rBtn) rBtn.onclick = async () => {
