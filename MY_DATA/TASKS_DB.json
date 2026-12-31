@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1838",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
+    "priority": "גבוה",
+    "date": "2026-12-31",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "BUG-024",
     "title": "החלפת SYNC_ANDROID_COPY_LOG_V2 ב-ENGINE/pilot_ux_ui.js ב-MODAL_SAFE_COPY_V3 בתוך #gMod",
     "description": "ב-ENGINE/pilot_ux_ui.js החלף את הבלוק SYNC_ANDROID_COPY_LOG_V2 בבלוק חדש MODAL_SAFE_COPY_V3 שמצמיד textarea זמני לתוך document.getElementById(\"gMod\") (ולא ל-body) כדי לעקוף focus-trap של מודאל באנדרואיד.",
