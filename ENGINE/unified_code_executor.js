@@ -96,24 +96,14 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
       break;
     }
     const apiHost = ['generativelanguage', 'googleapis', 'com'].join('.');
-    /* DYNAMIC_AVAILABLE_MODELS_V2 */
-    let liveModels = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'];
-    try {
-      const mr = await fetch('https://' + apiHost + '/v1beta/models?key=' + encodeURIComponent(resolvedKey));
-      const mj = await mr.json();
-      const found = (mj.models || []).filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent') && /gemini/i.test(m.name) && !/embedding|vision|aqa|tts|audio|image|robotics|computer-use|exp/i.test(m.name)).map(m => m.name.replace(/^models\//, ''));
-      if (found.length) liveModels = found.sort((a, b) => (/2\.5|2\.0/.test(b) ? 1 : 0) - (/2\.5|2\.0/.test(a) ? 1 : 0));
-    } catch (_) {}
-    const chosenModel = liveModels[(attempt - 1) % liveModels.length];
-    log('🧠 [MODEL] מפעיל מודל פעיל מאומת: ' + chosenModel);
-    const apiEndpoint = 'https://' + apiHost + '/v1beta/models/' + chosenModel + ':generateContent?key=' + encodeURIComponent(resolvedKey);
-    const gr = await fetch(apiEndpoint, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: hardenedPrompt }] }], generationConfig: { responseMimeType: 'application/json' } })
-    });
-    const gj = await gr.json();
+    /* UNIFIED_AI_ADAPTER_CALL_V1 */
+    const aiAdapter = require('./adapters/ai');
+    const tier = attempt === 1 ? 'pro' : 'preview';
+    const aiOut = await new Promise(r => aiAdapter.callGemini(resolvedKey, hardenedPrompt, 'Return ONLY valid JSON.', tier, (ok, err) => r({ ok, err }), true));
+    if (aiOut.err || !aiOut.ok || !aiOut.ok.text) { lastErr = 'AI Engine Error: ' + (aiOut.err || 'Empty response'); continue; }
+    const rawTxt = aiOut.ok.text;
     if (gj && gj.error) { lastErr = 'Gemini API Error (' + (gj.error.code || gr.status) + '): ' + (gj.error.message || JSON.stringify(gj.error)); continue; }
-    const rawTxt = gj?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    
     let parsed = {};
     try { parsed = JSON.parse(rawTxt.replace(/`{3}(?:json)?/gi, '').trim()); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
 
