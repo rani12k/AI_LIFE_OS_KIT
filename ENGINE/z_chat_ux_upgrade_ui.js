@@ -221,4 +221,13 @@
       if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change", { bubbles: true })); }
     }
   }, 600);
+
+/* STRICT_NO_USER_BTN_V3 */
+  setInterval(function(){
+    document.querySelectorAll(".gl-run-code-btn").forEach(function(b){
+      var box = b.closest("div");
+      var full = box && box.parentElement ? (box.parentElement.textContent || "") : "";
+      if (full.indexOf("const ") === -1 && full.indexOf("require(") === -1) b.remove();
+    });
+  }, 300);
 })();

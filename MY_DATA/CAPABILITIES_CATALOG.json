@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T00:32:29.416Z",
+  "updatedAt": "2026-12-31T00:34:57.346Z",
   "totalCapabilities": 326,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -1087,7 +1087,7 @@
         "title": "חבילת חיבוריות אוניברסלית (Universal Context Bridge + MCP + OAuth 2.1)",
         "what": "תבנית חיבור מהירה (1-Click) ל-NotebookLM, Claude, ChatGPT וכלים חיצוניים נוספים.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
@@ -1109,7 +1109,7 @@
         "title": "הפרדת רכיבי תשתית לשימוש חוזר (CORE) מרכיבים אפליקטיביים (APPS)",
         "what": "פיצול מודולרי של ENGINE/CORE ממודולי התוכן והדומיינים האישיים/ארגוניים ליצירת מוצר מדף נקי.",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },

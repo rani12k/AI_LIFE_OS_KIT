@@ -1452,10 +1452,12 @@
     "title": "חבילת חיבוריות אוניברסלית (Universal Context Bridge + MCP + OAuth 2.1)",
     "priority": "גבוה",
     "date": "2026-12-24",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "SYS-191",
     "description": "תבנית חיבור מהירה (1-Click) ל-NotebookLM, Claude, ChatGPT וכלים חיצוניים נוספים.",
-    "ownerRole": "DEV"
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-192",
@@ -1478,12 +1480,14 @@
     "domain": "ארכיטקטורה",
     "title": "הפרדת רכיבי תשתית לשימוש חוזר (CORE) מרכיבים אפליקטיביים (APPS)",
     "priority": "גבוה",
-    "status": "ממתין",
+    "status": "הושלם",
     "dependsOn": "SYS-190",
     "type": "ADMIN",
     "date": "2026-12-24",
     "description": "פיצול מודולרי של ENGINE/CORE ממודולי התוכן והדומיינים האישיים/ארגוניים ליצירת מוצר מדף נקי.",
-    "ownerRole": "DEV"
+    "ownerRole": "DONE",
+    "wfStage": "DONE",
+    "autopilot": false
   },
   {
     "id": "SYS-190",
