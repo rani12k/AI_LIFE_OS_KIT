@@ -147,7 +147,7 @@ function callGeminiCliHeadless(task, sysCtx, providerName) {
 function selectOptimalTier(task, intent, partsExtra) {
   const t = String(task || "");
   const isDevOrFix = ["code_dev", "architect", "qa"].includes(intent) || /קוד|פאץ|באג|תקן|בנה|הטמע|ממשק|ארכיטקט|חסימ|שער|אמת|ASSERT|NODE|ENGINE|UX-WF|BUG-/i.test(t);
-  if (isDevOrFix || (partsExtra && partsExtra.length > 0)) return "pro";
+  if (isDevOrFix || intent === "web_search" || (partsExtra && partsExtra.length > 0)) return "pro";
   if (intent === "product_manager" || intent === "deep_analysis" || t.length > 120 || /^[1-9]$|^(כן|לא|המשך|בטח|נכון)$/i.test(t.trim()) || /סכם|נתח|השווה|תכנן|משימ|דוח/i.test(t)) return "flash";
   return "lite";
 }
@@ -157,7 +157,7 @@ function decomposeTask(task) {
   if (/^#arch\b|security/i.test(t)) return "architect";
   if (/^#qa\b|run_log|audit/i.test(t)) return "qa";
   if (/^#dev\b|bug-\d+|sys-\d+|stab-\d+|cline|script|server\.js/i.test(t)) return "code_dev";
-  if (/weather|news|forecast/i.test(t)) return "web_search";
+  if (/weather|news|forecast|\u05de\u05d6\u05d2|\u05ea\u05d7\u05d6\u05d9\u05ea|\u05d7\u05d3\u05e9\u05d5\u05ea|\u05e9\u05e2\u05e8 \u05d4\u05d3\u05d5\u05dc\u05e8/iu.test(t)) return "web_search";
   return "general_chat";
 }
 
