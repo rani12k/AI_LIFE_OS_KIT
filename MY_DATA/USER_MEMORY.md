@@ -21,3 +21,4 @@
 - [2026-12-31] הוטמע בהצלחה מתאם ה-MCP Server (`ENGINE/adapters/mcp_server_adapter.js`) עבור שוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET) הכולל יכולות גילוי (discoverAgents), שכירות (rentAgent) ומעקב חיובים (USAGE_LEDGER).
 - [2026-12-31] הושלם תכנון וקוד תשתית עבור [SYS-191] - הפרדת רכיבי CORE מרכיבי APPS עם מנגנון בדיקת תלויות ומניעת זליגה ארכיטקטונית.
 - [2026-12-31] Completed implementation and assertions for TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING module.
+- [2026-12-31] מנוע ה-Google OAuth ו-Onboarding (`ENGINE/auth/google_oauth_onboarding.js`) הוקם בהצלחה ומטפל ביצירת כתובת אימות, החלפת קוד והקצאת תיקיית Drive פרטית.
