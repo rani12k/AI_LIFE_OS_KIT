@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:36:12.573Z",
+  "updatedAt": "2026-12-31T09:39:09.456Z",
   "totalCapabilities": 352,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -22,7 +22,7 @@
         "title": "חיבור מנגנון Auto-Bug אוטומטי בכישלון ריצת טייס ב-ENGINE/unified_code_executor.js",
         "what": "חיבור מנגנון Auto-Bug אוטומטי בכישלון ריצת טייס ב-ENGINE/unified_code_executor.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -31,7 +31,7 @@
         "title": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI לאחר הבראה",
         "what": "אימות בריאות ויציבות מקצה לקצה של שרת ו-UI לאחר הבראה",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       }
@@ -42,7 +42,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -51,7 +51,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/adapters/router.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/server.js, ENGINE/adapters/router.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -60,7 +60,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/patch_runner_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/patch_runner_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -69,7 +69,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/patch_runner_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/atomic_patch_gate.js, ENGINE/patch_runner_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -78,7 +78,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -87,7 +87,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -96,7 +96,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/game_lobby_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -105,7 +105,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -114,7 +114,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -552,7 +552,7 @@
         "title": "מנוע הנחיה אינטראקטיבי המציג כפתור פעולה מומלץ יחיד בכל שלב",
         "what": "מנוע הנחיה אינטראקטיבי המציג כפתור פעולה מומלץ יחיד בכל שלב",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -561,7 +561,7 @@
         "title": "אכיפת כיוון קוד LTR נקי וסיכום שינויים ירוק בכל בועת קוד",
         "what": "אכיפת כיוון קוד LTR נקי וסיכום שינויים ירוק בכל בועת קוד",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -570,7 +570,7 @@
         "title": "כרטיס הסבר מטרה ותועלת לכל שלב וסיכום קבצים ששונו בסיום",
         "what": "כרטיס הסבר מטרה ותועלת לכל שלב וסיכום קבצים ששונו בסיום",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -579,7 +579,7 @@
         "title": "סנכרון דו-כיווני חי בין השיחה למסך המשחק ללא צורך ברענון דף",
         "what": "סנכרון דו-כיווני חי בין השיחה למסך המשחק ללא צורך ברענון דף",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -588,7 +588,7 @@
         "title": "שעון עצר חי וחיווי התקדמות בכל לחיצה בצ׳אט, בראנר ובמשחק",
         "what": "שעון עצר חי וחיווי התקדמות בכל לחיצה בצ׳אט, בראנר ובמשחק",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -597,7 +597,7 @@
         "title": "מתרגם שגיאות טכניות לשפה אנושית עם כפתור התאוששות אוטומטי",
         "what": "מתרגם שגיאות טכניות לשפה אנושית עם כפתור התאוששות אוטומטי",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -606,7 +606,7 @@
         "title": "נעילת גלילה ומניעת קפיצות מקלדת בנייד + קיפול בלוקי קוד ארוכים",
         "what": "נעילת גלילה ומניעת קפיצות מקלדת בנייד + קיפול בלוקי קוד ארוכים",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -615,7 +615,7 @@
         "title": "חסימת מודל flash-lite בבקשות פיתוח ומניעת תשובות סרק בצ׳אט",
         "what": "חסימת מודל flash-lite בבקשות פיתוח ומניעת תשובות סרק בצ׳אט",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -624,7 +624,7 @@
         "title": "כפתור שיגור והרצה אוטומטית ישירות מהצ׳אט עם הצגת תוצאת ASSERT",
         "what": "כפתור שיגור והרצה אוטומטית ישירות מהצ׳אט עם הצגת תוצאת ASSERT",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -633,7 +633,7 @@
         "title": "סרגל התקדמות חי של 4 תחנות בראש בועת השיחה",
         "what": "סרגל התקדמות חי של 4 תחנות בראש בועת השיחה",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (ממתין)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
@@ -2846,7 +2846,7 @@
         "title": "הטמעת מתאם MCP Server Adapter לשוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET)",
         "what": "הטמעת מתאם MCP Server Adapter לשוק הסוכנים (TASK-MCP-AGENT-TO-AGENT-MARKET)",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -2855,7 +2855,7 @@
         "title": "בחינה והרצת מתאם MCP Server לשוק הסוכנים",
         "what": "בחינה והרצת מתאם MCP Server לשוק הסוכנים",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -2864,7 +2864,7 @@
         "title": "השלמת קוד ואימות למשימת TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING",
         "what": "השלמת קוד ואימות למשימת TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -2873,7 +2873,7 @@
         "title": "הטמעת מנוע אימות Google OAuth ו-Onboarding למשתמשי קצה [TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING]",
         "what": "הטמעת מנוע אימות Google OAuth ו-Onboarding למשתמשי קצה [TASK-ENDUSER-GOOGLE-OAUTH-ONBOARDING]",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -2882,7 +2882,7 @@
         "title": "בדיקת QA והפעלה של ENGINE/1click_agent_migrator.js",
         "what": "בדיקת QA והפעלה של ENGINE/1click_agent_migrator.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (admin)",
-        "use": "פעיל במערכת (ממתין)",
+        "use": "פעיל במערכת (פתוח)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
