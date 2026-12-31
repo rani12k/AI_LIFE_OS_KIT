@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1836",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js, ENGINE/unified_code_executor.js",
+    "priority": "גבוה",
+    "date": "2026-12-31",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "STAB-01",
     "title": "ניקוי התנגשויות UI וייצוב מסך השיחה והטייס לנייד",
     "status": "הושלם",
