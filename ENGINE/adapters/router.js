@@ -295,6 +295,15 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       }
     } catch {}
   }
+  /* LIVE_WEB_GROUNDING_FOR_LITE_V1 */
+  if (intent === "web_search") {
+    try {
+      const ddgRes = await fetch("https://duckduckgo.com" + encodeURIComponent(task) + "&format=json&no_html=1");
+      const ddgJson = await ddgRes.json();
+      const snippet = ddgJson.AbstractText || (ddgJson.RelatedTopics && ddgJson.RelatedTopics[0] && ddgJson.RelatedTopics[0].Text) || "";
+      if (snippet) extraToolsContext += "\n\n--- LIVE WEB SEARCH CONTEXT ---\n" + snippet;
+    } catch (_) {}
+  }
   if (extraToolsContext) {
     enrichedSysCtx += extraToolsContext;
   }
@@ -410,7 +419,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         hostname: 'api.' + 'groq.com',
         path: '/openai/v1/chat/completions',
         apiKey: grqKey,
-        model: 'llama-3.1-8b-instant',
+        model: 'llama-3.3-70b-versatile',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
@@ -427,7 +436,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         hostname: 'openrouter.' + 'ai',
         path: '/api/v1/chat/completions',
         apiKey: orKey,
-        model: 'llama-3.1-8b-instant',
+        model: 'llama-3.3-70b-versatile',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
