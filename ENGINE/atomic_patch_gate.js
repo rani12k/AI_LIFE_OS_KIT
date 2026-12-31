@@ -91,6 +91,14 @@ function runAtomicPatch(rawScript, cwd, cb) {
   if (!isReadOnly && !script.includes('// ASSERT:')) {
     return cb(null, { ok: false, error: 'MANDATORY ASSERT GATE: כל פאץ׳ שמשנה קוד חייב לכלול הערת // ASSERT: ובדיקת אימות שמדפיסה [ASSERT_PASS].' });
   }
+  /* HALLUCINATION_FILE_GUARD_V1 */
+  if (!isReadOnly && !script.includes("// ALLOW_NEW_FILE")) {
+    const fileRefs = [...script.matchAll(/["']((?:ENGINE|MY_DATA)\/[A-Za-z0-9_./-]+\.(?:js|html|json))["']/g)].map(m => m[1]);
+    const writes = /writeFileSync|appendFileSync/.test(script);
+    if (writes && fileRefs.length === 1 && !fs.existsSync(path.join(cwd, fileRefs))) {
+      return cb(null, { ok: false, error: "HALLUCINATION_BLOCKED: ניסיון לערוך קובץ שלא קיים (" + fileRefs + ") ללא אישור // ALLOW_NEW_FILE!" });
+    }
+  }
   /* PRE_SNAP_CLOUD_PULL */
   if (process.platform === 'win32' && !Boolean(process.env.RENDER) && fs.existsSync(path.join(cwd, '.git'))) {
     try {

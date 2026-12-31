@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T08:54:16.221Z",
+  "updatedAt": "2026-12-31T08:56:44.836Z",
   "totalCapabilities": 345,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -31,7 +31,7 @@
         "title": "שער חסימת משימות הזיה וקבצים לא קיימים ב-atomic_patch_gate.js",
         "what": "שער חסימת משימות הזיה וקבצים לא קיימים ב-atomic_patch_gate.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
@@ -42,7 +42,7 @@
         "title": "שחזור השעון החי ותיקון פריסת התצוגה ב-Patch Runner",
         "what": "שחזור השעון החי ותיקון פריסת התצוגה ב-Patch Runner",
         "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (פתוח)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
