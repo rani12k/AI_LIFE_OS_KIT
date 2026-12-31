@@ -112,11 +112,7 @@ _httpN.createServer = function(o, c) {
           const safeSys = String(getSysCtx(task) || '').slice(0, 2200);
           let done = false;
           const tm = setTimeout(() => { if (done) return; done = true; res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); res.end(JSON.stringify({ ok: false, error: 'Timeout 20s', result: '⏱️ חריגת זמן במודל (20s)' })); }, 20000);
-          /* NO_LITE_FOR_DEV_AND_EVIDENCE_ONLY */
-          const isDevPrompt = /קוד|פאץ|באג|משימה|תקן|בנה|NODE|ASSERT|ENGINE|UX-WF/i.test(task);
-          const filteredProviders = isDevPrompt && Array.isArray(liveProviders) ? liveProviders.filter(pr => !/lite/i.test(String(pr.model || pr.id || ""))) : liveProviders;
-          const hardenedSys = isDevPrompt ? (safeSys + "\n[EVIDENCE_RULE]: לעולם אל תדווח שמשימה בוצעה או הוטמעה בקבצים אלא אם קיבלת פלט [ASSERT_PASS] אמיתי. אם נדרש קוד, החזר בלוק // NODE תקני עם // ASSERT: בסוף.") : safeSys;
-          router.routeTask({ key: getKey(), task, sysCtx: hardenedSys, providers: filteredProviders.length ? filteredProviders : liveProviders }, (r, err) => {
+          router.routeTask({ key: getKey(), task, sysCtx: safeSys, providers: liveProviders }, (r, err) => {
             if (done) return; done = true; clearTimeout(tm);
             const ms = Date.now() - t0;
             res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
