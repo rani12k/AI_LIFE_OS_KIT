@@ -25,7 +25,7 @@ async function resolveDynamicGeminiModels(key) {
 async function callGemini(key, prompt, sys, mKey, cb, useSearch = true, partsExtra = []) {
   if (!key) return cb(null, 'Missing API Key');
   const dyn = await resolveDynamicGeminiModels(key);
-  const needsLiveWeb = useSearch && /מזג אוויר|תחזית|חדשות|שער הדולר|בורסה|מניה|תיעוד|גרסה|weather|news|price|live|docs/i.test(String(prompt || ""));
+  const needsLiveWeb = useSearch && (mKey === "pro" || /weather|news|forecast|price|live|\u05de\u05d6\u05d2|\u05ea\u05d7\u05d6\u05d9\u05ea|\u05d7\u05d3\u05e9\u05d5\u05ea/iu.test(String(prompt || "")));
   const model = needsLiveWeb ? (dyn.pro || dyn.preview) : (dyn[mKey] || dyn.lite);
   const payload = { contents: [{ parts: [{ text: prompt }, ...(Array.isArray(partsExtra) ? partsExtra : [])] }], systemInstruction: sys ? { parts: [{ text: sys }] } : undefined, generationConfig: { maxOutputTokens: 8192, temperature: 0.4 } };
   
