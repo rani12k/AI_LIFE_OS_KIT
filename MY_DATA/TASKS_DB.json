@@ -465,10 +465,9 @@
     "ownerRole": "QA",
     "wfStage": "DEV",
     "updatedAt": "2026-12-28T16:33:47.495Z",
-    "autoAttempts": 2,
+    "autoAttempts": 1,
     "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: המודל החזיר nodeScript ריק או קצר מדי",
-    "completedAt": "2026-12-31T00:18:05.912Z",
-    "autopilot": false
+    "completedAt": "2026-12-31T00:04:01.592Z"
   },
   {
     "id": "TASK-1CLICK-AGENT-MIGRATOR",
