@@ -95,8 +95,8 @@ function runAtomicPatch(rawScript, cwd, cb) {
   if (!isReadOnly && !script.includes("// ALLOW_NEW_FILE")) {
     const fileRefs = [...script.matchAll(/["']((?:ENGINE|MY_DATA)\/[A-Za-z0-9_./-]+\.(?:js|html|json))["']/g)].map(m => m[1]);
     const writes = /writeFileSync|appendFileSync/.test(script);
-    if (writes && fileRefs.length === 1 && !fs.existsSync(path.join(cwd, fileRefs))) {
-      return cb(null, { ok: false, error: "HALLUCINATION_BLOCKED: ניסיון לערוך קובץ שלא קיים (" + fileRefs + ") ללא אישור // ALLOW_NEW_FILE!" });
+    if (writes && fileRefs.length === 1 && !fs.existsSync(path.join(cwd, fileRefs[0]))) {
+      return cb(null, { ok: false, error: "HALLUCINATION_BLOCKED: ניסיון לערוך קובץ שלא קיים (" + fileRefs[0] + ") ללא // ALLOW_NEW_FILE" });
     }
   }
   /* PRE_SNAP_CLOUD_PULL */

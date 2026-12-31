@@ -74,7 +74,7 @@ setInterval(function(){
       iv = setInterval(function(){
         var out = document.getElementById("prOut") || document.querySelector("#gMod pre");
         var sec = ((Date.now() - t0) / 1000).toFixed(1);
-        if (out && /EXECUTED OK|ERROR:|GATE:|ASSERT_FAIL/i.test(out.textContent || "") && (Date.now() - t0) > 800) {
+        if (out && /OK! Backup:|EXECUTED OK|ERROR:|GATE:|ASSERT_FAIL|\[GUARD\]/i.test(out.textContent || "") && (Date.now() - t0) > 800) {
           clearInterval(iv); bar.style.borderColor = "#10b981"; bar.style.color = "#34d399"; bar.textContent = "⏱️ זמן ריצה סופי: " + sec + "s";
         } else { bar.textContent = "⏳ מריץ ומאמת... " + sec + "s"; }
       }, 200);
