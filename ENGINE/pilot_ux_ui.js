@@ -295,7 +295,7 @@ window.LifeOSClosedLoop = {
   setTimeout(bindBtn, 500);
 })();
 
-/* SYNC_ANDROID_COPY_LOG_V2 */
+/* SYNC_ANDROID_COPY_LOG_V3 */
 document.addEventListener("click", function(e) {
   var btn = e.target && e.target.closest("#pCopyLog");
   if (!btn) return;
@@ -303,9 +303,10 @@ document.addEventListener("click", function(e) {
   var feed = document.getElementById("pLiveFeed");
   var txt = (feed && feed.textContent) ? feed.textContent.trim() : "";
   if (!txt) return;
+  var container = document.getElementById("gMod") || document.body;
   var ta = document.createElement("textarea");
   ta.value = txt; ta.style.cssText = "position:fixed;top:10px;left:10px;width:10px;height:10px;opacity:0.01;z-index:999999;";
-  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+  container.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
   var ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
   ta.remove();
   if (!ok && navigator.clipboard) { try { navigator.clipboard.writeText(txt); ok = true; } catch (_) {} }
