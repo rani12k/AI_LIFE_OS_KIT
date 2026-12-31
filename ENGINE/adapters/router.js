@@ -152,14 +152,13 @@ function selectOptimalTier(task, intent, partsExtra) {
   return "lite";
 }
 function decomposeTask(task) {
-  const t = (task || '').toLowerCase();
-  if (/^#pm\b|\bpm\b|מוצר|אסטרטגיה|עדיפויות|roadmap|backlog/i.test(t)) return 'product_manager';
-  if (/^#arch\b|\barch\b|ארכיטקט|ארכיטקטורה|אבטחה|security/i.test(t)) return 'architect';
-  if (/^#qa\b|\bqa\b|בודק|בדיקות|לוגים|audit|logs/i.test(t)) return 'qa';
-  if (/^#dev\b|\bdev\b|פיתוח|cline|prompt|code|script|server|js|html|function/i.test(t)) return 'code_dev';
-  if (/מזג אוויר|חפש|חדשות|עדכן|web|search|current|weather/i.test(t)) return 'web_search';
-  if (/תכנן|ניתוח|ארכיטקטורה|plan|analyze|roadmap/i.test(t)) return 'deep_analysis';
-  return 'general_chat';
+  const t = (task || "").toLowerCase();
+  if (/^#pm\b|backlog|roadmap|tasks_db/i.test(t)) return "product_manager";
+  if (/^#arch\b|security/i.test(t)) return "architect";
+  if (/^#qa\b|run_log|audit/i.test(t)) return "qa";
+  if (/^#dev\b|bug-\d+|sys-\d+|stab-\d+|cline|script|server\.js/i.test(t)) return "code_dev";
+  if (/weather|news|forecast/i.test(t)) return "web_search";
+  return "general_chat";
 }
 
 function assembleRollingContext(task, sysCtx) {
@@ -209,9 +208,8 @@ function assembleRollingContext(task, sysCtx) {
   }
 
   try {
-    const chatMemPath = path.join(__dirname, '..', 'CHAT_MEMORY.json');
-    if (fs.existsSync(chatMemPath)) {
-      const history = store.readJson('CHAT_MEMORY.json', []);
+    const history = store.readJson('CHAT_MEMORY.json', []);
+    if (Array.isArray(history) && history.length) {
       const last4 = history.slice(-6);
       recentMessagesStr = last4.map(m => `${m.role || 'user'}: ${m.text || m.content || ''}`).join('\n');
     }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:31:07.378Z",
+  "updatedAt": "2026-12-31T21:16:03.882Z",
   "totalCapabilities": 362,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,8 +10,8 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1844",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js, ENGINE/adapters/ai.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js, ENGINE/adapters/ai.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/router.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/router.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
