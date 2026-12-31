@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1841",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
+    "priority": "גבוה",
+    "date": "2026-12-31",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1840",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
@@ -38,7 +49,7 @@
     "description": "ב-ENGINE/pilot_ux_ui.js החלף את הבלוק SYNC_ANDROID_COPY_LOG_V2 בבלוק חדש MODAL_SAFE_COPY_V3 שמצמיד textarea זמני לתוך document.getElementById(\"gMod\") (ולא ל-body) כדי לעקוף focus-trap של מודאל באנדרואיד.",
     "domain": "ייצוב תשתית",
     "priority": "קריטית",
-    "status": "ממתין",
+    "status": "בתהליך",
     "wfStage": "PM",
     "autopilot": true,
     "verificationContract": {
@@ -48,7 +59,11 @@
       "mustChangeFiles": true,
       "requiredBehavior": "Copy #pLiveFeed text into clipboard inside modal on click of #pCopyLog"
     },
-    "createdAt": "2026-12-31T10:34:36.538Z"
+    "createdAt": "2026-12-31T10:34:36.538Z",
+    "autoAttempts": 1,
+    "ownerRole": "QA",
+    "resolution": "⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: Gemini API Error (404): models/gemini-3.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "completedAt": "2026-12-31T10:50:54.435Z"
   },
   {
     "id": "SYS-1837",
