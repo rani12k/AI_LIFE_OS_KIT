@@ -25,9 +25,10 @@ async function resolveDynamicGeminiModels(key) {
 async function callGemini(key, prompt, sys, mKey, cb, useSearch = true, partsExtra = []) {
   if (!key) return cb(null, 'Missing API Key');
   const dyn = await resolveDynamicGeminiModels(key);
-  const model = dyn[mKey] || dyn.lite;
+  const needsLiveWeb = useSearch && /מזג אוויר|תחזית|חדשות|שער הדולר|בורסה|מניה|תיעוד|גרסה|weather|news|price|live|docs/i.test(String(prompt || ""));
+  const model = needsLiveWeb ? (dyn.pro || dyn.preview) : (dyn[mKey] || dyn.lite);
   const payload = { contents: [{ parts: [{ text: prompt }, ...(Array.isArray(partsExtra) ? partsExtra : [])] }], systemInstruction: sys ? { parts: [{ text: sys }] } : undefined, generationConfig: { maxOutputTokens: 8192, temperature: 0.4 } };
-  const needsLiveWeb = useSearch && /מזג אוויר|תחזית|חדשות|שער הדולר|בורסה|מניה|weather|news|price|live/i.test(String(prompt || ''));
+  
   if (needsLiveWeb) payload.tools = [{ googleSearch: {} }];
   const body = JSON.stringify(payload);
   const req = https.request({ hostname: API_HOST, path: `/v1beta/models/${model}:generateContent?key=${key}`, method: 'POST', timeout: 25000, headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => {
