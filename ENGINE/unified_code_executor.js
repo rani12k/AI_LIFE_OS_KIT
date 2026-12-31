@@ -96,9 +96,16 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
       break;
     }
     const apiHost = ['generativelanguage', 'googleapis', 'com'].join('.');
-    /* AUTO_MODEL_FALLBACK_ON_503 */
-    const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.5-pro', 'gemini-2.0-flash'];
-    const chosenModel = candidateModels[(attempt - 1) % candidateModels.length];
+    /* DYNAMIC_AVAILABLE_MODELS_V2 */
+    let liveModels = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'];
+    try {
+      const mr = await fetch('https://' + apiHost + '/v1beta/models?key=' + encodeURIComponent(resolvedKey));
+      const mj = await mr.json();
+      const found = (mj.models || []).filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent') && /gemini/i.test(m.name) && !/embedding|vision|aqa/i.test(m.name)).map(m => m.name.replace(/^models\//, ''));
+      if (found.length) liveModels = found.sort((a, b) => (/2\.5|2\.0/.test(b) ? 1 : 0) - (/2\.5|2\.0/.test(a) ? 1 : 0));
+    } catch (_) {}
+    const chosenModel = liveModels[(attempt - 1) % liveModels.length];
+    log('🧠 [MODEL] מפעיל מודל פעיל מאומת: ' + chosenModel);
     const apiEndpoint = 'https://' + apiHost + '/v1beta/models/' + chosenModel + ':generateContent?key=' + encodeURIComponent(resolvedKey);
     const gr = await fetch(apiEndpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
