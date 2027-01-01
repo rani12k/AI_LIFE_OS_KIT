@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:26:40.445Z",
+  "updatedAt": "2027-01-01T09:35:07.141Z",
   "totalCapabilities": 365,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,12 +10,12 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1847",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js, ENGINE/adapters/ai.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/z_chat_ux_upgrade_ui.js, ENGINE/adapters/ai.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/google_ai_mode.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/google_ai_mode.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
         "id": "SYS-1846",

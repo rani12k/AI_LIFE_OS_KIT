@@ -7,3 +7,18 @@ if(i){
   stg.appendChild(el("div",{id:"gPill"},[a,i,sendB]));
 }
 };if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",_initG)}else{_initG()}})();
+/* WIZARD_ZINDEX_AND_MOBILE_KEY_FIX_V1 */
+(function(){
+  const st = document.createElement("style");
+  st.textContent = "#wizardModal, .modal-backdrop, [id*=wizard i], [id*=keyModal i] { z-index: 999999 !important; }";
+  document.head.appendChild(st);
+  document.addEventListener("click", function(e) {
+    const btn = e.target && e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+    if (txt.includes("חבר כלי חדש")) {
+      const wm = document.getElementById("wizardModal");
+      if (wm) { wm.style.display = "flex"; wm.style.zIndex = "999999"; }
+    }
+  }, true);
+})();
