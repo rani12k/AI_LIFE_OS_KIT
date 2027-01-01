@@ -109,7 +109,9 @@ _httpN.createServer = function(o, c) {
           if (!task) { res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); return res.end(JSON.stringify({ ok: false, error: 'Empty prompt', result: '❌ הודעה ריקה' })); }
           const t0 = Date.now();
           const liveProviders = store.readJson('PROVIDERS.json', []);
-          const safeSys = String(getSysCtx(task) || '').slice(0, 2200);
+          /* ISOLATED_CHAT_SYSCTX_V2 */
+          const isDevTask = /^#(pm|arch|qa|dev)\b|BUG-\d+|SYS-\d+|STAB-\d+|UX-WF|\u05e7\u05d5\u05d3|\u05e4\u05d0\u05e5|\u05de\u05e9\u05d9\u05de|\u05d1\u05d0\u05d2|\u05d8\u05d9\u05d9\u05e1|\u05e8\u05d0\u05e0\u05e8/iu.test(task);
+          const safeSys = isDevTask ? String(getSysCtx(task) || '').slice(0, 2200) : 'ענה ישירות, טבעי ובעומק לשאלת המשתמש בעברית. לעולם אל תפתח בברכה קבועה ואל תזכיר משימות מערכת, באגים או סטטוס פיתוח.';
           let done = false;
           const tm = setTimeout(() => { if (done) return; done = true; res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); res.end(JSON.stringify({ ok: false, error: 'Timeout 20s', result: '⏱️ חריגת זמן במודל (20s)' })); }, 20000);
           router.routeTask({ key: getKey(), task, sysCtx: safeSys, providers: liveProviders }, (r, err) => {
