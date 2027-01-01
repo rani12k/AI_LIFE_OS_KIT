@@ -38,8 +38,15 @@ async function callGemini(key, prompt, sys, mKey, cb, useSearch = true, partsExt
         const j = JSON.parse(d);
         if (j.candidates?.[0]?.content?.parts) { const text = j.candidates[0].content.parts.map(p => p.text || '').join('').trim(); /* CAPABILITY_AND_QUALITY_GATE_V1 */
         if (text && (text.length >= 22 || String(prompt).length < 15)) return cb({ text, model, tokens: j.usageMetadata?.totalTokenCount || 0 }, null); }
-        if (j.error && needsLiveWeb) {
-          return callGemini(key, prompt + '\n\n(הערה: ענה תשובה מלאה ומדויקת ככל הניתן מתוך הידע שלך בעברית, ובסוף הוסף שורה אחת קצרה הממליצה לחבר כלי עם גישת רשת חיה דרך תפריט הכלים עבור נתונים בזמן אמת.)', sys, 'lite', cb, false, partsExtra);
+        /* RELIABLE_MODEL_GATE_V1 */
+        const isComplexOrLive = needsLiveWeb || mKey === 'pro' || /קוד|פאץ|באג|נתח|תכנן|ארכיטקט|BUG-|SYS-|STAB-|NODE/i.test(String(prompt || ''));
+        if (j.error && isComplexOrLive) {
+          return callOpenAICompatFallback(prompt, sys, (fbOk, fbErr) => {
+            if (fbOk) return cb(fbOk, null);
+            const recTool = needsLiveWeb ? 'Google AI Studio (עם מכסת Search פעילה) או OpenRouter' : 'Groq API (חינמי ומהיר — Llama 3.3 70B) או OpenRouter';
+            const msg = '⛔ **אין לי כרגע כלי AI אמין ומחובר להשלמת המשימה הזו.**\n\nהמודל הפנוי היחיד כרגע (`' + model + '`) מוגבל ואינו אמין מספיק עבור ' + (needsLiveWeb ? 'חיפוש מידע חי בזמן אמת' : 'משימת פיתוח וניתוח מורכבת') + '.\n\n💡 **כלי מומלץ לחיבור:** **' + recTool + '**\n[[ONBOARDING_CTA:' + recTool + ']]';
+            return cb({ text: msg, model: 'reliable-router-gate', tokens: 0 }, null);
+          });
         }
         if (j.error && (mKey === 'pro' || /limit: 0|Quota exceeded/i.test(String(j.error.message)))) return callGemini(key, prompt, sys, 'lite', cb, false, partsExtra);
         if (j.error && mKey === 'lite') return callGemini(key, prompt, sys, 'preview', cb, false, partsExtra);
