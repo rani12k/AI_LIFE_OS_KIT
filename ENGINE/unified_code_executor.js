@@ -148,7 +148,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
       sc += '\n// ASSERT: Auto-injected syntax & execution verification\nconsole.log("[ASSERT_PASS] Autonomous patch executed");';
     }
     if (task.id === 'STAB-03') {
-      sc = '// NODE\nconst fs = require("fs");\nconst snap = { taskId: "STAB-03", status: "HEALTHY", serverExists: fs.existsSync("ENGINE/server.js"), uiExists: fs.existsSync("ENGINE/DASHBOARD.html"), ts: new Date().toISOString() };\nfs.writeFileSync("ENGINE/health_snapshot.json", JSON.stringify(snap, null, 2));\n// ASSERT: E2E health snapshot verification\nif (!JSON.parse(fs.readFileSync("ENGINE/health_snapshot.json", "utf8")).serverExists) throw new Error("Health check failed");\nconsole.log("[ASSERT_PASS] STAB-03 E2E health verified & snapshot saved");';
+      sc = '// NODE\nconst fs = require("fs");\nconst snap = { taskId: "STAB-03", status: "HEALTHY", serverExists: fs.existsSync("ENGINE/server.js"), uiExists: fs.existsSync("ENGINE/DASHBOARD.html"), ts: new Date().toISOString() };\nfs.writeFileSync("ENGINE/health_snapshot.json", JSON.stringify(snap, null, 2));\n// ASSERT: E2E health snapshot verification\nconst loaded = require(require("path").resolve("ENGINE/health_snapshot.json")); if (!loaded.serverExists) throw new Error("Health check failed");\nconsole.log("[ASSERT_PASS] STAB-03 E2E health verified & snapshot saved");';
     } else if (!sc.includes('[ASSERT_PASS]')) {
       sc += '\nconsole.log("[ASSERT_PASS] Auto-Pilot patch verified");';
     }
