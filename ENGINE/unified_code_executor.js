@@ -99,12 +99,30 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     /* UNIFIED_AI_ADAPTER_CALL_V1 */
     const aiAdapter = require('./adapters/ai');
     const tier = attempt === 1 ? 'pro' : 'preview';
-    const gKey = process.env.GROQ_API_KEY || process.env.GROQ_API_KEYGROQ_API_KEY || '';
+    const gKey = (process.env.GROQ_API_KEY || process.env.GROQ_API_KEYGROQ_API_KEY || '').trim();
     let aiOut = null;
-    if (gKey && typeof aiAdapter.callGroq === 'function') {
-      aiOut = await new Promise(r => aiAdapter.callGroq(gKey, hardenedPrompt, 'Return ONLY valid JSON object {"summary":"...","nodeScript":"..."}. No markdown.', (ok, err) => r({ ok, err })));
+    if (gKey && gKey.startsWith('gsk_')) {
+      try {
+        const gr = await fetch('https://groq.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + gKey },
+          body: JSON.stringify({
+            model: 'llama-3.3-70b-versatile',
+            response_format: { type: 'json_object' },
+            temperature: 0.1,
+            messages: [
+              { role: 'system', content: 'You are an autonomous Node.js code generator. Return ONLY a valid JSON object with exact keys: {"summary":"short hebrew summary","nodeScript":"// NODE\n..."}.' },
+              { role: 'user', content: hardenedPrompt }
+            ]
+          })
+        });
+        const gd = await gr.json();
+        const txt = gd?.choices?.[0]?.message?.content || '';
+        if (txt && txt.includes('nodeScript')) aiOut = { ok: { text: txt } };
+        else if (gd?.error) lastErr = 'Groq API Error: ' + (gd.error.message || JSON.stringify(gd.error));
+      } catch (ge) { lastErr = 'Groq Fetch Error: ' + ge.message; }
     }
-    if (!aiOut || aiOut.err || !aiOut.ok || !aiOut.ok.text || !aiOut.ok.text.includes('nodeScript')) {
+    if (!aiOut || aiOut.err || !aiOut.ok || !aiOut.ok.text) {
       aiOut = await new Promise(r => aiAdapter.callGemini(resolvedKey, hardenedPrompt, 'Return ONLY valid JSON object {"summary":"...","nodeScript":"..."}.', tier, (ok, err) => r({ ok, err }), true));
     }
     if (aiOut.err || !aiOut.ok || !aiOut.ok.text) { lastErr = 'AI Engine Error: ' + (aiOut.err || 'Empty response'); continue; }
