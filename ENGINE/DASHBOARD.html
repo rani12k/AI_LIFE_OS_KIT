@@ -2785,7 +2785,7 @@ body:has(#gMod.open) #gHero, body:has(#gMod.open) #gStage { visibility: hidden !
       + '<option value="OPENROUTER_API_KEY">OpenRouter API (כל המודלים)</option>'
       + '<option value="OPENAI_API_KEY">OpenAI (ChatGPT API)</option>'
       + '</select>'
-      + '<button type="button" id="wfAiGenBtn" style="width:100%;padding:11px;border-radius:10px;background:#2563eb;color:#fff;border:none;font-weight:700;font-size:0.9rem;cursor:pointer;">🌐 שלב 1: פתח דף הפקת מפתח (Groq Console) ↗</button>'
+      + '<a id="wfAiGenBtn" href="https://groq.com" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;width:100%;padding:11px;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer;">🌐 שלב 1: פתח דף הפקת מפתח (Groq Console) ↗</a>'
       + '<div style="display:flex;gap:6px;">'
       + '<button type="button" id="wfAiPasteBtn" style="padding:10px 12px;border-radius:10px;background:#334155;color:#fff;border:1px solid #475569;font-weight:600;cursor:pointer;">📋 הדבק</button>'
       + '<input id="wfAiKeyInp" type="password" placeholder="שלב 2: הדבק מפתח gsk_... / sk-..." style="flex:1;padding:10px;border-radius:10px;background:#0f172a;color:#34d399;border:1px solid #10b981;direction:ltr;font-size:0.88rem;">'
@@ -2795,10 +2795,15 @@ body:has(#gMod.open) #gHero, body:has(#gMod.open) #gStage { visibility: hidden !
       + '</div>';
     root.appendChild(ov);
     var urls = { GROQ_API_KEY: 'https://groq.com', OPENROUTER_API_KEY: 'https://openrouter.ai', OPENAI_API_KEY: 'https://openai.com' };
+    var names = { GROQ_API_KEY: 'Groq Console', OPENROUTER_API_KEY: 'OpenRouter Keys', OPENAI_API_KEY: 'OpenAI API Keys' };
+    document.getElementById('wfAiProv').onchange = function() {
+      var p = this.value;
+      var a = document.getElementById('wfAiGenBtn');
+      a.href = urls[p] || urls.GROQ_API_KEY;
+      a.textContent = '🌐 שלב 1: פתח דף הפקת מפתח (' + (names[p] || 'API Keys') + ') ↗';
+    };
     document.getElementById('wfAiClose').onclick = function() { ov.remove(); };
     document.getElementById('wfAiGenBtn').onclick = function() {
-      var p = document.getElementById('wfAiProv').value;
-      window.open(urls[p] || urls.GROQ_API_KEY, '_blank', 'noopener,noreferrer');
       document.getElementById('wfStep1Pill').style.cssText = 'flex:1;padding:6px 8px;border-radius:8px;background:#1e293b;color:#34d399;font-size:0.78rem;font-weight:600;text-align:center;';
       document.getElementById('wfStep1Pill').textContent = '✓ 1. הופק';
       document.getElementById('wfStep2Pill').style.cssText = 'flex:1;padding:6px 8px;border-radius:8px;background:#065f46;color:#6ee7b7;font-size:0.78rem;font-weight:700;text-align:center;';
