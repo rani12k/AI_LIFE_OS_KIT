@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1860",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
+    "priority": "גבוה",
+    "date": "2027-01-01",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1859",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
