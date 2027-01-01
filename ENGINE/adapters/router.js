@@ -250,16 +250,12 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
   const secrets = store.readJson('SECRETS.json', {});
   const rawProviders = providers || store.readJson('PROVIDERS.json', []);
   // Injection for Quick Chips
-  const chipAction = detectChipAction(task);
-  if (chipAction) {
-    // We modify the prompt to ask the AI to acknowledge and issue the XML tag, 
-    // but the system already handles stripping it in server.js.
-    // For now, let's just allow the AI to handle it by instructing it.
-    enrichedSysCtx += `\n\n[INSTRUCTION]: The user is asking to ${chipAction.action === 'add' ? 'add a' : 'remove a'} quick chip shortcut with label "${chipAction.label}". Please respond normally and output the following XML exactly: <MANAGE_CHIP>{"action":"${chipAction.action}","label":"${chipAction.label}","prompt":"${chipAction.prompt || ''}"}</MANAGE_CHIP>`;
-  }
-
   const intent = decomposeTask(task);
   let enrichedSysCtx = assembleRollingContext(task, sysCtx);
+  const chipAction = detectChipAction(task);
+  if (chipAction) {
+    enrichedSysCtx += `\n\n[INSTRUCTION]: The user is asking to ${chipAction.action === 'add' ? 'add a' : 'remove a'} quick chip shortcut with label "${chipAction.label}". Please respond normally and output the following XML exactly: <MANAGE_CHIP>{"action":"${chipAction.action}","label":"${chipAction.label}","prompt":"${chipAction.prompt || ''}"}</MANAGE_CHIP>`;
+  }
   // Sort providers based on costTier and health
   const sortedProviders = [...rawProviders].sort((a, b) => {
     const sA = providerStats[a.name] || { costTier: 4, latencyMs: 9999, cooldownUntil: 0, consecutiveErrors: 0 };
@@ -347,7 +343,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
       
       const startTime = Date.now();
       const pref = selectOptimalTier(task, intent, partsExtra);
-      const res = await new Promise(r => ai.callGemini(gemKey, task, enrichedSysCtx, pref, (ok, err) => r({ ok, err }), false, partsExtra));
+      const res = await new Promise(r => ai.callGemini(gemKey, task, enrichedSysCtx, pref, (ok, err) => r({ ok, err }), true, partsExtra));
       
       const latency = Date.now() - startTime;
       if (res.ok) {
@@ -419,7 +415,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
         hostname: 'openrouter.' + 'ai',
         path: '/api/v1/chat/completions',
         apiKey: orKey,
-        model: 'llama-3.3-70b-versatile',
+        model: 'google/gemini-2.0-flash-001',
         task,
         sysCtx: enrichedSysCtx,
         providerName: name
@@ -440,7 +436,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
   const defaultKey = process.env.GEMINI_API_KEY || secrets.GEMINI_API_KEY || key;
   if (defaultKey) {
     const fallbackPref = selectOptimalTier(task, intent, partsExtra) === 'lite' ? 'lite' : 'flash';
-    const fallbackRes = await new Promise(r => ai.callGemini(defaultKey, task, enrichedSysCtx, fallbackPref, (ok, err) => r({ ok, err }), false, partsExtra));
+    const fallbackRes = await new Promise(r => ai.callGemini(defaultKey, task, enrichedSysCtx, fallbackPref, (ok, err) => r({ ok, err }), true, partsExtra));
     if (fallbackRes.ok) return cb(fallbackRes.ok, null);
     if (fallbackRes.err) errors.push(`Default Gemini Fallback: ${fallbackRes.err}`);
   }
