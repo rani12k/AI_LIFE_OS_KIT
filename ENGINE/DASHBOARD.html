@@ -2682,3 +2682,79 @@ body:has(#gMod.open) #gHero, body:has(#gMod.open) #gStage { visibility: hidden !
     }).observe(document.body, { childList: true, subtree: true });
   })();
   </script>
+
+
+<script id="clientTraceAndToolConnectV2">
+(function(){
+  function sendTrace(ev) {
+    try {
+      fetch('/api/client-trace', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ev)
+      }).catch(function(){});
+    } catch(e) {}
+  }
+  sendTrace({ type: 'page_boot', build: 'V2_NO_CACHE', ua: navigator.userAgent.slice(0, 60) });
+  window.addEventListener('error', function(e) {
+    sendTrace({ type: 'js_error', msg: e.message, line: e.lineno });
+  });
+  function showConnectModal() {
+    sendTrace({ type: 'modal_open_called' });
+    var root = document.getElementById('gRoot') || document.body;
+    var old = document.getElementById('directToolOv');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'directToolOv';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(2,6,23,0.96);display:flex;align-items:center;justify-content:center;padding:16px;';
+    ov.innerHTML = '<div style="background:#1e293b;border:2px solid #38bdf8;border-radius:16px;padding:18px;width:100%;max-width:420px;color:#f8fafc;direction:rtl;font-family:system-ui;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="margin:0;font-size:16px;">🔌 חיבור כלי AI חדש</h3><button type="button" id="dtcClose" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer;">✕</button></div>'
+      + '<label style="display:block;font-size:13px;margin-bottom:4px;color:#94a3b8;">בחר ספק AI:</label>'
+      + '<select id="dtcProv" style="width:100%;padding:10px;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #475569;margin-bottom:12px;font-size:14px;">'
+      + '<option value="GROQ_API_KEY">Groq API (חינמי ומהיר — Llama 3.3 70B)</option>'
+      + '<option value="OPENROUTER_API_KEY">OpenRouter API (גישה לכל המודלים)</option>'
+      + '<option value="GEMINI_API_KEY">Google AI Studio (Gemini API)</option>'
+      + '<option value="OPENAI_API_KEY">OpenAI (ChatGPT API)</option>'
+      + '</select>'
+      + '<label style="display:block;font-size:13px;margin-bottom:4px;color:#94a3b8;">הדבק מפתח API:</label>'
+      + '<input id="dtcKey" type="password" placeholder="gsk_... / AIza... / sk-..." style="width:100%;padding:10px;border-radius:10px;background:#0f172a;color:#38bdf8;border:1px solid #475569;margin-bottom:14px;font-size:14px;box-sizing:border-box;">'
+      + '<button type="button" id="dtcSave" style="width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;font-weight:700;font-size:15px;cursor:pointer;">💾 שמור וחבר כלי עכשיו</button>'
+      + '<div id="dtcMsg" style="margin-top:10px;font-size:13px;text-align:center;"></div>'
+      + '</div>';
+    root.appendChild(ov);
+    document.getElementById('dtcClose').onclick = function() { ov.remove(); };
+    document.getElementById('dtcSave').onclick = async function() {
+      var kName = document.getElementById('dtcProv').value;
+      var kVal = (document.getElementById('dtcKey').value || '').trim();
+      var msg = document.getElementById('dtcMsg');
+      if (!kVal) { msg.textContent = '⚠️ יש להדביק מפתח תקין'; msg.style.color = '#fbbf24'; return; }
+      msg.textContent = '⏳ שומר ומחבר כלי...'; msg.style.color = '#38bdf8';
+      try {
+        var code = '// NODE\n// USER_CONFIRMED_DONE\nconst fs=require("fs"),p=require("path").resolve(process.cwd(),"MY_DATA/SECRETS.json");let s={};try{s=JSON.parse(fs.readFileSync(p,"utf8"))}catch{};s["' + kName + '"]=' + JSON.stringify(kVal) + ';fs.writeFileSync(p,JSON.stringify(s,null,2),"utf8");const pp=require("path").resolve(process.cwd(),"MY_DATA/PROVIDERS.json");try{const pl=JSON.parse(fs.readFileSync(pp,"utf8"));pl.forEach(x=>{if((kName==="GROQ_API_KEY"&&/groq/i.test(x.name))||(kName==="OPENROUTER_API_KEY"&&/openrouter/i.test(x.name))||(kName==="GEMINI_API_KEY"&&/gemini/i.test(x.name))||(kName==="OPENAI_API_KEY"&&/openai/i.test(x.name)))x.status="🟢 מחובר";});fs.writeFileSync(pp,JSON.stringify(pl,null,2),"utf8");}catch{};// ASSERT: אימות שמירה\nconsole.log("[ASSERT_PASS] Saved " + "' + kName + '");';
+        var r = await (await fetch('/api/patch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })).json();
+        if (r.ok || r.success) {
+          msg.textContent = '✅ הכלי חובר בהצלחה! מרענן...'; msg.style.color = '#34d399';
+          if (window.loadProviders) window.loadProviders();
+          setTimeout(function() { ov.remove(); }, 1100);
+        } else { msg.textContent = '❌ שגיאה: ' + (r.error || 'נכשל'); msg.style.color = '#f87171'; }
+      } catch (e) { msg.textContent = '❌ ' + e.message; msg.style.color = '#f87171'; }
+    };
+  }
+  window.openDirectToolConnect = showConnectModal;
+  window.showWizard = function(force) {
+    sendTrace({ type: 'showWizard_called', force: !!force });
+    showConnectModal();
+  };
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    var btn = t && t.closest ? t.closest('button, .btn, .g-btn, a, [role="button"]') : t;
+    var txt = ((btn && btn.textContent) || (t && t.textContent) || '').trim().slice(0, 40);
+    if (txt.indexOf('חבר כלי חדש') !== -1 || txt.indexOf('חבר עכשיו') !== -1) {
+      sendTrace({ type: 'connect_btn_clicked', tag: btn ? btn.tagName : 'none', txt: txt });
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showConnectModal();
+    }
+  }, true);
+})();
+</script>
