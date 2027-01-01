@@ -287,33 +287,7 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     }
   }
 
-  /* REAL_WEB_GROUNDING_V2 */
-  if (intent === "web_search") {
-    try {
-      const snippets = [];
-      const ddgUrl = new URL("https://duckduckgo.com");
-      ddgUrl.searchParams.set("q", task);
-      const wRes = await fetch(ddgUrl.toString(), { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }, signal: AbortSignal.timeout(4500) });
-      const html = await wRes.text();
-      for (const m of html.matchAll(/class="result__snippet"[^>]*>([\s\S]*?)<\/a>/gi)) {
-        const clean = m[1].replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").trim();
-        if (clean) snippets.push(clean);
-      }
-      if (!snippets.length) {
-        const wikiUrl = new URL("https://wikipedia.org");
-        wikiUrl.searchParams.set("action", "query"); wikiUrl.searchParams.set("list", "search");
-        wikiUrl.searchParams.set("srsearch", task); wikiUrl.searchParams.set("format", "json");
-        const wk = await (await fetch(wikiUrl.toString(), { signal: AbortSignal.timeout(3500) })).json();
-        for (const s of (wk?.query?.search || []).slice(0, 3)) {
-          snippets.push(s.title + ": " + String(s.snippet || "").replace(/<[^>]+>/g, ""));
-        }
-      }
-      if (snippets.length) {
-        extraToolsContext += "\n\n--- LIVE WEB SEARCH RESULTS (CURRENT) ---\n" + snippets.slice(0, 5).map((s, i) => (i + 1) + ". " + s).join("\n") + "\nהנחיה: השתמש בנתונים החיים שלמעלה כדי לענות תשובה מדויקת, מלאה ומיידית בעברית.";
-      }
-    } catch (_) {}
-  }
-  if (extraToolsContext) {
+    if (extraToolsContext) {
     enrichedSysCtx += extraToolsContext;
   }
 
