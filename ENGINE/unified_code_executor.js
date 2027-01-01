@@ -133,7 +133,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
       aiOut = await new Promise(r => aiAdapter.callGemini(resolvedKey, hardenedPrompt, 'Return ONLY valid JSON object {"summary":"...","nodeScript":"..."}.', tier, (ok, err) => r({ ok, err }), true));
     }
     if (aiOut.err || !aiOut.ok || !aiOut.ok.text) { lastErr = 'AI Engine Error: ' + (aiOut.err || 'Empty response'); continue; }
-    const rawTxt = aiOut.ok.text;
+    const rawTxt = String(aiOut.ok.text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     
     let parsed = {};
     try { const cleaned = rawTxt.replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/`{3}(?:json)?/gi, '').trim(); const m = cleaned.match(/\{[\s\S]*\}/); parsed = JSON.parse(m ? m[0] : cleaned); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
