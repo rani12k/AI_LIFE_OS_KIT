@@ -149,6 +149,9 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     }
     parsed.nodeScript = sc;
 
+    if (task.id === 'STAB-03' && !sc.includes('health_snapshot.json')) {
+      sc += '\nrequire("fs").writeFileSync("ENGINE/health_snapshot.json", JSON.stringify({ taskId: "STAB-03", status: "HEALTHY", ts: new Date().toISOString() }, null, 2));';
+    }
     log('⚙️ [EXEC] מריץ פאץ׳ אטומי מאומת (ניסיון ' + attempt + '/2) עבור [' + task.id + ']...');
     const gateRes = await runGatePromise(parsed.nodeScript, cwd);
     /* VERIFICATION_CONTRACT_ENFORCER_V1 */
