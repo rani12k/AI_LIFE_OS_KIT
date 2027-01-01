@@ -4743,5 +4743,12 @@
     "date": "2026-12-31",
     "status": "ממתין",
     "tool": "gemini-flash-lite-latest"
+  },
+  {
+    "id": "UX-WF-11",
+    "title": "עיצוב מחדש של ממשק הנייד: תצוגה נקייה ומינימלית (שיחה, טייס וכלים)",
+    "status": "ממתין",
+    "priority": "גבוהה",
+    "autopilot": false
   }
 ]
