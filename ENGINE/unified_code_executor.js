@@ -136,7 +136,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     const rawTxt = aiOut.ok.text;
     
     let parsed = {};
-    try { const cleaned = rawTxt.replace(/`{3}(?:json)?/gi, '').trim(); const m = cleaned.match(/\{[\s\S]*\}/); parsed = JSON.parse(m ? m[0] : cleaned); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
+    try { const cleaned = rawTxt.replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/`{3}(?:json)?/gi, '').trim(); const m = cleaned.match(/\{[\s\S]*\}/); parsed = JSON.parse(m ? m[0] : cleaned); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
 
     if (!parsed.nodeScript || typeof parsed.nodeScript !== 'string' || parsed.nodeScript.trim().length < 25) {
       lastErr = 'המודל החזיר nodeScript ריק או קצר מדי';
