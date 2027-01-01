@@ -157,7 +157,7 @@ function decomposeTask(task) {
   if (/^#arch\b|security/i.test(t)) return "architect";
   if (/^#qa\b|run_log|audit/i.test(t)) return "qa";
   if (/^#dev\b|bug-\d+|sys-\d+|stab-\d+|cline|script|server\.js/i.test(t)) return "code_dev";
-  if (/weather|news|forecast|\u05de\u05d6\u05d2|\u05ea\u05d7\u05d6\u05d9\u05ea|\u05d7\u05d3\u05e9\u05d5\u05ea|\u05e9\u05e2\u05e8 \u05d4\u05d3\u05d5\u05dc\u05e8/iu.test(t)) return "web_search";
+  if (/weather|news|forecast|\u05de\u05d6\u05d2 \u05d4?\u05d0\u05d5\u05d5?\u05d9\u05e8?|\u05ea\u05d7\u05d6\u05d9\u05ea|\u05d7\u05d3\u05e9\u05d5\u05ea|\u05e9\u05e2\u05e8 \u05d4\u05d3\u05d5\u05dc\u05e8/iu.test(t)) return "web_search";
   return "general_chat";
 }
 
