@@ -39,10 +39,7 @@ async function callGemini(key, prompt, sys, mKey, cb, useSearch = true, partsExt
         if (j.candidates?.[0]?.content?.parts) { const text = j.candidates[0].content.parts.map(p => p.text || '').join('').trim(); /* CAPABILITY_AND_QUALITY_GATE_V1 */
         if (text && (text.length >= 22 || String(prompt).length < 15)) return cb({ text, model, tokens: j.usageMetadata?.totalTokenCount || 0 }, null); }
         if (j.error && needsLiveWeb) {
-          return callOpenAICompatFallback(prompt, sys, (fbOk, fbErr) => {
-            if (fbOk) return cb(fbOk, null);
-            return cb({ text: '⚠️ **נדרש כלי AI בעל גישת רשת פעילה:** המודלים המחוברים כרגע (`' + model + '`) חסומים במכסה עבור חיפוש חי בזמן אמת.\n\n💡 **המלצת המערכת:** חבר כלי AI נוסף (כגון **Groq** חינמי, **OpenRouter** או עדכן מכסה ב-**Google AI Studio**) דרך **`☰ תפריט כלים ➔ ➕ חבר כלי חדש`** כדי לקבל תשובות עדכניות ומלאות.', model: 'capability-advisor', tokens: 0 }, null);
-          });
+          return callGemini(key, prompt + '\n\n(הערה: ענה תשובה מלאה ומדויקת ככל הניתן מתוך הידע שלך בעברית, ובסוף הוסף שורה אחת קצרה הממליצה לחבר כלי עם גישת רשת חיה דרך תפריט הכלים עבור נתונים בזמן אמת.)', sys, 'lite', cb, false, partsExtra);
         }
         if (j.error && (mKey === 'pro' || /limit: 0|Quota exceeded/i.test(String(j.error.message)))) return callGemini(key, prompt, sys, 'lite', cb, false, partsExtra);
         if (j.error && mKey === 'lite') return callGemini(key, prompt, sys, 'preview', cb, false, partsExtra);

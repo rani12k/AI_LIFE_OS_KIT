@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T09:17:34.539Z",
-  "totalCapabilities": 363,
+  "updatedAt": "2027-01-01T09:21:23.679Z",
+  "totalCapabilities": 364,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1846",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/ai.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/ai.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1845",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/router.js",
