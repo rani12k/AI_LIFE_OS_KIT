@@ -16,7 +16,7 @@ if(i){
     const btn = e.target && e.target.closest("button");
     if (!btn) return;
     const txt = (btn.textContent || "").trim();
-    if (txt.includes("חבר כלי חדש")) {
+    if (false && txt.includes("חבר כלי חדש")) {
       const wm = document.getElementById("wizardModal");
       if (wm) { wm.style.display = "flex"; wm.style.zIndex = "999999"; }
     }
@@ -66,7 +66,7 @@ if(i){
       + '<button type="button" id="dtcSave" style="width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;font-weight:700;font-size:15px;cursor:pointer;">💾 שמור וחבר כלי עכשיו</button>'
       + '<div id="dtcMsg" style="margin-top:10px;font-size:13px;text-align:center;"></div>'
       + '</div>';
-    document.body.appendChild(ov);
+    (document.getElementById('gRoot') || document.body).appendChild(ov);
     document.getElementById('dtcClose').onclick = () => ov.remove();
     document.getElementById('dtcSave').onclick = async () => {
       const kName = document.getElementById('dtcProv').value;
@@ -86,7 +86,7 @@ if(i){
     };
   };
   document.addEventListener('click', function(e) {
-    const btn = e.target && e.target.closest('button');
+    const btn = e.target && e.target.closest('button, a, [role="button"], .g-btn');
     if (!btn) return;
     const txt = (btn.textContent || '').trim();
     if (txt.includes('חבר כלי חדש') || txt.includes('חבר עכשיו:')) {
