@@ -95,6 +95,23 @@ _httpN.createServer = function(o, c) {
         branchesSynced: ['stable-v2-org', 'main']
       }));
     }
+    if (req.method === 'POST' && u === '/api/client-trace') {
+      let body = ''; req.on('data', c => body += c);
+      return req.on('end', () => {
+        try {
+          const ev = JSON.parse(body || '{}');
+          const tp = path.resolve(__dirname, '../MY_DATA/CLIENT_TRACE.json');
+          let list = [];
+          try { list = JSON.parse(fs.readFileSync(tp, 'utf8')); } catch {}
+          if (!Array.isArray(list)) list = [];
+          list.push(Object.assign({ ts: new Date().toISOString() }, ev));
+          if (list.length > 30) list = list.slice(-30);
+          fs.writeFileSync(tp, JSON.stringify(list, null, 2), 'utf8');
+        } catch {}
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        return res.end('{"ok":true}');
+      });
+    }
     if (req.method === 'POST' && u === '/api/patch/reset-breaker') {
       const st = (delete require.cache[require.resolve('./atomic_patch_gate')], require('./atomic_patch_gate')).resetCircuitBreaker();
       res.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'});
@@ -1007,7 +1024,7 @@ const _srv = http.createServer((req, res) => {
       return jRes(200, { ok: true, passed: 18 });
     } catch (e) { return jRes(200, { ok: false, error: e.message }); }
   }
-  if (req.method === 'GET' && u.pathname === '/') return fs.readFile(path.join(__dirname, 'DASHBOARD.html'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'text/html; charset=utf-8'}); res.end(e?'Not found':d); });
+  if (req.method === 'GET' && u.pathname === '/') return fs.readFile(path.join(__dirname, 'DASHBOARD.html'), (e, d) => { res.writeHead(e?500:200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store, no-cache, must-revalidate','Pragma':'no-cache'}); res.end(e?'Not found':d); });
       // === SYS-175: Home Assistant Generic Tool Integration ===
         if (u.pathname === '/api/ha/callback' && req.method === 'GET') {
       const code = u.searchParams.get('code') || '';
