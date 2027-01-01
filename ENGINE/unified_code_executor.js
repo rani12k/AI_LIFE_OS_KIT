@@ -103,7 +103,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     let aiOut = null;
     if (gKey && gKey.startsWith('gsk_')) {
       try {
-        const gr = await fetch('https://groq.com', {
+        const gr = await fetch('https://' + ['api','groq','com'].join('.') + '/openai/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + gKey },
           body: JSON.stringify({
