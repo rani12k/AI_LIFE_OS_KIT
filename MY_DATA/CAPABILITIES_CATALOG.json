@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T13:29:49.243Z",
-  "totalCapabilities": 365,
+  "updatedAt": "2027-01-01T13:34:35.824Z",
+  "totalCapabilities": 366,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1847",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/google_ai_mode.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/google_ai_mode.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1846",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/adapters/ai.js",
