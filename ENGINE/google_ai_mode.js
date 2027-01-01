@@ -22,3 +22,24 @@ if(i){
     }
   }, true);
 })();
+
+/* MOBILE_SHOW_WIZARD_OVERLAY_V1 */
+(function(){
+  const origShow = window.showWizard;
+  window.showWizard = function(force) {
+    if (typeof origShow === "function") origShow(force);
+    if (window.closeGModal) window.closeGModal();
+    const wiz = document.getElementById("wizard");
+    if (wiz) {
+      wiz.classList.remove("hidden");
+      wiz.style.cssText = "display:block !important;position:fixed !important;inset:0 !important;z-index:999999 !important;background:#0f172a !important;overflow-y:auto !important;padding:18px !important;";
+      if (!document.getElementById("btnCloseWizMobile")) {
+        const closeBtn = document.createElement("button");
+        closeBtn.id = "btnCloseWizMobile"; closeBtn.type = "button"; closeBtn.textContent = "✕ סגור אשף וחזור";
+        closeBtn.style.cssText = "background:#ef4444;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;margin-bottom:14px;width:100%;cursor:pointer;";
+        closeBtn.onclick = () => { wiz.style.display = "none"; wiz.classList.add("hidden"); };
+        wiz.prepend(closeBtn);
+      }
+    }
+  };
+})();
