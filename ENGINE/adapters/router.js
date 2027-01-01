@@ -287,14 +287,6 @@ async function routeTask({ key, task, sysCtx, providers, partsExtra = [] }, cb) 
     }
   }
 
-  if (/מזג אוויר|תחזית|חדשות|שער הדולר|weather|news/i.test(task)) {
-    try {
-      const liveSearch = await webAgent.askConsumerWeb('gemini', task);
-      if (liveSearch) {
-        extraToolsContext += `\n\n--- LIVE WEB SEARCH RESULTS (web_agent.js) ---\n${liveSearch}`;
-      }
-    } catch {}
-  }
   /* REAL_WEB_GROUNDING_V2 */
   if (intent === "web_search") {
     try {
