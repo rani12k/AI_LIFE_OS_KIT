@@ -103,15 +103,22 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     let aiOut = null;
     if (gKey && gKey.startsWith('gsk_')) {
       try {
-        const gr = await fetch('https://' + ['api','groq','com'].join('.') + '/openai/v1/chat/completions', {
+        const gBase = 'https://' + ['api','groq','com'].join('.') + '/openai/v1';
+        let chosenModel = 'qwen/qwen3.8-27b';
+        try {
+          const mr = await fetch(gBase + '/models', { headers: { 'Authorization': 'Bearer ' + gKey } });
+          const md = await mr.json();
+          const ids = (md.data || []).map(x => x.id).filter(id => !/whisper|guard|orpheus/i.test(id));
+          chosenModel = ids.find(id => /qwen|120b|70b|llama/i.test(id)) || ids[0] || chosenModel;
+        } catch (_) {}
+        const gr = await fetch(gBase + '/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + gKey },
           body: JSON.stringify({
-            model: 'openai/gpt-oss-120b',
-            response_format: { type: 'json_object' },
+            model: chosenModel,
             temperature: 0.1,
             messages: [
-              { role: 'system', content: 'You are an autonomous Node.js code generator. Return ONLY a valid JSON object with exact keys: {"summary":"short hebrew summary","nodeScript":"// NODE\n..."}.' },
+              { role: 'system', content: 'You are an autonomous Node.js code generator. Return ONLY a valid JSON object with exact keys: {"summary":"short hebrew summary","nodeScript":"// NODE\n..."}. No markdown.' },
               { role: 'user', content: hardenedPrompt }
             ]
           })
@@ -119,7 +126,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
         const gd = await gr.json();
         const txt = gd?.choices?.[0]?.message?.content || '';
         if (txt && txt.includes('nodeScript')) aiOut = { ok: { text: txt } };
-        else if (gd?.error) lastErr = 'Groq API Error: ' + (gd.error.message || JSON.stringify(gd.error));
+        else if (gd?.error) lastErr = 'Groq (' + chosenModel + '): ' + (gd.error.message || JSON.stringify(gd.error));
       } catch (ge) { lastErr = 'Groq Fetch Error: ' + ge.message; }
     }
     if (!aiOut || aiOut.err || !aiOut.ok || !aiOut.ok.text) {
