@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1851",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
+    "priority": "גבוה",
+    "date": "2027-01-01",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1850",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
