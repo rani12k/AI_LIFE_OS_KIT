@@ -99,18 +99,19 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     /* UNIFIED_AI_ADAPTER_CALL_V1 */
     const aiAdapter = require('./adapters/ai');
     const tier = attempt === 1 ? 'pro' : 'preview';
-    let aiOut = await new Promise(r => aiAdapter.callGemini(resolvedKey, hardenedPrompt, 'Return ONLY valid JSON.', tier, (ok, err) => r({ ok, err }), true));
-    if (aiOut.err || !aiOut.ok || !aiOut.ok.text) {
-      const gKey = process.env.GROQ_API_KEY || process.env.GROQ_API_KEYGROQ_API_KEY || '';
-      if (gKey && typeof aiAdapter.callGroq === 'function') {
-        aiOut = await new Promise(r => aiAdapter.callGroq(gKey, hardenedPrompt, 'Return ONLY valid JSON.', (ok, err) => r({ ok, err })));
-      }
+    const gKey = process.env.GROQ_API_KEY || process.env.GROQ_API_KEYGROQ_API_KEY || '';
+    let aiOut = null;
+    if (gKey && typeof aiAdapter.callGroq === 'function') {
+      aiOut = await new Promise(r => aiAdapter.callGroq(gKey, hardenedPrompt, 'Return ONLY valid JSON object {"summary":"...","nodeScript":"..."}. No markdown.', (ok, err) => r({ ok, err })));
+    }
+    if (!aiOut || aiOut.err || !aiOut.ok || !aiOut.ok.text || !aiOut.ok.text.includes('nodeScript')) {
+      aiOut = await new Promise(r => aiAdapter.callGemini(resolvedKey, hardenedPrompt, 'Return ONLY valid JSON object {"summary":"...","nodeScript":"..."}.', tier, (ok, err) => r({ ok, err }), true));
     }
     if (aiOut.err || !aiOut.ok || !aiOut.ok.text) { lastErr = 'AI Engine Error: ' + (aiOut.err || 'Empty response'); continue; }
     const rawTxt = aiOut.ok.text;
     
     let parsed = {};
-    try { parsed = JSON.parse(rawTxt.replace(/`{3}(?:json)?/gi, '').trim()); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
+    try { const cleaned = rawTxt.replace(/`{3}(?:json)?/gi, '').trim(); const m = cleaned.match(/\{[\s\S]*\}/); parsed = JSON.parse(m ? m[0] : cleaned); } catch (pe) { lastErr = 'Invalid JSON: ' + pe.message; continue; }
 
     if (!parsed.nodeScript || typeof parsed.nodeScript !== 'string' || parsed.nodeScript.trim().length < 25) {
       lastErr = 'המודל החזיר nodeScript ריק או קצר מדי';
