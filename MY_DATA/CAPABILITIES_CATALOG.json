@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:40:57.285Z",
+  "updatedAt": "2027-01-01T13:43:01.764Z",
   "totalCapabilities": 368,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,8 +10,8 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1849",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/dashboard.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/dashboard.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
