@@ -1,3 +1,4 @@
+if (!process.env.GROQ_API_KEY && process.env.GROQ_API_KEYGROQ_API_KEY) process.env.GROQ_API_KEY = process.env.GROQ_API_KEYGROQ_API_KEY;
 ﻿const webAgent = require('./web_agent');
 const mcpTools = require('./mcp_tools');
 const https = require('https');
