@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T00:37:18.901Z",
-  "totalCapabilities": 385,
+  "updatedAt": "2027-01-02T00:39:58.698Z",
+  "totalCapabilities": 384,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -9,9 +9,9 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
-        "id": "SYS-1866",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+        "id": "SYS-1865",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/unified_code_executor.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/DASHBOARD.html, ENGINE/unified_code_executor.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
@@ -738,53 +738,6 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
     ],
-    "תשתית ויכולות ליבה": [
-      {
-        "id": "SYS-1865",
-        "title": "[BUG-LOG-COPY] תקן את כפתור העתק לוג (Copy Log) ב-ENGINE/DASHBOARD.html כך שיעתיק את כל תוכן יומן הביצוע החי של הטייס ללוח (Clipboard) עם fallback מלא לדפדפני מובייל וחיווי הצלחה ברור",
-        "what": "[BUG-LOG-COPY] תקן את כפתור העתק לוג (Copy Log) ב-ENGINE/DASHBOARD.html כך שיעתיק את כל תוכן יומן הביצוע החי של הטייס ללוח (Clipboard) עם fallback מלא לדפדפני מובייל וחיווי הצלחה ברור",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "USER_FACING",
-        "exposureLabel": "🖥️ יכולת קצה למשתמש"
-      },
-      {
-        "id": "SYS-1755",
-        "title": "003",
-        "what": "003",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "SYS-1754",
-        "title": "203",
-        "what": "203",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      },
-      {
-        "id": "TASK-GFS-7TIER-DR-FINAL",
-        "title": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
-        "what": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (הושלם)",
-        "exposure": "ARCHIVED_OBSOLETE",
-        "exposureLabel": "📦 הוחלפה / ארכיון"
-      },
-      {
-        "id": "UX-WF-11",
-        "title": "עיצוב מחדש של ממשק הנייד: תצוגה נקייה ומינימלית (שיחה, טייס וכלים)",
-        "what": "עיצוב מחדש של ממשק הנייד: תצוגה נקייה ומינימלית (שיחה, טייס וכלים)",
-        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
-        "use": "פעיל במערכת (ממתין)",
-        "exposure": "INTERNAL_CORE",
-        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
-      }
-    ],
     "ייצוב תשתית": [
       {
         "id": "BUG-024",
@@ -1489,6 +1442,44 @@
         "use": "פעיל במערכת (הושלם)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
+      }
+    ],
+    "תשתית ויכולות ליבה": [
+      {
+        "id": "SYS-1755",
+        "title": "003",
+        "what": "003",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "SYS-1754",
+        "title": "203",
+        "what": "203",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
+        "id": "TASK-GFS-7TIER-DR-FINAL",
+        "title": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
+        "what": "GFS 7-Tier Backup & DR: Direct Node Restart, windowsHide & Legacy ZIP Panel Removal",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (הושלם)",
+        "exposure": "ARCHIVED_OBSOLETE",
+        "exposureLabel": "📦 הוחלפה / ארכיון"
+      },
+      {
+        "id": "UX-WF-11",
+        "title": "עיצוב מחדש של ממשק הנייד: תצוגה נקייה ומינימלית (שיחה, טייס וכלים)",
+        "what": "עיצוב מחדש של ממשק הנייד: תצוגה נקייה ומינימלית (שיחה, טייס וכלים)",
+        "why": "אוטומציה, יציבות ומשילות מערכת (SYS)",
+        "use": "פעיל במערכת (ממתין)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       }
     ],
     "🛡️ באג אבטחה (SEC)": [
