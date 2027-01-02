@@ -1,5 +1,16 @@
 [
   {
+    "id": "SYS-1866",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+    "priority": "גבוה",
+    "date": "2027-01-02",
+    "status": "בבדיקת QA",
+    "ownerRole": "QA",
+    "wfStage": "QA"
+  },
+  {
     "id": "SYS-1865",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
