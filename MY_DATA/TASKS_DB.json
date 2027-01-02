@@ -1,6 +1,6 @@
 [
   {
-    "id": "SYS-1866",
+    "id": "SYS-1867",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
@@ -11,15 +11,30 @@
     "wfStage": "QA"
   },
   {
+    "id": "SYS-1866",
+    "type": "ADMIN",
+    "domain": "תשתית והנדסת מערכת",
+    "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+    "priority": "גבוה",
+    "date": "2027-01-02",
+    "status": "ממתין לטייס",
+    "ownerRole": "QA",
+    "wfStage": "QA",
+    "autopilot": true,
+    "autoPilot": true
+  },
+  {
     "id": "SYS-1865",
     "type": "ADMIN",
     "domain": "תשתית והנדסת מערכת",
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
     "priority": "גבוה",
     "date": "2027-01-02",
-    "status": "בבדיקת QA",
+    "status": "ממתין לטייס",
     "ownerRole": "QA",
-    "wfStage": "QA"
+    "wfStage": "QA",
+    "autopilot": true,
+    "autoPilot": true
   },
   {
     "id": "SYS-1864",
@@ -270,9 +285,11 @@
     "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
     "priority": "גבוה",
     "date": "2026-12-31",
-    "status": "בבדיקת QA",
+    "status": "ממתין לטייס",
     "ownerRole": "QA",
-    "wfStage": "QA"
+    "wfStage": "QA",
+    "autopilot": true,
+    "autoPilot": true
   },
   {
     "id": "SYS-1841",
