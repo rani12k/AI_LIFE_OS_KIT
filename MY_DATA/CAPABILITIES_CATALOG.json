@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:32:01.645Z",
+  "updatedAt": "2027-01-02T00:34:22.812Z",
   "totalCapabilities": 384,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -22,7 +22,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
@@ -31,7 +31,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (הושלם)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
