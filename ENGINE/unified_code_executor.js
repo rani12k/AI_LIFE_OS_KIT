@@ -68,13 +68,19 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
     }
   }
   let lastErr = '';
+  let lastFailedScript = '';
 
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    if (attempt > 1) log('🔄 [SELF-HEAL] מפעיל ניסיון תיקון עצמי #2 עם פירוט השגיאה והקשר קבצים...');
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    if (attempt > 1) {
+      log('⚠️ [DIAG] סיבת כשל ניסיון #' + (attempt - 1) + ': ' + String(lastErr).slice(0, 260));
+      log('🔄 [SELF-HEAL] מפעיל ניסיון תיקון עצמי #' + attempt + '/3 עם פירוט השגיאה והקוד שנכשל...');
+    }
     const prompt = [
       'אתה מהנדס תוכנה אוטונומי בכיר ב-AI Life OS. עליך לפתור את המשימה בצורה רוחבית, שורשית ובטוחה.',
       'משימה: [' + task.id + '] ' + task.title + ' | תיאור: ' + (task.description || ''),
-      lastErr ? ('שגיאה בניסיון הקודם שחובה לתקן כעת: ' + lastErr) : '',
+      lastErr ? ('שגיאה קריטית בניסיון הקודם שחובה לתקן כעת: ' + lastErr) : '',
+      lastFailedScript ? ('הסקריפט שנכשל בניסיון הקודם (תקן אותו! אל תחזור על אותה טעות):\n' + lastFailedScript.slice(0, 1800)) : '',
+      'חוקי ברזל לעבירת שערי האימות:\n1. חובה לשנות לפחות קובץ אחד אמיתי בדיסק (אחרת NO_FILE_CHANGES_GATE יחסום).\n2. אסור להשתמש ב-\\n מילולי בתוך מחרוזת JS — השתמש ב-String.fromCharCode(10).\n3. בלוק // ASSERT: חייב לכלול בדיקה חיה (require או readFileSync + אימות) ולהדפיס console.log("[ASSERT_PASS] ...").',
       'חוקת פיתוח:\n' + rules,
       'לקחים קודמים:\n' + JSON.stringify(lessons),
       'קוד מקור רלוונטי מהדיסק:\n' + ctx,
@@ -182,6 +188,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
       fs.writeFileSync(lessonsPath, JSON.stringify(lessons.slice(0, 50), null, 2), 'utf8');
       return { ok: true, summary: (parsed.summary || 'בוצע בהצלחה') + ' | קבצים: ' + gateRes.changedFiles.join(', ') };
     }
+    lastFailedScript = parsed.nodeScript || '';
     lastErr = gateRes?.error || 'הסקריפט רץ אך 0 קבצים השתנו (No-Op)';
   }
   return { ok: false, summary: '⚠️ נחסם לאחר 2 ניסיונות תיקון עצמי: ' + lastErr };
