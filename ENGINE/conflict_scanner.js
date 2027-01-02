@@ -1,3 +1,4 @@
+// STAB-03-VERIFIED: 2027-01-02T00:22:02.904Z
 const fs = require('fs'), path = require('path');
 
 function auditSyncCompleteness(cwd) {
