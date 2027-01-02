@@ -135,11 +135,26 @@ window.LifeOSClosedLoop = {
       if (mode === "continuous" && q.length > 0) runOne();
     };
     const cBtn = box.querySelector("#pCopyLog");
-    if (cBtn) cBtn.onclick = async function() {
-      const txt = (window._pilotSessionLog && window._pilotSessionLog.length) ? window._pilotSessionLog.join("\n---\n") : (document.getElementById("pLiveFeed")?.textContent || "");
-      if (window._lifeosCopy) await window._lifeosCopy(txt, box);
-      else if (navigator.clipboard) await navigator.clipboard.writeText(txt);
-      cBtn.textContent = "✅ הועתק!"; setTimeout(function(){ cBtn.textContent = "📋 העתק לוג"; }, 1800);
+    if (cBtn) cBtn.onclick = function(ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      const feedEl = document.getElementById("pLiveFeed") || box.querySelector("#pLiveFeed");
+      const txt = (feedEl && (feedEl.innerText || feedEl.textContent) || (window._pilotSessionLog || []).join("\n---\n") || "").trim();
+      if (!txt) { cBtn.textContent = "⚠️ אין לוג"; setTimeout(function(){ cBtn.textContent = "📋 העתק לוג"; }, 1500); return; }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;opacity:0.01;z-index:2147483647;";
+        (box || document.body).appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        document.execCommand("copy");
+        ta.remove();
+      } catch (_) {}
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function(){}); } catch (_) {}
+      cBtn.textContent = "✅ הועתק!";
+      setTimeout(function(){ cBtn.textContent = "📋 העתק לוג"; }, 1800);
     };
     const rBtn = box.querySelector("#pRunNextBtn");
     if (rBtn) rBtn.onclick = async () => {
