@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T04:47:37.525Z",
-  "totalCapabilities": 385,
+  "updatedAt": "2027-01-02T04:50:59.422Z",
+  "totalCapabilities": 386,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -9,7 +9,7 @@
   "categories": {
     "תשתית והנדסת מערכת": [
       {
-        "id": "SYS-1866",
+        "id": "SYS-1867",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
@@ -18,11 +18,20 @@
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },
       {
+        "id": "SYS-1866",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (ממתין לטייס)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
+      {
         "id": "SYS-1865",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (ממתין לטייס)",
         "exposure": "USER_FACING",
         "exposureLabel": "🖥️ יכולת קצה למשתמש"
       },
@@ -229,7 +238,7 @@
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
         "what": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
-        "use": "פעיל במערכת (בבדיקת QA)",
+        "use": "פעיל במערכת (ממתין לטייס)",
         "exposure": "INTERNAL_CORE",
         "exposureLabel": "⚙️ תשתית ומנוע פנימי"
       },

@@ -84,7 +84,7 @@ function scanSystemConflicts(cwd) {
   const ok = headerIssues.length === 0 && duplicateGlobals.length === 0 && badObservers.length === 0 && sidebarIntervals.length === 0 && dupNavLabels.length === 0 && syncAudit.ok && deepHealth.ok;
   return {
     ok,
-    blockedBodyModals: 0,
+    blockedBodyModals: blockedBodyModals.length,
     gPaths,
     duplicateGlobals,
     duplicateGlobalsCount: duplicateGlobals.length,
