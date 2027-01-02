@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T00:55:59.011Z",
-  "totalCapabilities": 384,
+  "updatedAt": "2027-01-02T04:47:37.525Z",
+  "totalCapabilities": 385,
   "systemHealth": {
     "bootE2E": "PASS",
     "drSha256": "OK",
@@ -8,6 +8,15 @@
   },
   "categories": {
     "תשתית והנדסת מערכת": [
+      {
+        "id": "SYS-1866",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+        "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
+        "use": "פעיל במערכת (בבדיקת QA)",
+        "exposure": "INTERNAL_CORE",
+        "exposureLabel": "⚙️ תשתית ומנוע פנימי"
+      },
       {
         "id": "SYS-1865",
         "title": "עדכון/הטמעת יכולת תשתית: ENGINE/pilot_ux_ui.js",
