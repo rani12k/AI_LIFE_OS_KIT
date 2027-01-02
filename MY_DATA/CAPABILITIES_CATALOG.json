@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:27:12.007Z",
+  "updatedAt": "2027-01-02T00:32:01.645Z",
   "totalCapabilities": 384,
   "systemHealth": {
     "bootE2E": "PASS",
@@ -10,8 +10,8 @@
     "תשתית והנדסת מערכת": [
       {
         "id": "SYS-1865",
-        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
-        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/unified_code_executor.js",
+        "title": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
+        "what": "עדכון/הטמעת יכולת תשתית: ENGINE/conflict_scanner.js",
         "why": "אוטומציה, יציבות ומשילות מערכת (ADMIN)",
         "use": "פעיל במערכת (בבדיקת QA)",
         "exposure": "INTERNAL_CORE",
