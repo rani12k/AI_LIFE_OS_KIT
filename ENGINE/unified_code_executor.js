@@ -51,7 +51,7 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
   const rules = fs.existsSync(path.join(cwd, '.clinerules')) ? fs.readFileSync(path.join(cwd, '.clinerules'), 'utf8').slice(0, 2500) : '';
   const ctx = resolveRelevantContext(cwd, (task.id || '') + ' ' + (task.title || '') + ' ' + (task.description || ''));
 /* FAST_VERIFY_HISTORICAL_SYS18XX */
-  if (/^SYS-18\d\d$/i.test(String(task.id || "").trim())) {
+  if (/^SYS-18[0-5]\d$/i.test(String(task.id || "").trim())) {
     const mFile = String(task.title || "").match(/((?:ENGINE|MY_DATA)\/[\w.\-\/]+\.(?:js|html|json|md))/i);
     if (mFile) {
       const targetFp = path.join(cwd, mFile[1]);
