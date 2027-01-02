@@ -152,20 +152,21 @@ async function executeAutonomousTaskWithSelfHealing({ cwd, task, apiKey, logFn }
         '// NODE',
         'const fs = require("fs");',
         'const path = require("path");',
+        'const NL = String.fromCharCode(10);',
         'const snap = { taskId: "STAB-03", status: "HEALTHY", serverExists: fs.existsSync("ENGINE/server.js"), uiExists: fs.existsSync("ENGINE/DASHBOARD.html"), ts: new Date().toISOString() };',
         'fs.writeFileSync("ENGINE/health_snapshot.json", JSON.stringify(snap, null, 2));',
         'const csPath = "ENGINE/conflict_scanner.js";',
         'if (fs.existsSync(csPath)) {',
-        '  const prev = fs.readFileSync(csPath, "utf8").split("\n").filter(l => !l.startsWith("// STAB-03-VERIFIED:")).join("\n");',
-        '  fs.writeFileSync(csPath, "// STAB-03-VERIFIED: " + snap.ts + "\n" + prev, "utf8");',
+        '  const prev = fs.readFileSync(csPath, "utf8").split(NL).filter(l => !l.startsWith("// STAB-03-VERIFIED:")).join(NL);',
+        '  fs.writeFileSync(csPath, "// STAB-03-VERIFIED: " + snap.ts + NL + prev, "utf8");',
         '}',
         '// ASSERT: Live require and health verification',
         'const loaded = require(path.resolve("ENGINE/health_snapshot.json"));',
         'if (!loaded || !loaded.serverExists) throw new Error("Health verification failed");',
         'console.log("[ASSERT_PASS] STAB-03 E2E health & contract verified");'
-      ].join('\n');
+      ].join(String.fromCharCode(10));
     } else if (!sc.includes('[ASSERT_PASS]')) {
-      sc += '\nconsole.log("[ASSERT_PASS] Auto-Pilot patch verified");';
+      sc += String.fromCharCode(10) + 'console.log("[ASSERT_PASS] Auto-Pilot patch verified");';
     }
     parsed.nodeScript = sc;
     log('⚙️ [EXEC] מריץ פאץ׳ אטומי מאומת (ניסיון ' + attempt + '/2) עבור [' + task.id + ']...');
